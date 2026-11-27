@@ -26,3 +26,6 @@ Este repositorio solo tiene el sitio generado. El curso está en preparación: l
 | 16 | Riesgo de liquidez y de tasa en el balance: brechas, duración y valor económico |
 | 17 | Agregación de riesgos y asignación de capital |
 | 18 | Pruebas de estrés: escenarios, modelos satélite y estrés inverso |
+| 19 | Volatilidad realizada, volatilidad implícita, superficie y VIX |
+| 20 | Sobreajuste en el *backtesting* de estrategias: sesgo de selección, *deflated Sharpe ratio* y validación con purga |
+| 21 | Elasticidad de la demanda y optimización de precios con restricciones en banca y seguros |
