@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matemática del riesgo financiero</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática de los modelos de riesgo de un banco: factores de riesgo, volatilidad condicional, VaR paramétrico, histórico y Monte Carlo, *expected shortfall* y *backtesting*, cópulas, modelos de crédito de Merton a Vasicek y CreditRisk+, *scoring* y su validación, riesgo de contraparte, riesgo operacional, liquidez y balance, agregación y asignación de capital y pruebas de estrés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="index">
+<header class="topbar"><a class="brand" href="index.html">Matemática del <b>riesgo financiero</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<header class="hero">
+  <span class="eyebrow">Curso visual e interactivo · Matemática</span>
+  <h1>Cuánto puede perder un banco mañana, el año que viene y en la peor crisis</h1>
+  <p class="lede">Detrás de cada cifra del informe de riesgos de un banco hay un modelo: un cuantil de pérdidas de mercado, una probabilidad de incumplimiento, una cópula que junta los riesgos, una contribución al capital. Este curso construye esos modelos con sus supuestos, sus demostraciones y sus límites, y enseña a probarlos contra los datos. Es la referencia matemática que citan, capítulo por capítulo, los cursos aplicados de riesgo.</p>
+</header>
+
+<section>
+  <h2>Cómo usar este curso</h2>
+  <div class="prose">
+    <p><b>Estado.</b> El curso está en preparación. La <a href="temario.html">tabla de contenido</a> ya tiene los 18 capítulos con sus secciones y sus laboratorios, y está en revisión.</p>
+    <p><b>Para quién es.</b> Para quien ya leyó Probabilidad (vectores aleatorios, normal multivariante y formas cuadráticas), Inferencia estadística (máxima verosimilitud, razón de verosimilitudes, estadísticos de orden y *bootstrap*), Procesos estocásticos (proceso de Poisson, cadenas de Markov y movimiento browniano), Simulación (Monte Carlo, Cholesky, generación con cópulas y reducción de varianza), Modelos lineales (regresión logística) y Matemática financiera (precio de un bono, duración y convexidad). Ayuda haber visto Series de tiempo (estacionariedad y procesos ARMA) y Teoría del riesgo: la definición de VaR y la coherencia están allí, en los capítulos 18 y 19, los valores extremos en los capítulos 15 y 16 y el modelo colectivo en el capítulo 7.</p>
+    <p><b>Cómo está hecho.</b> Un hilo recorre el curso: un banco mediano ficticio, con una mesa de tesorería que tiene acciones, bonos, divisas y algunas opciones, una cartera de créditos a empresas y personas, un libro de derivados con sus contrapartes y un balance que fondea todo eso. Cada capítulo mide uno de sus riesgos y al final se agregan en un solo capital y se someten a estrés. Los laboratorios dejan mover un parámetro (la correlación, la ventana, el umbral, el nivel de confianza) y ver la consecuencia; las prácticas usan R (`rugarch`, `copula`, `qrmtools`) o Python (NumPy, SciPy, `pandas`, `arch`, `statsmodels`) con datos públicos. Es un nodo final del grafo. La aplicación en la empresa está en Gestión de riesgos, Riesgos en banca y seguros, Finanzas cuantitativas y Antifraude.</p>
+  </div>
+</section>
+
+<details class="stage" id="temario" open><summary><h2><span class="pn">Empieza aquí</span> Tabla de contenido</h2></summary>
+  <div class="mods">
+    <a class="mod" href="temario.html"><span class="n">≡</span><b>Tabla de contenido</b><p>Cada capítulo con sus secciones y sus laboratorios.</p></a>
+  </div>
+</details>
+
+<details class="stage" id="parte-1" open><summary><h2><span class="pn">Parte 1</span> Riesgo de mercado</h2><span class="cuenta" data-etapa-cuenta="1"></span></summary>
+  <div class="mods">
+    <div class="mod soon" data-id="perdidas-y-factores"><span class="n">01</span><b>Pérdidas, rendimientos y factores de riesgo</b><p>La pérdida de una cartera como función de unos pocos factores de riesgo, y su aproximación lineal y cuadrática.</p></div>
+    <div class="mod soon" data-id="volatilidad-condicional"><span class="n">02</span><b>Volatilidad condicional: EWMA y GARCH</b><p>Estimar la volatilidad de mañana con la información de hoy: el promedio exponencial, GARCH y sus versiones multivariantes.</p></div>
+    <div class="mod soon" data-id="var-parametrico"><span class="n">03</span><b>VaR paramétrico: delta-normal y delta-gamma</b><p>El VaR en forma cerrada cuando la pérdida es lineal o cuadrática en factores normales, y sus correcciones por colas y por horizonte.</p></div>
+    <div class="mod soon" data-id="var-historico-y-monte-carlo"><span class="n">04</span><b>VaR histórico, filtrado y Monte Carlo</b><p>Estimar el cuantil sin suponer una distribución: la simulación histórica y sus ponderaciones, y la simulación de escenarios con revaluación completa.</p></div>
+    <div class="mod soon" data-id="expected-shortfall"><span class="n">05</span><b>*Expected shortfall*: estimación, error y horizonte</b><p>Del ES como promedio de la cola a su estimación por cada método, su error estadístico y los horizontes de liquidez.</p></div>
+    <div class="mod soon" data-id="backtesting"><span class="n">06</span><b>*Backtesting* de VaR y de *expected shortfall*</b><p>Comprobar un modelo de riesgo contra las pérdidas observadas: excepciones, pruebas de cobertura e independencia, el semáforo de Basilea y las pruebas para el ES.</p></div>
+  </div>
+</details>
+
+<details class="stage" id="parte-2" open><summary><h2><span class="pn">Parte 2</span> Dependencia</h2><span class="cuenta" data-etapa-cuenta="2"></span></summary>
+  <div class="mods">
+    <div class="mod soon" data-id="correlacion-y-sus-limites"><span class="n">07</span><b>Correlación lineal, correlación de rangos y sus límites</b><p>Qué mide la correlación de Pearson, las falacias que produce y las medidas de dependencia que no dependen de las marginales.</p></div>
+    <div class="mod soon" data-id="copulas"><span class="n">08</span><b>Cópulas: teoría, dependencia de cola y simulación</b><p>Separar las marginales de la dependencia con el teorema de Sklar, las familias de cópulas, su estimación y su uso para simular carteras.</p></div>
+  </div>
+</details>
+
+<details class="stage" id="parte-3" open><summary><h2><span class="pn">Parte 3</span> Riesgo de crédito: el deudor</h2><span class="cuenta" data-etapa-cuenta="3"></span></summary>
+  <div class="mods">
+    <div class="mod soon" data-id="perdida-esperada-y-migracion"><span class="n">09</span><b>PD, LGD, EAD, pérdida esperada y matrices de migración</b><p>La pérdida de un crédito como producto de tres variables aleatorias, la PD a lo largo del tiempo y las calificaciones como cadena de Markov.</p></div>
+    <div class="mod soon" data-id="scoring-y-validacion"><span class="n">10</span><b>*Scoring* de crédito: regresión logística, discriminación, calibración y estabilidad</b><p>Estimar la PD de cada solicitante con un modelo y medir si ordena bien, si acierta en nivel y si sigue valiendo en el tiempo.</p></div>
+    <div class="mod soon" data-id="modelos-estructurales-y-de-intensidad"><span class="n">11</span><b>Modelos de incumplimiento: estructurales y de intensidad</b><p>El incumplimiento como la caída del valor de la empresa bajo su deuda, o como el primer salto de un proceso con intensidad.</p></div>
+  </div>
+</details>
+
+<details class="stage" id="parte-4" open><summary><h2><span class="pn">Parte 4</span> Riesgo de crédito: la cartera</h2><span class="cuenta" data-etapa-cuenta="4"></span></summary>
+  <div class="mods">
+    <div class="mod soon" data-id="vasicek-e-irb"><span class="n">12</span><b>El modelo de un factor de Vasicek y la fórmula IRB de Basilea</b><p>Cómo un solo factor común convierte muchas PD pequeñas en una cola gruesa de pérdidas, y de dónde sale la fórmula de capital de Basilea.</p></div>
+    <div class="mod soon" data-id="creditmetrics-y-creditrisk"><span class="n">13</span><b>Modelos de cartera: CreditMetrics y CreditRisk+</b><p>Dos modelos industriales de cartera de crédito: uno de migraciones con cópula gaussiana y otro actuarial con mezclas de Poisson.</p></div>
+    <div class="mod soon" data-id="riesgo-de-contraparte"><span class="n">14</span><b>Riesgo de contraparte: exposición futura y CVA</b><p>La exposición de un derivado como proceso estocástico, sus perfiles esperado y potencial, la compensación y las garantías, y el CVA a nivel de idea.</p></div>
+  </div>
+</details>
+
+<details class="stage" id="parte-5" open><summary><h2><span class="pn">Parte 5</span> El banco entero: otros riesgos, capital y estrés</h2><span class="cuenta" data-etapa-cuenta="5"></span></summary>
+  <div class="mods">
+    <div class="mod soon" data-id="riesgo-operacional"><span class="n">15</span><b>Riesgo operacional: el enfoque de distribución de pérdidas</b><p>Frecuencia por severidad en cada celda de riesgo, la cola dominada por un evento, los escenarios de expertos y la suma de las celdas.</p></div>
+    <div class="mod soon" data-id="liquidez-y-balance"><span class="n">16</span><b>Riesgo de liquidez y de tasa en el balance: brechas, duración y valor económico</b><p>Los flujos del balance en bandas de tiempo, la sensibilidad del margen y del valor económico a la curva, y los supuestos de comportamiento que los deciden.</p></div>
+    <div class="mod soon" data-id="agregacion-y-asignacion"><span class="n">17</span><b>Agregación de riesgos y asignación de capital</b><p>Juntar el riesgo de mercado, de crédito y operacional en un capital total, medir la diversificación y repartirla entre los negocios con el principio de Euler.</p></div>
+    <div class="mod soon" data-id="pruebas-de-estres"><span class="n">18</span><b>Pruebas de estrés: escenarios, modelos satélite y estrés inverso</b><p>Del escenario macro a las pérdidas y al capital, la plausibilidad de un escenario y la búsqueda del escenario más plausible que rompe al banco.</p></div>
+  </div>
+</details>
+
+
+
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+</body>
+</html>
