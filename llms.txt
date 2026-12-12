@@ -1,0 +1,11 @@
+# Matemática del riesgo financiero
+
+> La matemática de los modelos de riesgo de un banco: factores de riesgo, volatilidad condicional, VaR paramétrico, histórico y Monte Carlo, *expected shortfall* y *backtesting*, cópulas, modelos de crédito de Merton a Vasicek y CreditRisk+, *scoring* y su validación, riesgo de contraparte, riesgo operacional y ciberriesgo, liquidez y balance, agregación y asignación de capital, pruebas de estrés, volatilidad realizada e implícita, sobreajuste en el *backtesting* de estrategias y optimización de precios con restricciones.
+
+Curso visual e interactivo de Alexander A. Ramírez M., con licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Sitio: https://aaramirez.github.io/mate-riesgo-financiero/
+
+Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso entero en un solo archivo: https://aaramirez.github.io/mate-riesgo-financiero/curso-completo.md
+
+## Tabla de contenido
+
+- [Tabla de contenido](https://aaramirez.github.io/mate-riesgo-financiero/temario.md)
