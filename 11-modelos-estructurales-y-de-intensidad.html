@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estructurales e intensidad · Matemática del riesgo financiero · Matemática del riesgo financiero</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática de los modelos de riesgo de un banco: factores de riesgo, volatilidad condicional, VaR paramétrico, histórico y Monte Carlo, *expected shortfall* y *backtesting*, cópulas, modelos de crédito de Merton a Vasicek y CreditRisk+, *scoring* y su validación, riesgo de contraparte, riesgo operacional y ciberriesgo, liquidez y balance, agregación y asignación de capital, pruebas de estrés, volatilidad realizada e implícita, sobreajuste en el *backtesting* de estrategias y optimización de precios con restricciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="modelos-estructurales-y-de-intensidad">
+<header class="topbar"><a class="brand" href="index.html">Matemática del <b>riesgo financiero</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 21</span><h1>Modelos de incumplimiento: estructurales y de intensidad</h1><p class="lede">Una empresa cotiza en bolsa, debe 100 millones y sus activos valen 150. Un modelo mira su balance y responde con una probabilidad de que no pueda pagar; otro no mira el balance y la lee en el precio de un seguro contra su impago. El capítulo construye los dos, demuestra sus fórmulas, deduce los activos a partir del precio de la acción y compara lo que cada uno dice del corto plazo.</p><p class="descargas"><a href="11-modelos-estructurales-y-de-intensidad.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>Los dos capítulos anteriores midieron el riesgo de un crédito con datos de muchos deudores: la <a href="09-perdida-esperada-y-migracion.html">matriz de migración</a> y la <a href="10-scoring-y-validacion.html">tarjeta de puntos</a>. Para una empresa grande que cotiza en bolsa hay otra fuente, y muy rica: el mercado pone precio cada día a sus acciones y a su deuda. ¿Cómo se convierte ese precio en una <b>probabilidad de incumplimiento</b> (PD, <i>probability of default</i>)?</p></div><div class="enunciado enunciado-observacion"><p class="enunciado-t"><b>Observación 11.1</b> <span class="nombre">(El caso de Banco Ejemplo)</span></p><p><b>Banco Ejemplo</b> es un banco mediano ficticio, con 2 000 millones de dólares de activos; su director de riesgos, <b>Fausto Arismendi</b>, hace las preguntas. Aquí mira una empresa que cotiza en bolsa, sin nombre: sus activos valen 150 millones de dólares (M), debe 100 M que vencen en un año, la volatilidad de sus activos es 25 % anual y la tasa libre de riesgo, 4 %. En el mercado, protegerse contra su impago cuesta 150 puntos básicos al año.</p></div><div class="analogia"><b>Imagínalo así</b><p>Dos formas de anticipar que una lámpara se apagará. Una abre la lámpara y mide cuánto filamento queda: cuando se agota, se apaga, y se sabe por qué. La otra no la abre; mira miles de lámparas y dice que cada hora hay una pequeña probabilidad de que falle. La primera explica; la segunda describe.</p></div><div class="prose"><p>Esas son las dos familias del capítulo. Un modelo <b>estructural</b> (<i>structural model</i>) explica el incumplimiento con el balance de la empresa. Un modelo de <b>intensidad</b> (<i>intensity model</i>, o de forma reducida, <i>reduced-form</i>) lo trata como un suceso que llega a cierta velocidad.</p></div><figure class="fig fig-esquema" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Dos familias de modelos de incumplimiento. Los estructurales parten del balance de la empresa: valor de los activos, deuda y, si el valor cae bajo la deuda o toca una barrera, hay incumplimiento. Los de intensidad no miran el balance: el incumplimiento llega como el primer salto de un proceso con una tasa que se calibra a precios de mercado.">
+<defs><marker id="rf11-1-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="rf11-1-m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="rf11-1-m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="280.0" y="10.0" width="200.0" height="46.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="380.0" y="29.0" class="t t-s t-b" text-anchor="middle">¿Por qué incumple</text>
+<text x="380.0" y="45.0" class="t t-s" text-anchor="middle">una empresa?</text>
+<path d="M380 56 C380 76 190 62 190 86" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#rf11-1-m0)"/>
+<rect x="30.0" y="88.0" width="320.0" height="40.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="190.0" y="112.0" class="t t-s t-b" text-anchor="middle">Estructural: lo explica</text>
+<rect x="60.0" y="146.0" width="260.0" height="32.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="190.0" y="166.0" class="t t-s" text-anchor="middle">balance: activos y deuda</text>
+<path d="M190.0 179.0 L190.0 191.0" style="stroke:var(--accent);stroke-width:1.4;fill:none" marker-end="url(#rf11-1-m1)"/>
+<rect x="60.0" y="192.0" width="260.0" height="32.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="190.0" y="212.0" class="t t-s" text-anchor="middle">V sigue un browniano geométrico</text>
+<path d="M190.0 225.0 L190.0 237.0" style="stroke:var(--accent);stroke-width:1.4;fill:none" marker-end="url(#rf11-1-m1)"/>
+<rect x="60.0" y="238.0" width="260.0" height="32.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="190.0" y="258.0" class="t t-s" text-anchor="middle">incumple si V cae bajo la deuda</text>
+<path d="M190.0 271.0 L190.0 283.0" style="stroke:var(--accent);stroke-width:1.4;fill:none" marker-end="url(#rf11-1-m1)"/>
+<rect x="60.0" y="284.0" width="260.0" height="32.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="190.0" y="304.0" class="t t-s" text-anchor="middle">Merton · KMV · Black y Cox</text>
+<path d="M380 56 C380 76 570 62 570 86" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#rf11-1-m0)"/>
+<rect x="410.0" y="88.0" width="320.0" height="40.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.3"/>
+<text x="570.0" y="112.0" class="t t-s t-b" text-anchor="middle">Intensidad: lo describe</text>
+<rect x="440.0" y="146.0" width="260.0" height="32.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="570.0" y="166.0" class="t t-s" text-anchor="middle">precios: diferenciales y CDS</text>
+<path d="M570.0 179.0 L570.0 191.0" style="stroke:var(--warm);stroke-width:1.4;fill:none" marker-end="url(#rf11-1-m2)"/>
+<rect x="440.0" y="192.0" width="260.0" height="32.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="570.0" y="212.0" class="t t-s" text-anchor="middle">tasa de riesgo λ</text>
+<path d="M570.0 225.0 L570.0 237.0" style="stroke:var(--warm);stroke-width:1.4;fill:none" marker-end="url(#rf11-1-m2)"/>
+<rect x="440.0" y="238.0" width="260.0" height="32.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="570.0" y="258.0" class="t t-s" text-anchor="middle">incumple en el primer salto</text>
+<path d="M570.0 271.0 L570.0 283.0" style="stroke:var(--warm);stroke-width:1.4;fill:none" marker-end="url(#rf11-1-m2)"/>
+<rect x="440.0" y="284.0" width="260.0" height="32.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="570.0" y="304.0" class="t t-s" text-anchor="middle">Jarrow y Turnbull · Cox</text>
+</svg></div><figcaption><b>Dos familias.</b> A la izquierda, el balance produce el incumplimiento; a la derecha, se calibra la velocidad a la que llega. KMV (por Kealhofer, McQuown y Vasicek) es la firma que llevó a la práctica el modelo de Merton, y un CDS (<i>credit default swap</i>, permuta de incumplimiento crediticio) es un seguro contra el impago cuyo precio se cotiza.</figcaption></figure></section>
+<section><h2>El modelo de Merton: el patrimonio como opción de compra sobre los activos (Black-Scholes está en Finanzas cuantitativas)</h2><div class="prose"><p>En 1974, Robert Merton propuso el modelo estructural más simple. La empresa tiene <b>activos</b> de valor <span class="math">V_t</span> y una sola deuda: un bono sin cupones que paga <span class="math">B</span> en la fecha <span class="math">T</span>. Lo que no es deuda es <b>patrimonio</b> (<i>equity</i>), de los accionistas. En <span class="math">T</span>, si los activos alcanzan, se paga la deuda y los accionistas se quedan con el resto; si no alcanzan, los accionistas, con responsabilidad limitada, se van sin nada y los acreedores se quedan con los activos. El incumplimiento es el suceso <span class="math">V_T&lt;B</span>, y su indicador es <span class="math">D=\mathbf 1\{V_T&lt;B\}</span>.</p></div><div class="enunciado enunciado-proposicion" id="rf11-pagos"><p class="enunciado-t"><b>Proposición 11.2</b> <span class="nombre">(los pagos al vencimiento)</span></p><p>En <span class="math">T</span> los accionistas reciben <span class="math">E_T=\max(V_T-B,\,0)</span> y los acreedores <span class="math">\min(V_T,B)=B-\max(B-V_T,\,0)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf11-pagos">Proposición 11.2</a></summary><p>Si <span class="math">V_T\ge B</span> se paga <span class="math">B</span> y sobran <span class="math">V_T-B\ge0</span>. Si <span class="math">V_T&lt;B</span>, los acreedores reciben <span class="math">V_T</span> y los accionistas 0. Las dos ramas son las fórmulas; además, <span class="math">\min(V_T,B)+\max(V_T-B,0)=V_T</span>, y <span class="math">\min(V_T,B)=B-\max(B-V_T,0)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-grafica" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Pagos al vencimiento en función del valor de los activos. La deuda recibe el mínimo entre V y los 100 de nominal; los accionistas, lo que sobra por encima de 100, o nada. La suma de ambos es V.">
+<path d="M50.0 276.0 L710.0 276.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="44.0" y="280.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M50.0 199.1 L710.0 199.1" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="44.0" y="203.1" class="t t-s t-m" text-anchor="end">40</text>
+<path d="M50.0 122.2 L710.0 122.2" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="44.0" y="126.2" class="t t-s t-m" text-anchor="end">80</text>
+<path d="M50.0 45.2 L710.0 45.2" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="44.0" y="49.2" class="t t-s t-m" text-anchor="end">120</text>
+<path d="M50.0 26.0 L50.0 276.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="50.0" y="292.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M200.0 26.0 L200.0 276.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="200.0" y="292.0" class="t t-s t-m" text-anchor="middle">50</text>
+<path d="M350.0 26.0 L350.0 276.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="350.0" y="292.0" class="t t-s t-m" text-anchor="middle">100</text>
+<path d="M500.0 26.0 L500.0 276.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="500.0" y="292.0" class="t t-s t-m" text-anchor="middle">150</text>
+<path d="M650.0 26.0 L650.0 276.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="650.0" y="292.0" class="t t-s t-m" text-anchor="middle">200</text>
+<path d="M50.0 276.0 L710.0 276.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M50.0 26.0 L50.0 276.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="380.0" y="308.0" class="t t-s t-m" text-anchor="middle">valor de los activos al vencimiento, V</text>
+<text x="50.0" y="18.0" class="t t-s t-m" text-anchor="start">pago</text>
+<path d="M50.0 276.0 L350.0 276.0 L710.0 45.2" style="stroke:var(--accent);stroke-width:3;fill:none"/>
+<path d="M50.0 276.0 L350.0 83.7 L710.0 83.7" style="stroke:var(--good);stroke-width:3;fill:none"/>
+<path d="M350.0 276.0 L350.0 40.0" style="stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:5 4"/>
+<text x="356.0" y="44.0" class="t t-s" text-anchor="start">nominal de la deuda B = 100</text>
+<text x="590.0" y="75.7" class="t t-b" text-anchor="middle" style="fill:var(--good)">deuda: mín(V, B)</text>
+<text x="605.0" y="170.2" class="t t-b" text-anchor="middle" style="fill:var(--accent)">patrimonio: máx(V − B, 0)</text>
+<text x="170.0" y="137.5" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">si V &lt; B: impago</text>
+<rect x="50.0" y="270.0" width="300.0" height="6.0" style="fill:var(--warm);stroke:none;stroke-width:0;fill-opacity:0.8"/>
+</svg></div><figcaption><b>Quién cobra qué.</b> La deuda se aplana en 100; el patrimonio nace ahí.</figcaption></figure><div class="prose"><p>El primer pago es el de una <b>opción de compra</b> (<i>call option</i>) sobre los activos con precio de ejercicio <span class="math">B</span>. El segundo es un bono seguro de nominal <span class="math">B</span> menos una <b>opción de venta</b> (<i>put option</i>): quien presta a una empresa presta sin riesgo y, a la vez, regala a los accionistas el derecho a entregarle los activos en lugar de la deuda.</p><p>Para poner precio hace falta un modelo de <span class="math">V</span>. Merton supone un <b>movimiento browniano geométrico</b> (<i>geometric Brownian motion</i>, ver <a href="https://aaramirez.github.io/mate-procesos-estocasticos/11-movimiento-browniano.html" target="_blank" rel="noopener">Procesos estocásticos</a>): <span class="math">dV_t=\mu V_t\,dt+\sigma V_t\,dW_t</span>, de donde</p><div class="math-display" id="eq:rf11-gbm">\ln V_T=\ln V_0+\Bigl(\mu-\tfrac12\sigma^2\Bigr)T+\sigma\sqrt T\,Z,\qquad Z\sim N(0,1).\tag{11.1}</div><p>Para valorar se usa la <b>medida neutral al riesgo</b> (<i>risk-neutral measure</i>), bajo la cual la deriva <span class="math">\mu</span> se reemplaza por la tasa libre de riesgo <span class="math">r</span>. La fórmula de Black-Scholes, que se deduce en <a href="https://aaramirez.github.io/finanzas-cuantitativas/temario.html" target="_blank" rel="noopener">Finanzas cuantitativas</a>, da entonces el valor de hoy del patrimonio y de la deuda:</p><div class="math-display" id="eq:rf11-call">E_0=V_0\,\Phi(d_1)-B e^{-rT}\Phi(d_2),\qquad F_0=V_0-E_0,\tag{11.2}</div><div class="math-display" id="eq:rf11-d">d_1=\frac{\ln(V_0/B)+(r+\sigma^2/2)T}{\sigma\sqrt T},\qquad d_2=d_1-\sigma\sqrt T.\tag{11.3}</div><p>Aquí <span class="math">F_0</span> es el valor de mercado de la deuda. En el caso, <span class="math">d_1=1{,}9069</span>, <span class="math">d_2=1{,}6569</span>, <span class="math">E_0=54{,}37</span> y <span class="math">F_0=95{,}63</span> (M). La deuda sin riesgo valdría <span class="math">100e^{-0{,}04}=96{,}08</span>: la diferencia, 0,45, es el precio de la opción de venta que los acreedores regalan.</p></div></section>
+<section><h2>La PD de Merton, la distancia al incumplimiento y el diferencial de crédito</h2><div class="enunciado enunciado-teorema" id="rf11-pd"><p class="enunciado-t"><b>Teorema 11.3</b> <span class="nombre">(PD de Merton)</span></p><p>Con <a class="ref" href="#eq:rf11-gbm">(11.1)</a>, la probabilidad de que <span class="math">V_T&lt;B</span> es</p><div class="math-display" id="eq:rf11-pd">\text{PD}=\Phi(-\text{DD}),\qquad \text{DD}=\frac{\ln(V_0/B)+(\mu-\sigma^2/2)\,T}{\sigma\sqrt T}.\tag{11.4}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf11-pd">Teorema 11.3</a></summary><p>El logaritmo es creciente, así que <span class="math">\{V_T&lt;B\}=\{\ln V_T&lt;\ln B\}</span>. Por <a class="ref" href="#eq:rf11-gbm">(11.1)</a> eso es</p><div class="math-display">\sigma\sqrt T\,Z&lt;\ln(B/V_0)-(\mu-\sigma^2/2)T,</div><p>o sea, <span class="math">Z&lt;-\text{DD}</span>. Como <span class="math">Z</span> es normal estándar, la probabilidad es <span class="math">\Phi(-\text{DD})</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>DD es la <b>distancia al incumplimiento</b> (<i>distance to default</i>): cuántas desviaciones separan el logaritmo esperado de los activos del logaritmo de la deuda. Con <span class="math">\mu=r</span>, DD es exactamente <span class="math">d_2</span> y la PD es neutral al riesgo: en el caso, <span class="math">\text{DD}=1{,}6569</span> y <span class="math">\text{PD}=4{,}88\,\%</span>. Para la probabilidad <b>real</b> hace falta la deriva real <span class="math">\mu</span>; si es mayor que <span class="math">r</span>, la PD real es menor. La deriva es muy difícil de estimar, y por eso las dos se confunden con facilidad: decir siempre cuál es.</p></div><figure class="fig fig-grafica" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Densidad lognormal del valor de los activos en un año, centrada cerca de 150. La parte a la izquierda de la deuda de 100 está sombreada y es la probabilidad de incumplimiento. La distancia al incumplimiento cuenta cuántas desviaciones del logaritmo separan la mediana de la deuda: 1,66.">
+<defs><marker id="rf11-3-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<path d="M30.0 20.0 L30.0 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="30.0" y="296.0" class="t t-s t-m" text-anchor="middle">50</text>
+<path d="M182.2 20.0 L182.2 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="182.2" y="296.0" class="t t-s t-m" text-anchor="middle">100</text>
+<path d="M334.3 20.0 L334.3 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="334.3" y="296.0" class="t t-s t-m" text-anchor="middle">150</text>
+<path d="M486.5 20.0 L486.5 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="486.5" y="296.0" class="t t-s t-m" text-anchor="middle">200</text>
+<path d="M638.7 20.0 L638.7 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="638.7" y="296.0" class="t t-s t-m" text-anchor="middle">250</text>
+<path d="M30.0 280.0 L730.0 280.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M30.0 20.0 L30.0 280.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="380.0" y="312.0" class="t t-s t-m" text-anchor="middle">valor de los activos en un año</text>
+<path d="M30.0 280.0 L30.0 280.0 L32.6 279.9 L35.2 279.9 L37.7 279.9 L40.3 279.9 L42.9 279.8 L45.5 279.8 L48.1 279.8 L50.6 279.7 L53.2 279.6 L55.8 279.5 L58.4 279.4 L61.0 279.3 L63.5 279.2 L66.1 279.0 L68.7 278.8 L71.3 278.6 L73.8 278.3 L76.4 278.0 L79.0 277.7 L81.6 277.3 L84.2 276.9 L86.7 276.4 L89.3 275.8 L91.9 275.2 L94.5 274.5 L97.1 273.7 L99.6 272.9 L102.2 272.0 L104.8 270.9 L107.4 269.8 L110.0 268.6 L112.5 267.3 L115.1 265.9 L117.7 264.4 L120.3 262.7 L122.9 261.0 L125.4 259.1 L128.0 257.1 L130.6 254.9 L133.2 252.7 L135.7 250.3 L138.3 247.8 L140.9 245.1 L143.5 242.3 L146.1 239.4 L148.6 236.3 L151.2 233.2 L153.8 229.9 L156.4 226.4 L159.0 222.9 L161.5 219.2 L164.1 215.4 L166.7 211.5 L169.3 207.5 L171.9 203.4 L174.4 199.2 L177.0 194.9 L179.6 190.6 L182.2 186.1 L182.2 280.0 Z" style="stroke:none;stroke-width:0;fill:var(--warm);fill-opacity:0.8"/>
+<path d="M31.5 280.0 L35.9 279.9 L40.3 279.9 L44.6 279.8 L49.0 279.7 L53.3 279.6 L57.7 279.5 L62.1 279.3 L66.4 279.0 L70.8 278.6 L75.2 278.2 L79.5 277.6 L83.9 276.9 L88.3 276.0 L92.6 275.0 L97.0 273.8 L101.4 272.3 L105.7 270.6 L110.1 268.6 L114.5 266.3 L118.8 263.7 L123.2 260.7 L127.6 257.4 L131.9 253.8 L136.3 249.8 L140.7 245.4 L145.0 240.6 L149.4 235.4 L153.8 229.9 L158.1 224.0 L162.5 217.8 L166.9 211.3 L171.2 204.4 L175.6 197.3 L179.9 189.9 L184.3 182.4 L188.7 174.6 L193.0 166.7 L197.4 158.7 L201.8 150.7 L206.1 142.6 L210.5 134.6 L214.9 126.6 L219.2 118.7 L223.6 111.0 L228.0 103.4 L232.3 96.1 L236.7 89.0 L241.1 82.2 L245.4 75.7 L249.8 69.6 L254.2 63.8 L258.5 58.4 L262.9 53.4 L267.3 48.8 L271.6 44.7 L276.0 41.0 L280.4 37.7 L284.7 34.9 L289.1 32.5 L293.5 30.6 L297.8 29.2 L302.2 28.2 L306.5 27.6 L310.9 27.4 L315.3 27.7 L319.6 28.3 L324.0 29.3 L328.4 30.7 L332.7 32.5 L337.1 34.5 L341.5 36.9 L345.8 39.6 L350.2 42.6 L354.6 45.8 L358.9 49.2 L363.3 52.9 L367.7 56.7 L372.0 60.8 L376.4 65.0 L380.8 69.3 L385.1 73.8 L389.5 78.4 L393.9 83.0 L398.2 87.7 L402.6 92.5 L407.0 97.4 L411.3 102.2 L415.7 107.1 L420.1 112.0 L424.4 116.9 L428.8 121.8 L433.1 126.6 L437.5 131.4 L441.9 136.1 L446.2 140.8 L450.6 145.5 L455.0 150.0 L459.3 154.5 L463.7 159.0 L468.1 163.3 L472.4 167.5 L476.8 171.7 L481.2 175.8 L485.5 179.7 L489.9 183.6 L494.3 187.4 L498.6 191.0 L503.0 194.6 L507.4 198.0 L511.7 201.4 L516.1 204.7 L520.5 207.8 L524.8 210.9 L529.2 213.8 L533.6 216.7 L537.9 219.4 L542.3 222.1 L546.6 224.7 L551.0 227.1 L555.4 229.5 L559.7 231.8 L564.1 234.0 L568.5 236.1 L572.8 238.2 L577.2 240.1 L581.6 242.0 L585.9 243.8 L590.3 245.5 L594.7 247.2 L599.0 248.7 L603.4 250.3 L607.8 251.7 L612.1 253.1 L616.5 254.4 L620.9 255.7 L625.2 256.9 L629.6 258.0 L634.0 259.1 L638.3 260.2 L642.7 261.2 L647.1 262.1 L651.4 263.1 L655.8 263.9 L660.2 264.8 L664.5 265.5 L668.9 266.3 L673.2 267.0 L677.6 267.7 L682.0 268.3 L686.3 268.9 L690.7 269.5 L695.1 270.1 L699.4 270.6 L703.8 271.1 L708.2 271.6 L712.5 272.0 L716.9 272.5 L721.3 272.9 L725.6 273.2 L730.0 273.6" style="stroke:var(--ink);stroke-width:2.4;fill:none"/>
+<path d="M182.2 280.0 L182.2 50.0" style="stroke:var(--warm);stroke-width:2;fill:none"/>
+<path d="M338.4 280.0 L338.4 50.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:5 4"/>
+<path d="M338.4 240.5 L184.2 240.5" style="stroke:var(--accent);stroke-width:2;fill:none" marker-end="url(#rf11-3-m0)"/>
+<text x="290.3" y="258.5" class="t t-b" text-anchor="middle" style="fill:var(--accent)">DD = 1,66 desviaciones</text>
+<text x="176.2" y="44.0" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">deuda 100</text>
+<text x="344.4" y="44.0" class="t t-s t-m" text-anchor="start">mediana 151</text>
+<text x="127.4" y="205.7" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">PD 4,9 %</text>
+</svg></div><figcaption><b>La distancia al incumplimiento.</b> El área sombreada es la PD; la flecha, la distancia en desviaciones.</figcaption></figure><div class="prose"><p>El <b>diferencial de crédito</b> (<i>credit spread</i>) <span class="math">s</span> es cuánto más rinde la deuda de la empresa que la deuda sin riesgo: se define por <span class="math">F_0=Be^{-(r+s)T}</span>.</p></div><div class="enunciado enunciado-proposicion" id="rf11-dif"><p class="enunciado-t"><b>Proposición 11.4</b> <span class="nombre">(el diferencial de Merton)</span></p><p>Sea <span class="math">\ell=1-E[V_T/B\mid V_T&lt;B]</span> la pérdida media, como fracción de <span class="math">B</span>, cuando hay incumplimiento (bajo la medida neutral). Entonces</p><div class="math-display" id="eq:rf11-dif">s=-\frac1T\ln\bigl(1-\text{PD}\cdot\ell\bigr),\qquad \ell=1-\frac{V_0e^{rT}\,\Phi(-d_1)}{B\,\Phi(-d_2)}.\tag{11.5}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf11-dif">Proposición 11.4</a></summary><p>La deuda vale <span class="math">F_0=e^{-rT}E[\min(V_T,B)]=Be^{-rT}\bigl(1-E[(1-V_T/B)\,D]\bigr)</span>, y el paréntesis es <span class="math">1-\text{PD}\cdot\ell</span>. Tomando logaritmos en <span class="math">F_0=Be^{-(r+s)T}</span> sale la primera fórmula. Para <span class="math">\ell</span> falta <span class="math">E[V_T D]</span>. Escribiendo <span class="math">V_T=V_0e^{(r-\sigma^2/2)T+\sigma\sqrt T Z}</span> y <span class="math">D=\mathbf 1\{Z&lt;-d_2\}</span>, con <span class="math">\phi</span> la densidad normal,</p><div class="math-display">E[V_TD]=V_0e^{rT}\int_{-\infty}^{-d_2}e^{-\sigma^2T/2+\sigma\sqrt T z}\phi(z)\,dz=V_0e^{rT}\int_{-\infty}^{-d_2}\phi(z-\sigma\sqrt T)\,dz,</div><p>porque al completar el cuadrado el integrando es <span class="math">\phi(z-\sigma\sqrt T)</span>. El resultado es <span class="math">V_0e^{rT}\Phi(-d_2-\sigma\sqrt T)=V_0e^{rT}\Phi(-d_1)</span>. Como <span class="math">E[V_T\mid D=1]=E[V_TD]/\text{PD}</span> y <span class="math">\text{PD}=\Phi(-d_2)</span>, sale <span class="math">\ell</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Merton en vivo: mueve el valor de los activos, su volatilidad y la deuda y mira la distancia al incumplimiento y la PD</h3></div><p class="hint">Arranca en la empresa del caso. <b>Apuesta antes</b>: con la volatilidad en 40 % en lugar de 25 %, ¿el patrimonio sube, baja o no cambia? Después mueve la deriva <span class="math">\mu</span> y mira qué cifra cambia y cuál no.</p><style>
+[id="11-lab-1"] canvas{display:block;width:100%;max-width:760px;margin:0 auto;touch-action:manipulation}
+[id="11-lab-1"] .ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px 14px}
+</style>
+<div class="ctls">
+<label class="ctl">Activos V <output id="rf11a-Vo"></output><input type="range" id="rf11a-V" min="60" max="250" step="1" value="150"></label>
+<label class="ctl">Deuda B <output id="rf11a-Bo"></output><input type="range" id="rf11a-B" min="40" max="180" step="1" value="100"></label>
+<label class="ctl">Volatilidad de los activos σ <output id="rf11a-so"></output><input type="range" id="rf11a-s" min="5" max="60" step="1" value="25"></label>
+<label class="ctl">Tasa libre de riesgo r <output id="rf11a-ro"></output><input type="range" id="rf11a-r" min="0" max="10" step="0.5" value="4"></label>
+<label class="ctl">Deriva real de los activos μ <output id="rf11a-mo"></output><input type="range" id="rf11a-m" min="-10" max="20" step="0.5" value="4"></label>
+<label class="ctl">Plazo T (años) <output id="rf11a-To"></output><input type="range" id="rf11a-T" min="0.25" max="10" step="0.25" value="1"></label>
+</div>
+<p><strong>Apuesta:</strong> si σ sube de 25 % a 40 % y todo lo demás queda igual, el patrimonio E…</p>
+<div class="btns"><button type="button" id="rf11a-b1">sube</button><button type="button" id="rf11a-b2">baja</button><button type="button" id="rf11a-b3">no cambia</button></div>
+<canvas id="rf11a-c" role="img" aria-label="Densidad del valor de los activos al vencimiento, con la zona bajo la deuda sombreada."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>densidad de V al vencimiento</span><span><i style="background:var(--warm)"></i>impago: V &lt; B</span></div>
+<div class="readout texto" id="rf11a-out" aria-live="polite"></div></div><div class="prose"><p>En el caso, <span class="math">s=46{,}5</span> puntos básicos (pb; 1 pb es 0,01 %). La PD neutral es 4,88 %, pero la pérdida media dado el incumplimiento es apenas 9,5 % del nominal: cuando la empresa falla en este modelo, sus activos valen en promedio 90,5 de los 100 que debe.</p></div><div class="ml"><b>En la práctica</b><p>Las agencias y los proveedores de datos calculan distancias al incumplimiento sobre miles de empresas cotizadas cada día, y los bancos las usan como <b>señal de alerta temprana</b> (<i>early warning</i>): no reemplazan la calificación interna, pero suelen moverse antes, porque el precio de la acción se mueve antes que el balance.</p></div></section>
+<section><h2>KMV: el valor y la volatilidad de los activos desde el precio de la acción, y la frecuencia esperada de incumplimiento</h2><div class="prose"><p>El modelo pide <span class="math">V_0</span> y <span class="math">\sigma</span>, que no se observan: ninguna bolsa cotiza «los activos». Sí se observan el valor de mercado del patrimonio (precio por número de acciones), <span class="math">E_0</span>, y su volatilidad, <span class="math">\sigma_E</span>. La firma <b>KMV</b> (de Kealhofer, McQuown y Vasicek), comprada por Moody's en 2002, hizo de invertir el modelo un producto.</p></div><div class="enunciado enunciado-proposicion" id="rf11-se"><p class="enunciado-t"><b>Proposición 11.5</b> <span class="nombre">(volatilidad del patrimonio)</span></p><p>En el modelo de Merton, <span class="math">\sigma_E\,E_0=\Phi(d_1)\,\sigma\,V_0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf11-se">Proposición 11.5</a></summary><p>El patrimonio es una función suave <span class="math">E=C(V_t,t)</span> del valor de los activos. Por la fórmula de Itô, <span class="math">dE=(\dots)\,dt+\dfrac{\partial C}{\partial V}\,\sigma V_t\,dW_t</span>, y la delta de la opción de compra es <span class="math">\partial C/\partial V=\Phi(d_1)</span>. Por otra parte, si el patrimonio tiene volatilidad <span class="math">\sigma_E</span>, su término aleatorio es <span class="math">\sigma_E E\,dW_t</span>. Igualando los coeficientes de <span class="math">dW_t</span> en <span class="math">t=0</span> sale la relación. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Junto con <a class="ref" href="#eq:rf11-call">(11.2)</a> son <b>dos ecuaciones con dos incógnitas</b>, <span class="math">V_0</span> y <span class="math">\sigma</span>, y se resuelven con un método numérico. La volatilidad del patrimonio es mayor que la de los activos por el <b>apalancamiento</b> (<i>leverage</i>): los accionistas absorben primero las oscilaciones de un activo más grande que ellos. En el caso, <span class="math">\sigma_E=\Phi(1{,}9069)\cdot0{,}25\cdot150/54{,}37=67{,}0\,\%</span>.</p></div><figure class="fig fig-flujo" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 300" role="img" aria-label="Procedimiento de KMV. Del mercado se toman el precio y el número de acciones, que dan el patrimonio y su volatilidad. Del balance, la deuda. Se resuelven dos ecuaciones para el valor y la volatilidad de los activos, se calcula la distancia al incumplimiento y se la convierte en frecuencia esperada de incumplimiento con una base histórica.">
+<defs><marker id="rf11-4-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="8.0" y="14.0" width="236.0" height="52.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="126.0" y="36.0" class="t t-s t-b" text-anchor="middle">Acción</text>
+<text x="126.0" y="52.0" class="t t-s" text-anchor="middle">precio × número</text>
+<path d="M126 66 C126 90 380 76 380 98" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#rf11-4-m0)"/>
+<rect x="262.0" y="14.0" width="236.0" height="52.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="380.0" y="36.0" class="t t-s t-b" text-anchor="middle">Historia de precios</text>
+<text x="380.0" y="52.0" class="t t-s" text-anchor="middle">volatilidad σ<tspan dy=".25em" font-size="75%">E</tspan><tspan dy="-.1875em">​</tspan></text>
+<path d="M380 66 C380 90 380 76 380 98" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#rf11-4-m0)"/>
+<rect x="516.0" y="14.0" width="236.0" height="52.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="634.0" y="36.0" class="t t-s t-b" text-anchor="middle">Balance</text>
+<text x="634.0" y="52.0" class="t t-s" text-anchor="middle">punto de impago B</text>
+<path d="M634 66 C634 90 380 76 380 98" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#rf11-4-m0)"/>
+<rect x="190.0" y="100.0" width="380.0" height="62.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="380.0" y="127.0" class="t t-s t-b" text-anchor="middle">Dos ecuaciones, dos incógnitas</text>
+<text x="380.0" y="143.0" class="t t-s" text-anchor="middle">E = opción(V, B)  y  σ<tspan dy=".25em" font-size="75%">E</tspan><tspan dy="-.1875em">​</tspan> E = Φ(d₁) σ V</text>
+<path d="M380.0 162.0 L380.0 184.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#rf11-4-m0)"/>
+<rect x="250.0" y="186.0" width="260.0" height="34.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="380.0" y="207.0" class="t t-s t-b" text-anchor="middle">V y σ de los activos</text>
+<path d="M380.0 220.0 L380.0 240.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#rf11-4-m0)"/>
+<rect x="270.0" y="244.0" width="220.0" height="44.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.3"/>
+<text x="380.0" y="262.0" class="t t-s t-b" text-anchor="middle">Distancia al</text>
+<text x="380.0" y="278.0" class="t t-s" text-anchor="middle">incumplimiento DD</text>
+<rect x="520.0" y="244.0" width="232.0" height="44.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="636.0" y="262.0" class="t t-s t-b" text-anchor="middle">EDF: frecuencia histórica</text>
+<text x="636.0" y="278.0" class="t t-s" text-anchor="middle">de impago con esa DD</text>
+<path d="M491.0 266.0 L518.0 266.0" style="stroke:var(--muted);stroke-width:1.5;fill:none" marker-end="url(#rf11-4-m0)"/>
+</svg></div><figcaption><b>El procedimiento de KMV</b>, desde el precio de la acción hasta la frecuencia de impago.</figcaption></figure><div class="prose"><p>El último paso se aparta de la fórmula. En la práctica de KMV, la deuda relevante no es el total sino un <b>punto de impago</b> (<i>default point</i>), que queda entre la deuda de corto plazo y la deuda total; la regla que suele atribuirse a Moody's KMV es la deuda de corto plazo más la mitad de la de largo plazo. Y la DD no se convierte en PD con <span class="math">\Phi</span>, sino con una tabla empírica: de las empresas que alguna vez estuvieron a esa distancia, ¿qué fracción incumplió en el año siguiente? Esa es la <b>frecuencia esperada de incumplimiento</b> (EDF, <i>expected default frequency</i>). La normal subestima las colas, y la base histórica las trae; como es propiedad del proveedor, aquí no se reproduce.</p><p>Bharath y Shumway compararon la DD con una versión ingenua, sin resolver el sistema, y hallaron que lo útil es la forma de la fórmula más que su solución exacta: una señal ingenua bien construida predice incluso algo mejor.</p></div><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Del precio de la acción a los activos: resuelve el sistema de dos ecuaciones de KMV y mira cómo cambia la PD con la volatilidad de la acción</h3></div><p class="hint">Arranca en el patrimonio 54,37 y <span class="math">\sigma_E=67{,}0\,\%</span> de la empresa del caso, y el laboratorio devuelve sus activos. <b>Apuesta antes</b>: si la acción se vuelve más nerviosa (<span class="math">\sigma_E=90\,\%</span>) sin cambiar de precio, ¿qué pasa con el valor de los activos que se deduce?</p><style>
+[id="11-lab-2"] canvas{display:block;width:100%;max-width:760px;margin:0 auto;touch-action:manipulation}
+[id="11-lab-2"] .ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px 14px}
+</style>
+<div class="ctls">
+<label class="ctl">Patrimonio en bolsa E <output id="rf11b-Eo"></output><input type="range" id="rf11b-E" min="5" max="150" step="any" value="54.366796"></label>
+<label class="ctl"><span>Volatilidad de la acción σ<sub>E</sub></span><output id="rf11b-So"></output><input type="range" id="rf11b-S" min="15" max="150" step="any" value="67.026021"></label>
+<label class="ctl">Deuda B <output id="rf11b-Bo"></output><input type="range" id="rf11b-B" min="50" max="200" step="1" value="100"></label>
+</div>
+<p><strong>Apuesta:</strong> la acción se vuelve más nerviosa (σ<sub>E</sub> de 67 % a 90 %) sin cambiar de precio. El valor de los activos que se deduce…</p>
+<div class="btns"><button type="button" id="rf11b-b1">sube</button><button type="button" id="rf11b-b2">baja</button><button type="button" id="rf11b-b3">no cambia</button></div>
+<canvas id="rf11b-c" role="img" aria-label="Plano del valor y la volatilidad de los activos con las curvas de las dos ecuaciones y su cruce."></canvas>
+<div class="legend"><span><i style="background:var(--good)"></i>ecuación del precio</span><span><i style="background:var(--accent)"></i>ecuación de la volatilidad</span></div>
+<div class="readout texto" id="rf11b-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Calcula la distancia al incumplimiento de American Airlines durante 2020 con su capitalización y su deuda públicas</h3></div><p>Trabajas en la carpeta <code>rfin</code> del <a href="01-perdidas-y-factores.html">cap. 1</a>. El precio sale sin registro del servicio de gráficos de Yahoo. La deuda y las acciones están escritas en el programa, tomadas de los informes que la empresa entrega al regulador estadounidense (formularios 10-K y 10-Q, públicos en EDGAR (<i>Electronic Data Gathering, Analysis, and Retrieval</i>, el archivo electrónico de la comisión de valores de ese país, la <b>SEC</b> o <i>Securities and Exchange Commission</i>)).</p><ol class="steps"><li><span>Activa el entorno y descarga el módulo de datos, que solo se usa si Yahoo falla.</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\rfin</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl.exe -O https://aaramirez.github.io/mate-riesgo-financiero/datos/rf.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/rfin</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -O https://aaramirez.github.io/mate-riesgo-financiero/datos/rf.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Guarda este programa como <code>kmv_aal.py</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Cap. 11: distancia al incumplimiento de American Airlines a fin de cada mes de 2019-12 a 2020-12. Uso: python kmv_aal.py"""</span>
+<span class="ln">import json</span>
+<span class="ln">import urllib.request</span>
+<span class="ln">from pathlib import Path</span>
+<span class="ln"></span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import pandas as pd</span>
+<span class="ln">from scipy import optimize, stats</span>
+<span class="ln"></span>
+<span class="ln">N = stats.norm</span>
+<span class="ln"># Balance al 31-12-2019 (informe anual 10-K de 2019), millones de dólares: deuda y arrendamientos financieros</span>
+<span class="ln">CORRIENTE, LARGO = 2_861, 21_454</span>
+<span class="ln"># Acciones en circulación (millones) según las portadas de los informes 10-Q y 10-K, desde la fecha de cada portada</span>
+<span class="ln">ACCIONES = {"2019-10-18": 438.1, "2020-02-14": 426.1, "2020-04-24": 422.9,</span>
+<span class="ln">            "2020-07-17": 508.6, "2020-10-16": 508.6}</span>
+<span class="ln">R, T = 0.01, 1.0      # tasa libre de riesgo supuesta y horizonte de un año</span>
+<span class="ln">VENTANA = 63          # días hábiles para la volatilidad de la acción (unos tres meses)</span>
+<span class="ln">URL = ("https://query1.finance.yahoo.com/v8/finance/chart/AAL"</span>
+<span class="ln">       "?period1=1546300800&amp;period2=1609459200&amp;interval=1d")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def precios():</span>
+<span class="ln">    """Cierres diarios 2019-2020. Si Yahoo no responde, usa una serie de sustitución y lo dice."""</span>
+<span class="ln">    local = Path("aal.csv")</span>
+<span class="ln">    if local.exists():</span>
+<span class="ln">        return pd.read_csv(local, index_col=0, parse_dates=True)["cierre"]</span>
+<span class="ln">    try:</span>
+<span class="ln">        pedido = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0"})</span>
+<span class="ln">        res = json.load(urllib.request.urlopen(pedido, timeout=30))["chart"]["result"][0]</span>
+<span class="ln">        fechas = pd.to_datetime(res["timestamp"], unit="s").normalize()</span>
+<span class="ln">        p = pd.Series(res["indicators"]["quote"][0]["close"], index=fechas, name="cierre").dropna()</span>
+<span class="ln">        p.to_csv(local)</span>
+<span class="ln">        return p</span>
+<span class="ln">    except Exception as error:</span>
+<span class="ln">        import rf</span>
+<span class="ln">        print(f"Yahoo no respondió ({error}). SUSTITUTO: índice de EE. UU. del curso, no es American Airlines.")</span>
+<span class="ln">        d = rf.indices()</span>
+<span class="ln">        fechas = pd.to_datetime(d.iloc[:, 0])</span>
+<span class="ln">        sem = pd.Series(d["eeuu"].values, index=fechas)["2019":"2020"]</span>
+<span class="ln">        return (28.68 * (1 + sem).cumprod()).rename("cierre")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def resolver(E, sE, B):</span>
+<span class="ln">    """Halla el valor V y la volatilidad s de los activos con las dos ecuaciones de Merton."""</span>
+<span class="ln">    def ecuaciones(x):</span>
+<span class="ln">        V, s = x</span>
+<span class="ln">        d1 = (np.log(V / B) + (R + s * s / 2) * T) / (s * np.sqrt(T))</span>
+<span class="ln">        d2 = d1 - s * np.sqrt(T)</span>
+<span class="ln">        return [V * N.cdf(d1) - B * np.exp(-R * T) * N.cdf(d2) - E,</span>
+<span class="ln">                N.cdf(d1) * V * s - sE * E]</span>
+<span class="ln">    V, s = optimize.fsolve(ecuaciones, [E + B * np.exp(-R * T), sE * E / (E + B)], xtol=1e-12)</span>
+<span class="ln">    if max(abs(np.array(ecuaciones([V, s])))) &gt; 1e-6 * E:</span>
+<span class="ln">        raise RuntimeError("fsolve no convergió")</span>
+<span class="ln">    d2 = (np.log(V / B) + (R - s * s / 2) * T) / (s * np.sqrt(T))</span>
+<span class="ln">    return V, s, d2</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">p = precios()</span>
+<span class="ln">rend = np.log(p).diff()</span>
+<span class="ln">paso = 252 if len(p) &gt; 200 else 52            # datos diarios o semanales</span>
+<span class="ln">ventana = VENTANA if paso == 252 else 13</span>
+<span class="ln">sE_serie = rend.rolling(ventana).std() * np.sqrt(paso)</span>
+<span class="ln"></span>
+<span class="ln">puntos = {"toda la deuda": CORRIENTE + LARGO, "punto KMV": CORRIENTE + LARGO / 2}</span>
+<span class="ln">filas = []</span>
+<span class="ln">meses = [p[: str(m)].index[-1] for m in pd.period_range("2019-12", "2020-12", freq="M")]</span>
+<span class="ln">for dia in meses:</span>
+<span class="ln">    n = [v for f, v in ACCIONES.items() if pd.Timestamp(f) &lt;= dia][-1]</span>
+<span class="ln">    E, sE = p[dia] * n, sE_serie[dia]</span>
+<span class="ln">    fila = {"fecha": dia.date(), "precio": p[dia], "patrimonio": E, "sigma_E": sE}</span>
+<span class="ln">    for nombre, B in puntos.items():</span>
+<span class="ln">        V, s, dd = resolver(E, sE, B)</span>
+<span class="ln">        fila[f"V ({nombre})"], fila[f"sigma_V ({nombre})"] = V, s</span>
+<span class="ln">        fila[f"DD ({nombre})"], fila[f"PD ({nombre})"] = dd, N.cdf(-dd)</span>
+<span class="ln">    filas.append(fila)</span>
+<span class="ln">t = pd.DataFrame(filas).set_index("fecha")</span>
+<span class="ln">print(t[["precio", "patrimonio", "sigma_E", "DD (toda la deuda)", "PD (toda la deuda)",</span>
+<span class="ln">         "DD (punto KMV)", "PD (punto KMV)"]].round(3).to_string())</span>
+<span class="ln">print(t[["V (punto KMV)", "sigma_V (punto KMV)"]].round(3).iloc[[0, 3, -1]].to_string())</span>
+<span class="ln"></span>
+<span class="ln">fig, ejes = plt.subplots(2, 1, figsize=(8, 6), sharex=True)</span>
+<span class="ln">ejes[0].plot(p["2019-12":"2020-12"])</span>
+<span class="ln">ejes[0].set_ylabel("cierre (dólares)")</span>
+<span class="ln">for nombre in puntos:</span>
+<span class="ln">    ejes[1].plot(pd.to_datetime(t.index), t[f"PD ({nombre})"] * 100, marker="o", label=nombre)</span>
+<span class="ln">ejes[1].set_ylabel("PD a un año (%)")</span>
+<span class="ln">ejes[1].legend()</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("kmv_aal.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 91 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Córrelo.</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python kmv_aal.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 kmv_aal.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> la acción cierra 2019 en 28,68 dólares y con el punto KMV la DD es 4,38 (PD casi nula). En marzo, con el precio en 12,19 y la volatilidad de la acción en 125 %, la DD cae a 0,26 (PD 40 %); el peor mes es mayo (DD −0,08, PD 53 %; con toda la deuda, 57 %). En diciembre vuelve a 1,87 (PD 3 %) aunque el precio sigue cerca de la mitad: la volatilidad bajó. La empresa no dejó de pagar en 2020 y recibió ayudas públicas por la pandemia: la PD de Merton es neutral al riesgo, usa la deuda de fines de 2019 y no sabe nada de rescates. Prueba <code>VENTANA = 126</code>: en marzo la PD baja de 40 % a 18 %, porque la ventana larga tarda en ver la crisis, y en septiembre todavía marca 24 %.</p></div></section>
+<section><h2>Modelos de primer paso: Black y Cox y la barrera</h2><div class="prose"><p>Merton solo mira el día <span class="math">T</span>. Pero muchos contratos de deuda tienen <b>cláusulas</b> (<i>covenants</i>) que permiten a los acreedores intervenir antes, si la situación se deteriora. En 1976 Black y Cox propusieron un modelo de <b>primer paso</b> (<i>first-passage model</i>): la empresa incumple la primera vez que <span class="math">V_t</span> toca una barrera <span class="math">H</span>, y también si al vencer no alcanza para pagar <span class="math">B</span>. Sea <span class="math">\tau=\inf\{t:V_t\le H\}</span> ese primer instante.</p></div><figure class="fig fig-esquema" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 310" role="img" aria-label="Dos trayectorias del valor de los activos con una barrera. Una baja hasta la barrera a mitad del año y se recupera: en Merton no incumple, en un modelo de primer paso sí. Otra termina bajo la barrera sin haberla tocado antes de los últimos meses.">
+<path d="M50.0 256.0 L710.0 256.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="44.0" y="260.0" class="t t-s t-m" text-anchor="end">60</text>
+<path d="M50.0 189.7 L710.0 189.7" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="44.0" y="193.7" class="t t-s t-m" text-anchor="end">100</text>
+<path d="M50.0 123.4 L710.0 123.4" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="44.0" y="127.4" class="t t-s t-m" text-anchor="end">140</text>
+<path d="M50.0 57.1 L710.0 57.1" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="44.0" y="61.1" class="t t-s t-m" text-anchor="end">180</text>
+<path d="M50.0 24.0 L50.0 256.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="50.0" y="272.0" class="t t-s t-m" text-anchor="middle">0,00</text>
+<path d="M215.0 24.0 L215.0 256.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="215.0" y="272.0" class="t t-s t-m" text-anchor="middle">0,25</text>
+<path d="M380.0 24.0 L380.0 256.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="380.0" y="272.0" class="t t-s t-m" text-anchor="middle">0,50</text>
+<path d="M545.0 24.0 L545.0 256.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="545.0" y="272.0" class="t t-s t-m" text-anchor="middle">0,75</text>
+<path d="M710.0 24.0 L710.0 256.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="710.0" y="272.0" class="t t-s t-m" text-anchor="middle">1,00</text>
+<path d="M50.0 256.0 L710.0 256.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M50.0 24.0 L50.0 256.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="380.0" y="288.0" class="t t-s t-m" text-anchor="middle">tiempo (años)</text>
+<text x="50.0" y="16.0" class="t t-s t-m" text-anchor="start">valor de los activos</text>
+<path d="M50.0 106.9 L55.5 110.6 L61.0 117.4 L66.5 118.3 L72.0 115.8 L77.5 109.4 L83.0 108.9 L88.5 112.2 L94.0 116.8 L99.5 113.2 L105.0 104.7 L110.5 103.9 L116.0 111.8 L121.5 118.1 L127.0 110.5 L132.5 110.6 L138.0 121.5 L143.5 123.3 L149.0 130.9 L154.5 135.7 L160.0 139.7 L165.5 144.8 L171.0 143.8 L176.5 145.8 L182.0 150.4 L187.5 150.2 L193.0 148.1 L198.5 157.6 L204.0 160.5 L209.5 166.5 L215.0 169.0 L220.5 176.0 L226.0 177.6 L231.5 179.4 L237.0 182.1 L242.5 187.7 L248.0 190.7 L253.5 196.1 L259.0 202.2 L264.5 202.6 L270.0 207.6 L275.5 204.7 L281.0 203.3 L286.5 211.0 L292.0 211.0 L297.5 215.4 L303.0 216.0 L308.5 216.5 L314.0 223.3 L319.5 224.5 L325.0 225.7 L330.5 223.1 L336.0 226.9 L341.5 224.9 L347.0 228.3 L352.5 229.3 L358.0 231.6 L363.5 227.3 L369.0 225.4 L374.5 217.7 L380.0 215.2 L385.5 212.0 L391.0 208.6 L396.5 209.9 L402.0 209.3 L407.5 203.8 L413.0 204.1 L418.5 202.3 L424.0 201.2 L429.5 197.7 L435.0 197.5 L440.5 196.5 L446.0 194.0 L451.5 191.8 L457.0 193.2 L462.5 187.9 L468.0 190.7 L473.5 193.1 L479.0 195.7 L484.5 189.9 L490.0 189.0 L495.5 190.3 L501.0 192.2 L506.5 188.1 L512.0 189.6 L517.5 191.9 L523.0 187.0 L528.5 189.0 L534.0 187.6 L539.5 185.0 L545.0 184.0 L550.5 181.5 L556.0 173.3 L561.5 172.6 L567.0 175.0 L572.5 179.7 L578.0 177.8 L583.5 176.6 L589.0 172.8 L594.5 172.1 L600.0 171.5 L605.5 172.0 L611.0 171.6 L616.5 168.5 L622.0 167.8 L627.5 165.0 L633.0 154.2 L638.5 149.6 L644.0 154.7 L649.5 144.5 L655.0 140.7 L660.5 143.3 L666.0 137.0 L671.5 135.1 L677.0 136.6 L682.5 138.2 L688.0 141.8 L693.5 140.4 L699.0 134.0 L704.5 134.7 L710.0 131.7" style="stroke:var(--accent);stroke-width:2.2;fill:none"/>
+<path d="M50.0 106.9 L55.5 108.0 L61.0 105.0 L66.5 102.5 L72.0 105.3 L77.5 107.6 L83.0 110.4 L88.5 109.9 L94.0 111.4 L99.5 110.3 L105.0 117.2 L110.5 113.7 L116.0 115.2 L121.5 114.4 L127.0 116.0 L132.5 118.3 L138.0 118.2 L143.5 116.9 L149.0 118.7 L154.5 120.4 L160.0 119.6 L165.5 123.3 L171.0 128.8 L176.5 128.9 L182.0 131.9 L187.5 138.4 L193.0 141.7 L198.5 144.0 L204.0 148.2 L209.5 153.1 L215.0 154.0 L220.5 152.8 L226.0 154.4 L231.5 157.3 L237.0 157.3 L242.5 156.6 L248.0 158.3 L253.5 158.0 L259.0 156.4 L264.5 157.9 L270.0 160.9 L275.5 161.1 L281.0 161.4 L286.5 159.7 L292.0 163.9 L297.5 166.4 L303.0 169.3 L308.5 174.3 L314.0 174.9 L319.5 174.6 L325.0 177.2 L330.5 175.0 L336.0 174.1 L341.5 173.6 L347.0 173.6 L352.5 172.3 L358.0 176.3 L363.5 175.8 L369.0 175.4 L374.5 180.2 L380.0 180.3 L385.5 181.8 L391.0 181.0 L396.5 182.8 L402.0 183.7 L407.5 183.9 L413.0 186.6 L418.5 186.2 L424.0 187.3 L429.5 187.1 L435.0 189.0 L440.5 187.6 L446.0 187.2 L451.5 188.4 L457.0 188.0 L462.5 186.2 L468.0 183.2 L473.5 187.4 L479.0 186.4 L484.5 186.3 L490.0 187.3 L495.5 190.3 L501.0 188.5 L506.5 192.0 L512.0 191.7 L517.5 189.8 L523.0 193.9 L528.5 195.3 L534.0 198.8 L539.5 199.1 L545.0 196.9 L550.5 193.6 L556.0 198.0 L561.5 199.9 L567.0 199.4 L572.5 197.0 L578.0 197.0 L583.5 199.3 L589.0 199.5 L594.5 200.3 L600.0 201.5 L605.5 203.7 L611.0 203.7 L616.5 203.9 L622.0 204.9 L627.5 206.1 L633.0 209.2 L638.5 210.8 L644.0 209.4 L649.5 210.5 L655.0 213.8 L660.5 212.1 L666.0 211.9 L671.5 208.8 L677.0 209.4 L682.5 211.0 L688.0 214.3 L693.5 212.7 L699.0 208.8 L704.5 211.0 L710.0 212.9" style="stroke:var(--warm);stroke-width:2.2;fill:none"/>
+<path d="M50.0 189.7 L710.0 189.7" style="stroke:var(--ink);stroke-width:2;fill:none;stroke-dasharray:7 4"/>
+<text x="63.2" y="205.7" class="t t-s t-b" text-anchor="start">barrera H = 100</text>
+<circle cx="248.0" cy="190.7" r="6" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="252.0" y="246.7" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">toca: primer paso = impago</text>
+<text x="706.0" y="121.7" class="t t-s" text-anchor="end" style="fill:var(--accent)">termina arriba</text>
+<text x="706.0" y="234.9" class="t t-s" text-anchor="end" style="fill:var(--warm)">impaga en Merton</text>
+</svg></div><figcaption><b>Lo que Merton no ve.</b> Un camino toca la barrera y se recupera; para Merton no pasó nada.</figcaption></figure><div class="lab" id="11-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Primer paso: simula con semilla trayectorias del valor de los activos con una barrera y compara la PD con la de Merton</h3></div><p class="hint">Arranca con la barrera en la deuda. <b>Apuesta antes</b> de ver las que tocan: ¿por cuánto se multiplica la PD? Después baja la barrera, cambia las revisiones al año y activa el puente browniano.</p><style>
+[id="11-lab-3"] canvas{display:block;width:100%;max-width:760px;margin:0 auto;touch-action:manipulation}
+[id="11-lab-3"] .ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px 14px}
+</style>
+<div class="ctls">
+<label class="ctl">Barrera H <output id="rf11c-Ho"></output><input type="range" id="rf11c-H" min="60" max="100" step="1" value="100"></label>
+<label class="ctl">Volatilidad σ <output id="rf11c-so"></output><input type="range" id="rf11c-s" min="10" max="50" step="1" value="25"></label>
+<label class="ctl">Revisiones de la barrera al año<select id="rf11c-n"><option value="12">12 (cada mes)</option><option value="52">52 (cada semana)</option><option value="250" selected>250 (cada día)</option></select></label>
+<label class="ctl"><input type="checkbox" id="rf11c-p"> corrección de puente browniano (vigilancia continua)</label>
+</div>
+<p><strong>Apuesta:</strong> con la barrera igual a la deuda (100), la PD de un modelo que también da por incumplida a la empresa cuando toca la barrera antes del año es la PD de Merton multiplicada por…</p>
+<div class="btns"><button type="button" id="rf11c-b1">1,1</button><button type="button" id="rf11c-b2">2</button><button type="button" id="rf11c-b3">5</button><button type="button" id="rf11c-sem">Otra semilla</button></div>
+<canvas id="rf11c-c" role="img" aria-label="Trayectorias simuladas del valor de los activos con la barrera y la deuda."></canvas>
+<div class="legend"><span><i style="background:var(--c-tra)"></i>trayectorias</span><span><i style="background:var(--warm)"></i>incumplen</span></div>
+<div class="readout texto" id="rf11c-out" aria-live="polite"></div></div><div class="prose"><p>La fórmula exacta sale del <b>principio de reflexión</b> (<i>reflection principle</i>), que para un browniano sin deriva es casi un dibujo.</p></div><div class="enunciado enunciado-lema" id="rf11-reflexion"><p class="enunciado-t"><b>Lema 11.6</b> <span class="nombre">(reflexión)</span></p><p>Sea <span class="math">W</span> un browniano estándar, <span class="math">\sigma&gt;0</span>, <span class="math">a\le0</span> y <span class="math">y\ge a</span>. Entonces</p><div class="math-display" id="eq:rf11-reflexion">P\Bigl(\min_{t\le T}\sigma W_t\le a,\ \sigma W_T\ge y\Bigr)=P\bigl(\sigma W_T\le 2a-y\bigr).\tag{11.6}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf11-reflexion">Lema 11.6</a></summary><p>Sea <span class="math">\tau_a</span> el primer instante con <span class="math">\sigma W=a</span>, un tiempo de parada. En el suceso <span class="math">\{\tau_a\le T\}</span>, el incremento <span class="math">\sigma(W_T-W_{\tau_a})</span> es, por la propiedad fuerte de Markov, independiente del pasado hasta <span class="math">\tau_a</span> y simétrico. Reemplazarlo por su opuesto no cambia las probabilidades: el valor final pasa de <span class="math">\sigma W_T</span> a <span class="math">2a-\sigma W_T</span>. Así, <span class="math">P(\tau_a\le T,\ \sigma W_T\ge y)=P(\tau_a\le T,\ \sigma W_T\le 2a-y)</span>. Como <span class="math">2a-y\le a</span>, terminar en <span class="math">\sigma W_T\le 2a-y</span> obliga, por continuidad, a haber pasado por <span class="math">a</span>, y la condición <span class="math">\tau_a\le T</span> sobra. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-grafica" id="11-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 320" role="img" aria-label="Principio de reflexión. Una trayectoria de un browniano toca el nivel a y sigue. Desde ese primer contacto se refleja respecto de a. La original termina en x y la reflejada en 2a menos x, con la misma probabilidad.">
+<path d="M40.0 234.3 L720.0 234.3" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="34.0" y="238.3" class="t t-s t-m" text-anchor="end">−1,5</text>
+<path d="M40.0 189.6 L720.0 189.6" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="34.0" y="193.6" class="t t-s t-m" text-anchor="end">−1,0</text>
+<path d="M40.0 145.0 L720.0 145.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="34.0" y="149.0" class="t t-s t-m" text-anchor="end">−0,5</text>
+<path d="M40.0 100.4 L720.0 100.4" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="34.0" y="104.4" class="t t-s t-m" text-anchor="end">0,0</text>
+<path d="M40.0 55.7 L720.0 55.7" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="34.0" y="59.7" class="t t-s t-m" text-anchor="end">0,5</text>
+<path d="M40.0 20.0 L40.0 270.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="40.0" y="286.0" class="t t-s t-m" text-anchor="middle">0,00</text>
+<path d="M210.0 20.0 L210.0 270.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="210.0" y="286.0" class="t t-s t-m" text-anchor="middle">0,25</text>
+<path d="M380.0 20.0 L380.0 270.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="380.0" y="286.0" class="t t-s t-m" text-anchor="middle">0,50</text>
+<path d="M550.0 20.0 L550.0 270.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="550.0" y="286.0" class="t t-s t-m" text-anchor="middle">0,75</text>
+<path d="M720.0 20.0 L720.0 270.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="720.0" y="286.0" class="t t-s t-m" text-anchor="middle">1,00</text>
+<path d="M40.0 270.0 L720.0 270.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M40.0 20.0 L40.0 270.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="380.0" y="302.0" class="t t-s t-m" text-anchor="middle">tiempo</text>
+<path d="M40.0 100.4 L43.4 111.3 L46.8 119.8 L50.2 128.4 L53.6 130.6 L57.0 145.2 L60.4 146.4 L63.8 152.4 L67.2 146.8 L70.6 140.7 L74.0 131.9 L77.4 127.1 L80.8 127.4 L84.2 122.0 L87.6 112.5 L91.0 116.6 L94.4 112.8 L97.8 113.0 L101.2 104.0 L104.6 109.2 L108.0 111.1 L111.4 108.9 L114.8 107.2 L118.2 117.6 L121.6 115.3 L125.0 116.0 L128.4 117.6 L131.8 118.5 L135.2 117.2 L138.6 128.6 L142.0 118.8 L145.4 124.3 L148.8 138.4 L152.2 138.9 L155.6 129.7 L159.0 133.0 L162.4 123.2 L165.8 113.4 L169.2 118.8 L172.6 134.4 L176.0 142.2 L179.4 134.7 L182.8 139.9 L186.2 149.4 L189.6 157.8 L193.0 157.8 L196.4 158.0 L199.8 152.5 L203.2 146.2 L206.6 152.1 L210.0 153.1 L213.4 160.3 L216.8 159.8 L220.2 167.1 L223.6 174.7 L227.0 161.3 L230.4 161.1 L233.8 157.0 L237.2 141.0 L240.6 136.0 L244.0 136.7 L247.4 136.4 L250.8 141.1 L254.2 134.2 L257.6 136.3 L261.0 125.1 L264.4 127.3 L267.8 129.5 L271.2 132.2 L274.6 128.2 L278.0 127.1 L281.4 118.4 L284.8 121.9 L288.2 120.1 L291.6 107.8 L295.0 109.3 L298.4 106.0 L301.8 96.1 L305.2 92.6 L308.6 96.6 L312.0 109.6 L315.4 94.5 L318.8 91.8 L322.2 83.8 L325.6 86.8 L329.0 75.3 L332.4 72.1 L335.8 71.7 L339.2 77.4 L342.6 75.1 L346.0 78.2 L349.4 79.6 L352.8 89.8 L356.2 92.9 L359.6 91.9 L363.0 99.8 L366.4 99.4 L369.8 95.2 L373.2 97.1 L376.6 101.0 L380.0 104.9 L383.4 99.0 L386.8 108.7 L390.2 110.6 L393.6 113.2 L397.0 112.3 L400.4 112.8 L403.8 119.7 L407.2 106.9 L410.6 105.7 L414.0 114.2 L417.4 119.8 L420.8 119.2 L424.2 115.4 L427.6 123.8 L431.0 119.3 L434.4 128.0 L437.8 133.0 L441.2 127.6 L444.6 116.9 L448.0 117.4 L451.4 119.4 L454.8 111.4 L458.2 118.2 L461.6 116.4 L465.0 114.9 L468.4 108.6 L471.8 106.7 L475.2 108.4 L478.6 104.5 L482.0 111.6 L485.4 106.4 L488.8 110.7 L492.2 116.4 L495.6 118.8 L499.0 118.5 L502.4 114.0 L505.8 115.3 L509.2 110.7 L512.6 104.5 L516.0 105.2 L519.4 111.4 L522.8 105.6 L526.2 103.8 L529.6 117.2 L533.0 123.4 L536.4 122.5 L539.8 131.2 L543.2 135.5 L546.6 146.3 L550.0 143.8 L553.4 142.3 L556.8 141.1 L560.2 132.0 L563.6 134.2 L567.0 136.1 L570.4 123.3 L573.8 131.5 L577.2 126.9 L580.6 135.2 L584.0 133.7 L587.4 120.4 L590.8 118.6 L594.2 123.5 L597.6 108.5 L601.0 111.9 L604.4 113.2 L607.8 111.3 L611.2 119.8 L614.6 112.7 L618.0 102.5 L621.4 97.7 L624.8 95.6 L628.2 96.6 L631.6 91.0 L635.0 110.9 L638.4 111.6 L641.8 110.0 L645.2 122.6 L648.6 119.9 L652.0 120.7 L655.4 120.9 L658.8 120.3 L662.2 116.6 L665.6 113.7 L669.0 120.3 L672.4 121.0 L675.8 122.2 L679.2 121.9 L682.6 125.7 L686.0 119.5 L689.4 111.3 L692.8 101.7 L696.2 89.7 L699.6 80.2 L703.0 83.1 L706.4 87.0 L709.8 89.5 L713.2 86.0 L716.6 86.8 L720.0 80.6" style="stroke:var(--ink);stroke-width:2;fill:none"/>
+<path d="M189.6 150.0 L193.0 150.0 L196.4 149.9 L199.8 155.4 L203.2 161.6 L206.6 155.7 L210.0 154.7 L213.4 147.6 L216.8 148.0 L220.2 140.8 L223.6 133.2 L227.0 146.6 L230.4 146.8 L233.8 150.9 L237.2 166.9 L240.6 171.8 L244.0 171.1 L247.4 171.5 L250.8 166.8 L254.2 173.7 L257.6 171.6 L261.0 182.7 L264.4 180.5 L267.8 178.3 L271.2 175.7 L274.6 179.6 L278.0 180.8 L281.4 189.5 L284.8 186.0 L288.2 187.8 L291.6 200.0 L295.0 198.5 L298.4 201.9 L301.8 211.8 L305.2 215.3 L308.6 211.3 L312.0 198.3 L315.4 213.4 L318.8 216.1 L322.2 224.0 L325.6 221.0 L329.0 232.5 L332.4 235.8 L335.8 236.1 L339.2 230.4 L342.6 232.7 L346.0 229.7 L349.4 228.3 L352.8 218.0 L356.2 214.9 L359.6 215.9 L363.0 208.0 L366.4 208.5 L369.8 212.7 L373.2 210.8 L376.6 206.8 L380.0 202.9 L383.4 208.9 L386.8 199.2 L390.2 197.3 L393.6 194.6 L397.0 195.5 L400.4 195.1 L403.8 188.1 L407.2 201.0 L410.6 202.1 L414.0 193.6 L417.4 188.0 L420.8 188.6 L424.2 192.5 L427.6 184.0 L431.0 188.5 L434.4 179.8 L437.8 174.8 L441.2 180.2 L444.6 191.0 L448.0 190.4 L451.4 188.5 L454.8 196.5 L458.2 189.7 L461.6 191.5 L465.0 192.9 L468.4 199.3 L471.8 201.2 L475.2 199.5 L478.6 203.4 L482.0 196.3 L485.4 201.4 L488.8 197.2 L492.2 191.4 L495.6 189.1 L499.0 189.4 L502.4 193.9 L505.8 192.5 L509.2 197.2 L512.6 203.3 L516.0 202.7 L519.4 196.5 L522.8 202.3 L526.2 204.0 L529.6 190.7 L533.0 184.4 L536.4 185.3 L539.8 176.7 L543.2 172.4 L546.6 161.5 L550.0 164.1 L553.4 165.6 L556.8 166.7 L560.2 175.9 L563.6 173.6 L567.0 171.8 L570.4 184.6 L573.8 176.3 L577.2 180.9 L580.6 172.6 L584.0 174.1 L587.4 187.5 L590.8 189.2 L594.2 184.3 L597.6 199.4 L601.0 196.0 L604.4 194.7 L607.8 196.6 L611.2 188.1 L614.6 195.1 L618.0 205.4 L621.4 210.1 L624.8 212.2 L628.2 211.3 L631.6 216.9 L635.0 197.0 L638.4 196.2 L641.8 197.8 L645.2 185.3 L648.6 188.0 L652.0 187.2 L655.4 187.0 L658.8 187.6 L662.2 191.2 L665.6 194.1 L669.0 187.6 L672.4 186.8 L675.8 185.7 L679.2 185.9 L682.6 182.2 L686.0 188.3 L689.4 196.6 L692.8 206.2 L696.2 218.2 L699.6 227.6 L703.0 224.7 L706.4 220.8 L709.8 218.3 L713.2 221.9 L716.6 221.0 L720.0 227.3" style="stroke:var(--warm);stroke-width:2;fill:none;stroke-dasharray:5 3"/>
+<path d="M40.0 153.9 L720.0 153.9" style="stroke:var(--accent);stroke-width:1.8;fill:none;stroke-dasharray:7 4"/>
+<text x="713.2" y="146.9" class="t t-s t-b" text-anchor="end" style="fill:var(--accent)">nivel a</text>
+<circle cx="189.6" cy="153.9" r="6" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<path d="M189.6 161.9 L189.6 245.0" style="stroke:var(--accent);stroke-width:1;fill:none;stroke-dasharray:3 3"/>
+<text x="189.6" y="256.6" class="t t-s" text-anchor="middle">primer contacto τ</text>
+<text x="714.0" y="68.6" class="t t-s t-b" text-anchor="end">x (original)</text>
+<text x="714.0" y="251.3" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">2a − x (reflejada)</text>
+</svg></div><figcaption><b>Reflejar la cola del camino</b> después del primer contacto da otro camino igual de probable.</figcaption></figure><div class="enunciado enunciado-teorema" id="rf11-primer-paso"><p class="enunciado-t"><b>Teorema 11.7</b> <span class="nombre">(PD de primer paso)</span></p><p>Sea <span class="math">X_t=\ln(V_t/V_0)=mt+\sigma W_t</span> con <span class="math">m=\mu-\sigma^2/2</span>, <span class="math">H&lt;V_0</span>, <span class="math">H\le B</span>, <span class="math">a=\ln(H/V_0)</span> y <span class="math">b=\ln(B/V_0)</span>. La probabilidad de tocar <span class="math">H</span> antes de <span class="math">T</span> o terminar bajo <span class="math">B</span> es</p><div class="math-display" id="eq:rf11-pp">\text{PD}=\Phi\!\Bigl(\frac{b-mT}{\sigma\sqrt T}\Bigr)+\Bigl(\frac{H}{V_0}\Bigr)^{2m/\sigma^2}\Phi\!\Bigl(\frac{2a-b+mT}{\sigma\sqrt T}\Bigr).\tag{11.7}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf11-primer-paso">Teorema 11.7</a></summary><p>Se parte en dos sucesos disjuntos: <span class="math">\{X_T&lt;b\}</span>, cuya probabilidad es el primer término, y <span class="math">A=\{\min X\le a,\ X_T\ge b\}</span>. Por el teorema de Girsanov (se cita), la ley de <span class="math">X</span> es la de <span class="math">\sigma W</span> bajo una medida <span class="math">Q</span>, ponderada por la densidad <span class="math">\exp(mX_T/\sigma^2-m^2T/(2\sigma^2))</span>, que solo depende del valor final. Bajo <span class="math">Q</span>, <a class="ref" href="#rf11-reflexion">Lema 11.6</a> dice que <span class="math">Q(\min X\le a,\ X_T\ge y)=Q(X_T\ge y-2a)</span>, de modo que la densidad de <span class="math">X_T</span> en el suceso es la de <span class="math">N(0,\sigma^2T)</span> evaluada en <span class="math">y-2a</span>, que se escribe <span class="math">\varphi(y-2a)</span>. Entonces</p><div class="math-display">P(A)=\int_b^\infty \exp\!\Bigl(\frac{my}{\sigma^2}-\frac{m^2T}{2\sigma^2}\Bigr)\varphi(y-2a)\,dy.</div><p>El exponente total se reagrupa como <span class="math">-(y-2a-mT)^2/(2\sigma^2T)+2am/\sigma^2</span>. La integral es <span class="math">e^{2am/\sigma^2}</span> por la probabilidad de que una <span class="math">N(2a+mT,\sigma^2T)</span> supere <span class="math">b</span>, y <span class="math">e^{2am/\sigma^2}=(H/V_0)^{2m/\sigma^2}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">H=B=100</span>, <span class="math">\mu=r</span> y los datos del caso, los dos términos son <span class="math">4{,}88\,\%</span> (Merton) y <span class="math">5{,}02\,\%</span>: la PD de primer paso es <b>9,90 %</b>, 2,03 veces la de Merton. Si la barrera baja a 90 queda en 5,53 %, y a 60 es casi la de Merton. La posición de la barrera, que no se ve en el balance, decide la cifra: es un parámetro que se calibra.</p><p>La simulación enseña otra trampa: un camino revisado solo en fechas discretas puede cruzar la barrera entre dos revisiones sin que se note. Con 250 revisiones la PD simulada es 9,07 %; con el <b>puente browniano</b> (<i>Brownian bridge</i>), que suma la probabilidad de haber cruzado entre dos puntos, 9,80 % (semilla 2026). Los detalles están en <a href="https://aaramirez.github.io/mate-simulacion/06-simular-procesos.html" target="_blank" rel="noopener">Simulación, cap. 6</a>.</p></div></section>
+<section><h2>Modelos de intensidad: la tasa de riesgo, la función de supervivencia y la PD con intensidad constante y por tramos (el proceso de Poisson está en Procesos estocásticos)</h2><div class="prose"><p>Ahora se abandona el balance. Sea <span class="math">\tau</span> el instante del incumplimiento, una variable positiva con densidad <span class="math">f</span>, y <span class="math">S(t)=P(\tau&gt;t)</span> su <b>función de supervivencia</b> (<i>survival function</i>).</p></div><div class="enunciado enunciado-definicion" id="rf11-lambda"><p class="enunciado-t"><b>Definición 11.8</b> <span class="nombre">(tasa de riesgo)</span></p><p>La <b>tasa de riesgo</b> o <b>intensidad</b> (<i>hazard rate</i>, <i>default intensity</i>) es</p><div class="math-display" id="eq:rf11-lambda">\lambda(t)=\lim_{h\to0}\frac{P(t&lt;\tau\le t+h\mid\tau&gt;t)}{h}=\frac{f(t)}{S(t)}.\tag{11.8}</div></div><div class="prose"><p><span class="math">\lambda(t)\,h</span> es la probabilidad de incumplir en los próximos <span class="math">h</span> años <b>si hoy sigue viva</b>. Es una velocidad, no una probabilidad: puede pasar de 1.</p></div><div class="lab" id="11-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Supervivencia: mueve la intensidad por tramos y mira la función de supervivencia y la PD acumulada</h3></div><p class="hint">Arranca con <span class="math">\lambda=2\,\%</span> en los tres tramos. <b>Apuesta antes</b>: con 20 % al año durante cinco años, ¿la PD a 5 años está cerca de 100 %, de 63 % o de 50 %? Después arma una curva que suba y otra que baje.</p><style>
+[id="11-lab-4"] canvas{display:block;width:100%;max-width:760px;margin:0 auto;touch-action:manipulation}
+[id="11-lab-4"] .ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px 14px}
+</style>
+<div class="ctls">
+<label class="ctl">λ del año 0 al 1 <output id="rf11d-ao"></output><input type="range" id="rf11d-a" min="0" max="40" step="0.5" value="2"></label>
+<label class="ctl">λ del año 1 al 3 <output id="rf11d-bo"></output><input type="range" id="rf11d-b" min="0" max="40" step="0.5" value="2"></label>
+<label class="ctl">λ del año 3 al 5 <output id="rf11d-co"></output><input type="range" id="rf11d-c2" min="0" max="40" step="0.5" value="2"></label>
+</div>
+<p><strong>Apuesta:</strong> si la intensidad es 20 % al año durante los cinco años, la PD acumulada a 5 años es cercana a…</p>
+<div class="btns"><button type="button" id="rf11d-b1">100 %</button><button type="button" id="rf11d-b2">63 %</button><button type="button" id="rf11d-b3">50 %</button></div>
+<canvas id="rf11d-c" role="img" aria-label="Intensidad por tramos arriba; supervivencia y PD acumulada abajo."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>intensidad λ(t)</span><span><i style="background:var(--good)"></i>supervivencia S(t)</span><span><i style="background:var(--warm)"></i>PD acumulada 1 − S(t)</span></div>
+<div class="readout texto" id="rf11d-out" aria-live="polite"></div></div><div class="enunciado enunciado-teorema" id="rf11-surv"><p class="enunciado-t"><b>Teorema 11.9</b> <span class="nombre">(de la intensidad a la supervivencia)</span></p><p>Si <span class="math">S(t)&gt;0</span>,</p><div class="math-display" id="eq:rf11-surv">S(t)=\exp\!\Bigl(-\int_0^t\lambda(u)\,du\Bigr),\qquad \text{PD}(t)=1-S(t).\tag{11.9}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf11-surv">Teorema 11.9</a></summary><p>Como <span class="math">S'=-f</span>, se tiene <span class="math">(\ln S)'=S'/S=-f/S=-\lambda</span>. Integrando de 0 a <span class="math">t</span> con <span class="math">S(0)=1</span>, <span class="math">\ln S(t)=-\int_0^t\lambda</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="11-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 250" role="img" aria-label="De la tasa de riesgo a la probabilidad de incumplimiento. La tasa lambda de t se acumula en una integral; la supervivencia es la exponencial de menos esa integral; la PD acumulada es uno menos la supervivencia. En sentido inverso, la tasa es la densidad dividida por la supervivencia.">
+<defs><marker id="rf11-7-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="rf11-7-m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="8.0" y="70.0" width="164.0" height="66.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="90.0" y="99.0" class="t t-s t-b" text-anchor="middle">Tasa de riesgo</text>
+<text x="90.0" y="115.0" class="t t-s" text-anchor="middle">λ(t)</text>
+<path d="M174.0 103.0 L196.0 103.0" style="stroke:var(--muted);stroke-width:1.5;fill:none" marker-end="url(#rf11-7-m0)"/>
+<rect x="198.0" y="70.0" width="164.0" height="66.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="280.0" y="99.0" class="t t-s t-b" text-anchor="middle">Acumulada</text>
+<text x="280.0" y="115.0" class="t t-s" text-anchor="middle">∫ λ(u) du</text>
+<path d="M364.0 103.0 L386.0 103.0" style="stroke:var(--muted);stroke-width:1.5;fill:none" marker-end="url(#rf11-7-m0)"/>
+<rect x="388.0" y="70.0" width="164.0" height="66.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="470.0" y="99.0" class="t t-s t-b" text-anchor="middle">Supervivencia</text>
+<text x="470.0" y="115.0" class="t t-s" text-anchor="middle">S(t) = exp(−∫λ)</text>
+<path d="M554.0 103.0 L576.0 103.0" style="stroke:var(--muted);stroke-width:1.5;fill:none" marker-end="url(#rf11-7-m0)"/>
+<rect x="578.0" y="70.0" width="164.0" height="66.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.3"/>
+<text x="660.0" y="99.0" class="t t-s t-b" text-anchor="middle">PD acumulada</text>
+<text x="660.0" y="115.0" class="t t-s" text-anchor="middle">1 − S(t)</text>
+<path d="M660 138 C640 210 130 210 90 140" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:5 4" marker-end="url(#rf11-7-m1)"/>
+<text x="380.0" y="214.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">camino de vuelta: λ(t) = −S′(t) / S(t)</text>
+<text x="380.0" y="40.0" class="t t-s t-m" text-anchor="middle">la tasa dice qué pasa en el próximo instante si hoy sigue viva</text>
+</svg></div><figcaption><b>De la tasa a la probabilidad</b>, y de vuelta.</figcaption></figure><div class="prose"><p>Con <span class="math">\lambda</span> <b>constante</b>, <span class="math">\tau</span> es exponencial: <span class="math">S(t)=e^{-\lambda t}</span> y la PD a <span class="math">t</span> años es <span class="math">1-e^{-\lambda t}</span>. Es el primer salto de un <a href="https://aaramirez.github.io/mate-procesos-estocasticos/03-proceso-de-poisson.html" target="_blank" rel="noopener">proceso de Poisson</a>, y no tiene memoria: la probabilidad de caer el próximo año es la misma a los diez años que al primero. Con <span class="math">\lambda=2\,\%</span>, la de la contraparte del swap del <a href="14-riesgo-de-contraparte.html">cap. 14</a>, la PD a un año es 1,98 % y a cinco, 9,52 %.</p><p>Con <b>intensidad por tramos</b> (<i>piecewise constant</i>), <span class="math">\int\lambda</span> es una suma de rectángulos. Con 1 % el primer año, 2 % los años 2 y 3 y 4 % los años 4 y 5: <span class="math">S(1)=0{,}9900</span>, <span class="math">S(3)=0{,}9512</span> y <span class="math">S(5)=0{,}8781</span>. La PD <b>marginal</b> del tramo, <span class="math">S(3)-S(5)=7{,}31\,\%</span>, es la de incumplir entre los años 3 y 5 vista desde hoy; la <b>condicional</b>, <span class="math">1-S(5)/S(3)=7{,}69\,\%</span>, la de quien llega vivo al año 3.</p></div></section>
+<section><h2>El triángulo del crédito, diferencial ≈ intensidad × LGD, y la intensidad implícita en los CDS</h2><div class="prose"><p>Un <b>CDS</b> (<i>credit default swap</i>, permuta de incumplimiento crediticio) es un seguro contra el impago de una empresa, llamada de referencia. El comprador paga cada año el diferencial <span class="math">s</span> sobre un nominal; si la empresa incumple, cobra la <b>pérdida dado el incumplimiento</b> (LGD, <i>loss given default</i>) por el nominal y deja de pagar.</p></div><figure class="fig fig-flujo" id="11-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 320" role="img" aria-label="Flujos de un seguro de impago sobre la empresa. El comprador de protección paga al vendedor una prima periódica, el diferencial por el nominal, mientras la empresa no incumpla. Si incumple, el vendedor paga la pérdida dado el incumplimiento, LGD por el nominal, y las primas se detienen.">
+<defs><marker id="rf11-8-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="rf11-8-m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="30.0" y="16.0" width="200.0" height="52.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="130.0" y="38.0" class="t t-s t-b" text-anchor="middle">Comprador de</text>
+<text x="130.0" y="54.0" class="t t-s" text-anchor="middle">protección</text>
+<rect x="530.0" y="16.0" width="200.0" height="52.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.3"/>
+<text x="630.0" y="38.0" class="t t-s t-b" text-anchor="middle">Vendedor de</text>
+<text x="630.0" y="54.0" class="t t-s" text-anchor="middle">protección</text>
+<rect x="280.0" y="16.0" width="200.0" height="52.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="380.0" y="38.0" class="t t-s t-b" text-anchor="middle">Empresa de</text>
+<text x="380.0" y="54.0" class="t t-s" text-anchor="middle">referencia</text>
+<path d="M130.0 68.0 L130.0 300.0" style="stroke:var(--line);stroke-width:1.4;fill:none;stroke-dasharray:4 4"/>
+<path d="M630.0 68.0 L630.0 300.0" style="stroke:var(--line);stroke-width:1.4;fill:none;stroke-dasharray:4 4"/>
+<path d="M132.0 100.0 L628.0 100.0" style="stroke:var(--accent);stroke-width:1.8;fill:none" marker-end="url(#rf11-8-m0)"/>
+<text x="380.0" y="93.0" class="t t-s" text-anchor="middle">prima anual 1: diferencial × nominal</text>
+<path d="M132.0 135.0 L628.0 135.0" style="stroke:var(--accent);stroke-width:1.8;fill:none" marker-end="url(#rf11-8-m0)"/>
+<text x="380.0" y="128.0" class="t t-s" text-anchor="middle">prima anual 2: diferencial × nominal</text>
+<path d="M132.0 170.0 L628.0 170.0" style="stroke:var(--accent);stroke-width:1.8;fill:none" marker-end="url(#rf11-8-m0)"/>
+<text x="380.0" y="163.0" class="t t-s" text-anchor="middle">prima anual 3: diferencial × nominal</text>
+<path d="M100 192 L660 192" style="stroke:var(--warm);stroke-width:1.2;fill:none;stroke-dasharray:3 5"/>
+<text x="380.0" y="212.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">incumplimiento en el instante τ: las primas se detienen</text>
+<path d="M628.0 250.0 L132.0 250.0" style="stroke:var(--good);stroke-width:2.4;fill:none" marker-end="url(#rf11-8-m1)"/>
+<text x="380.0" y="243.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">pago de protección: LGD × nominal</text>
+<text x="380.0" y="288.0" class="t t-s t-m" text-anchor="middle">el diferencial justo iguala el valor de las dos patas</text>
+</svg></div><figcaption><b>Las dos patas de un CDS</b>: la prima y la protección. El diferencial justo las iguala.</figcaption></figure><div class="lab" id="11-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Triángulo del crédito: mueve el diferencial de un CDS y la LGD y mira la intensidad y la PD implícitas</h3></div><p class="hint">Arranca en los 150 pb y la LGD de 60 % de la empresa del caso. <b>Apuesta antes</b>: si la LGD supuesta baja a 30 % con el mismo diferencial, ¿qué hace la PD a 5 años?</p><style>
+[id="11-lab-5"] canvas{display:block;width:100%;max-width:760px;margin:0 auto;touch-action:manipulation}
+[id="11-lab-5"] .ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px 14px}
+</style>
+<div class="ctls">
+<label class="ctl">Diferencial del CDS s <output id="rf11e-so"></output><input type="range" id="rf11e-s" min="10" max="1500" step="10" value="150"></label>
+<label class="ctl">LGD supuesta <output id="rf11e-lo"></output><input type="range" id="rf11e-l" min="10" max="100" step="5" value="60"></label>
+</div>
+<p><strong>Apuesta:</strong> con el mismo diferencial de 150 pb, si la LGD supuesta pasa de 60 % a 30 %, la PD a 5 años…</p>
+<div class="btns"><button type="button" id="rf11e-b1">se duplica exactamente</button><button type="button" id="rf11e-b2">sube menos del doble</button><button type="button" id="rf11e-b3">sube más del doble</button></div>
+<canvas id="rf11e-c" role="img" aria-label="PD acumulada implícita contra el plazo."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>PD acumulada implícita</span><span><i style="background:var(--muted)"></i>referencia: 150 pb con LGD 60 %</span></div>
+<div class="readout texto" id="rf11e-out" aria-live="polite"></div></div><div class="enunciado enunciado-teorema" id="rf11-triangulo"><p class="enunciado-t"><b>Teorema 11.10</b> <span class="nombre">(triángulo del crédito)</span></p><p>Sea <span class="math">\tau</span> exponencial de intensidad <span class="math">\lambda</span>, LGD constante y tasa <span class="math">r</span>, ambas independientes de <span class="math">\tau</span>, y la prima pagada de forma continua hasta <span class="math">\min(\tau,T)</span>. El diferencial justo, para cualquier plazo <span class="math">T</span>, es</p><div class="math-display" id="eq:rf11-triangulo">s=\lambda\cdot\text{LGD}.\tag{11.10}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf11-triangulo">Teorema 11.10</a></summary><p>La pata de la prima vale <span class="math">s\int_0^Te^{-rt}P(\tau&gt;t)\,dt=s\int_0^Te^{-(r+\lambda)t}dt</span> por unidad de nominal. La pata de la protección paga LGD en <span class="math">\tau</span> si <span class="math">\tau\le T</span>, con densidad <span class="math">\lambda e^{-\lambda t}</span>: vale <span class="math">\text{LGD}\int_0^Te^{-rt}\lambda e^{-\lambda t}dt=\lambda\,\text{LGD}\int_0^Te^{-(r+\lambda)t}dt</span>. Las integrales son iguales, así que igualar las patas da <span class="math">s=\lambda\,\text{LGD}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con pagos discretos la relación es aproximada: por eso se escribe «≈». Los tres vértices, diferencial, intensidad y LGD, son el <b>triángulo del crédito</b> (<i>credit triangle</i>): con dos se obtiene el tercero. En la práctica, un CDS cotiza <span class="math">s</span>; se <b>supone</b> una LGD (60 % es una convención frecuente para deuda sin garantía) y se despeja <span class="math">\lambda</span>. Esa <span class="math">\lambda</span> es la <b>intensidad implícita</b> (<i>implied intensity</i>), neutral al riesgo.</p><p>En el caso, <span class="math">\lambda=0{,}015/0{,}60=2{,}5\,\%</span>: la PD implícita es 2,47 % a un año y 11,75 % a cinco. ¿No decía Merton 4,88 % a un año? Las dos cifras salen de la misma empresa. El diferencial solo fija el producto PD × LGD: el CDS da 60 % de LGD y una PD menor, mientras que Merton, que calcula su propia pérdida (9,5 %), necesita una PD mayor para llegar apenas a 46,5 pb. El mercado cobra 150: el modelo de Merton, tal como está, explica menos de un tercio.</p><p>Con varios plazos se arma una <b>curva de intensidad por tramos</b>: se despeja <span class="math">\lambda</span> del primer plazo, luego la del segundo dejando fija la primera, y así sucesivamente (<i>bootstrapping</i> de la curva). El <a href="https://www.cdsmodel.com/" target="_blank" rel="noopener">modelo estándar</a> de la <b>ISDA</b> (<i>International Swaps and Derivatives Association</i>, la asociación del mercado de derivados) trabaja con intensidades constantes entre vencimientos.</p></div></section>
+<section><h2>Intensidad estocástica y procesos de Cox, a nivel de idea</h2><div class="prose"><p>Con <span class="math">\lambda</span> determinista, el diferencial de una empresa solo se mueve porque el plazo se acorta. En los mercados sube y baja con las noticias. La salida es que la intensidad sea ella misma aleatoria.</p></div><div class="enunciado enunciado-definicion" id="rf11-cox"><p class="enunciado-t"><b>Definición 11.11</b> <span class="nombre">(proceso de Cox)</span></p><p>En un <b>proceso de Cox</b> (<i>Cox process</i>, o Poisson doblemente estocástico) primero se sortea un camino de intensidad <span class="math">\lambda_t</span> y, dado ese camino, el incumplimiento es el primer salto de un Poisson no homogéneo con esa tasa. Entonces <span class="math">P(\tau&gt;t\mid\lambda)=\exp\bigl(-\int_0^t\lambda_u\,du\bigr)</span>.</p></div><div class="enunciado enunciado-proposicion" id="rf11-cox-s"><p class="enunciado-t"><b>Proposición 11.12</b> <span class="nombre">(supervivencia de Cox)</span></p><div class="math-display" id="eq:rf11-cox">S(t)=E\Bigl[e^{-\int_0^t\lambda_u du}\Bigr]\ \ge\ e^{-\int_0^tE[\lambda_u]\,du}.\tag{11.11}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf11-cox-s">Proposición 11.12</a></summary><p>La igualdad es la regla de la probabilidad total, promediando sobre los caminos la supervivencia condicional. La desigualdad es la de Jensen: <span class="math">x\mapsto e^{-x}</span> es convexa, así que <span class="math">E[e^{-\int\lambda}]\ge e^{-E[\int\lambda]}</span>, y <span class="math">E\int\lambda=\int E\lambda</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Un ejemplo de juguete: si la economía queda, con igual probabilidad, tranquila (<span class="math">\lambda=1\,\%</span>) o en crisis (<span class="math">\lambda=4\,\%</span>), la supervivencia a 5 años es <span class="math">\tfrac12(e^{-0{,}05}+e^{-0{,}20})=0{,}8850</span>, algo más que la de su intensidad media de 2,5 %, <span class="math">0{,}8825</span>. La incertidumbre sobre la intensidad no es lo mismo que la intensidad media.</p></div><figure class="fig fig-grafica" id="11-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Proceso de Cox. Arriba, dos caminos posibles de la intensidad, uno de una economía tranquila y otro de una crisis. Abajo, la supervivencia que da cada camino: el incumplimiento llega como primer salto a la velocidad que marque el camino que se haya dado.">
+<path d="M52.0 142.0 L712.0 142.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="146.0" class="t t-s t-m" text-anchor="end">0 %</text>
+<path d="M52.0 102.0 L712.0 102.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="106.0" class="t t-s t-m" text-anchor="end">4 %</text>
+<path d="M52.0 62.0 L712.0 62.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="66.0" class="t t-s t-m" text-anchor="end">8 %</text>
+<path d="M52.0 22.0 L712.0 22.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="26.0" class="t t-s t-m" text-anchor="end">12 %</text>
+<path d="M52.0 22.0 L52.0 142.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="52.0" y="158.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M184.0 22.0 L184.0 142.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="184.0" y="158.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M316.0 22.0 L316.0 142.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="316.0" y="158.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M448.0 22.0 L448.0 142.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="448.0" y="158.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M580.0 22.0 L580.0 142.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="580.0" y="158.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M712.0 22.0 L712.0 142.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="712.0" y="158.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M52.0 142.0 L712.0 142.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M52.0 22.0 L52.0 142.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="52.0" y="14.0" class="t t-s t-m" text-anchor="start">intensidad λ</text>
+<path d="M52.0 292.0 L712.0 292.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="296.0" class="t t-s t-m" text-anchor="end">60 %</text>
+<path d="M52.0 236.0 L712.0 236.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="240.0" class="t t-s t-m" text-anchor="end">80 %</text>
+<path d="M52.0 180.0 L712.0 180.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="184.0" class="t t-s t-m" text-anchor="end">100 %</text>
+<path d="M52.0 180.0 L52.0 292.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="52.0" y="308.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M184.0 180.0 L184.0 292.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="184.0" y="308.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M316.0 180.0 L316.0 292.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="316.0" y="308.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M448.0 180.0 L448.0 292.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="448.0" y="308.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M580.0 180.0 L580.0 292.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="580.0" y="308.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M712.0 180.0 L712.0 292.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="712.0" y="308.0" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M52.0 292.0 L712.0 292.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M52.0 180.0 L52.0 292.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="382.0" y="324.0" class="t t-s t-m" text-anchor="middle">años</text>
+<text x="52.0" y="172.0" class="t t-s t-m" text-anchor="start">supervivencia</text>
+<path d="M52.0 130.0 L55.3 127.9 L58.6 130.8 L61.9 130.4 L65.2 130.9 L68.5 131.4 L71.8 131.6 L75.1 133.5 L78.4 133.6 L81.7 134.3 L85.0 131.4 L88.3 131.2 L91.6 131.5 L94.9 131.8 L98.2 132.4 L101.5 133.3 L104.8 133.6 L108.1 133.1 L111.4 133.2 L114.7 132.3 L118.0 132.5 L121.3 132.4 L124.6 130.9 L127.9 130.3 L131.2 130.9 L134.5 131.0 L137.8 130.5 L141.1 128.5 L144.4 128.8 L147.7 129.1 L151.0 128.0 L154.3 129.1 L157.6 129.4 L160.9 128.5 L164.2 127.9 L167.5 127.8 L170.8 127.1 L174.1 130.4 L177.4 129.4 L180.7 130.4 L184.0 132.1 L187.3 131.8 L190.6 131.1 L193.9 131.5 L197.2 132.5 L200.5 132.5 L203.8 132.5 L207.1 131.1 L210.4 130.3 L213.7 130.1 L217.0 129.0 L220.3 129.2 L223.6 130.2 L226.9 129.6 L230.2 129.0 L233.5 129.3 L236.8 130.1 L240.1 129.9 L243.4 132.5 L246.7 131.8 L250.0 131.3 L253.3 132.9 L256.6 132.8 L259.9 133.6 L263.2 132.9 L266.5 134.6 L269.8 135.3 L273.1 134.6 L276.4 133.6 L279.7 135.4 L283.0 135.7 L286.3 135.3 L289.6 135.7 L292.9 134.4 L296.2 135.3 L299.5 134.9 L302.8 135.6 L306.1 134.5 L309.4 134.4 L312.7 134.6 L316.0 135.9 L319.3 134.6 L322.6 133.8 L325.9 133.1 L329.2 132.0 L332.5 131.7 L335.8 132.3 L339.1 133.0 L342.4 133.6 L345.7 132.4 L349.0 133.7 L352.3 134.1 L355.6 134.3 L358.9 134.0 L362.2 133.5 L365.5 134.5 L368.8 135.8 L372.1 135.7 L375.4 134.7 L378.7 134.0 L382.0 133.7 L385.3 133.9 L388.6 133.6 L391.9 133.7 L395.2 132.9 L398.5 133.6 L401.8 133.4 L405.1 133.4 L408.4 132.9 L411.7 132.6 L415.0 130.2 L418.3 128.7 L421.6 127.1 L424.9 129.5 L428.2 129.9 L431.5 130.5 L434.8 130.0 L438.1 132.3 L441.4 131.2 L444.7 130.1 L448.0 131.5 L451.3 132.4 L454.6 133.1 L457.9 133.0 L461.2 132.3 L464.5 130.4 L467.8 130.6 L471.1 129.8 L474.4 129.6 L477.7 127.8 L481.0 127.0 L484.3 125.5 L487.6 126.9 L490.9 127.2 L494.2 128.2 L497.5 126.5 L500.8 125.8 L504.1 126.3 L507.4 126.9 L510.7 126.4 L514.0 127.3 L517.3 128.4 L520.6 127.9 L523.9 125.2 L527.2 125.6 L530.5 126.3 L533.8 127.8 L537.1 129.3 L540.4 128.8 L543.7 127.9 L547.0 127.9 L550.3 127.6 L553.6 127.5 L556.9 127.4 L560.2 129.2 L563.5 129.7 L566.8 129.6 L570.1 130.4 L573.4 130.9 L576.7 131.7 L580.0 132.0 L583.3 131.1 L586.6 131.5 L589.9 131.6 L593.2 130.8 L596.5 130.2 L599.8 128.4 L603.1 130.8 L606.4 129.9 L609.7 130.4 L613.0 130.2 L616.3 129.4 L619.6 128.2 L622.9 127.1 L626.2 127.0 L629.5 125.2 L632.8 125.6 L636.1 125.9 L639.4 125.0 L642.7 125.8 L646.0 123.3 L649.3 122.1 L652.6 119.3 L655.9 119.6 L659.2 120.3 L662.5 120.3 L665.8 119.4 L669.1 120.5 L672.4 120.2 L675.7 120.4 L679.0 118.3 L682.3 119.5 L685.6 118.2 L688.9 119.4 L692.2 121.0 L695.5 122.1 L698.8 123.9 L702.1 123.8 L705.4 122.6 L708.7 122.6 L712.0 121.9" style="stroke:var(--accent);stroke-width:2;fill:none"/>
+<path d="M52.0 180.0 L55.3 180.1 L58.6 180.2 L61.9 180.3 L65.2 180.3 L68.5 180.4 L71.8 180.5 L75.1 180.6 L78.4 180.6 L81.7 180.7 L85.0 180.7 L88.3 180.8 L91.6 180.9 L94.9 181.0 L98.2 181.0 L101.5 181.1 L104.8 181.1 L108.1 181.2 L111.4 181.3 L114.7 181.3 L118.0 181.4 L121.3 181.5 L124.6 181.5 L127.9 181.6 L131.2 181.7 L134.5 181.8 L137.8 181.9 L141.1 181.9 L144.4 182.0 L147.7 182.1 L151.0 182.2 L154.3 182.3 L157.6 182.4 L160.9 182.5 L164.2 182.6 L167.5 182.7 L170.8 182.8 L174.1 182.9 L177.4 183.0 L180.7 183.0 L184.0 183.1 L187.3 183.2 L190.6 183.3 L193.9 183.3 L197.2 183.4 L200.5 183.5 L203.8 183.5 L207.1 183.6 L210.4 183.7 L213.7 183.8 L217.0 183.9 L220.3 183.9 L223.6 184.0 L226.9 184.1 L230.2 184.2 L233.5 184.3 L236.8 184.4 L240.1 184.5 L243.4 184.5 L246.7 184.6 L250.0 184.7 L253.3 184.7 L256.6 184.8 L259.9 184.9 L263.2 184.9 L266.5 185.0 L269.8 185.0 L273.1 185.1 L276.4 185.1 L279.7 185.2 L283.0 185.2 L286.3 185.3 L289.6 185.3 L292.9 185.4 L296.2 185.4 L299.5 185.5 L302.8 185.5 L306.1 185.5 L309.4 185.6 L312.7 185.7 L316.0 185.7 L319.3 185.7 L322.6 185.8 L325.9 185.9 L329.2 185.9 L332.5 186.0 L335.8 186.1 L339.1 186.1 L342.4 186.2 L345.7 186.2 L349.0 186.3 L352.3 186.4 L355.6 186.4 L358.9 186.5 L362.2 186.5 L365.5 186.6 L368.8 186.6 L372.1 186.7 L375.4 186.7 L378.7 186.8 L382.0 186.8 L385.3 186.9 L388.6 186.9 L391.9 187.0 L395.2 187.1 L398.5 187.1 L401.8 187.2 L405.1 187.2 L408.4 187.3 L411.7 187.4 L415.0 187.4 L418.3 187.5 L421.6 187.6 L424.9 187.7 L428.2 187.8 L431.5 187.9 L434.8 187.9 L438.1 188.0 L441.4 188.1 L444.7 188.2 L448.0 188.2 L451.3 188.3 L454.6 188.4 L457.9 188.4 L461.2 188.5 L464.5 188.6 L467.8 188.6 L471.1 188.7 L474.4 188.8 L477.7 188.9 L481.0 189.0 L484.3 189.1 L487.6 189.2 L490.9 189.3 L494.2 189.4 L497.5 189.5 L500.8 189.6 L504.1 189.7 L507.4 189.8 L510.7 189.9 L514.0 190.0 L517.3 190.1 L520.6 190.2 L523.9 190.3 L527.2 190.4 L530.5 190.5 L533.8 190.6 L537.1 190.7 L540.4 190.8 L543.7 190.9 L547.0 191.0 L550.3 191.1 L553.6 191.2 L556.9 191.3 L560.2 191.4 L563.5 191.5 L566.8 191.6 L570.1 191.6 L573.4 191.7 L576.7 191.8 L580.0 191.9 L583.3 191.9 L586.6 192.0 L589.9 192.1 L593.2 192.1 L596.5 192.2 L599.8 192.3 L603.1 192.4 L606.4 192.5 L609.7 192.5 L613.0 192.6 L616.3 192.7 L619.6 192.8 L622.9 192.9 L626.2 193.0 L629.5 193.1 L632.8 193.2 L636.1 193.3 L639.4 193.4 L642.7 193.5 L646.0 193.7 L649.3 193.8 L652.6 193.9 L655.9 194.1 L659.2 194.2 L662.5 194.4 L665.8 194.5 L669.1 194.7 L672.4 194.8 L675.7 194.9 L679.0 195.1 L682.3 195.2 L685.6 195.4 L688.9 195.6 L692.2 195.7 L695.5 195.8 L698.8 196.0 L702.1 196.1 L705.4 196.2 L708.7 196.3 L712.0 196.5" style="stroke:var(--accent);stroke-width:2.4;fill:none"/>
+<path d="M52.0 122.0 L55.3 125.8 L58.6 128.0 L61.9 130.0 L65.2 129.7 L68.5 133.5 L71.8 132.6 L75.1 133.3 L78.4 130.5 L81.7 127.5 L85.0 123.3 L88.3 120.4 L91.6 119.7 L94.9 116.4 L98.2 111.0 L101.5 112.5 L104.8 109.9 L108.1 109.4 L111.4 103.8 L114.7 106.5 L118.0 107.0 L121.3 105.1 L124.6 103.7 L127.9 109.3 L131.2 107.4 L134.5 107.3 L137.8 107.5 L141.1 107.5 L144.4 106.2 L147.7 112.2 L151.0 106.4 L154.3 108.9 L157.6 116.1 L160.9 115.5 L164.2 110.3 L167.5 111.4 L170.8 105.6 L174.1 99.4 L177.4 102.4 L180.7 111.3 L184.0 114.7 L187.3 110.2 L190.6 112.4 L193.9 116.6 L197.2 119.9 L200.5 119.0 L203.8 118.3 L207.1 114.9 L210.4 111.1 L213.7 113.5 L217.0 113.3 L220.3 116.3 L223.6 115.3 L226.9 118.1 L230.2 120.8 L233.5 114.1 L236.8 113.2 L240.1 110.5 L243.4 101.3 L246.7 97.8 L250.0 97.9 L253.3 97.4 L256.6 100.0 L259.9 95.3 L263.2 96.4 L266.5 88.9 L269.8 90.3 L273.1 91.6 L276.4 93.2 L279.7 90.3 L283.0 89.3 L286.3 83.2 L289.6 85.7 L292.9 84.3 L296.2 75.4 L299.5 76.8 L302.8 74.3 L306.1 66.7 L309.4 64.2 L312.7 67.9 L316.0 78.9 L319.3 67.6 L322.6 65.7 L325.9 59.4 L329.2 62.5 L332.5 53.2 L335.8 50.9 L339.1 51.4 L342.4 57.2 L345.7 55.7 L349.0 59.0 L352.3 60.8 L355.6 70.0 L358.9 72.8 L362.2 72.2 L365.5 78.7 L368.8 78.4 L372.1 75.3 L375.4 77.0 L378.7 80.1 L382.0 83.0 L385.3 78.7 L388.6 86.1 L391.9 87.3 L395.2 89.1 L398.5 88.3 L401.8 88.5 L405.1 93.2 L408.4 84.4 L411.7 83.5 L415.0 89.6 L418.3 93.3 L421.6 92.7 L424.9 89.8 L428.2 95.5 L431.5 92.3 L434.8 97.9 L438.1 100.7 L441.4 97.0 L444.7 89.8 L448.0 90.0 L451.3 91.1 L454.6 85.5 L457.9 90.2 L461.2 88.9 L464.5 87.7 L467.8 83.1 L471.1 81.7 L474.4 82.9 L477.7 80.1 L481.0 85.4 L484.3 81.7 L487.6 84.8 L490.9 88.9 L494.2 90.4 L497.5 90.0 L500.8 86.7 L504.1 87.6 L507.4 84.2 L510.7 79.7 L514.0 80.2 L517.3 84.9 L520.6 80.7 L523.9 79.4 L527.2 89.5 L530.5 93.6 L533.8 92.8 L537.1 98.3 L540.4 100.6 L543.7 106.8 L547.0 104.8 L550.3 103.4 L553.6 102.3 L556.9 96.4 L560.2 97.5 L563.5 98.3 L566.8 89.9 L570.1 95.4 L573.4 92.1 L576.7 97.4 L580.0 96.1 L583.3 87.2 L586.6 85.9 L589.9 89.3 L593.2 78.7 L596.5 81.4 L599.8 82.4 L603.1 81.0 L606.4 87.3 L609.7 82.2 L613.0 74.7 L616.3 71.1 L619.6 69.7 L622.9 70.7 L626.2 66.5 L629.5 83.3 L632.8 83.8 L636.1 82.6 L639.4 91.8 L642.7 89.7 L646.0 90.1 L649.3 90.1 L652.6 89.5 L655.9 86.8 L659.2 84.6 L662.5 89.3 L665.8 89.6 L669.1 90.3 L672.4 89.9 L675.7 92.3 L679.0 88.0 L682.3 82.1 L685.6 75.0 L688.9 65.8 L692.2 58.3 L695.5 61.4 L698.8 65.2 L702.1 67.6 L705.4 65.1 L708.7 66.1 L712.0 61.3" style="stroke:var(--warm);stroke-width:2;fill:none"/>
+<path d="M52.0 180.0 L55.3 180.1 L58.6 180.2 L61.9 180.3 L65.2 180.4 L68.5 180.5 L71.8 180.5 L75.1 180.6 L78.4 180.7 L81.7 180.8 L85.0 180.9 L88.3 181.0 L91.6 181.2 L94.9 181.3 L98.2 181.5 L101.5 181.8 L104.8 182.0 L108.1 182.2 L111.4 182.4 L114.7 182.7 L118.0 182.9 L121.3 183.2 L124.6 183.4 L127.9 183.7 L131.2 183.9 L134.5 184.2 L137.8 184.4 L141.1 184.6 L144.4 184.9 L147.7 185.1 L151.0 185.3 L154.3 185.6 L157.6 185.8 L160.9 185.9 L164.2 186.1 L167.5 186.4 L170.8 186.6 L174.1 186.9 L177.4 187.1 L180.7 187.4 L184.0 187.6 L187.3 187.8 L190.6 188.0 L193.9 188.2 L197.2 188.3 L200.5 188.5 L203.8 188.6 L207.1 188.8 L210.4 189.0 L213.7 189.2 L217.0 189.4 L220.3 189.6 L223.6 189.8 L226.9 189.9 L230.2 190.1 L233.5 190.3 L236.8 190.5 L240.1 190.7 L243.4 190.9 L246.7 191.2 L250.0 191.5 L253.3 191.8 L256.6 192.1 L259.9 192.4 L263.2 192.7 L266.5 193.0 L269.8 193.4 L273.1 193.7 L276.4 194.0 L279.7 194.4 L283.0 194.7 L286.3 195.1 L289.6 195.5 L292.9 195.8 L296.2 196.2 L299.5 196.7 L302.8 197.1 L306.1 197.6 L309.4 198.1 L312.7 198.6 L316.0 199.0 L319.3 199.5 L322.6 200.0 L325.9 200.5 L329.2 201.0 L332.5 201.6 L335.8 202.1 L339.1 202.7 L342.4 203.3 L345.7 203.8 L349.0 204.4 L352.3 204.9 L355.6 205.4 L358.9 205.8 L362.2 206.3 L365.5 206.7 L368.8 207.1 L372.1 207.5 L375.4 207.9 L378.7 208.3 L382.0 208.7 L385.3 209.1 L388.6 209.5 L391.9 209.8 L395.2 210.1 L398.5 210.5 L401.8 210.8 L405.1 211.1 L408.4 211.5 L411.7 211.8 L415.0 212.2 L418.3 212.5 L421.6 212.8 L424.9 213.1 L428.2 213.4 L431.5 213.7 L434.8 214.0 L438.1 214.2 L441.4 214.5 L444.7 214.8 L448.0 215.1 L451.3 215.4 L454.6 215.8 L457.9 216.1 L461.2 216.4 L464.5 216.7 L467.8 217.1 L471.1 217.5 L474.4 217.8 L477.7 218.2 L481.0 218.5 L484.3 218.9 L487.6 219.2 L490.9 219.6 L494.2 219.9 L497.5 220.2 L500.8 220.5 L504.1 220.9 L507.4 221.2 L510.7 221.5 L514.0 221.9 L517.3 222.3 L520.6 222.6 L523.9 223.0 L527.2 223.3 L530.5 223.6 L533.8 223.9 L537.1 224.2 L540.4 224.4 L543.7 224.7 L547.0 224.9 L550.3 225.1 L553.6 225.3 L556.9 225.6 L560.2 225.8 L563.5 226.1 L566.8 226.4 L570.1 226.7 L573.4 227.0 L576.7 227.2 L580.0 227.5 L583.3 227.8 L586.6 228.1 L589.9 228.4 L593.2 228.8 L596.5 229.1 L599.8 229.5 L603.1 229.8 L606.4 230.1 L609.7 230.5 L613.0 230.8 L616.3 231.2 L619.6 231.6 L622.9 232.0 L626.2 232.5 L629.5 232.8 L632.8 233.2 L636.1 233.5 L639.4 233.8 L642.7 234.1 L646.0 234.4 L649.3 234.7 L652.6 235.0 L655.9 235.3 L659.2 235.6 L662.5 235.9 L665.8 236.2 L669.1 236.5 L672.4 236.8 L675.7 237.1 L679.0 237.4 L682.3 237.7 L685.6 238.0 L688.9 238.4 L692.2 238.9 L695.5 239.3 L698.8 239.8 L702.1 240.2 L705.4 240.6 L708.7 241.0 L712.0 241.4" style="stroke:var(--warm);stroke-width:2.4;fill:none"/>
+<text x="527.2" y="37.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">camino de crisis</text>
+<text x="527.2" y="112.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">camino tranquilo</text>
+</svg></div><figcaption><b>Dos caminos de la intensidad</b> y la supervivencia que implica cada uno.</figcaption></figure><div class="prose"><p>Para <span class="math">\lambda_t</span> se usan procesos que no se vuelven negativos, como el de raíz cuadrada de Cox, Ingersoll y Ross. Lo más útil del proceso de Cox es la dependencia entre deudores: si todas las intensidades dependen de un mismo factor, los incumplimientos se agrupan. El <a href="12-vasicek-e-irb.html">cap. 12</a> y el <a href="13-creditmetrics-y-creditrisk.html">cap. 13</a> toman la idea por otro camino.</p></div></section>
+<section><h2>Estructurales frente a intensidad: por qué Merton subestima los diferenciales de corto plazo</h2><div class="prose"><p>Los dos enfoques se parecen poco en el plazo corto, y ahí se ve lo que cada uno supone.</p></div><div class="lab" id="11-lab-6"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Corto plazo: compara la estructura temporal del diferencial en Merton y en un modelo de intensidad cerca del plazo cero</h3></div><p class="hint">Arranca en la empresa del caso y una intensidad de 2,5 %. <b>Apuesta antes</b>: ¿cuánto vale el diferencial de Merton a un mes? Después baja los activos hasta 90, bajo la deuda.</p><style>
+[id="11-lab-6"] canvas{display:block;width:100%;max-width:760px;margin:0 auto;touch-action:manipulation}
+[id="11-lab-6"] .ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px 14px}
+</style>
+<div class="ctls">
+<label class="ctl">Activos V (deuda 100) <output id="rf11f-Vo"></output><input type="range" id="rf11f-V" min="90" max="220" step="1" value="150"></label>
+<label class="ctl">Volatilidad σ <output id="rf11f-so"></output><input type="range" id="rf11f-s" min="10" max="60" step="1" value="25"></label>
+<label class="ctl">Intensidad λ <output id="rf11f-lo"></output><input type="range" id="rf11f-l" min="0.5" max="10" step="0.1" value="2.5"></label>
+</div>
+<p><strong>Apuesta:</strong> con V = 150 y σ = 25 %, el diferencial de Merton a <strong>un mes</strong> es cercano a…</p>
+<div class="btns"><button type="button" id="rf11f-b1">46 pb, como a un año</button><button type="button" id="rf11f-b2">10 pb</button><button type="button" id="rf11f-b3">0 pb</button></div>
+<canvas id="rf11f-c" role="img" aria-label="Diferencial de crédito contra el plazo en escala logarítmica."></canvas>
+<div class="legend"><span><i style="background:var(--good)"></i>intensidad constante: λ × LGD (LGD 60 %)</span><span><i style="background:var(--accent)"></i>Merton</span></div>
+<div class="readout texto" id="rf11f-out" aria-live="polite"></div></div><div class="enunciado enunciado-proposicion" id="rf11-corto"><p class="enunciado-t"><b>Proposición 11.13</b> <span class="nombre">(el plazo corto en Merton)</span></p><p>Si <span class="math">V_0&gt;B</span>, el diferencial de Merton cumple <span class="math">s(T)\to0</span> cuando <span class="math">T\to0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf11-corto">Proposición 11.13</a></summary><p>Por <a class="ref" href="#rf11-dif">Proposición 11.4</a>, <span class="math">s=-\ln(1-x)/T</span>, con <span class="math">x=\text{PD}\cdot\ell\le\text{PD}=\Phi(-d_2)</span>. Sea <span class="math">c=\ln(V_0/B)/(2\sigma)&gt;0</span>; para <span class="math">T</span> pequeño, <span class="math">d_2\ge c/\sqrt T</span>. La cota de la cola normal <span class="math">\Phi(-z)\le\tfrac12e^{-z^2/2}</span>, para <span class="math">z\ge0</span>, da <span class="math">x\le\tfrac12e^{-c^2/(2T)}</span>. Como <span class="math">-\ln(1-x)\le2x</span> si <span class="math">x\le\tfrac12</span>, queda <span class="math">s(T)\le e^{-c^2/(2T)}/T</span>, que tiende a 0. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La razón es la continuidad: el browniano no salta. Si hoy los activos valen 150 y la deuda es 100, caer un tercio en un día es, en este modelo, prácticamente imposible. El mercado, en cambio, cobra diferenciales positivos a plazos cortos aun a empresas sanas, porque las malas noticias llegan de golpe. En un modelo de intensidad, <a class="ref" href="#eq:rf11-triangulo">(11.10)</a> da <span class="math">\lambda\,\text{LGD}&gt;0</span> desde el primer instante: el incumplimiento es una <b>sorpresa</b>.</p></div><figure class="fig fig-grafica" id="11-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 320" role="img" aria-label="Diferencial de crédito según el plazo. La curva de Merton de la empresa arranca en cero en el plazo cero, sube hasta unos 108 puntos básicos a cinco años y baja después. La recta de intensidad constante es plana en 150 puntos básicos desde el primer instante, los que da el CDS.">
+<path d="M56.0 274.0 L716.0 274.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="50.0" y="278.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M56.0 204.6 L716.0 204.6" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="50.0" y="208.6" class="t t-s t-m" text-anchor="end">50</text>
+<path d="M56.0 135.1 L716.0 135.1" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="50.0" y="139.1" class="t t-s t-m" text-anchor="end">100</text>
+<path d="M56.0 65.7 L716.0 65.7" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="50.0" y="69.7" class="t t-s t-m" text-anchor="end">150</text>
+<path d="M56.0 24.0 L56.0 274.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="56.0" y="290.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M188.0 24.0 L188.0 274.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="188.0" y="290.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M320.0 24.0 L320.0 274.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="320.0" y="290.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M452.0 24.0 L452.0 274.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="452.0" y="290.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M584.0 24.0 L584.0 274.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="584.0" y="290.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M716.0 24.0 L716.0 274.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="716.0" y="290.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M56.0 274.0 L716.0 274.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M56.0 24.0 L56.0 274.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="386.0" y="306.0" class="t t-s t-m" text-anchor="middle">plazo (años)</text>
+<text x="56.0" y="16.0" class="t t-s t-m" text-anchor="start">diferencial (pb)</text>
+<path d="M56.0 274.0 L60.1 274.0 L64.2 274.0 L68.4 273.8 L72.5 273.0 L76.6 271.0 L80.8 267.6 L84.9 263.2 L89.0 257.9 L93.1 252.0 L97.2 245.8 L101.4 239.4 L105.5 233.1 L109.6 226.9 L113.8 220.8 L117.9 215.0 L122.0 209.4 L126.1 204.1 L130.2 199.1 L134.4 194.3 L138.5 189.8 L142.6 185.5 L146.8 181.5 L150.9 177.7 L155.0 174.2 L159.1 170.9 L163.2 167.7 L167.4 164.8 L171.5 162.0 L175.6 159.4 L179.8 157.0 L183.9 154.7 L188.0 152.5 L192.1 150.5 L196.2 148.6 L200.4 146.9 L204.5 145.2 L208.6 143.6 L212.8 142.2 L216.9 140.8 L221.0 139.5 L225.1 138.3 L229.2 137.2 L233.4 136.1 L237.5 135.2 L241.6 134.2 L245.7 133.4 L249.9 132.6 L254.0 131.8 L258.1 131.1 L262.2 130.5 L266.4 129.9 L270.5 129.3 L274.6 128.8 L278.8 128.3 L282.9 127.9 L287.0 127.5 L291.1 127.1 L295.2 126.7 L299.4 126.4 L303.5 126.1 L307.6 125.9 L311.8 125.7 L315.9 125.4 L320.0 125.3 L324.1 125.1 L328.2 125.0 L332.4 124.8 L336.5 124.7 L340.6 124.7 L344.8 124.6 L348.9 124.5 L353.0 124.5 L357.1 124.5 L361.2 124.5 L365.4 124.5 L369.5 124.5 L373.6 124.5 L377.8 124.6 L381.9 124.6 L386.0 124.7 L390.1 124.8 L394.2 124.8 L398.4 124.9 L402.5 125.0 L406.6 125.1 L410.8 125.3 L414.9 125.4 L419.0 125.5 L423.1 125.7 L427.2 125.8 L431.4 126.0 L435.5 126.1 L439.6 126.3 L443.8 126.5 L447.9 126.6 L452.0 126.8 L456.1 127.0 L460.3 127.2 L464.4 127.4 L468.5 127.6 L472.6 127.8 L476.7 128.0 L480.9 128.2 L485.0 128.4 L489.1 128.6 L493.2 128.8 L497.4 129.0 L501.5 129.3 L505.6 129.5 L509.8 129.7 L513.9 130.0 L518.0 130.2 L522.1 130.4 L526.2 130.7 L530.4 130.9 L534.5 131.1 L538.6 131.4 L542.8 131.6 L546.9 131.9 L551.0 132.1 L555.1 132.4 L559.2 132.6 L563.4 132.8 L567.5 133.1 L571.6 133.4 L575.8 133.6 L579.9 133.9 L584.0 134.1 L588.1 134.4 L592.2 134.6 L596.4 134.9 L600.5 135.1 L604.6 135.4 L608.8 135.6 L612.9 135.9 L617.0 136.2 L621.1 136.4 L625.2 136.7 L629.4 136.9 L633.5 137.2 L637.6 137.4 L641.8 137.7 L645.9 138.0 L650.0 138.2 L654.1 138.5 L658.2 138.7 L662.4 139.0 L666.5 139.3 L670.6 139.5 L674.8 139.8 L678.9 140.0 L683.0 140.3 L687.1 140.6 L691.2 140.8 L695.4 141.1 L699.5 141.3 L703.6 141.6 L707.8 141.8 L711.9 142.1 L716.0 142.4" style="stroke:var(--accent);stroke-width:2.8;fill:none"/>
+<path d="M56.0 65.7 L716.0 65.7" style="stroke:var(--good);stroke-width:2.8;fill:none"/>
+<text x="518.0" y="57.7" class="t t-b" text-anchor="middle" style="fill:var(--good)">intensidad: λ · LGD = 150 pb</text>
+<text x="518.0" y="152.2" class="t t-b" text-anchor="middle" style="fill:var(--accent)">Merton</text>
+<circle cx="122.0" cy="209.4" r="5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="130.0" y="217.4" class="t t-s" text-anchor="start">1 año: 46,5</text>
+<circle cx="72.5" cy="273.0" r="5" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<text x="95.6" y="269.8" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">3 meses: 0,7</text>
+</svg></div><figcaption><b>La estructura temporal.</b> Merton arranca en cero y nunca alcanza la recta plana de 150 pb: su máximo ronda los 108.</figcaption></figure><div class="prose"><p>En cifras, para la empresa del caso: a 3 meses Merton da 0,7 pb; a un año, 46,5; a cinco, 107,5. La intensidad de 2,5 % con LGD 60 % da 150 siempre. Los modelos estructurales se han corregido por tres vías: añadir <b>saltos</b> al valor de los activos (como en el modelo de Zhou), hacer <b>incierta la barrera</b> o suponer que el mercado ve el balance con <b>ruido</b>. Duffie y Lando mostraron que, con información incompleta, un modelo estructural se comporta como uno de intensidad: el diferencial de corto plazo deja de ser cero.</p><div class="tbl"><table><thead><tr><th></th><th>Estructural (Merton, Black y Cox)</th><th>Intensidad (Jarrow y Turnbull, Cox)</th></tr></thead><tbody><tr><td>Explica el porqué del impago</td><td>sí, con el balance</td><td>no</td></tr><tr><td>Datos</td><td>acción y balance</td><td>precios de deuda o CDS</td></tr><tr><td>Ajusta los precios observados</td><td>mal, sobre todo en plazos cortos</td><td>por construcción</td></tr><tr><td>Uso natural</td><td>alerta temprana, comparar empresas</td><td>valorar derivados de crédito y el riesgo de contraparte</td></tr></tbody></table></div><p>El <a href="14-riesgo-de-contraparte.html">cap. 14</a> usa la intensidad para el ajuste por riesgo de contraparte, y el <a href="12-vasicek-e-irb.html">cap. 12</a> toma de Merton el umbral de cada deudor en una cartera.</p></div><div class="ml"><b>En la práctica</b><p>Las bibliotecas libres traen las dos piezas: QuantLib construye curvas de intensidad a partir de cotizaciones de CDS y el motor <a href="https://www.opensourcerisk.org/" target="_blank" rel="noopener">Open Source Risk Engine</a> las usa en la valoración. En Python, el sistema de KMV se resuelve con <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.fsolve.html" target="_blank" rel="noopener"><code>scipy.optimize.fsolve</code></a>, como en la práctica.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="rf11-ejr-1"><p class="enunciado-t"><b>Ejercicio 11.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Supón que los activos de la empresa del caso tienen una deriva real <span class="math">\mu=10\,\%</span> (dato hipotético). Calcula la DD y la PD reales a un año y compáralas con las neutrales.</p></div><details class="pista"><summary>Pista</summary><p>Usa <a class="ref" href="#eq:rf11-pd">(11.4)</a> con <span class="math">\mu</span> en lugar de <span class="math">r</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\text{DD}=(\ln1{,}5+0{,}10-0{,}03125)/0{,}25=1{,}897</span> y <span class="math">\text{PD}=\Phi(-1{,}897)=2{,}89\,\%</span>, frente a 4,88 % neutral.</p></details><div class="ejercicio" id="rf11-ejr-2"><p class="enunciado-t"><b>Ejercicio 11.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>La contraparte del swap tiene <span class="math">\lambda=2\,\%</span>. ¿Cuál es la probabilidad de que incumpla en el segundo año, vista desde hoy, y si llega viva al año 1?</p></div><details class="pista"><summary>Pista</summary><p>Compara <span class="math">S(1)-S(2)</span> con <span class="math">1-S(2)/S(1)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">S(1)-S(2)=e^{-0{,}02}-e^{-0{,}04}=1{,}94\,\%</span>. Condicionada a llegar viva, <span class="math">1-e^{-0{,}02}=1{,}98\,\%</span>, igual que el primer año: la exponencial no tiene memoria.</p></details><div class="ejercicio" id="rf11-ejr-3"><p class="enunciado-t"><b>Ejercicio 11.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Verifica con <span class="math">\text{PD}=4{,}877\,\%</span> y <span class="math">\ell=9{,}512\,\%</span> el diferencial de Merton del caso, y calcula el valor medio de los activos cuando la empresa incumple.</p></div><details class="pista"><summary>Pista</summary><p>Usa <a class="ref" href="#eq:rf11-dif">(11.5)</a> con <span class="math">T=1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">s=-\ln(1-0{,}04877\cdot0{,}09512)=-\ln(1-0{,}004639)=46{,}5</span> pb. El valor medio condicional es <span class="math">B(1-\ell)=90{,}49</span>.</p></details><div class="ejercicio" id="rf11-ejr-4"><p class="enunciado-t"><b>Ejercicio 11.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Un CDS de 150 pb paga la prima una vez al año, al final, solo si no hubo incumplimiento, y la protección se liquida al final del año del incumplimiento. Demuestra que, con intensidad constante, <span class="math">s=\text{LGD}(e^{\lambda}-1)</span> para cualquier plazo y tasa, y despeja <span class="math">\lambda</span> con LGD 60 %.</p></div><details class="pista"><summary>Pista</summary><p>Escribe las dos patas como sumas sobre los años <span class="math">i</span> y compara los términos.</p></details><details class="solucion"><summary>Solución</summary><p>La prima vale <span class="math">s\sum_ie^{-ri}S(i)</span> y la protección <span class="math">\text{LGD}\sum_ie^{-ri}\bigl(S(i-1)-S(i)\bigr)</span>. Con <span class="math">S(i)=e^{-\lambda i}</span>, <span class="math">S(i-1)-S(i)=S(i)(e^\lambda-1)</span>, así que las sumas son proporcionales y <span class="math">s=\text{LGD}(e^\lambda-1)</span>. Con 150 pb, <span class="math">\lambda=\ln(1{,}025)=2{,}469\,\%</span>; con <span class="math">\lambda=2{,}5\,\%</span> el diferencial sería 151,9 pb.</p></details><div class="ejercicio" id="rf11-ejr-5"><p class="enunciado-t"><b>Ejercicio 11.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Supón un CDS a 1 año de 100 pb y otro a 3 años de 180 pb, con LGD 60 %, prima continua y tasa cero (datos hipotéticos). Halla <span class="math">\lambda</span> por tramos y la PD a 3 años.</p></div><details class="pista"><summary>Pista</summary><p>El primer tramo sale del triángulo. Para el segundo, iguala <span class="math">0{,}018\int_0^3S</span> con <span class="math">0{,}6\,(1-S(3))</span> y resuelve numéricamente.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\lambda_1=0{,}01/0{,}6=1{,}667\,\%</span>. Con <span class="math">S(t)=e^{-\lambda_1}e^{-\lambda_2(t-1)}</span> para <span class="math">t&gt;1</span>, la ecuación da <span class="math">\lambda_2=3{,}70\,\%</span> y <span class="math">\text{PD}(3)=1-e^{-\lambda_1-2\lambda_2}=8{,}66\,\%</span>. La segunda intensidad es mayor que <span class="math">0{,}018/0{,}6=3\,\%</span>, porque debe compensar el primer año barato.</p></details><div class="ejercicio" id="rf11-ejr-6"><p class="enunciado-t"><b>Ejercicio 11.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">\lambda(t)\to\infty</span> cuando <span class="math">t\to T^-</span> pero <span class="math">\int_0^T\lambda&lt;\infty</span>, todavía hay probabilidad de sobrevivir hasta <span class="math">T</span>. Da un ejemplo.</p></div><details class="pista"><summary>Pista</summary><p>Mira <a class="ref" href="#eq:rf11-surv">(11.9)</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">S(T)=\exp(-\int_0^T\lambda)&gt;0</span> porque la integral es finita. Por ejemplo, <span class="math">\lambda(t)=1/\sqrt{T-t}</span> no está acotada y <span class="math">\int_0^T\lambda=2\sqrt T</span>, de modo que <span class="math">S(T)=e^{-2\sqrt T}&gt;0</span>.</p></details><div class="ejercicio" id="rf11-ejr-7"><p class="enunciado-t"><b>Ejercicio 11.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Muestra que con <span class="math">m=0</span> (es decir, <span class="math">\mu=\sigma^2/2</span>) y <span class="math">H=B&lt;V_0</span>, la PD de primer paso es exactamente el doble de la de Merton.</p></div><details class="pista"><summary>Pista</summary><p>Sustituye <span class="math">a=b</span> en <a class="ref" href="#eq:rf11-pp">(11.7)</a>.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">m=0</span> el factor <span class="math">(H/V_0)^0=1</span> y <span class="math">2a-b=b</span>, así que los dos términos son <span class="math">\Phi(b/(\sigma\sqrt T))</span>. La suma es <span class="math">2\,\Phi(b/(\sigma\sqrt T))=2\,\text{PD}_{\text{Merton}}</span>. Es el principio de reflexión sin deriva.</p></details><div class="ejercicio" id="rf11-ejr-8"><p class="enunciado-t"><b>Ejercicio 11.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">V_0&lt;B</span>, el diferencial de Merton tiende a infinito cuando <span class="math">T\to0</span>.</p></div><details class="pista"><summary>Pista</summary><p>¿A qué tienden PD y <span class="math">E[V_T D]</span>?</p></details><details class="solucion"><summary>Solución</summary><p>Cuando <span class="math">T\to0</span>, <span class="math">d_1,d_2\to-\infty</span>, así que <span class="math">\text{PD}=\Phi(-d_2)\to1</span> y <span class="math">E[V_TD]=V_0e^{rT}\Phi(-d_1)\to V_0</span>. Entonces <span class="math">\text{PD}\cdot\ell\to1-V_0/B&gt;0</span> y <span class="math">s=-\ln(1-\text{PD}\cdot\ell)/T\to-\ln(V_0/B)/0^+=+\infty</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Audita mi PD de Merton</h3></div><div class="code-copia"><pre><code>Te doy el precio y el número de acciones de una empresa, la volatilidad de su acción, su deuda por plazos y una tasa. Pregúntame de a una lo que falte, resuelve el sistema de dos ecuaciones mostrando cada paso, di si la PD es neutral al riesgo o real y qué supuestos la hacen dudosa. No inventes datos que yo no te haya dado.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Explícame la misma empresa de dos formas</h3></div><div class="code-copia"><pre><code>Con un diferencial de CDS que te daré, compara lo que dicen un modelo estructural y uno de intensidad sobre la probabilidad de impago, y dime qué información usa cada uno y cuál usarías para cada decisión.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un modelo estructural dice que la empresa incumple cuando el valor de sus activos no cubre su deuda, y así convierte el precio de la acción en una distancia al incumplimiento. Con primer paso, además, basta tocar una barrera antes del vencimiento. Un modelo de intensidad no explica: describe el incumplimiento como un salto que llega a velocidad <span class="math">\lambda</span>, y con el triángulo <span class="math">s\approx\lambda\cdot\text{LGD}</span> se calibra a los precios. El primero da un porqué y falla en el plazo corto; el segundo se ajusta al mercado sin decir qué pasa dentro.</p><p><i>Un incumplimiento se puede explicar (el valor cae bajo la deuda) o solo describir (llega con una intensidad); el segundo calibra mejor a los precios.</i></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué opción representa el patrimonio en Merton?</summary><p>Una opción de compra sobre los activos con precio de ejercicio igual al nominal de la deuda.</p></details><details><summary>¿Qué mide la distancia al incumplimiento?</summary><p>Cuántas desviaciones separan el logaritmo esperado de los activos del logaritmo de la deuda.</p></details><details><summary>¿Qué dos datos de mercado usa KMV para deducir los activos?</summary><p>El valor de mercado del patrimonio y la volatilidad de la acción.</p></details><details><summary>¿Por qué la PD de primer paso no es menor que la de Merton?</summary><p>Porque agrega los caminos que tocan la barrera y terminan sobre la deuda.</p></details><details><summary>¿Qué es la intensidad de incumplimiento?</summary><p>La velocidad de incumplir por unidad de tiempo, condicionada a seguir viva.</p></details><details><summary>¿Qué dice el triángulo del crédito?</summary><p>Que el diferencial es aproximadamente la intensidad por la LGD.</p></details><details><summary>¿Por qué Merton da diferenciales casi nulos a un mes?</summary><p>Porque el valor de los activos se mueve de forma continua y, lejos de la deuda, no alcanza a cruzarla.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un evento de crédito en un CDS y quién decide que ocurrió?<small>Pista: busca «ISDA Credit Derivatives Determinations Committee».</small></li><li>¿Qué es la subasta que fija la recuperación de un CDS?<small>Pista: busca «CDS credit event auction».</small></li><li>¿Qué es la prima de riesgo de crédito que separa la PD neutral de la real?<small>Pista: busca «credit spread puzzle».</small></li><li>¿Cómo entran los saltos en un modelo estructural?<small>Pista: busca «Zhou jump-diffusion default».</small></li><li>¿Qué es la deuda subordinada y por qué su LGD es mayor?<small>Pista: busca «seniority recovery rates».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://econpapers.repec.org/RePEc:bla:jfinan:v:29:y:1974:i:2:p:449-70" target="_blank" rel="noopener">Merton (1974): On the pricing of corporate debt <small>el artículo del patrimonio como opción</small></a><a class="vid" href="https://econpapers.repec.org/RePEc:bla:jfinan:v:31:y:1976:i:2:p:351-67" target="_blank" rel="noopener">Black y Cox (1976): efectos de las cláusulas de los bonos <small>el modelo de primer paso</small></a><a class="vid" href="https://econpapers.repec.org/RePEc:oup:rfinst:v:12:y:1999:i:4:p:687-720" target="_blank" rel="noopener">Duffie y Singleton (1999): estructura temporal de bonos con riesgo <small>intensidad y valoración</small></a><a class="vid" href="https://econpapers.repec.org/RePEc:ecm:emetrp:v:69:y:2001:i:3:p:633-64" target="_blank" rel="noopener">Duffie y Lando (2001): información incompleta <small>por qué el corto plazo deja de ser cero</small></a><a class="vid" href="https://econpapers.repec.org/RePEc:oup:rfinst:v:21:y:2008:i:3:p:1339-1369" target="_blank" rel="noopener">Bharath y Shumway (2008): la distancia al incumplimiento <small>qué aporta la DD para predecir</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Merton_model" target="_blank" rel="noopener">Modelo de Merton (Wikipedia) <small>resumen en inglés</small></a><a class="vid" href="https://www.cdsmodel.com/" target="_blank" rel="noopener">Modelo estándar de la ISDA para CDS <small>código abierto de la curva de intensidad</small></a><a class="vid" href="https://home.treasury.gov/system/files/136/American-Airlines-Updated-Transaction-Summary.pdf" target="_blank" rel="noopener">Tesoro de EE. UU.: préstamo a American Airlines durante la pandemia <small>la ayuda pública de 2020 que menciona la práctica</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+const {tok,canvasWidget}=window.Lab;
+const $=id=>document.getElementById(id);
+const agrupa=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const coma=(v,d)=>{if(!isFinite(v))return '—';let r=v.toFixed(d||0);if(/^-0[.]?0*$/.test(r))r=r.slice(1);const neg=r[0]==='-';if(neg)r=r.slice(1);const q=r.split('.');return (neg?'−':'')+agrupa(q[0])+(q[1]?','+q[1]:'');};
+const pct=(v,d)=>coma(100*v,d===undefined?1:d)+' %';
+const Phi=x=>{const z=Math.abs(x)/Math.SQRT2,t=1/(1+0.5*z),e=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return x>=0?1-e/2:e/2;};
+/* Merton: patrimonio como opción de compra; mu = deriva para la PD (r si no se da) */
+function merton(V,B,s,r,T,mu){const rt=s*Math.sqrt(T),d1=(Math.log(V/B)+(r+s*s/2)*T)/rt,d2=d1-rt;
+  const E=V*Phi(d1)-B*Math.exp(-r*T)*Phi(d2),put=Math.max(B*Math.exp(-r*T)*Phi(-d2)-V*Phi(-d1),0);
+  const dd=(Math.log(V/B)+((mu===undefined?r:mu)-s*s/2)*T)/rt;
+  return {d1,d2,E,deuda:V-E,dd,pd:Phi(-dd),dif:-Math.log1p(-put*Math.exp(r*T)/B)/T,sE:Phi(d1)*V*s/E};}
+function marco(ctx,w,h,o){const l=o.l||46,r=o.r||14,t=o.t||24,b=o.b||34,pw=w-l-r,ph=h-t-b;
+  const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  ctx.lineWidth=1;ctx.font='11px '+tok('--f-mono');
+  const n=o.ny||4;ctx.textAlign='right';ctx.textBaseline='middle';
+  for(let i=0;i<=n;i++){const v=o.y0+(o.y1-o.y0)*i/n;ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();if(o.fy!==null){ctx.fillStyle=tok('--muted');ctx.fillText((o.fy||(q=>coma(q,0)))(v),l-5,Y(v));}}
+  ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle=tok('--muted');
+  for(const v of o.xt){ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();ctx.fillText((o.fx||(q=>coma(q,0)))(v),X(v),t+ph+4);}
+  ctx.strokeStyle=tok('--muted');ctx.strokeRect(l,t,pw,ph);
+  ctx.font='700 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.textBaseline='top';if(o.titulo)ctx.fillText(o.titulo,l,4);
+  if(o.xl){ctx.font='11px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.fillText(o.xl,l+pw/2,t+ph+19);}
+  return {X,Y,l,t,pw,ph};}
+function linea(ctx,F,xs,ys,col,lw,dash){ctx.save();ctx.beginPath();ctx.rect(F.l,F.t,F.pw,F.ph);ctx.clip();ctx.strokeStyle=col;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<xs.length;i++){const x=F.X(xs[i]),y=F.Y(ys[i]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.restore();}
+function rotulo(ctx,t,x,y,col,al){ctx.font='700 11px '+tok('--f-body');ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline='top';ctx.fillText(t,x,y);}
+function punto(ctx,x,y,col,r){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r||5,0,6.2832);ctx.fill();}
+let apuesta='';
+const val=id=>+$(id).value;
+function datos(){return {V:val('rf11a-V'),B:val('rf11a-B'),s:val('rf11a-s')/100,r:val('rf11a-r')/100,mu:val('rf11a-m')/100,T:val('rf11a-T')};}
+const pinta=canvasWidget($('rf11a-c'),w=>w<500?0.7:0.42,(ctx,w,h)=>{
+  const p=datos();ctx.clearRect(0,0,w,h);
+  const m=Math.log(p.V)+(p.mu-p.s*p.s/2)*p.T,sd=p.s*Math.sqrt(p.T);
+  const x1=Math.min(Math.max(Math.exp(m+2.8*sd),p.B*1.4),1200),x0=Math.max(Math.min(Math.exp(m-3.2*sd),p.B*0.7),0);
+  const f=x=>x<=0?0:Math.exp(-Math.pow(Math.log(x)-m,2)/(2*sd*sd))/(x*sd*Math.sqrt(2*Math.PI));
+  const xs=[],ys=[];for(let i=0;i<=300;i++){const x=x0+(x1-x0)*i/300;xs.push(x);ys.push(f(x));}
+  const ymax=Math.max(...ys)*1.15,paso=[10,20,50,100,200,500].find(v=>(x1-x0)/v<=(w<500?5:11))||500,xt=[];
+  for(let v=Math.ceil(x0/paso)*paso;v<=x1;v+=paso)xt.push(v);
+  const F=marco(ctx,w,h,{x0,x1,y0:0,y1:ymax,xt,l:14,fy:null,xl:'valor de los activos al vencimiento'});
+  ctx.fillStyle=tok('--warm');ctx.globalAlpha=0.55;ctx.beginPath();ctx.moveTo(F.X(x0),F.Y(0));
+  for(let i=0;i<=80;i++){const x=x0+(Math.min(p.B,x1)-x0)*i/80;ctx.lineTo(F.X(x),F.Y(f(x)));}ctx.lineTo(F.X(Math.min(p.B,x1)),F.Y(0));ctx.fill();ctx.globalAlpha=1;
+  linea(ctx,F,xs,ys,tok('--accent'),2.5);
+  linea(ctx,F,[p.B,p.B],[0,ymax],tok('--warm'),2,[6,4]);rotulo(ctx,'B = '+coma(p.B,0),F.X(p.B)+4,F.t+4,tok('--warm'));
+});
+function todo(){
+  const p=datos();
+  $('rf11a-Vo').textContent=coma(p.V,0);$('rf11a-Bo').textContent=coma(p.B,0);$('rf11a-so').textContent=pct(p.s,0);$('rf11a-ro').textContent=pct(p.r,1);$('rf11a-mo').textContent=pct(p.mu,1);$('rf11a-To').textContent=coma(p.T,2);
+  const q=merton(p.V,p.B,p.s,p.r,p.T,p.mu);
+  let h='Patrimonio E = <b>'+coma(q.E,2)+'</b> · deuda hoy = <b>'+coma(q.deuda,2)+'</b> · DD = <b>'+coma(q.dd,4)+'</b> · PD = <b>'+pct(q.pd,2)+'</b> · diferencial = <b>'+coma(q.dif*1e4,1)+' pb</b> · volatilidad del patrimonio = '+pct(q.sE,1)+'.';
+  if(Math.abs(p.mu-p.r)>1e-9)h+=' Con μ distinta de r, la PD es la del mundo real; el diferencial sigue saliendo de r.';
+  if(apuesta)h+='<br>'+apuesta;
+  $('rf11a-out').innerHTML='<div>'+h+'</div>';pinta();
+}
+['V','B','s','r','m','T'].forEach(k=>$('rf11a-'+k).addEventListener('input',todo));
+[['b1',true],['b2',false],['b3',false]].forEach(([b,ok])=>$('rf11a-'+b).addEventListener('click',()=>{
+  [['V',150],['B',100],['s',40],['r',4],['m',4],['T',1]].forEach(([k,v])=>$('rf11a-'+k).value=v);
+  const a=merton(150,100,0.25,0.04,1),c=merton(150,100,0.40,0.04,1);
+  apuesta=(ok?'<b>Acertaste.</b>':'<b>No.</b>')+' El patrimonio pasa de '+coma(a.E,2)+' a '+coma(c.E,2)+' y la deuda de '+coma(a.deuda,2)+' a '+coma(c.deuda,2)+': los activos valen lo mismo, así que lo que ganan los accionistas lo pierden los acreedores. La PD va de '+pct(a.pd,2)+' a '+pct(c.pd,2)+'.';
+  todo();}));
+todo();
+})();
+</script>
+<script>
+(function(){
+const {tok,canvasWidget}=window.Lab;
+const $=id=>document.getElementById(id);
+const agrupa=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const coma=(v,d)=>{if(!isFinite(v))return '—';let r=v.toFixed(d||0);if(/^-0[.]?0*$/.test(r))r=r.slice(1);const neg=r[0]==='-';if(neg)r=r.slice(1);const q=r.split('.');return (neg?'−':'')+agrupa(q[0])+(q[1]?','+q[1]:'');};
+const pct=(v,d)=>coma(100*v,d===undefined?1:d)+' %';
+const Phi=x=>{const z=Math.abs(x)/Math.SQRT2,t=1/(1+0.5*z),e=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return x>=0?1-e/2:e/2;};
+/* Merton: patrimonio como opción de compra; mu = deriva para la PD (r si no se da) */
+function merton(V,B,s,r,T,mu){const rt=s*Math.sqrt(T),d1=(Math.log(V/B)+(r+s*s/2)*T)/rt,d2=d1-rt;
+  const E=V*Phi(d1)-B*Math.exp(-r*T)*Phi(d2),put=Math.max(B*Math.exp(-r*T)*Phi(-d2)-V*Phi(-d1),0);
+  const dd=(Math.log(V/B)+((mu===undefined?r:mu)-s*s/2)*T)/rt;
+  return {d1,d2,E,deuda:V-E,dd,pd:Phi(-dd),dif:-Math.log1p(-put*Math.exp(r*T)/B)/T,sE:Phi(d1)*V*s/E};}
+function marco(ctx,w,h,o){const l=o.l||46,r=o.r||14,t=o.t||24,b=o.b||34,pw=w-l-r,ph=h-t-b;
+  const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  ctx.lineWidth=1;ctx.font='11px '+tok('--f-mono');
+  const n=o.ny||4;ctx.textAlign='right';ctx.textBaseline='middle';
+  for(let i=0;i<=n;i++){const v=o.y0+(o.y1-o.y0)*i/n;ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();if(o.fy!==null){ctx.fillStyle=tok('--muted');ctx.fillText((o.fy||(q=>coma(q,0)))(v),l-5,Y(v));}}
+  ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle=tok('--muted');
+  for(const v of o.xt){ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();ctx.fillText((o.fx||(q=>coma(q,0)))(v),X(v),t+ph+4);}
+  ctx.strokeStyle=tok('--muted');ctx.strokeRect(l,t,pw,ph);
+  ctx.font='700 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.textBaseline='top';if(o.titulo)ctx.fillText(o.titulo,l,4);
+  if(o.xl){ctx.font='11px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.fillText(o.xl,l+pw/2,t+ph+19);}
+  return {X,Y,l,t,pw,ph};}
+function linea(ctx,F,xs,ys,col,lw,dash){ctx.save();ctx.beginPath();ctx.rect(F.l,F.t,F.pw,F.ph);ctx.clip();ctx.strokeStyle=col;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<xs.length;i++){const x=F.X(xs[i]),y=F.Y(ys[i]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.restore();}
+function rotulo(ctx,t,x,y,col,al){ctx.font='700 11px '+tok('--f-body');ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline='top';ctx.fillText(t,x,y);}
+function punto(ctx,x,y,col,r){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r||5,0,6.2832);ctx.fill();}
+const r=0.04,T=1;let apuesta='';
+function bisec(f,a,b){for(let i=0;i<60;i++){const m=(a+b)/2;if(f(m)>0)b=m;else a=m;}return (a+b)/2;}
+const Vde=(s,E,B)=>bisec(v=>merton(v,B,s,r,T).E-E,Math.max(E,1e-6),E+B+1);
+const sde=(v,E,sE,B)=>bisec(s=>{const q=merton(v,B,s,r,T);return Phi(q.d1)*v*s-sE*E;},1e-4,3);
+function resolver(E,sE,B){const s=bisec(s=>{const v=Vde(s,E,B),q=merton(v,B,s,r,T);return Phi(q.d1)*v*s-sE*E;},1e-4,sE*1.05);const V=Vde(s,E,B);return {V,s,q:merton(V,B,s,r,T)};}
+const datos=()=>({E:+$('rf11b-E').value,sE:+$('rf11b-S').value/100,B:+$('rf11b-B').value});
+const pinta=canvasWidget($('rf11b-c'),w=>w<500?0.75:0.45,(ctx,w,h)=>{
+  const {E,sE,B}=datos(),sol=resolver(E,sE,B);ctx.clearRect(0,0,w,h);
+  const x0=sol.V*0.88,x1=sol.V*1.12,y1=Math.min(Math.max(sol.s*2,0.1),1.6);
+  const xt=[0,1,2,3].map(i=>x0+(x1-x0)*(i+0.5)/4);
+  const F=marco(ctx,w,h,{x0,x1,y0:0,y1,xt,fy:v=>pct(v,0),titulo:'volatilidad de los activos σ',xl:'valor de los activos V'});
+  const a=[],av=[],b=[],bv=[];
+  for(let i=0;i<=60;i++){const s=0.002+(y1-0.002)*i/60;a.push(Vde(s,E,B));av.push(s);const v=x0+(x1-x0)*i/60;b.push(v);bv.push(sde(v,E,sE,B));}
+  linea(ctx,F,a,av,tok('--good'),2.5);linea(ctx,F,b,bv,tok('--accent'),2.5);
+  punto(ctx,F.X(sol.V),F.Y(sol.s),tok('--ink'),5);rotulo(ctx,'solución',F.X(sol.V)+8,F.Y(sol.s)-18,tok('--ink'));
+});
+function todo(){
+  const {E,sE,B}=datos(),sol=resolver(E,sE,B);
+  $('rf11b-Eo').textContent=coma(E,2);$('rf11b-So').textContent=pct(sE,1);$('rf11b-Bo').textContent=coma(B,0);
+  const ing=sE*E/(E+B);
+  let h='Activos V = <b>'+coma(sol.V,2)+'</b> · volatilidad σ = <b>'+pct(sol.s,2)+'</b> · DD = <b>'+coma(sol.q.dd,4)+'</b> · PD = <b>'+pct(sol.q.pd,2)+'</b>. Atajo sin resolver nada, σ<sub>E</sub>·E/(E+B): '+pct(ing,2)+'.';
+  if(apuesta)h+='<br>'+apuesta;
+  $('rf11b-out').innerHTML='<div>'+h+'</div>';pinta();
+}
+['E','S','B'].forEach(k=>$('rf11b-'+k).addEventListener('input',todo));
+[['b1',false],['b2',true],['b3',false]].forEach(([b,ok])=>$('rf11b-'+b).addEventListener('click',()=>{
+  $('rf11b-E').value=54.366796;$('rf11b-S').value=90;$('rf11b-B').value=100;
+  const a=resolver(54.366796,0.67026021,100),c=resolver(54.366796,0.90,100);
+  apuesta=(ok?'<b>Acertaste.</b>':'<b>No.</b>')+' V baja de '+coma(a.V,2)+' a '+coma(c.V,2)+', σ sube de '+pct(a.s,2)+' a '+pct(c.s,2)+' y la PD pasa de '+pct(a.q.pd,2)+' a '+pct(c.q.pd,2)+'. Con más riesgo, la misma opción vale lo mismo solo si el activo que hay debajo vale menos.';
+  todo();}));
+todo();
+})();
+</script>
+<script>
+(function(){
+const {tok,canvasWidget}=window.Lab;
+const $=id=>document.getElementById(id);
+const agrupa=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const coma=(v,d)=>{if(!isFinite(v))return '—';let r=v.toFixed(d||0);if(/^-0[.]?0*$/.test(r))r=r.slice(1);const neg=r[0]==='-';if(neg)r=r.slice(1);const q=r.split('.');return (neg?'−':'')+agrupa(q[0])+(q[1]?','+q[1]:'');};
+const pct=(v,d)=>coma(100*v,d===undefined?1:d)+' %';
+const Phi=x=>{const z=Math.abs(x)/Math.SQRT2,t=1/(1+0.5*z),e=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return x>=0?1-e/2:e/2;};
+/* Merton: patrimonio como opción de compra; mu = deriva para la PD (r si no se da) */
+function merton(V,B,s,r,T,mu){const rt=s*Math.sqrt(T),d1=(Math.log(V/B)+(r+s*s/2)*T)/rt,d2=d1-rt;
+  const E=V*Phi(d1)-B*Math.exp(-r*T)*Phi(d2),put=Math.max(B*Math.exp(-r*T)*Phi(-d2)-V*Phi(-d1),0);
+  const dd=(Math.log(V/B)+((mu===undefined?r:mu)-s*s/2)*T)/rt;
+  return {d1,d2,E,deuda:V-E,dd,pd:Phi(-dd),dif:-Math.log1p(-put*Math.exp(r*T)/B)/T,sE:Phi(d1)*V*s/E};}
+function marco(ctx,w,h,o){const l=o.l||46,r=o.r||14,t=o.t||24,b=o.b||34,pw=w-l-r,ph=h-t-b;
+  const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  ctx.lineWidth=1;ctx.font='11px '+tok('--f-mono');
+  const n=o.ny||4;ctx.textAlign='right';ctx.textBaseline='middle';
+  for(let i=0;i<=n;i++){const v=o.y0+(o.y1-o.y0)*i/n;ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();if(o.fy!==null){ctx.fillStyle=tok('--muted');ctx.fillText((o.fy||(q=>coma(q,0)))(v),l-5,Y(v));}}
+  ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle=tok('--muted');
+  for(const v of o.xt){ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();ctx.fillText((o.fx||(q=>coma(q,0)))(v),X(v),t+ph+4);}
+  ctx.strokeStyle=tok('--muted');ctx.strokeRect(l,t,pw,ph);
+  ctx.font='700 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.textBaseline='top';if(o.titulo)ctx.fillText(o.titulo,l,4);
+  if(o.xl){ctx.font='11px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.fillText(o.xl,l+pw/2,t+ph+19);}
+  return {X,Y,l,t,pw,ph};}
+function linea(ctx,F,xs,ys,col,lw,dash){ctx.save();ctx.beginPath();ctx.rect(F.l,F.t,F.pw,F.ph);ctx.clip();ctx.strokeStyle=col;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<xs.length;i++){const x=F.X(xs[i]),y=F.Y(ys[i]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.restore();}
+function rotulo(ctx,t,x,y,col,al){ctx.font='700 11px '+tok('--f-body');ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline='top';ctx.fillText(t,x,y);}
+function punto(ctx,x,y,col,r){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r||5,0,6.2832);ctx.fill();}
+const V=150,B=100,r=0.04,T=1,M=20000;let semilla=2026,apuesta=null,sim;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function normales(g){let q=null;return ()=>{if(q!==null){const v=q;q=null;return v;}const R=Math.sqrt(-2*Math.log(1-g())),a=2*Math.PI*g();q=R*Math.sin(a);return R*Math.cos(a);};}
+function simula(H,s,n,puente){const z=normales(mulberry32(semilla)),dt=T/n,a=(r-s*s/2)*dt,b=s*Math.sqrt(dt),lh=Math.log(H);
+  let fin=0,pp=0;const caminos=[];
+  for(let i=0;i<M;i++){let x=Math.log(V),vive=1,c=i<60?[V]:null,toco=false;
+    for(let k=0;k<n;k++){const y=x+a+b*z();if(!toco){if(y<=lh){toco=true;vive=0;}else if(puente)vive*=1-Math.exp(-2*(x-lh)*(y-lh)/(s*s*dt));}x=y;if(c)c.push(Math.exp(y));}
+    const bajo=x<Math.log(B);if(bajo)fin++;pp+=bajo?1:1-vive;if(c)caminos.push({c,toco:toco||bajo,bajo});}
+  return {pdM:fin/M,pdP:pp/M,caminos};}
+function formula(H,s){const m=r-s*s/2,a=Math.log(H/V),b=Math.log(B/V),rt=s*Math.sqrt(T);return Phi((b-m*T)/rt)+Math.pow(H/V,2*m/(s*s))*Phi((2*a-b+m*T)/rt);}
+const datos=()=>({H:+$('rf11c-H').value,s:+$('rf11c-s').value/100,n:+$('rf11c-n').value,p:$('rf11c-p').checked});
+const pinta=canvasWidget($('rf11c-c'),w=>w<500?0.75:0.45,(ctx,w,h)=>{
+  const {H,n}=datos();ctx.clearRect(0,0,w,h);if(!sim)return;
+  const F=marco(ctx,w,h,{x0:0,x1:1,y0:40,y1:280,ny:6,xt:[0,0.25,0.5,0.75,1],fx:v=>coma(v,2),titulo:'valor de los activos',xl:'tiempo (años)'});
+  ctx.globalAlpha=0.55;
+  for(const c of sim.caminos){const mal=apuesta===null?c.bajo:c.toco;linea(ctx,F,c.c.map((_,k)=>k/n),c.c,tok(mal?'--warm':'--c-tra'),mal?1.6:0.9);}
+  ctx.globalAlpha=1;
+  linea(ctx,F,[0,1],[H,H],tok('--ink'),2,[7,4]);rotulo(ctx,'H = '+coma(H,0),F.l+4,F.Y(H)+3,tok('--ink'));
+});
+function todo(){
+  const {H,s,n,p}=datos();sim=simula(H,s,n,p);
+  $('rf11c-Ho').textContent=coma(H,0);$('rf11c-so').textContent=pct(s,0);
+  const pm=merton(V,B,s,r,T).pd;
+  let h=coma(M,0)+' trayectorias, semilla '+semilla+'. <b>Merton</b> (terminar bajo 100): simulada '+pct(sim.pdM,2)+', fórmula '+pct(pm,2)+'.';
+  if(apuesta===null)h+=' Las trayectorias en rojo son las que terminan bajo la deuda. Haz tu apuesta para ver las que incumplen antes.';
+  else{h+='<br><b>Primer paso</b> (tocar H o terminar bajo 100): simulada <b>'+pct(sim.pdP,2)+'</b> con '+n+' revisiones'+(p?' y puente':'')+'; fórmula con vigilancia continua '+pct(formula(H,s),2)+'. En rojo, las que incumplen.<br>'+apuesta;}
+  $('rf11c-out').innerHTML='<div>'+h+'</div>';pinta();
+}
+['H','s'].forEach(k=>$('rf11c-'+k).addEventListener('input',todo));
+['n','p'].forEach(k=>$('rf11c-'+k).addEventListener('change',todo));
+$('rf11c-sem').addEventListener('click',()=>{semilla++;todo();});
+[['b1',false],['b2',true],['b3',false]].forEach(([b,ok])=>$('rf11c-'+b).addEventListener('click',()=>{
+  $('rf11c-H').value=100;$('rf11c-s').value=25;
+  apuesta=(ok?'<b>Acertaste.</b>':'<b>No.</b>')+' Con H = 100 y σ = 25 %, la fórmula da '+pct(formula(100,0.25),2)+' frente a '+pct(merton(V,B,0.25,r,T).pd,2)+' de Merton: '+coma(formula(100,0.25)/merton(V,B,0.25,r,T).pd,2)+' veces.';
+  todo();}));
+todo();
+})();
+</script>
+<script>
+(function(){
+const {tok,canvasWidget}=window.Lab;
+const $=id=>document.getElementById(id);
+const agrupa=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const coma=(v,d)=>{if(!isFinite(v))return '—';let r=v.toFixed(d||0);if(/^-0[.]?0*$/.test(r))r=r.slice(1);const neg=r[0]==='-';if(neg)r=r.slice(1);const q=r.split('.');return (neg?'−':'')+agrupa(q[0])+(q[1]?','+q[1]:'');};
+const pct=(v,d)=>coma(100*v,d===undefined?1:d)+' %';
+const Phi=x=>{const z=Math.abs(x)/Math.SQRT2,t=1/(1+0.5*z),e=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return x>=0?1-e/2:e/2;};
+/* Merton: patrimonio como opción de compra; mu = deriva para la PD (r si no se da) */
+function merton(V,B,s,r,T,mu){const rt=s*Math.sqrt(T),d1=(Math.log(V/B)+(r+s*s/2)*T)/rt,d2=d1-rt;
+  const E=V*Phi(d1)-B*Math.exp(-r*T)*Phi(d2),put=Math.max(B*Math.exp(-r*T)*Phi(-d2)-V*Phi(-d1),0);
+  const dd=(Math.log(V/B)+((mu===undefined?r:mu)-s*s/2)*T)/rt;
+  return {d1,d2,E,deuda:V-E,dd,pd:Phi(-dd),dif:-Math.log1p(-put*Math.exp(r*T)/B)/T,sE:Phi(d1)*V*s/E};}
+function marco(ctx,w,h,o){const l=o.l||46,r=o.r||14,t=o.t||24,b=o.b||34,pw=w-l-r,ph=h-t-b;
+  const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  ctx.lineWidth=1;ctx.font='11px '+tok('--f-mono');
+  const n=o.ny||4;ctx.textAlign='right';ctx.textBaseline='middle';
+  for(let i=0;i<=n;i++){const v=o.y0+(o.y1-o.y0)*i/n;ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();if(o.fy!==null){ctx.fillStyle=tok('--muted');ctx.fillText((o.fy||(q=>coma(q,0)))(v),l-5,Y(v));}}
+  ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle=tok('--muted');
+  for(const v of o.xt){ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();ctx.fillText((o.fx||(q=>coma(q,0)))(v),X(v),t+ph+4);}
+  ctx.strokeStyle=tok('--muted');ctx.strokeRect(l,t,pw,ph);
+  ctx.font='700 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.textBaseline='top';if(o.titulo)ctx.fillText(o.titulo,l,4);
+  if(o.xl){ctx.font='11px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.fillText(o.xl,l+pw/2,t+ph+19);}
+  return {X,Y,l,t,pw,ph};}
+function linea(ctx,F,xs,ys,col,lw,dash){ctx.save();ctx.beginPath();ctx.rect(F.l,F.t,F.pw,F.ph);ctx.clip();ctx.strokeStyle=col;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<xs.length;i++){const x=F.X(xs[i]),y=F.Y(ys[i]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.restore();}
+function rotulo(ctx,t,x,y,col,al){ctx.font='700 11px '+tok('--f-body');ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline='top';ctx.fillText(t,x,y);}
+function punto(ctx,x,y,col,r){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r||5,0,6.2832);ctx.fill();}
+let apuesta='';
+const lam=()=>['a','b','c2'].map(k=>+$('rf11d-'+k).value/100);
+const lamt=(l,t)=>t<1?l[0]:t<3?l[1]:l[2];
+const Lambda=(l,t)=>l[0]*Math.min(t,1)+l[1]*Math.max(Math.min(t,3)-1,0)+l[2]*Math.max(t-3,0);
+const pinta=canvasWidget($('rf11d-c'),w=>w<500?1.05:0.62,(ctx,w,h)=>{
+  const l=lam();ctx.clearRect(0,0,w,h);const h1=h*0.36;
+  const top=Math.max(0.05,Math.ceil(Math.max(...l)*20)/20);
+  const F=marco(ctx,w,h1,{x0:0,x1:5,y0:0,y1:top,ny:2,xt:[0,1,2,3,4,5],fy:v=>pct(v,1),titulo:'intensidad',b:18});
+  linea(ctx,F,[0,1,1,3,3,5],[l[0],l[0],l[1],l[1],l[2],l[2]],tok('--accent'),2.5);
+  ctx.save();ctx.translate(0,h1+4);
+  const G=marco(ctx,w,h-h1-4,{x0:0,x1:5,y0:0,y1:1,xt:[0,1,2,3,4,5],fy:v=>pct(v,0),titulo:'probabilidad',xl:'años'});
+  const ts=[],S=[],P=[];for(let i=0;i<=200;i++){const t=i/40,s=Math.exp(-Lambda(l,t));ts.push(t);S.push(s);P.push(1-s);}
+  linea(ctx,G,ts,S,tok('--good'),2.5);linea(ctx,G,ts,P,tok('--warm'),2.5);ctx.restore();
+});
+function todo(){
+  const l=lam(),S=[1,3,5].map(t=>Math.exp(-Lambda(l,t)));
+  ['a','b'].forEach((k,i)=>$('rf11d-'+k+'o').textContent=pct(l[i],1));$('rf11d-co').textContent=pct(l[2],1);
+  let h='PD acumulada a 1 año <b>'+pct(1-S[0],2)+'</b>, a 3 años <b>'+pct(1-S[1],2)+'</b>, a 5 años <b>'+pct(1-S[2],2)+'</b>. Probabilidad de incumplir entre los años 3 y 5 si se llega vivo al 3: '+pct(1-S[2]/S[1],2)+'.';
+  if(apuesta)h+='<br>'+apuesta;
+  $('rf11d-out').innerHTML='<div>'+h+'</div>';pinta();
+}
+['a','b','c2'].forEach(k=>$('rf11d-'+k).addEventListener('input',todo));
+[['b1',false],['b2',true],['b3',false]].forEach(([b,ok])=>$('rf11d-'+b).addEventListener('click',()=>{
+  ['a','b','c2'].forEach(k=>$('rf11d-'+k).value=20);
+  apuesta=(ok?'<b>Acertaste.</b>':'<b>No.</b>')+' Es 1 − e<sup>−1</sup> = '+pct(1-Math.exp(-1),2)+'. Las intensidades no se suman como probabilidades: cada año solo puede incumplir lo que sigue vivo.';
+  todo();}));
+todo();
+})();
+</script>
+<script>
+(function(){
+const {tok,canvasWidget}=window.Lab;
+const $=id=>document.getElementById(id);
+const agrupa=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const coma=(v,d)=>{if(!isFinite(v))return '—';let r=v.toFixed(d||0);if(/^-0[.]?0*$/.test(r))r=r.slice(1);const neg=r[0]==='-';if(neg)r=r.slice(1);const q=r.split('.');return (neg?'−':'')+agrupa(q[0])+(q[1]?','+q[1]:'');};
+const pct=(v,d)=>coma(100*v,d===undefined?1:d)+' %';
+const Phi=x=>{const z=Math.abs(x)/Math.SQRT2,t=1/(1+0.5*z),e=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return x>=0?1-e/2:e/2;};
+/* Merton: patrimonio como opción de compra; mu = deriva para la PD (r si no se da) */
+function merton(V,B,s,r,T,mu){const rt=s*Math.sqrt(T),d1=(Math.log(V/B)+(r+s*s/2)*T)/rt,d2=d1-rt;
+  const E=V*Phi(d1)-B*Math.exp(-r*T)*Phi(d2),put=Math.max(B*Math.exp(-r*T)*Phi(-d2)-V*Phi(-d1),0);
+  const dd=(Math.log(V/B)+((mu===undefined?r:mu)-s*s/2)*T)/rt;
+  return {d1,d2,E,deuda:V-E,dd,pd:Phi(-dd),dif:-Math.log1p(-put*Math.exp(r*T)/B)/T,sE:Phi(d1)*V*s/E};}
+function marco(ctx,w,h,o){const l=o.l||46,r=o.r||14,t=o.t||24,b=o.b||34,pw=w-l-r,ph=h-t-b;
+  const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  ctx.lineWidth=1;ctx.font='11px '+tok('--f-mono');
+  const n=o.ny||4;ctx.textAlign='right';ctx.textBaseline='middle';
+  for(let i=0;i<=n;i++){const v=o.y0+(o.y1-o.y0)*i/n;ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();if(o.fy!==null){ctx.fillStyle=tok('--muted');ctx.fillText((o.fy||(q=>coma(q,0)))(v),l-5,Y(v));}}
+  ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle=tok('--muted');
+  for(const v of o.xt){ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();ctx.fillText((o.fx||(q=>coma(q,0)))(v),X(v),t+ph+4);}
+  ctx.strokeStyle=tok('--muted');ctx.strokeRect(l,t,pw,ph);
+  ctx.font='700 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.textBaseline='top';if(o.titulo)ctx.fillText(o.titulo,l,4);
+  if(o.xl){ctx.font='11px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.fillText(o.xl,l+pw/2,t+ph+19);}
+  return {X,Y,l,t,pw,ph};}
+function linea(ctx,F,xs,ys,col,lw,dash){ctx.save();ctx.beginPath();ctx.rect(F.l,F.t,F.pw,F.ph);ctx.clip();ctx.strokeStyle=col;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<xs.length;i++){const x=F.X(xs[i]),y=F.Y(ys[i]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.restore();}
+function rotulo(ctx,t,x,y,col,al){ctx.font='700 11px '+tok('--f-body');ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline='top';ctx.fillText(t,x,y);}
+function punto(ctx,x,y,col,r){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r||5,0,6.2832);ctx.fill();}
+let apuesta='';
+const datos=()=>({s:+$('rf11e-s').value/1e4,l:+$('rf11e-l').value/100});
+const pinta=canvasWidget($('rf11e-c'),w=>w<500?0.7:0.42,(ctx,w,h)=>{
+  const {s,l}=datos();ctx.clearRect(0,0,w,h);
+  const xs=[],ys=[],base=[];for(let i=0;i<=100;i++){const t=i/10;xs.push(t);ys.push(1-Math.exp(-s/l*t));base.push(1-Math.exp(-0.025*t));}
+  const top=Math.min(1,Math.max(0.3,Math.ceil(Math.max(ys[100],base[100])*10)/10));
+  const F=marco(ctx,w,h,{x0:0,x1:10,y0:0,y1:top,xt:[0,2,4,6,8,10],fy:v=>pct(v,0),titulo:'PD acumulada',xl:'años'});
+  linea(ctx,F,xs,base,tok('--muted'),1.6,[6,4]);linea(ctx,F,xs,ys,tok('--accent'),2.8);
+  punto(ctx,F.X(5),F.Y(ys[50]),tok('--accent'),5);
+});
+function todo(){
+  const {s,l}=datos(),lam=s/l;
+  $('rf11e-so').textContent=coma(s*1e4,0)+' pb';$('rf11e-lo').textContent=pct(l,0);
+  let h='Intensidad implícita λ ≈ s/LGD = <b>'+pct(lam,3)+'</b> al año · PD a 1 año <b>'+pct(1-Math.exp(-lam),3)+'</b> · a 5 años <b>'+pct(1-Math.exp(-5*lam),2)+'</b>. Con la prima pagada una vez al año, al final: λ = ln(1 + s/LGD) = '+pct(Math.log1p(lam),3)+'.';
+  if(apuesta)h+='<br>'+apuesta;
+  $('rf11e-out').innerHTML='<div>'+h+'</div>';pinta();
+}
+['s','l'].forEach(k=>$('rf11e-'+k).addEventListener('input',todo));
+[['b1',false],['b2',true],['b3',false]].forEach(([b,ok])=>$('rf11e-'+b).addEventListener('click',()=>{
+  $('rf11e-s').value=150;$('rf11e-l').value=30;
+  const a=1-Math.exp(-0.125),c=1-Math.exp(-0.25);
+  apuesta=(ok?'<b>Acertaste.</b>':'<b>No.</b>')+' La intensidad sí se duplica (2,5 % a 5 %), pero la PD a 5 años va de '+pct(a,2)+' a '+pct(c,2)+': '+coma(c/a,2)+' veces.';
+  todo();}));
+todo();
+})();
+</script>
+<script>
+(function(){
+const {tok,canvasWidget}=window.Lab;
+const $=id=>document.getElementById(id);
+const agrupa=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const coma=(v,d)=>{if(!isFinite(v))return '—';let r=v.toFixed(d||0);if(/^-0[.]?0*$/.test(r))r=r.slice(1);const neg=r[0]==='-';if(neg)r=r.slice(1);const q=r.split('.');return (neg?'−':'')+agrupa(q[0])+(q[1]?','+q[1]:'');};
+const pct=(v,d)=>coma(100*v,d===undefined?1:d)+' %';
+const Phi=x=>{const z=Math.abs(x)/Math.SQRT2,t=1/(1+0.5*z),e=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return x>=0?1-e/2:e/2;};
+/* Merton: patrimonio como opción de compra; mu = deriva para la PD (r si no se da) */
+function merton(V,B,s,r,T,mu){const rt=s*Math.sqrt(T),d1=(Math.log(V/B)+(r+s*s/2)*T)/rt,d2=d1-rt;
+  const E=V*Phi(d1)-B*Math.exp(-r*T)*Phi(d2),put=Math.max(B*Math.exp(-r*T)*Phi(-d2)-V*Phi(-d1),0);
+  const dd=(Math.log(V/B)+((mu===undefined?r:mu)-s*s/2)*T)/rt;
+  return {d1,d2,E,deuda:V-E,dd,pd:Phi(-dd),dif:-Math.log1p(-put*Math.exp(r*T)/B)/T,sE:Phi(d1)*V*s/E};}
+function marco(ctx,w,h,o){const l=o.l||46,r=o.r||14,t=o.t||24,b=o.b||34,pw=w-l-r,ph=h-t-b;
+  const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  ctx.lineWidth=1;ctx.font='11px '+tok('--f-mono');
+  const n=o.ny||4;ctx.textAlign='right';ctx.textBaseline='middle';
+  for(let i=0;i<=n;i++){const v=o.y0+(o.y1-o.y0)*i/n;ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();if(o.fy!==null){ctx.fillStyle=tok('--muted');ctx.fillText((o.fy||(q=>coma(q,0)))(v),l-5,Y(v));}}
+  ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle=tok('--muted');
+  for(const v of o.xt){ctx.strokeStyle=tok('--grid');ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();ctx.fillText((o.fx||(q=>coma(q,0)))(v),X(v),t+ph+4);}
+  ctx.strokeStyle=tok('--muted');ctx.strokeRect(l,t,pw,ph);
+  ctx.font='700 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.textBaseline='top';if(o.titulo)ctx.fillText(o.titulo,l,4);
+  if(o.xl){ctx.font='11px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.fillText(o.xl,l+pw/2,t+ph+19);}
+  return {X,Y,l,t,pw,ph};}
+function linea(ctx,F,xs,ys,col,lw,dash){ctx.save();ctx.beginPath();ctx.rect(F.l,F.t,F.pw,F.ph);ctx.clip();ctx.strokeStyle=col;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<xs.length;i++){const x=F.X(xs[i]),y=F.Y(ys[i]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.restore();}
+function rotulo(ctx,t,x,y,col,al){ctx.font='700 11px '+tok('--f-body');ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline='top';ctx.fillText(t,x,y);}
+function punto(ctx,x,y,col,r){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r||5,0,6.2832);ctx.fill();}
+let apuesta='';
+const datos=()=>({V:+$('rf11f-V').value,s:+$('rf11f-s').value/100,l:+$('rf11f-l').value/100});
+const dif=(p,T)=>merton(p.V,100,p.s,0.04,T).dif*1e4;
+const pinta=canvasWidget($('rf11f-c'),w=>w<500?0.75:0.45,(ctx,w,h)=>{
+  const p=datos();ctx.clearRect(0,0,w,h);
+  const xs=[],T=[];for(let i=0;i<=150;i++){const t=0.02*Math.pow(500,i/150);T.push(t);xs.push(Math.log10(t));}
+  const flat=p.l*0.6*1e4,ys=apuesta?T.map(t=>dif(p,t)):[];
+  const top=Math.ceil(Math.min(Math.max(flat*1.3,apuesta?Math.max(...ys)*1.15:0),2000)/50)*50;
+  const F=marco(ctx,w,h,{x0:Math.log10(0.02),x1:1,y0:0,y1:top,xt:[Math.log10(1/12),Math.log10(0.25),0,Math.log10(3),1],fx:v=>v<-1?'1 mes':v<0?'3 m':v<0.1?'1 año':v<0.9?'3':'10',titulo:'diferencial (pb)',xl:'plazo (escala logarítmica)'});
+  linea(ctx,F,xs,xs.map(()=>flat),tok('--good'),2.8);
+  if(apuesta)linea(ctx,F,xs,ys,tok('--accent'),2.8);
+});
+function todo(){
+  const p=datos();
+  $('rf11f-Vo').textContent=coma(p.V,0);$('rf11f-so').textContent=pct(p.s,0);$('rf11f-lo').textContent=pct(p.l,1);
+  let h='Intensidad: <b>'+coma(p.l*6000,1)+' pb</b> a cualquier plazo.';
+  if(apuesta)h+=' Merton: a 1 mes <b>'+coma(dif(p,1/12),5)+' pb</b>, a 3 meses '+coma(dif(p,0.25),2)+', a 1 año '+coma(dif(p,1),1)+', a 5 años '+coma(dif(p,5),1)+'.<br>'+apuesta;
+  else h+=' La curva de Merton aparece al apostar.';
+  $('rf11f-out').innerHTML='<div>'+h+'</div>';pinta();
+}
+['V','s','l'].forEach(k=>$('rf11f-'+k).addEventListener('input',todo));
+[['b1',false],['b2',false],['b3',true]].forEach(([b,ok])=>$('rf11f-'+b).addEventListener('click',()=>{
+  $('rf11f-V').value=150;$('rf11f-s').value=25;
+  apuesta=(ok?'<b>Acertaste.</b>':'<b>No.</b>')+' A un mes es del orden de 0,00001 pb. Baja V hasta 90 (activos bajo la deuda) y mira qué pasa en el plazo corto.';
+  todo();}));
+todo();
+})();
+</script>
+</body>
+</html>

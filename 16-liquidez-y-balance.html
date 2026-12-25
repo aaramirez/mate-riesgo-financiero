@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Liquidez y balance · Matemática del riesgo financiero · Matemática del riesgo financiero</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática de los modelos de riesgo de un banco: factores de riesgo, volatilidad condicional, VaR paramétrico, histórico y Monte Carlo, *expected shortfall* y *backtesting*, cópulas, modelos de crédito de Merton a Vasicek y CreditRisk+, *scoring* y su validación, riesgo de contraparte, riesgo operacional y ciberriesgo, liquidez y balance, agregación y asignación de capital, pruebas de estrés, volatilidad realizada e implícita, sobreajuste en el *backtesting* de estrategias y optimización de precios con restricciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="liquidez-y-balance">
+<header class="topbar"><a class="brand" href="index.html">Matemática del <b>riesgo financiero</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 16 DE 21</span><h1>Riesgo de liquidez y de tasa en el balance: brechas, duración y valor económico</h1><p class="lede">Ganar dinero no basta para tener caja, y el margen del año no dice cuánto vale el banco. El balance de Banco Ejemplo, de 2 000 millones de dólares, sirve para las dos preguntas: en qué banda de tiempo puede faltar el efectivo, qué supuesto sobre los depositantes lo decide y cómo un cambio de la curva de tasas toca el margen y el valor económico.</p><p class="descargas"><a href="16-liquidez-y-balance.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>Los capítulos anteriores midieron cuánto puede perder el banco en la mesa, en la cartera de créditos o por un fallo operativo. Este mira el balance entero con dos preguntas. <b>¿Hay caja cuando hace falta?</b> Es el <b>riesgo de liquidez</b> (<i>liquidity risk</i>). <b>¿Qué pasa si cambian las tasas de interés?</b> Es el <b>riesgo de tasa en la cartera bancaria</b> (IRRBB, <i>interest rate risk in the banking book</i>): la que se mantiene para cobrar y pagar, no para negociar.</p></div><div class="enunciado enunciado-observacion"><p class="enunciado-t"><b>Observación 16.1</b> <span class="nombre">(El caso de Banco Ejemplo)</span></p><p><b>Banco Ejemplo</b> es un banco mediano ficticio de la región, con 2 000 millones de dólares (M) de activos. <b>Fausto Arismendi</b>, su director de riesgos, pide saber cuánto aguanta la caja y qué hace un cambio de tasas; <b>Nieves Landaeta</b> dirige la mesa de tesorería. Sus cifras son simuladas y están en <a href="https://aaramirez.github.io/mate-riesgo-financiero/datos/rf.py" target="_blank" rel="noopener"><code>rf.py</code></a>.</p></div><div class="prose"><p>El balance, con su vencimiento contractual, es este:</p><div class="tbl"><table><thead><tr><th>activos</th><th>M</th><th>pasivos y patrimonio</th><th>M</th></tr></thead><tbody><tr><td>caja y reservas</td><td>150</td><td>depósitos a la vista</td><td>800</td></tr><tr><td>títulos del Estado</td><td>250</td><td>depósitos a plazo</td><td>700</td></tr><tr><td>créditos (empresas 500, consumo 400, hipotecas 600)</td><td>1 500</td><td>mayorista y bonos</td><td>300</td></tr><tr><td>otros activos</td><td>100</td><td>patrimonio</td><td>200</td></tr></tbody></table></div></div><div class="analogia"><b>Imagínalo así</b><p>Una familia puede tener una casa que vale mucho más que sus deudas y no llegar a fin de mes, porque la casa no se convierte en dinero el día que vence el recibo. Y puede llegar holgada a fin de mes mientras la casa cambia de valor porque se movieron las tasas hipotecarias. Caja y valor son dos relojes.</p></div></section>
+<section><h2>Brechas de liquidez por bandas: flujos contractuales, supuestos de comportamiento y el horizonte de supervivencia</h2><div class="enunciado enunciado-definicion" id="rf16-brecha"><p class="enunciado-t"><b>Definición 16.2</b> <span class="nombre">(brecha de liquidez y horizonte de supervivencia)</span></p><p>Se divide el tiempo en bandas <span class="math">j=1,\dots,J</span>. La <b>brecha de liquidez</b> (<i>liquidity gap</i>) de la banda es</p><div class="math-display">g_j=\text{entradas de caja}_j-\text{salidas de caja}_j ,</div><p>y la <b>brecha acumulada</b> es <span class="math">G_j=\sum_{i\le j}g_i</span>. El <b>horizonte de supervivencia</b> (<i>survival horizon</i>) es la primera banda <span class="math">\tau</span> con <span class="math">G_\tau&lt;0</span>; si no hay ninguna, se dice que el banco sobrevive todo el período mirado.</p></div><div class="prose"><p>Las entradas incluyen la caja inicial, que se cuenta en la primera banda, lo que se venda de los títulos y el capital que devuelven los créditos; las salidas, los depósitos y la deuda que vencen. Se usan solo flujos de principal: los intereses se dejan fuera.</p></div><div class="enunciado enunciado-observacion"><p class="enunciado-t"><b>Observación 16.3</b> <span class="nombre">(reprecio no es vencimiento)</span></p><p>Un crédito a cinco años con tasa que se ajusta cada trimestre <b>vence</b> en cinco años y <b>se reprecia</b> en tres meses. La liquidez mira el primer reloj; el margen y el valor, el segundo. En <code>rf.py</code> son dos tablas: <code>VENCIMIENTOS</code>, por banda de liquidez, y <code>BALANCE</code>, por banda de reprecio.</p></div><figure class="fig fig-grafica" id="16-diagrama-1"><div class="lienzo"><svg viewBox="0 0 720 450" role="img" aria-label="Los mismos créditos vistos con dos relojes. Por fecha de reprecio, 400 de los 500 millones de créditos a empresas cambian de tasa antes de 3 meses. Por fecha de vencimiento, los créditos del banco devuelven el capital sobre todo después de un año.">
+<text x="30.0" y="31.0" class="t t-s t-b" text-anchor="start">Reloj de la tasa (NII, EVE): créditos a empresas, 500 M, por reprecio</text>
+<rect x="36.0" y="55.9" width="70.5" height="109.1" rx="2" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.75"/>
+<text x="71.2" y="50.9" class="t t-s" text-anchor="middle">200</text>
+<text x="71.2" y="195.0" class="t t-s t-m" text-anchor="middle">≤1 m</text>
+<rect x="118.5" y="55.9" width="70.5" height="109.1" rx="2" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.75"/>
+<text x="153.8" y="50.9" class="t t-s" text-anchor="middle">200</text>
+<text x="153.8" y="195.0" class="t t-s t-m" text-anchor="middle">1-3 m</text>
+<rect x="201.0" y="132.3" width="70.5" height="32.7" rx="2" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.75"/>
+<text x="236.2" y="127.3" class="t t-s" text-anchor="middle">60</text>
+<text x="236.2" y="195.0" class="t t-s t-m" text-anchor="middle">3-12 m</text>
+<rect x="283.5" y="154.1" width="70.5" height="10.9" rx="2" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.75"/>
+<text x="318.8" y="149.1" class="t t-s" text-anchor="middle">20</text>
+<text x="318.8" y="195.0" class="t t-s t-m" text-anchor="middle">1-2 a</text>
+<rect x="366.0" y="159.5" width="70.5" height="5.5" rx="2" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.75"/>
+<text x="401.2" y="154.5" class="t t-s" text-anchor="middle">10</text>
+<text x="401.2" y="195.0" class="t t-s t-m" text-anchor="middle">2-3 a</text>
+<rect x="448.5" y="159.5" width="70.5" height="5.5" rx="2" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.75"/>
+<text x="483.8" y="154.5" class="t t-s" text-anchor="middle">10</text>
+<text x="483.8" y="195.0" class="t t-s t-m" text-anchor="middle">3-5 a</text>
+<rect x="531.0" y="165.0" width="70.5" height="0.0" rx="2" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.75"/>
+<text x="566.2" y="160.0" class="t t-s" text-anchor="middle">0</text>
+<text x="566.2" y="195.0" class="t t-s t-m" text-anchor="middle">5-10 a</text>
+<rect x="613.5" y="165.0" width="70.5" height="0.0" rx="2" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.75"/>
+<text x="648.8" y="160.0" class="t t-s" text-anchor="middle">0</text>
+<text x="648.8" y="195.0" class="t t-s t-m" text-anchor="middle">&gt;10 a</text>
+<path d="M30.0 165.0 L690.0 165.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="30.0" y="256.0" class="t t-s t-b" text-anchor="start">Reloj de la caja (liquidez): capital de todos los créditos, 1 500 M, por vencimiento</text>
+<rect x="36.0" y="389.4" width="82.3" height="0.6" rx="2" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1;fill-opacity:0.75"/>
+<text x="77.1" y="384.4" class="t t-s" text-anchor="middle">5</text>
+<text x="77.1" y="420.0" class="t t-s t-m" text-anchor="middle">1 día</text>
+<rect x="130.3" y="388.1" width="82.3" height="1.9" rx="2" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1;fill-opacity:0.75"/>
+<text x="171.4" y="383.1" class="t t-s" text-anchor="middle">15</text>
+<text x="171.4" y="420.0" class="t t-s t-m" text-anchor="middle">2-7 d</text>
+<rect x="224.6" y="377.5" width="82.3" height="12.5" rx="2" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1;fill-opacity:0.75"/>
+<text x="265.7" y="372.5" class="t t-s" text-anchor="middle">100</text>
+<text x="265.7" y="420.0" class="t t-s t-m" text-anchor="middle">8-30 d</text>
+<rect x="318.9" y="373.8" width="82.3" height="16.2" rx="2" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1;fill-opacity:0.75"/>
+<text x="360.0" y="368.8" class="t t-s" text-anchor="middle">130</text>
+<text x="360.0" y="420.0" class="t t-s t-m" text-anchor="middle">1-3 m</text>
+<rect x="413.1" y="371.2" width="82.3" height="18.8" rx="2" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1;fill-opacity:0.75"/>
+<text x="454.3" y="366.2" class="t t-s" text-anchor="middle">150</text>
+<text x="454.3" y="420.0" class="t t-s t-m" text-anchor="middle">3-6 m</text>
+<rect x="507.4" y="365.0" width="82.3" height="25.0" rx="2" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1;fill-opacity:0.75"/>
+<text x="548.6" y="360.0" class="t t-s" text-anchor="middle">200</text>
+<text x="548.6" y="420.0" class="t t-s t-m" text-anchor="middle">6-12 m</text>
+<rect x="601.7" y="277.5" width="82.3" height="112.5" rx="2" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1;fill-opacity:0.75"/>
+<text x="642.9" y="272.5" class="t t-s" text-anchor="middle">900</text>
+<text x="642.9" y="420.0" class="t t-s t-m" text-anchor="middle">&gt;1 año</text>
+<path d="M30.0 390.0 L690.0 390.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+</svg></div><figcaption><b>Dos relojes para los mismos créditos.</b> Arriba, en qué banda cambia la tasa de los créditos a empresas; abajo, en qué banda vuelve el capital de todos los créditos.</figcaption></figure><div class="prose"><p>Lo que complica la brecha es que muchos saldos <b>no tienen fecha cierta</b>. Un depósito a la vista puede irse mañana según el contrato, pero la mayoría se queda años. Por eso el cálculo tiene dos capas: el <b>flujo contractual</b> y los <b>supuestos de comportamiento</b> (<i>behavioural assumptions</i>), que dicen qué pasará de verdad. El banco usa tres vistas de sus depósitos a la vista: la contractual (todo sale el primer día), una de calma y una de corrida.</p></div><figure class="fig fig-flujo" id="16-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Procedimiento: se listan los saldos con su vencimiento contractual, se aplican supuestos de comportamiento, se suman entradas menos salidas por banda, se acumulan y se busca la primera banda con acumulada negativa, que marca el horizonte de supervivencia.">
+<defs><marker id="rf16-2-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="20.0" y="40.0" width="156.0" height="60.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="98.0" y="66.0" class="t t-s t-b" text-anchor="middle">Saldos del balance</text>
+<text x="98.0" y="82.0" class="t t-s" text-anchor="middle">por vencimiento</text>
+<path d="M176.0 70.0 L206.0 70.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf16-2-m0)"/>
+<rect x="208.0" y="40.0" width="156.0" height="60.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="286.0" y="66.0" class="t t-s t-b" text-anchor="middle">Supuestos de</text>
+<text x="286.0" y="82.0" class="t t-s" text-anchor="middle">comportamiento</text>
+<path d="M364.0 70.0 L394.0 70.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf16-2-m0)"/>
+<rect x="396.0" y="40.0" width="156.0" height="60.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="474.0" y="66.0" class="t t-s t-b" text-anchor="middle">Brecha de la banda</text>
+<text x="474.0" y="82.0" class="t t-s" text-anchor="middle">entradas − salidas</text>
+<path d="M552.0 70.0 L582.0 70.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf16-2-m0)"/>
+<rect x="584.0" y="40.0" width="156.0" height="60.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="662.0" y="66.0" class="t t-s t-b" text-anchor="middle">Brecha</text>
+<text x="662.0" y="82.0" class="t t-s" text-anchor="middle">acumulada</text>
+<path d="M662.0 100.0 L662.0 145.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf16-2-m0)"/>
+<path d="M662 146 L752 190 L662 234 L572 190 Z" style="stroke:var(--warm);stroke-width:1.4;fill:var(--warm-soft)"/>
+<text x="662.0" y="186.0" class="t t-s t-b" text-anchor="middle">¿Acumulada</text>
+<text x="662.0" y="202.0" class="t t-s t-b" text-anchor="middle">&lt; 0?</text>
+<path d="M572.0 190.0 L470.0 190.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf16-2-m0)"/>
+<text x="522.0" y="182.0" class="t t-s t-b" text-anchor="middle">sí</text>
+<rect x="270.0" y="160.0" width="196.0" height="60.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.3"/>
+<text x="368.0" y="186.0" class="t t-s t-b" text-anchor="middle">Horizonte de</text>
+<text x="368.0" y="202.0" class="t t-s" text-anchor="middle">supervivencia: esa banda</text>
+<path d="M662.0 234.0 L662.0 275.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf16-2-m0)"/>
+<text x="674.0" y="258.0" class="t t-s t-b" text-anchor="start">no</text>
+<rect x="560.0" y="278.0" width="190.0" height="40.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="655.0" y="302.0" class="t t-s t-b" text-anchor="middle">Siguiente banda</text>
+<path d="M750 298 H757 V20 H474 V38" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf16-2-m0)"/>
+<rect x="30.0" y="160.0" width="190.0" height="60.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="125.0" y="186.0" class="t t-s t-b" text-anchor="middle">Cambiar el supuesto</text>
+<text x="125.0" y="202.0" class="t t-s" text-anchor="middle">y repetir</text>
+<path d="M268.0 190.0 L224.0 190.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf16-2-m0)"/>
+<path d="M125.0 158.0 L260.0 103.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:5 4" marker-end="url(#rf16-2-m0)"/>
+</svg></div><figcaption><b>De los saldos al horizonte de supervivencia.</b> El paso de comportamiento es el que se discute.</figcaption></figure><div class="lab" id="16-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Brechas de liquidez: mueve la corrida, la renovación de créditos y de depósitos a plazo y mira dónde se acaba la caja</h3></div><p class="hint">Arranca en calma renovando la mitad de los créditos que vencen: la caja se acaba entre 1 y 3 meses. Prueba cuánto hay que frenar esa renovación para ganar tiempo. <b>Apuesta antes</b>: si la corrida llega a su tamaño de diseño (intensidad 1), ¿en qué banda se acaba la caja? Compruébalo, vuelve a frenar la renovación y mira la vista contractual.</p><style>
+[id="16-lab-1"] canvas{display:block;width:100%;max-width:780px;margin:0 auto}[id="16-lab-1"] .ctl select{grid-column:1/-1;width:100%}
+</style>
+
+<div class="ctls">
+  <label class="ctl">intensidad de la corrida <output id="rf16a-r-o"></output><input id="rf16a-r" type="range" min="0" max="1.5" step="0.05" value="0"></label>
+  <label class="ctl">créditos que vencen y se renuevan <output id="rf16a-c-o"></output><input id="rf16a-c" type="range" min="0" max="100" step="5" value="50"></label>
+  <label class="ctl">depósitos a plazo que se renuevan <output id="rf16a-p-o"></output><input id="rf16a-p" type="range" min="0" max="100" step="5" value="0"></label>
+  <label class="ctl">depósitos a la vista<select id="rf16a-v"><option value="comp" selected>según comportamiento</option><option value="contr">contractuales: se van todos el primer día</option></select></label>
+  <label class="ctl">apuesta: en la corrida (intensidad 1), ¿cuándo se acaba la caja?<select id="rf16a-ap"><option value="">elige…</option><option value="nunca">no se acaba</option><option value="1">entre 2 y 7 días</option><option value="2">entre 8 y 30 días</option><option value="4">entre 3 y 6 meses</option></select></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="rf16a-go">Desatar la corrida (1,00)</button><button type="button" id="rf16a-z">Volver a la calma</button></div>
+<canvas id="rf16a-c2" role="img" aria-label="Brecha de liquidez por banda, en barras, y brecha acumulada, en línea. Las brechas negativas se marcan."></canvas>
+<div class="legend"><span><i style="background:var(--c-tra)"></i>brecha de la banda</span><span><i style="background:var(--warm)"></i>negativa</span><span><i style="background:var(--accent)"></i>acumulada</span></div>
+<div class="readout texto" id="rf16a-out" aria-live="polite"></div></div><div class="prose"><p>Con las cifras del banco, y sin renovar ningún crédito que vence, las tres vistas dan:</p><div class="tbl"><table><thead><tr><th>acumulada (M)</th><th>1 día</th><th>2-7 días</th><th>8-30 días</th><th>1-3 meses</th><th>3-6 meses</th><th>6-12 meses</th><th>&gt;1 año</th></tr></thead><tbody><tr><td>contractual</td><td>−657</td><td>−610</td><td>−530</td><td>−580</td><td>−630</td><td>−630</td><td>100</td></tr><tr><td>calma</td><td>133</td><td>160</td><td>200</td><td>110</td><td>30</td><td>0</td><td>100</td></tr><tr><td>corrida</td><td>63</td><td>−30</td><td>−70</td><td>−210</td><td>−320</td><td>−370</td><td>100</td></tr></tbody></table></div></div><figure class="fig fig-grafica" id="16-diagrama-3"><div class="lienzo"><svg viewBox="0 0 720 380" role="img" aria-label="Brecha de liquidez acumulada en las tres vistas. La contractual empieza en menos 657 millones; la de comportamiento en calma nunca baja de cero; la de corrida cae bajo cero entre 2 y 7 días y llega a menos 370 entre 6 y 12 meses.">
+<path d="M70.0 283.0 L690.0 283.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="287.0" class="t t-s t-m" text-anchor="end">−600</text>
+<path d="M70.0 229.0 L690.0 229.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="233.0" class="t t-s t-m" text-anchor="end">−400</text>
+<path d="M70.0 175.0 L690.0 175.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="179.0" class="t t-s t-m" text-anchor="end">−200</text>
+<path d="M70.0 121.0 L690.0 121.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="125.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M70.0 67.0 L690.0 67.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="71.0" class="t t-s t-m" text-anchor="end">200</text>
+<path d="M70.0 310.0 L690.0 310.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 40.0 L70.0 310.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="70.0" y="32.0" class="t t-s t-m" text-anchor="start">brecha acumulada (M)</text>
+<text x="70.0" y="328.0" class="t t-s t-m" text-anchor="middle">1 día</text>
+<text x="173.3" y="328.0" class="t t-s t-m" text-anchor="middle">2-7 d</text>
+<text x="276.7" y="328.0" class="t t-s t-m" text-anchor="middle">8-30 d</text>
+<text x="380.0" y="328.0" class="t t-s t-m" text-anchor="middle">1-3 m</text>
+<text x="483.3" y="328.0" class="t t-s t-m" text-anchor="middle">3-6 m</text>
+<text x="586.7" y="328.0" class="t t-s t-m" text-anchor="middle">6-12 m</text>
+<text x="690.0" y="328.0" class="t t-s t-m" text-anchor="middle">&gt;1 año</text>
+<path d="M70.0 121.0 L690.0 121.0" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<path d="M70.0 298.4 L173.3 285.7 L276.7 264.1 L380.0 277.6 L483.3 291.1 L586.7 291.1 L690.0 94.0" style="stroke:var(--warm);stroke-width:2.6;fill:none;stroke-dasharray:6 4"/>
+<circle cx="70.0" cy="298.4" r="4" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="173.3" cy="285.7" r="4" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="276.7" cy="264.1" r="4" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="380.0" cy="277.6" r="4" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="483.3" cy="291.1" r="4" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="586.7" cy="291.1" r="4" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="690.0" cy="94.0" r="4" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<path d="M70.0 85.1 L173.3 77.8 L276.7 67.0 L380.0 91.3 L483.3 112.9 L586.7 121.0 L690.0 94.0" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<circle cx="70.0" cy="85.1" r="4" style="fill:var(--good);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="173.3" cy="77.8" r="4" style="fill:var(--good);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="276.7" cy="67.0" r="4" style="fill:var(--good);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="380.0" cy="91.3" r="4" style="fill:var(--good);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="483.3" cy="112.9" r="4" style="fill:var(--good);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="586.7" cy="121.0" r="4" style="fill:var(--good);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="690.0" cy="94.0" r="4" style="fill:var(--good);stroke:var(--card);stroke-width:1.5"/>
+<path d="M70.0 104.0 L173.3 129.1 L276.7 139.9 L380.0 177.7 L483.3 207.4 L586.7 220.9 L690.0 94.0" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="70.0" cy="104.0" r="4" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="173.3" cy="129.1" r="4" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="276.7" cy="139.9" r="4" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="380.0" cy="177.7" r="4" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="483.3" cy="207.4" r="4" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="586.7" cy="220.9" r="4" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="690.0" cy="94.0" r="4" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="173.3" y="305.7" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">contractual: −657 el primer día</text>
+<text x="276.7" y="57.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">calma</text>
+<text x="483.3" y="229.4" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">corrida</text>
+<text x="380.0" y="362.0" class="t t-s t-m" text-anchor="middle">La vista contractual no es un pronóstico: es la peor lectura posible del contrato.</text>
+</svg></div><figcaption><b>Las tres vistas acumuladas, sin renovar créditos.</b> La misma cartera sobrevive más de un año o menos de una semana según lo que se suponga de los depositantes.</figcaption></figure><div class="enunciado enunciado-proposicion" id="rf16-horizonte"><p class="enunciado-t"><b>Proposición 16.4</b> <span class="nombre">(supuestos más severos no alargan el horizonte)</span></p><p>Sean dos juegos de flujos con brechas <span class="math">g_j</span> y <span class="math">g'_j</span> tales que <span class="math">G'_j\le G_j</span> en todas las bandas. Entonces el horizonte de supervivencia <span class="math">\tau'</span> no es posterior a <span class="math">\tau</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf16-horizonte">Proposición 16.4</a></summary><p>Si <span class="math">\tau</span> existe, <span class="math">G_\tau&lt;0</span>, luego <span class="math">G'_\tau\le G_\tau&lt;0</span>: la primera banda con <span class="math">G'&lt;0</span> es, a lo sumo, <span class="math">\tau</span>. Si <span class="math">\tau</span> no existe, no hay nada que probar. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Fíjate en la hipótesis: se compara la <b>acumulada</b>, no banda por banda. Mover una salida de una banda lejana a una cercana baja <span class="math">G</span> en las bandas intermedias sin cambiar el total, y eso basta para acortar el horizonte.</p><p>Ante <span class="math">G_\tau&lt;0</span> el banco tiene tres palancas: más activos líquidos, plazos de financiación más largos o menos créditos nuevos. La corrida es un <b>escenario de estrés</b> y no tiene una probabilidad asignada.</p></div></section>
+<section><h2>Depósitos sin vencimiento: modelos de decaimiento y de núcleo estable</h2><div class="prose"><p>Los <b>depósitos sin vencimiento</b> (NMD, <i>non-maturity deposits</i>) son la mayor partida del pasivo y la que menos dice su contrato. El modelo habitual parte el saldo en dos.</p></div><div class="enunciado enunciado-definicion" id="rf16-nucleo"><p class="enunciado-t"><b>Definición 16.5</b> <span class="nombre">(núcleo estable y decaimiento)</span></p><p>De un saldo <span class="math">S_0</span>, una fracción <span class="math">1-c</span> es <b>volátil</b> y sale de inmediato; la fracción <span class="math">c</span> es el <b>núcleo estable</b> (<i>core deposits</i>) y se va reduciendo según <span class="math">S(t)=c\,S_0\,e^{-kt}</span>, con <b>tasa de decaimiento</b> (<i>decay rate</i>) <span class="math">k&gt;0</span>. El saldo que sale entre <span class="math">t</span> y <span class="math">t+dt</span> es <span class="math">kcS_0e^{-kt}dt</span>.</p></div><div class="prose"><p>En la tabla de reprecio del banco, 120 de los 800 M salen en el primer mes y el núcleo de 680 se reparte hasta los 5 años, con un plazo medio de 2,71 años. Con <span class="math">c=0{,}85</span> y <span class="math">k=0{,}37</span> (es decir, <span class="math">1/k\approx 2{,}7</span> años) el modelo reproduce esas dos cifras. En la práctica <span class="math">k</span> se estima con el historial: la regresión de <span class="math">\ln S(t)</span> contra <span class="math">t</span> da una recta de pendiente <span class="math">-k</span>, siempre que las tasas no hayan cambiado mucho en la ventana.</p></div><div class="lab" id="16-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Depósitos estables: mueve el núcleo y la tasa de decaimiento y mira las bandas y la duración del pasivo</h3></div><p class="hint">Arranca en la tabla del banco, con un plazo medio de reprecio de 2,31 años. <b>Apuesta antes</b>: si <span class="math">k</span> pasa de 0,37 a 0,74 (los depositantes se van el doble de rápido), ¿el valor presente de lo que el banco les debe baja, queda igual o sube? Mira también cuándo se pasan los topes de Basilea.</p><style>
+[id="16-lab-2"] canvas{display:block;width:100%;max-width:780px;margin:0 auto}[id="16-lab-2"] .ctl select{grid-column:1/-1;width:100%}
+</style>
+
+<div class="ctls">
+  <label class="ctl">depósitos a la vista<select id="rf16b-m"><option value="banco" selected>tabla del banco</option><option value="modelo">modelo de decaimiento</option></select></label>
+  <label class="ctl">fracción de núcleo c <output id="rf16b-c-o"></output><input id="rf16b-c" type="range" min="0.2" max="1" step="0.05" value="0.85"></label>
+  <label class="ctl">tasa de decaimiento k (por año) <output id="rf16b-k-o"></output><input id="rf16b-k" type="range" min="0.05" max="1.5" step="0.01" value="0.37"></label>
+  <label class="ctl">apuesta: si k pasa de 0,37 a 0,74, el valor presente del depósito<select id="rf16b-ap"><option value="">elige…</option><option value="baja">baja</option><option value="igual">no cambia</option><option value="sube">sube</option></select></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="rf16b-go">Probar k = 0,74</button></div>
+<canvas id="rf16b-c2" role="img" aria-label="Depósitos a la vista por banda de reprecio según el modelo de decaimiento, frente a la fila de la tabla del banco."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>modelo</span><span><i style="background:var(--muted)"></i>tabla del banco (contorno)</span></div>
+<div class="readout texto" id="rf16b-out" aria-live="polite"></div></div><div class="enunciado enunciado-teorema" id="rf16-decaimiento"><p class="enunciado-t"><b>Teorema 16.6</b> <span class="nombre">(valor y duración de un depósito que decae)</span></p><p>Si el depósito no paga interés y se descuenta a la tasa continua <span class="math">y&gt;0</span>, su valor presente (<b>PV</b>, <i>present value</i>) por unidad de saldo y su duración son</p><div class="math-display" id="eq:rf16-dep">\begin{gathered}\frac{PV}{S_0}=1-c+\frac{ck}{k+y},\\ D=\frac{ck/(k+y)^2}{1-c+ck/(k+y)} .\end{gathered}\tag{16.1}</div><p>La duración crece con <span class="math">c</span> y, si <span class="math">k\ge y</span>, decrece con <span class="math">k</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf16-decaimiento">Teorema 16.6</a></summary><p>El flujo volátil vale <span class="math">1-c</span> (plazo cero). El núcleo vale <span class="math">\int_0^\infty kce^{-kt}e^{-yt}dt=ck/(k+y)</span>. La duración es el plazo medio ponderado por valor presente: el numerador es <span class="math">\int_0^\infty t\,kc\,e^{-(k+y)t}dt=ck/(k+y)^2</span> y el denominador, <span class="math">PV/S_0</span>. Simplificando,</p><div class="math-display">D=\frac{ck}{(k+y)(k+y-cy)} .</div><p>Al crecer <span class="math">c</span> el numerador sube y el factor <span class="math">k+y-cy</span> baja, así que <span class="math">D</span> crece. Para <span class="math">k</span>,</p><div class="math-display">\frac{\partial\ln D}{\partial k}=\frac1k-\frac1{k+y}-\frac1{k+y-cy}\le\frac1k-\frac{2}{k+y}=\frac{y-k}{k(k+y)},</div><p>porque <span class="math">k+y-cy\le k+y</span>. El lado derecho es <span class="math">\le0</span> si <span class="math">k\ge y</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-grafica" id="16-diagrama-4"><div class="lienzo"><svg viewBox="0 0 720 360" role="img" aria-label="Saldo que queda de los depósitos a la vista según el modelo de decaimiento con núcleo 0,85 y tasa 0,37 por año, frente a la tabla del banco. La parte volátil, 120 millones, sale el primer día.">
+<path d="M70.0 290.0 L690.0 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="294.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M70.0 228.8 L690.0 228.8" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="232.8" class="t t-s t-m" text-anchor="end">200</text>
+<path d="M70.0 167.6 L690.0 167.6" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="171.6" class="t t-s t-m" text-anchor="end">400</text>
+<path d="M70.0 106.5 L690.0 106.5" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="110.5" class="t t-s t-m" text-anchor="end">600</text>
+<path d="M70.0 45.3 L690.0 45.3" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="49.3" class="t t-s t-m" text-anchor="end">800</text>
+<path d="M70.0 30.0 L70.0 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="70.0" y="306.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M194.0 30.0 L194.0 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="194.0" y="306.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M318.0 30.0 L318.0 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="318.0" y="306.0" class="t t-s t-m" text-anchor="middle">4</text>
+<path d="M442.0 30.0 L442.0 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="442.0" y="306.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M566.0 30.0 L566.0 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="566.0" y="306.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M690.0 30.0 L690.0 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="690.0" y="306.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M70.0 290.0 L690.0 290.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 30.0 L70.0 290.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="380.0" y="322.0" class="t t-s t-m" text-anchor="middle">años</text>
+<text x="70.0" y="22.0" class="t t-s t-m" text-anchor="start">saldo que queda (M)</text>
+<path d="M70.0 82.0 L73.9 86.8 L77.8 91.4 L81.6 95.9 L85.5 100.4 L89.4 104.7 L93.2 108.9 L97.1 113.1 L101.0 117.1 L104.9 121.1 L108.8 124.9 L112.6 128.7 L116.5 132.4 L120.4 136.0 L124.2 139.5 L128.1 143.0 L132.0 146.3 L135.9 149.6 L139.8 152.8 L143.6 156.0 L147.5 159.0 L151.4 162.0 L155.2 164.9 L159.1 167.8 L163.0 170.6 L166.9 173.3 L170.8 176.0 L174.6 178.6 L178.5 181.1 L182.4 183.6 L186.2 186.1 L190.1 188.4 L194.0 190.8 L197.9 193.0 L201.8 195.2 L205.6 197.4 L209.5 199.5 L213.4 201.6 L217.2 203.6 L221.1 205.6 L225.0 207.5 L228.9 209.4 L232.8 211.2 L236.6 213.0 L240.5 214.8 L244.4 216.5 L248.2 218.2 L252.1 219.8 L256.0 221.5 L259.9 223.0 L263.8 224.5 L267.6 226.0 L271.5 227.5 L275.4 228.9 L279.2 230.3 L283.1 231.7 L287.0 233.0 L290.9 234.3 L294.8 235.6 L298.6 236.8 L302.5 238.1 L306.4 239.2 L310.2 240.4 L314.1 241.5 L318.0 242.7 L321.9 243.7 L325.8 244.8 L329.6 245.8 L333.5 246.8 L337.4 247.8 L341.2 248.8 L345.1 249.7 L349.0 250.6 L352.9 251.5 L356.8 252.4 L360.6 253.3 L364.5 254.1 L368.4 254.9 L372.2 255.7 L376.1 256.5 L380.0 257.3 L383.9 258.0 L387.8 258.8 L391.6 259.5 L395.5 260.2 L399.4 260.9 L403.2 261.5 L407.1 262.2 L411.0 262.8 L414.9 263.4 L418.8 264.0 L422.6 264.6 L426.5 265.2 L430.4 265.8 L434.2 266.3 L438.1 266.9 L442.0 267.4 L445.9 267.9 L449.8 268.4 L453.6 268.9 L457.5 269.4 L461.4 269.9 L465.2 270.3 L469.1 270.8 L473.0 271.2 L476.9 271.7 L480.8 272.1 L484.6 272.5 L488.5 272.9 L492.4 273.3 L496.2 273.7 L500.1 274.0 L504.0 274.4 L507.9 274.8 L511.8 275.1 L515.6 275.4 L519.5 275.8 L523.4 276.1 L527.2 276.4 L531.1 276.7 L535.0 277.0 L538.9 277.3 L542.8 277.6 L546.6 277.9 L550.5 278.2 L554.4 278.4 L558.2 278.7 L562.1 279.0 L566.0 279.2 L569.9 279.5 L573.8 279.7 L577.6 279.9 L581.5 280.2 L585.4 280.4 L589.2 280.6 L593.1 280.8 L597.0 281.0 L600.9 281.2 L604.8 281.4 L608.6 281.6 L612.5 281.8 L616.4 282.0 L620.2 282.2 L624.1 282.4 L628.0 282.6 L631.9 282.7 L635.8 282.9 L639.6 283.1 L643.5 283.2 L647.4 283.4 L651.2 283.5 L655.1 283.7 L659.0 283.8 L662.9 284.0 L666.8 284.1 L670.6 284.2 L674.5 284.4 L678.4 284.5 L682.2 284.6 L686.1 284.7 L690.0 284.9" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M70.0 82.0 L73.9 91.4 L77.8 100.4 L81.6 108.9 L85.5 117.1 L89.4 124.9 L93.2 132.4 L97.1 139.5 L101.0 146.3 L104.9 152.8 L108.8 159.0 L112.6 164.9 L116.5 170.6 L120.4 176.0 L124.2 181.1 L128.1 186.1 L132.0 190.8 L135.9 195.2 L139.8 199.5 L143.6 203.6 L147.5 207.5 L151.4 211.2 L155.2 214.8 L159.1 218.2 L163.0 221.5 L166.9 224.5 L170.8 227.5 L174.6 230.3 L178.5 233.0 L182.4 235.6 L186.2 238.1 L190.1 240.4 L194.0 242.7 L197.9 244.8 L201.8 246.8 L205.6 248.8 L209.5 250.6 L213.4 252.4 L217.2 254.1 L221.1 255.7 L225.0 257.3 L228.9 258.8 L232.8 260.2 L236.6 261.5 L240.5 262.8 L244.4 264.0 L248.2 265.2 L252.1 266.3 L256.0 267.4 L259.9 268.4 L263.8 269.4 L267.6 270.3 L271.5 271.2 L275.4 272.1 L279.2 272.9 L283.1 273.7 L287.0 274.4 L290.9 275.1 L294.8 275.8 L298.6 276.4 L302.5 277.0 L306.4 277.6 L310.2 278.2 L314.1 278.7 L318.0 279.2 L321.9 279.7 L325.8 280.2 L329.6 280.6 L333.5 281.0 L337.4 281.4 L341.2 281.8 L345.1 282.2 L349.0 282.6 L352.9 282.9 L356.8 283.2 L360.6 283.5 L364.5 283.8 L368.4 284.1 L372.2 284.4 L376.1 284.6 L380.0 284.9 L383.9 285.1 L387.8 285.3 L391.6 285.5 L395.5 285.7 L399.4 285.9 L403.2 286.1 L407.1 286.3 L411.0 286.4 L414.9 286.6 L418.8 286.8 L422.6 286.9 L426.5 287.0 L430.4 287.2 L434.2 287.3 L438.1 287.4 L442.0 287.5 L445.9 287.7 L449.8 287.8 L453.6 287.9 L457.5 288.0 L461.4 288.1 L465.2 288.1 L469.1 288.2 L473.0 288.3 L476.9 288.4 L480.8 288.5 L484.6 288.5 L488.5 288.6 L492.4 288.7 L496.2 288.7 L500.1 288.8 L504.0 288.8 L507.9 288.9 L511.8 288.9 L515.6 289.0 L519.5 289.0 L523.4 289.1 L527.2 289.1 L531.1 289.2 L535.0 289.2 L538.9 289.2 L542.8 289.3 L546.6 289.3 L550.5 289.3 L554.4 289.4 L558.2 289.4 L562.1 289.4 L566.0 289.4 L569.9 289.5 L573.8 289.5 L577.6 289.5 L581.5 289.5 L585.4 289.6 L589.2 289.6 L593.1 289.6 L597.0 289.6 L600.9 289.6 L604.8 289.6 L608.6 289.7 L612.5 289.7 L616.4 289.7 L620.2 289.7 L624.1 289.7 L628.0 289.7 L631.9 289.7 L635.8 289.8 L639.6 289.8 L643.5 289.8 L647.4 289.8 L651.2 289.8 L655.1 289.8 L659.0 289.8 L662.9 289.8 L666.8 289.8 L670.6 289.8 L674.5 289.8 L678.4 289.9 L682.2 289.9 L686.1 289.9 L690.0 289.9" style="stroke:var(--warm);stroke-width:2.6;fill:none;stroke-dasharray:6 4"/>
+<circle cx="75.2" cy="82.0" r="4" style="fill:var(--ink);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="85.5" cy="88.1" r="4" style="fill:var(--ink);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="132.0" cy="106.5" r="4" style="fill:var(--ink);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="194.0" cy="152.4" r="4" style="fill:var(--ink);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="256.0" cy="198.2" r="4" style="fill:var(--ink);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="380.0" cy="290.0" r="4" style="fill:var(--ink);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="70.0" cy="45.3" r="4" style="fill:var(--ink);stroke:var(--card);stroke-width:1.5"/>
+<path d="M70.0 45.3 L70.0 82.0" style="stroke:var(--ink);stroke-width:2.5;fill:none"/>
+<text x="88.6" y="47.3" class="t t-s" text-anchor="start">volátil: 120 M, sale ya</text>
+<text x="293.2" y="189.1" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">k = 0,37</text>
+<text x="125.8" y="253.3" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">k = 0,74</text>
+<text x="473.0" y="189.1" class="t t-s" text-anchor="start">● tabla del banco</text>
+</svg></div><figcaption><b>El núcleo que decae.</b> Los puntos son la tabla del banco; las curvas, el modelo con dos velocidades.</figcaption></figure><div class="prose"><p>Con <span class="math">c=0{,}85</span>, <span class="math">k=0{,}37</span> e <span class="math">y=4\,\%</span>, <span class="math">D=2{,}04</span> años y <span class="math">PV=0{,}917</span> por unidad: la diferencia con 1 es el <b>valor de la franquicia</b> (<i>franchise value</i>) de tener un fondeo barato que no se va. El supervisor limita estos supuestos. El <a href="https://www.bis.org/committees/bcbs/basel-framework/standard/srp/31/inforce/2026-01-01/published/2024-07-16" target="_blank" rel="noopener">método estandarizado del Comité de Basilea</a> fija, por tipo de depósito, un máximo para la fracción de núcleo y para su plazo medio: 90 % y 5 años en depósitos minoristas transaccionales, 70 % y 4,5 años en minoristas no transaccionales y 50 % y 4 años en mayoristas. Los 85 % del banco caben solo si son transaccionales.</p></div></section>
+<section><h2>Brechas de reprecio y la sensibilidad del margen financiero (NII) a un choque de tasas</h2><div class="prose"><p>El <b>margen financiero</b> (NII, <i>net interest income</i>) es lo que el banco cobra de intereses menos lo que paga. El <b>valor económico del patrimonio</b> (EVE, <i>economic value of equity</i>) es el valor presente de los activos menos el de los pasivos: cuánto vale hoy todo el balance. Son dos miradas sobre el mismo cambio de tasas, con horizontes distintos.</p></div><div class="enunciado enunciado-definicion" id="rf16-reprecio"><p class="enunciado-t"><b>Definición 16.7</b> <span class="nombre">(brecha de reprecio, NII y EVE)</span></p><p>Sea <span class="math">g_j</span> la <b>brecha de reprecio</b> (<i>repricing gap</i>) de la banda <span class="math">j</span>, activos menos pasivos que cambian de tasa en ella, y <span class="math">t_j</span> el punto medio de la banda en años. En el curso, el saldo de cada banda es su valor presente hoy y su flujo cae en <span class="math">t_j</span>. Un <b>choque</b> <span class="math">\delta(t)</span> suma <span class="math">\delta(t_j)</span> a la tasa cero de la banda. Con un balance constante (cada saldo que vence se renueva), los cambios son</p><div class="math-display" id="eq:rf16-nii-eve">\begin{gathered}\Delta\mathrm{NII}=\sum_j g_j\,\delta(t_j)\,(1-t_j)^+,\\ \Delta\mathrm{EVE}=\sum_j g_j\bigl(e^{-\delta(t_j)\,t_j}-1\bigr).\end{gathered}\tag{16.2}</div></div><figure class="fig fig-flujo" id="16-diagrama-5"><div class="lienzo"><svg data-pulido="1" viewBox="0 0 760 330" role="img" aria-label="Del mismo balance y el mismo choque salen dos cálculos. El margen financiero suma cada brecha por la fracción del año que queda tras el reprecio. El valor económico descuenta cada saldo con la curva chocada y compara con la base.">
+<defs><marker id="rf16-5-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="20.0" y="120.0" width="150.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:1.3"/>
+<text x="95.0" y="143.0" class="t t-s t-b" text-anchor="middle">Balance por</text>
+<text x="95.0" y="159.0" class="t t-s" text-anchor="middle">bandas de</text>
+<text x="95.0" y="175.0" class="t t-s" text-anchor="middle">reprecio</text>
+<rect x="215.0" y="120.0" width="150.0" height="70.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.3"/>
+<text x="290.0" y="151.0" class="t t-s t-b" text-anchor="middle">Choque δ(t)</text>
+<text x="290.0" y="167.0" class="t t-s" text-anchor="middle">a la curva</text>
+<path d="M170.0 155.0 L212.0 155.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf16-5-m0)"/>
+<rect x="410.0" y="20.0" width="190.0" height="70.0" rx="8" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.3"/>
+<text x="505.0" y="51.0" class="t t-s t-b" text-anchor="middle">NII: 12 meses</text>
+<text x="505.0" y="67.0" class="t t-s" text-anchor="middle">g · δ · (1 − t)</text>
+<rect x="410.0" y="220.0" width="190.0" height="70.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="505.0" y="251.0" class="t t-s t-b" text-anchor="middle">EVE: toda la vida</text>
+<text x="505.0" y="267.0" class="t t-s" text-anchor="middle">g · (e<tspan dy="-.45em" font-size="75%">−δt</tspan><tspan dy=".3375em">​</tspan> − 1)</text>
+<path d="M290 118 C290 70 340 55 406 55" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf16-5-m0)"/>
+<path d="M290 192 C290 240 340 255 406 255" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf16-5-m0)"/>
+<rect x="630.0" y="20.0" width="120.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="690.0" y="43.0" class="t t-s t-b" text-anchor="middle">¿Cuánto</text>
+<text x="690.0" y="59.0" class="t t-s" text-anchor="middle">cambia el</text>
+<text x="690.0" y="75.0" class="t t-s" text-anchor="middle">margen?</text>
+<rect x="630.0" y="220.0" width="120.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="690.0" y="243.0" class="t t-s t-b" text-anchor="middle">¿Cuánto</text>
+<text x="690.0" y="259.0" class="t t-s" text-anchor="middle">cambia el</text>
+<text x="690.0" y="275.0" class="t t-s" text-anchor="middle">valor?</text>
+<path d="M600.0 55.0 L627.0 55.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf16-5-m0)"/>
+<path d="M600.0 255.0 L627.0 255.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf16-5-m0)"/>
+<text x="505.0" y="158.0" class="t t-s t-m" text-anchor="middle">solo pesan las bandas de menos de 1 año</text>
+<text x="505.0" y="176.0" class="t t-s t-m" text-anchor="middle">pesan todas, más cuanto más largas</text>
+</svg></div><figcaption><b>Un balance, un choque y dos cálculos.</b> El NII mira 12 meses; el EVE, todos los flujos.</figcaption></figure><div class="prose"><p>La brecha del banco, en M, es:</p><div class="tbl"><table><thead><tr><th>banda</th><th>≤1 m</th><th>1-3 m</th><th>3-12 m</th><th>1-2 a</th><th>2-3 a</th><th>3-5 a</th><th>5-10 a</th><th>&gt;10 a</th></tr></thead><tbody><tr><td><span class="math">g_j</span></td><td>135</td><td>60</td><td>−195</td><td>−30</td><td>−10</td><td>−220</td><td>240</td><td>120</td></tr><tr><td>acumulada</td><td>135</td><td>195</td><td>0</td><td>−30</td><td>−40</td><td>−260</td><td>−20</td><td>100</td></tr></tbody></table></div></div><div class="lab" id="16-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>NII frente a EVE: sube o baja la curva y mira qué le pasa al margen y al valor</h3></div><p class="hint">Arranca sin choque. <b>Apuesta antes</b>: con una subida paralela de 200 puntos básicos (pb), ¿qué pasa con el margen de los próximos 12 meses y con el valor económico? Prueba después otros tamaños y el signo contrario; cada punto queda dibujado.</p><style>
+[id="16-lab-3"] canvas{display:block;width:100%;max-width:780px;margin:0 auto}[id="16-lab-3"] .ctl select{grid-column:1/-1;width:100%}
+</style>
+
+<div class="ctls">
+  <label class="ctl">choque paralelo (pb) <output id="rf16c-d-o"></output><input id="rf16c-d" type="range" min="-300" max="300" step="25" value="0"></label>
+  <label class="ctl">apuesta: con +200 pb<select id="rf16c-ap"><option value="">elige…</option><option value="ss">suben el margen y el valor</option><option value="bb">bajan el margen y el valor</option><option value="sb">sube el margen y baja el valor</option><option value="bs">baja el margen y sube el valor</option></select></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="rf16c-go">Subir 200 pb</button><button type="button" id="rf16c-m">Bajar 200 pb</button><button type="button" id="rf16c-z">Borrar el trazo</button></div>
+<canvas id="rf16c-c" role="img" aria-label="Cambio del margen financiero a 12 meses y del valor económico del patrimonio según el tamaño del choque paralelo. Se dibuja cada punto probado."></canvas>
+<div class="legend"><span><i style="background:var(--c-tra)"></i>ΔNII (M)</span><span><i style="background:var(--warm)"></i>ΔEVE (M)</span></div>
+<div class="readout texto" id="rf16c-out" aria-live="polite"></div></div><div class="enunciado enunciado-proposicion" id="rf16-formulas"><p class="enunciado-t"><b>Proposición 16.8</b> <span class="nombre">(de dónde salen las dos fórmulas)</span></p><p>Con balance constante y la convención de <a class="ref" href="#rf16-reprecio">Definición 16.7</a>, las expresiones <a class="ref" href="#eq:rf16-nii-eve">(16.2)</a> son el cambio de los intereses de los próximos 12 meses y el cambio del valor presente.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf16-formulas">Proposición 16.8</a></summary><p>Para el margen, con balance constante, el saldo <span class="math">g_j</span> gana la tasa vieja hasta <span class="math">t_j</span> y la tasa nueva durante lo que queda del año, <span class="math">1-t_j</span> si <span class="math">t_j&lt;1</span>, y nada si <span class="math">t_j\ge1</span>. Su interés cambia en <span class="math">g_j\,\delta(t_j)(1-t_j)^+</span>; los pasivos restan con el mismo argumento, y sumar da el cambio total. La segunda: el saldo <span class="math">g_j</span> es <span class="math">CF_je^{-y_jt_j}</span>, con <span class="math">CF_j</span> su flujo en <span class="math">t_j</span> e <span class="math">y_j</span> la tasa base. Con la tasa <span class="math">y_j+\delta(t_j)</span> pasa a valer <span class="math">g_je^{-\delta(t_j)t_j}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">+200</span> pb paralelos, <span class="math">\Delta\mathrm{NII}=+2{,}13</span> M y <span class="math">\Delta\mathrm{EVE}=-44{,}13</span> M, el 24,5 % del capital de nivel 1 ordinario, <b>CET1</b> (<i>Common Equity Tier 1</i>), de 180 M. La razón está en los pesos: el margen solo recibe las bandas de menos de un año, que suman 0; pero por los pesos <span class="math">(1-t_j)</span> la suma ponderada es <span class="math">+106{,}3</span>. El valor recibe todas, con peso casi <span class="math">t_j</span>, y las bandas largas positivas dominan.</p></div><figure class="fig fig-grafica" id="16-diagrama-6"><div class="lienzo"><svg viewBox="0 0 720 480" role="img" aria-label="Arriba, la brecha de reprecio por banda: positiva en las dos primeras y en las dos últimas, negativa en el medio. Abajo, su contribución a los cambios con más 200 puntos básicos: el margen solo recibe las tres primeras bandas y suma más 2,1; el valor económico lo dominan las bandas de 5 años o más.">
+<text x="30.0" y="26.0" class="t t-s t-b" text-anchor="start">Brecha de reprecio (M)</text>
+<rect x="36.0" y="67.6" width="70.5" height="27.6" rx="2" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1;fill-opacity:0.75"/>
+<text x="71.2" y="62.6" class="t t-s" text-anchor="middle">+135</text>
+<text x="71.2" y="170.0" class="t t-s t-m" text-anchor="middle">≤1 m</text>
+<rect x="118.5" y="82.9" width="70.5" height="12.2" rx="2" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1;fill-opacity:0.75"/>
+<text x="153.8" y="77.9" class="t t-s" text-anchor="middle">+60</text>
+<text x="153.8" y="170.0" class="t t-s t-m" text-anchor="middle">1-3 m</text>
+<rect x="201.0" y="95.1" width="70.5" height="39.8" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.75"/>
+<text x="236.2" y="147.9" class="t t-s" text-anchor="middle">−195</text>
+<text x="236.2" y="170.0" class="t t-s t-m" text-anchor="middle">3-12 m</text>
+<rect x="283.5" y="95.1" width="70.5" height="6.1" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.75"/>
+<text x="318.8" y="114.2" class="t t-s" text-anchor="middle">−30</text>
+<text x="318.8" y="170.0" class="t t-s t-m" text-anchor="middle">1-2 a</text>
+<rect x="366.0" y="95.1" width="70.5" height="2.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.75"/>
+<text x="401.2" y="110.1" class="t t-s" text-anchor="middle">−10</text>
+<text x="401.2" y="170.0" class="t t-s t-m" text-anchor="middle">2-3 a</text>
+<rect x="448.5" y="95.1" width="70.5" height="44.9" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.75"/>
+<text x="483.8" y="153.0" class="t t-s" text-anchor="middle">−220</text>
+<text x="483.8" y="170.0" class="t t-s t-m" text-anchor="middle">3-5 a</text>
+<rect x="531.0" y="46.1" width="70.5" height="49.0" rx="2" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1;fill-opacity:0.75"/>
+<text x="566.2" y="41.1" class="t t-s" text-anchor="middle">+240</text>
+<text x="566.2" y="170.0" class="t t-s t-m" text-anchor="middle">5-10 a</text>
+<rect x="613.5" y="70.6" width="70.5" height="24.5" rx="2" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1;fill-opacity:0.75"/>
+<text x="648.8" y="65.6" class="t t-s" text-anchor="middle">+120</text>
+<text x="648.8" y="170.0" class="t t-s t-m" text-anchor="middle">&gt;10 a</text>
+<path d="M30.0 95.1 L690.0 95.1" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="30.0" y="203.0" class="t t-s t-b" text-anchor="start">Contribución al ΔNII: suma +2,1 M</text>
+<rect x="44.0" y="219.9" width="54.0" height="31.1" rx="2" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.75"/>
+<text x="71.0" y="215.9" class="t t-s" text-anchor="middle">+2,6</text>
+<rect x="126.5" y="239.0" width="54.0" height="12.0" rx="2" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.75"/>
+<text x="153.5" y="235.0" class="t t-s" text-anchor="middle">+1,0</text>
+<rect x="209.0" y="251.0" width="54.0" height="17.6" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.75"/>
+<text x="236.0" y="281.6" class="t t-s" text-anchor="middle">−1,5</text>
+<rect x="291.5" y="251.0" width="54.0" height="0.0" rx="2" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.75"/>
+<text x="318.5" y="247.0" class="t t-s" text-anchor="middle">0</text>
+<rect x="374.0" y="251.0" width="54.0" height="0.0" rx="2" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.75"/>
+<text x="401.0" y="247.0" class="t t-s" text-anchor="middle">0</text>
+<rect x="456.5" y="251.0" width="54.0" height="0.0" rx="2" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.75"/>
+<text x="483.5" y="247.0" class="t t-s" text-anchor="middle">0</text>
+<rect x="539.0" y="251.0" width="54.0" height="0.0" rx="2" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.75"/>
+<text x="566.0" y="247.0" class="t t-s" text-anchor="middle">0</text>
+<rect x="621.5" y="251.0" width="54.0" height="0.0" rx="2" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.75"/>
+<text x="648.5" y="247.0" class="t t-s" text-anchor="middle">0</text>
+<path d="M30.0 251.0 L690.0 251.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="30.0" y="318.0" class="t t-s t-b" text-anchor="start">Contribución al ΔEVE: suma −44,1 M</text>
+<rect x="44.0" y="347.1" width="54.0" height="0.3" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.75"/>
+<text x="71.0" y="360.3" class="t t-s" text-anchor="middle">−0,1</text>
+<rect x="126.5" y="347.1" width="54.0" height="0.5" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.75"/>
+<text x="153.5" y="360.6" class="t t-s" text-anchor="middle">−0,2</text>
+<rect x="209.0" y="341.2" width="54.0" height="5.9" rx="2" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.75"/>
+<text x="236.0" y="337.2" class="t t-s" text-anchor="middle">+2,4</text>
+<rect x="291.5" y="344.9" width="54.0" height="2.2" rx="2" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.75"/>
+<text x="318.5" y="340.9" class="t t-s" text-anchor="middle">+0,9</text>
+<rect x="374.0" y="345.9" width="54.0" height="1.2" rx="2" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.75"/>
+<text x="401.0" y="341.9" class="t t-s" text-anchor="middle">+0,5</text>
+<rect x="456.5" y="305.8" width="54.0" height="41.3" rx="2" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.75"/>
+<text x="483.5" y="301.8" class="t t-s" text-anchor="middle">+16,9</text>
+<rect x="539.0" y="347.1" width="54.0" height="81.5" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.75"/>
+<text x="566.0" y="441.6" class="t t-s" text-anchor="middle">−33,4</text>
+<rect x="621.5" y="347.1" width="54.0" height="75.9" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.75"/>
+<text x="648.5" y="435.9" class="t t-s" text-anchor="middle">−31,1</text>
+<path d="M30.0 347.1 L690.0 347.1" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="71.0" y="465.0" class="t t-s t-m" text-anchor="middle">≤1 m</text>
+<text x="153.5" y="465.0" class="t t-s t-m" text-anchor="middle">1-3 m</text>
+<text x="236.0" y="465.0" class="t t-s t-m" text-anchor="middle">3-12 m</text>
+<text x="318.5" y="465.0" class="t t-s t-m" text-anchor="middle">1-2 a</text>
+<text x="401.0" y="465.0" class="t t-s t-m" text-anchor="middle">2-3 a</text>
+<text x="483.5" y="465.0" class="t t-s t-m" text-anchor="middle">3-5 a</text>
+<text x="566.0" y="465.0" class="t t-s t-m" text-anchor="middle">5-10 a</text>
+<text x="648.5" y="465.0" class="t t-s t-m" text-anchor="middle">&gt;10 a</text>
+</svg></div><figcaption><b>Qué banda mueve qué.</b> Arriba, la brecha; abajo, lo que cada banda aporta a los dos cambios.</figcaption></figure><div class="enunciado enunciado-proposicion" id="rf16-signos"><p class="enunciado-t"><b>Proposición 16.9</b> <span class="nombre">(cuándo se mueven en sentidos opuestos)</span></p><p>Para un choque paralelo pequeño <span class="math">\delta</span>, <span class="math">\Delta\mathrm{NII}</span> y <span class="math">\Delta\mathrm{EVE}</span> tienen signos opuestos si y solo si <span class="math">AB&gt;0</span>, donde <span class="math">A=\sum_jg_j(1-t_j)^+</span> y <span class="math">B=\sum_jg_jt_j</span> se suponen los dos distintos de cero.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf16-signos">Proposición 16.9</a></summary><p>Por <a class="ref" href="#eq:rf16-nii-eve">(16.2)</a>, <span class="math">\Delta\mathrm{NII}=\delta A</span> exactamente. Además <span class="math">\Delta\mathrm{EVE}(0)=0</span> y su derivada en <span class="math">\delta=0</span> es <span class="math">-\sum_jg_jt_j=-B</span>, de modo que <span class="math">\Delta\mathrm{EVE}=-\delta B+o(\delta)</span>. El producto es <span class="math">-\delta^2AB+o(\delta^2)</span>, negativo para <span class="math">\delta</span> pequeño si <span class="math">AB&gt;0</span> y positivo si <span class="math">AB&lt;0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En el banco, <span class="math">A=106{,}3</span> y <span class="math">B=2\,543{,}7</span>, los dos positivos. Nota que las tasas de los depósitos a la vista no suben en la misma medida que el mercado: la fracción que se traslada se llama <b>beta de depósitos</b> (<i>deposit beta</i>) y, si es menor que 1, mejora el margen. La tabla ya la incorpora al repartir el núcleo hasta los 5 años.</p></div></section>
+<section><h2>Duración y convexidad del balance: la brecha de duración del patrimonio (la duración de un bono está en Matemática financiera)</h2><div class="prose"><p>La <b>duración</b> (<i>duration</i>) de un flujo de caja es su plazo medio ponderado por valor presente, y la <b>convexidad</b> (<i>convexity</i>), el promedio de los plazos al cuadrado; ambas se usan aquí con descuento continuo. La duración de un bono y la inmunización están en <a href="https://aaramirez.github.io/mate-matematica-financiera/12-duracion-e-inmunizacion.html" target="_blank" rel="noopener">Matemática financiera</a>. Aquí se aplican al balance completo.</p></div><div class="enunciado enunciado-definicion" id="rf16-brecha-dur"><p class="enunciado-t"><b>Definición 16.10</b> <span class="nombre">(brecha de duración)</span></p><p>Sean <span class="math">A</span> y <span class="math">L</span> los valores presentes de los activos y pasivos sensibles a la tasa, <span class="math">D_A,D_L</span> sus duraciones y <span class="math">C_A,C_L</span> sus convexidades. La <b>brecha de duración</b> (<i>duration gap</i>) sobre los activos es <span class="math">(D_A A-D_L L)/A_{\text{total}}</span>, y <span class="math">E=A-L</span> es el patrimonio sensible.</p></div><div class="prose"><p>En el banco: <span class="math">A=1\,900</span>, <span class="math">L=1\,800</span>, <span class="math">D_A=2{,}89</span>, <span class="math">D_L=1{,}64</span>, <span class="math">C_A=24{,}05</span> y <span class="math">C_L=4{,}96</span>. Sobre los 2 000 M de activos totales, la brecha de duración es 1,27 años.</p></div><div class="lab" id="16-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Brecha de duración: cambia las duraciones de activos y pasivos y mira el patrimonio ante +200 pb</h3></div><p class="hint">Arranca en las duraciones del balance. <b>Apuesta antes</b>: si igualas <span class="math">D_L</span> a <span class="math">D_A</span>, ¿el patrimonio queda protegido ante +200 pb? Comprueba con el botón y busca después qué <span class="math">D_L</span> deja el cambio en cero.</p><style>
+[id="16-lab-4"] canvas{display:block;width:100%;max-width:780px;margin:0 auto}[id="16-lab-4"] .ctl select{grid-column:1/-1;width:100%}
+</style>
+
+<div class="ctls">
+  <label class="ctl"><span>duración de los activos D<sub>A</sub></span> <output id="rf16d-a-o"></output><input id="rf16d-a" type="range" min="0" max="6" step="0.0001" value="2.8946"></label>
+  <label class="ctl"><span>duración de los pasivos D<sub>L</sub></span> <output id="rf16d-l-o"></output><input id="rf16d-l" type="range" min="0" max="6" step="0.0001" value="1.6423"></label>
+  <label class="ctl"><span>apuesta: si D<sub>A</sub> = D<sub>L</sub> y las tasas suben 200 pb, el patrimonio</span><select id="rf16d-ap"><option value="">elige…</option><option value="nada">no cambia</option><option value="pierde">pierde</option><option value="gana">gana</option></select></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="rf16d-ig">Igualar D<sub>L</sub> con D<sub>A</sub></button><button type="button" id="rf16d-z">Volver al balance</button></div>
+<canvas id="rf16d-c" role="img" aria-label="Cambio del patrimonio por la fórmula de duración según el choque de tasas, con el punto de +200 puntos básicos."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>aproximación por duración</span><span><i style="background:var(--good)"></i>revaluación exacta del balance (con las duraciones de la tabla)</span></div>
+<div class="readout texto" id="rf16d-out" aria-live="polite"></div></div><div class="enunciado enunciado-teorema" id="rf16-duracion"><p class="enunciado-t"><b>Teorema 16.11</b> <span class="nombre">(cambio del valor económico por duración y convexidad)</span></p><p>Para un choque paralelo <span class="math">\delta</span>, con <span class="math">K_1=D_AA-D_LL</span> y <span class="math">K_2=C_AA-C_LL</span>,</p><div class="math-display" id="eq:rf16-taylor">\begin{gathered}\Delta\mathrm{EVE}=-K_1\,\delta+\tfrac12K_2\,\delta^2+R_3,\\ |R_3|\le\frac{|\delta|^3}{6}\sum_j|g_j|\,t_j^3e^{|\delta|t_j}.\end{gathered}\tag{16.3}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf16-duracion">Teorema 16.11</a></summary><p><span class="math">f(\delta)=\Delta\mathrm{EVE}=\sum_jg_j(e^{-\delta t_j}-1)</span> es infinitamente derivable, con <span class="math">f(0)=0</span>, <span class="math">f'(0)=-\sum_jg_jt_j</span> y <span class="math">f''(0)=\sum_jg_jt_j^2</span>. Como <span class="math">g_j</span> es activos menos pasivos de la banda, la primera suma es <span class="math">D_AA-D_LL=K_1</span> y la segunda, <span class="math">K_2</span>. El teorema de Taylor con resto de Lagrange da <a class="ref" href="#eq:rf16-taylor">(16.3)</a> con <span class="math">R_3=\tfrac{\delta^3}{6}f'''(\xi)</span> para un <span class="math">\xi</span> entre 0 y <span class="math">\delta</span>, y <span class="math">f'''(\xi)=-\sum_jg_jt_j^3e^{-\xi t_j}</span>, cuyo valor absoluto no pasa de <span class="math">\sum|g_j|t_j^3e^{|\delta|t_j}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="rf16-inmunizacion"><p class="enunciado-t"><b>Corolario 16.12</b> <span class="nombre">(inmunizar no es igualar duraciones)</span></p><p>El patrimonio es insensible en primer orden si <span class="math">K_1=0</span>, es decir, si <span class="math">D_L=D_A\,A/L</span>. La <b>duración del patrimonio</b> es <span class="math">D_E=K_1/E</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf16-inmunizacion">Corolario 16.12</a></summary><p><span class="math">K_1=D_AA-D_LL=0</span> equivale a <span class="math">D_L=D_AA/L</span>. Como <span class="math">\Delta E/E\approx-K_1\delta/E</span>, la duración de <span class="math">E</span> es <span class="math">K_1/E</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con las cifras del banco, <span class="math">K_1=2\,544</span> y <span class="math">D_E=25{,}4</span> años: un patrimonio de 100 M sensibles se comporta como un bono cupón cero a 25 años. Se inmuniza con <span class="math">D_L=3{,}06</span>, no con 2,89. A <span class="math">+200</span> pb la recta da <span class="math">-50{,}87</span> M y la parábola <span class="math">-43{,}52</span>; el valor exacto, <span class="math">-44{,}13</span>.</p></div><figure class="fig fig-grafica" id="16-diagrama-7"><div class="lienzo"><svg viewBox="0 0 720 370" role="img" aria-label="Cambio del patrimonio según el choque paralelo: revaluación exacta, aproximación de duración (recta) y de duración más convexidad (parábola). La recta exagera la pérdida al subir las tasas y queda corta en la ganancia al bajarlas.">
+<path d="M70.0 286.5 L690.0 286.5" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="290.5" class="t t-s t-m" text-anchor="end">−80</text>
+<path d="M70.0 232.5 L690.0 232.5" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="236.5" class="t t-s t-m" text-anchor="end">−40</text>
+<path d="M70.0 178.5 L690.0 178.5" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="182.5" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M70.0 124.5 L690.0 124.5" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="128.5" class="t t-s t-m" text-anchor="end">40</text>
+<path d="M70.0 70.5 L690.0 70.5" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="74.5" class="t t-s t-m" text-anchor="end">80</text>
+<path d="M70.0 30.0 L70.0 300.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="70.0" y="316.0" class="t t-s t-m" text-anchor="middle">−300</text>
+<path d="M173.3 30.0 L173.3 300.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="173.3" y="316.0" class="t t-s t-m" text-anchor="middle">−200</text>
+<path d="M276.7 30.0 L276.7 300.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="276.7" y="316.0" class="t t-s t-m" text-anchor="middle">−100</text>
+<path d="M380.0 30.0 L380.0 300.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="380.0" y="316.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M483.3 30.0 L483.3 300.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="483.3" y="316.0" class="t t-s t-m" text-anchor="middle">100</text>
+<path d="M586.7 30.0 L586.7 300.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="586.7" y="316.0" class="t t-s t-m" text-anchor="middle">200</text>
+<path d="M690.0 30.0 L690.0 300.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="690.0" y="316.0" class="t t-s t-m" text-anchor="middle">300</text>
+<path d="M70.0 300.0 L690.0 300.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 30.0 L70.0 300.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="380.0" y="332.0" class="t t-s t-m" text-anchor="middle">choque paralelo (pb)</text>
+<text x="70.0" y="22.0" class="t t-s t-m" text-anchor="start">ΔE (M)</text>
+<path d="M70.0 49.8 L73.9 51.8 L77.8 53.7 L81.6 55.7 L85.5 57.6 L89.4 59.6 L93.2 61.5 L97.1 63.4 L101.0 65.3 L104.9 67.2 L108.8 69.1 L112.6 70.9 L116.5 72.8 L120.4 74.6 L124.2 76.5 L128.1 78.3 L132.0 80.1 L135.9 81.9 L139.8 83.7 L143.6 85.5 L147.5 87.3 L151.4 89.1 L155.2 90.8 L159.1 92.6 L163.0 94.3 L166.9 96.1 L170.8 97.8 L174.6 99.5 L178.5 101.2 L182.4 102.9 L186.2 104.6 L190.1 106.3 L194.0 108.0 L197.9 109.6 L201.8 111.3 L205.6 112.9 L209.5 114.6 L213.4 116.2 L217.2 117.8 L221.1 119.4 L225.0 121.0 L228.9 122.6 L232.8 124.2 L236.6 125.8 L240.5 127.3 L244.4 128.9 L248.2 130.4 L252.1 132.0 L256.0 133.5 L259.9 135.0 L263.8 136.6 L267.6 138.1 L271.5 139.6 L275.4 141.1 L279.2 142.6 L283.1 144.0 L287.0 145.5 L290.9 147.0 L294.8 148.4 L298.6 149.9 L302.5 151.3 L306.4 152.7 L310.2 154.2 L314.1 155.6 L318.0 157.0 L321.9 158.4 L325.8 159.8 L329.6 161.2 L333.5 162.5 L337.4 163.9 L341.2 165.3 L345.1 166.6 L349.0 168.0 L352.9 169.3 L356.8 170.6 L360.6 172.0 L364.5 173.3 L368.4 174.6 L372.2 175.9 L376.1 177.2 L380.0 178.5 L383.9 179.8 L387.8 181.1 L391.6 182.3 L395.5 183.6 L399.4 184.9 L403.2 186.1 L407.1 187.3 L411.0 188.6 L414.9 189.8 L418.8 191.0 L422.6 192.3 L426.5 193.5 L430.4 194.7 L434.2 195.9 L438.1 197.1 L442.0 198.2 L445.9 199.4 L449.8 200.6 L453.6 201.7 L457.5 202.9 L461.4 204.1 L465.2 205.2 L469.1 206.3 L473.0 207.5 L476.9 208.6 L480.8 209.7 L484.6 210.8 L488.5 211.9 L492.4 213.0 L496.2 214.1 L500.1 215.2 L504.0 216.3 L507.9 217.4 L511.8 218.5 L515.6 219.5 L519.5 220.6 L523.4 221.7 L527.2 222.7 L531.1 223.7 L535.0 224.8 L538.9 225.8 L542.8 226.8 L546.6 227.9 L550.5 228.9 L554.4 229.9 L558.2 230.9 L562.1 231.9 L566.0 232.9 L569.9 233.9 L573.8 234.8 L577.6 235.8 L581.5 236.8 L585.4 237.8 L589.2 238.7 L593.1 239.7 L597.0 240.6 L600.9 241.6 L604.8 242.5 L608.6 243.4 L612.5 244.4 L616.4 245.3 L620.2 246.2 L624.1 247.1 L628.0 248.0 L631.9 248.9 L635.8 249.8 L639.6 250.7 L643.5 251.6 L647.4 252.5 L651.2 253.4 L655.1 254.2 L659.0 255.1 L662.9 256.0 L666.8 256.8 L670.6 257.7 L674.5 258.5 L678.4 259.4 L682.2 260.2 L686.1 261.1 L690.0 261.9" style="stroke:var(--good);stroke-width:4;fill:none"/>
+<path d="M70.0 75.5 L73.9 76.8 L77.8 78.1 L81.6 79.3 L85.5 80.6 L89.4 81.9 L93.2 83.2 L97.1 84.5 L101.0 85.8 L104.9 87.1 L108.8 88.4 L112.6 89.6 L116.5 90.9 L120.4 92.2 L124.2 93.5 L128.1 94.8 L132.0 96.1 L135.9 97.4 L139.8 98.7 L143.6 99.9 L147.5 101.2 L151.4 102.5 L155.2 103.8 L159.1 105.1 L163.0 106.4 L166.9 107.7 L170.8 109.0 L174.6 110.2 L178.5 111.5 L182.4 112.8 L186.2 114.1 L190.1 115.4 L194.0 116.7 L197.9 118.0 L201.8 119.3 L205.6 120.6 L209.5 121.8 L213.4 123.1 L217.2 124.4 L221.1 125.7 L225.0 127.0 L228.9 128.3 L232.8 129.6 L236.6 130.9 L240.5 132.1 L244.4 133.4 L248.2 134.7 L252.1 136.0 L256.0 137.3 L259.9 138.6 L263.8 139.9 L267.6 141.2 L271.5 142.4 L275.4 143.7 L279.2 145.0 L283.1 146.3 L287.0 147.6 L290.9 148.9 L294.8 150.2 L298.6 151.5 L302.5 152.7 L306.4 154.0 L310.2 155.3 L314.1 156.6 L318.0 157.9 L321.9 159.2 L325.8 160.5 L329.6 161.8 L333.5 163.0 L337.4 164.3 L341.2 165.6 L345.1 166.9 L349.0 168.2 L352.9 169.5 L356.8 170.8 L360.6 172.1 L364.5 173.3 L368.4 174.6 L372.2 175.9 L376.1 177.2 L380.0 178.5 L383.9 179.8 L387.8 181.1 L391.6 182.4 L395.5 183.7 L399.4 184.9 L403.2 186.2 L407.1 187.5 L411.0 188.8 L414.9 190.1 L418.8 191.4 L422.6 192.7 L426.5 194.0 L430.4 195.2 L434.2 196.5 L438.1 197.8 L442.0 199.1 L445.9 200.4 L449.8 201.7 L453.6 203.0 L457.5 204.3 L461.4 205.5 L465.2 206.8 L469.1 208.1 L473.0 209.4 L476.9 210.7 L480.8 212.0 L484.6 213.3 L488.5 214.6 L492.4 215.8 L496.2 217.1 L500.1 218.4 L504.0 219.7 L507.9 221.0 L511.8 222.3 L515.6 223.6 L519.5 224.9 L523.4 226.1 L527.2 227.4 L531.1 228.7 L535.0 230.0 L538.9 231.3 L542.8 232.6 L546.6 233.9 L550.5 235.2 L554.4 236.4 L558.2 237.7 L562.1 239.0 L566.0 240.3 L569.9 241.6 L573.8 242.9 L577.6 244.2 L581.5 245.5 L585.4 246.8 L589.2 248.0 L593.1 249.3 L597.0 250.6 L600.9 251.9 L604.8 253.2 L608.6 254.5 L612.5 255.8 L616.4 257.1 L620.2 258.3 L624.1 259.6 L628.0 260.9 L631.9 262.2 L635.8 263.5 L639.6 264.8 L643.5 266.1 L647.4 267.4 L651.2 268.6 L655.1 269.9 L659.0 271.2 L662.9 272.5 L666.8 273.8 L670.6 275.1 L674.5 276.4 L678.4 277.7 L682.2 278.9 L686.1 280.2 L690.0 281.5" style="stroke:var(--warm);stroke-width:2;fill:none;stroke-dasharray:6 4"/>
+<path d="M70.0 53.1 L73.9 55.0 L77.8 56.8 L81.6 58.6 L85.5 60.5 L89.4 62.3 L93.2 64.1 L97.1 65.9 L101.0 67.7 L104.9 69.5 L108.8 71.3 L112.6 73.0 L116.5 74.8 L120.4 76.5 L124.2 78.3 L128.1 80.0 L132.0 81.8 L135.9 83.5 L139.8 85.2 L143.6 87.0 L147.5 88.7 L151.4 90.4 L155.2 92.1 L159.1 93.8 L163.0 95.4 L166.9 97.1 L170.8 98.8 L174.6 100.4 L178.5 102.1 L182.4 103.7 L186.2 105.4 L190.1 107.0 L194.0 108.6 L197.9 110.3 L201.8 111.9 L205.6 113.5 L209.5 115.1 L213.4 116.7 L217.2 118.3 L221.1 119.8 L225.0 121.4 L228.9 123.0 L232.8 124.5 L236.6 126.1 L240.5 127.6 L244.4 129.2 L248.2 130.7 L252.1 132.2 L256.0 133.7 L259.9 135.2 L263.8 136.7 L267.6 138.2 L271.5 139.7 L275.4 141.2 L279.2 142.7 L283.1 144.1 L287.0 145.6 L290.9 147.0 L294.8 148.5 L298.6 149.9 L302.5 151.3 L306.4 152.8 L310.2 154.2 L314.1 155.6 L318.0 157.0 L321.9 158.4 L325.8 159.8 L329.6 161.2 L333.5 162.5 L337.4 163.9 L341.2 165.3 L345.1 166.6 L349.0 168.0 L352.9 169.3 L356.8 170.6 L360.6 172.0 L364.5 173.3 L368.4 174.6 L372.2 175.9 L376.1 177.2 L380.0 178.5 L383.9 179.8 L387.8 181.1 L391.6 182.3 L395.5 183.6 L399.4 184.9 L403.2 186.1 L407.1 187.3 L411.0 188.6 L414.9 189.8 L418.8 191.0 L422.6 192.2 L426.5 193.5 L430.4 194.7 L434.2 195.8 L438.1 197.0 L442.0 198.2 L445.9 199.4 L449.8 200.5 L453.6 201.7 L457.5 202.9 L461.4 204.0 L465.2 205.1 L469.1 206.3 L473.0 207.4 L476.9 208.5 L480.8 209.6 L484.6 210.7 L488.5 211.8 L492.4 212.9 L496.2 214.0 L500.1 215.1 L504.0 216.1 L507.9 217.2 L511.8 218.2 L515.6 219.3 L519.5 220.3 L523.4 221.4 L527.2 222.4 L531.1 223.4 L535.0 224.4 L538.9 225.4 L542.8 226.4 L546.6 227.4 L550.5 228.4 L554.4 229.4 L558.2 230.4 L562.1 231.3 L566.0 232.3 L569.9 233.2 L573.8 234.2 L577.6 235.1 L581.5 236.0 L585.4 236.9 L589.2 237.9 L593.1 238.8 L597.0 239.7 L600.9 240.6 L604.8 241.4 L608.6 242.3 L612.5 243.2 L616.4 244.1 L620.2 244.9 L624.1 245.8 L628.0 246.6 L631.9 247.5 L635.8 248.3 L639.6 249.1 L643.5 249.9 L647.4 250.7 L651.2 251.5 L655.1 252.3 L659.0 253.1 L662.9 253.9 L666.8 254.7 L670.6 255.4 L674.5 256.2 L678.4 257.0 L682.2 257.7 L686.1 258.4 L690.0 259.2" style="stroke:var(--ink);stroke-width:1.6;fill:none;stroke-dasharray:2 4"/>
+<circle cx="586.7" cy="238.1" r="4.5" style="fill:var(--good);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="586.7" cy="247.2" r="4.5" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<text x="591.8" y="219.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">exacto: −44,1</text>
+<text x="576.3" y="262.2" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">solo duración: −50,9</text>
+<text x="183.7" y="57.0" class="t t-s t-m" text-anchor="start">duración: recta · con convexidad: puntos</text>
+</svg></div><figcaption><b>Recta, parábola y exacto.</b> La convexidad corrige la recta: en este balance la curva es convexa porque los activos son más largos.</figcaption></figure></section>
+<section><h2>Sensibilidad del valor económico del patrimonio (EVE) ante choques paralelos y no paralelos de la curva</h2><div class="prose"><p>La curva no sube siempre por igual en todos los plazos. El <a href="https://www.bis.org/bcbs/publ/d368.htm" target="_blank" rel="noopener">estándar de Basilea sobre IRRBB</a> (2016) pide seis escenarios para el EVE. Con <span class="math">S</span> el choque de corto plazo, <span class="math">L_o</span> el de largo y <span class="math">t</span> el plazo en años,</p><div class="math-display" id="eq:rf16-formas">\begin{gathered}\delta_{\text{corto}}(t)=S\,e^{-t/4},\\ \delta_{\text{largo}}(t)=L_o\,(1-e^{-t/4}),\end{gathered}\tag{16.4}</div><p>son paralelo al alza y a la baja (<span class="math">\pm P</span>), corto al alza y a la baja (<span class="math">\pm\delta_{\text{corto}}</span>), <b>empinamiento</b> (<i>steepener</i>), <span class="math">-0{,}65|\delta_{\text{corto}}|+0{,}9|\delta_{\text{largo}}|</span>, y <b>aplanamiento</b> (<i>flattener</i>), <span class="math">0{,}8|\delta_{\text{corto}}|-0{,}6|\delta_{\text{largo}}|</span>. El curso usa los tamaños vigentes para el dólar: <span class="math">P=200</span>, <span class="math">S=300</span> y <span class="math">L_o=225</span> pb.</p></div><div class="enunciado enunciado-observacion"><p class="enunciado-t"><b>Observación 16.13</b> <span class="nombre">(los tamaños cambian)</span></p><p>El Comité <a href="https://www.bis.org/bcbs/publ/d578.htm" target="_blank" rel="noopener">recalibró los choques</a> en julio de 2024, con aplicación desde el 1 de enero de 2026. Para el dólar, la calibración anterior era 200, 300 y 150 pb; la vigente es 200, 300 y <b>225</b> pb. El lab de abajo deja comparar las dos.</p></div><div class="prose"><p>El supervisor marca un banco como <b>atípico</b> (<i>outlier</i>) si el peor de los seis escenarios hace perder más del 15 % de su capital de nivel 1. Este curso lo compara con el CET1 (180 M, umbral de 27 M), que no supera al capital de nivel 1: el criterio queda del lado prudente.</p></div><div class="lab" id="16-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Choques de curva: aplica los seis escenarios regulatorios y mira cuál es el peor para el banco</h3></div><p class="hint">Antes de aplicarlos solo se ven las formas de los choques. <b>Apuesta</b> cuál hace más daño al valor y cuál al margen, aplica los seis y compáralos después con la calibración anterior (choque largo de 150 pb).</p><style>
+[id="16-lab-5"] canvas{display:block;width:100%;max-width:780px;margin:0 auto}[id="16-lab-5"] .ctl select{grid-column:1/-1;width:100%}
+</style>
+
+<div class="ctls">
+  <label class="ctl">choque paralelo (pb) <output id="rf16e-p-o"></output><input id="rf16e-p" type="range" min="0" max="400" step="25" value="200"></label>
+  <label class="ctl">choque de corto plazo (pb) <output id="rf16e-s-o"></output><input id="rf16e-s" type="range" min="0" max="500" step="25" value="300"></label>
+  <label class="ctl">choque de largo plazo (pb) <output id="rf16e-l-o"></output><input id="rf16e-l" type="range" min="0" max="400" step="25" value="225"></label>
+  <label class="ctl">apuesta: el peor para el EVE<select id="rf16e-ae"><option value="">elige…</option></select></label>
+  <label class="ctl">apuesta: el peor para el NII<select id="rf16e-an"><option value="">elige…</option></select></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="rf16e-go">Aplicar los seis choques</button><button type="button" id="rf16e-ant">Calibración anterior (largo 150)</button><button type="button" id="rf16e-z">Valores vigentes</button></div>
+<canvas id="rf16e-c" role="img" aria-label="Forma de los seis choques de tasas según el plazo y, tras aplicarlos, cambio del EVE y del NII de cada uno."></canvas>
+<div class="readout texto" id="rf16e-out" aria-live="polite"></div></div><figure class="fig fig-grafica" id="16-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 520" role="img" aria-label="Arriba, la forma de los seis choques regulatorios según el plazo. Abajo, el cambio del valor económico en cada uno: el peor es el empinamiento, menos 51,2 millones, seguido del paralelo al alza, menos 44,1; ambos pasan el umbral de 27.">
+<path d="M60.0 233.4 L560.0 233.4" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="54.0" y="237.4" class="t t-s t-m" text-anchor="end">−300</text>
+<path d="M60.0 184.2 L560.0 184.2" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="54.0" y="188.2" class="t t-s t-m" text-anchor="end">−150</text>
+<path d="M60.0 135.0 L560.0 135.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="54.0" y="139.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M60.0 85.8 L560.0 85.8" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="54.0" y="89.8" class="t t-s t-m" text-anchor="end">150</text>
+<path d="M60.0 36.6 L560.0 36.6" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="54.0" y="40.6" class="t t-s t-m" text-anchor="end">300</text>
+<path d="M60.0 30.0 L60.0 240.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="60.0" y="256.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M160.0 30.0 L160.0 240.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="160.0" y="256.0" class="t t-s t-m" text-anchor="middle">3</text>
+<path d="M260.0 30.0 L260.0 240.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="260.0" y="256.0" class="t t-s t-m" text-anchor="middle">6</text>
+<path d="M360.0 30.0 L360.0 240.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="360.0" y="256.0" class="t t-s t-m" text-anchor="middle">9</text>
+<path d="M460.0 30.0 L460.0 240.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="460.0" y="256.0" class="t t-s t-m" text-anchor="middle">12</text>
+<path d="M560.0 30.0 L560.0 240.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="560.0" y="256.0" class="t t-s t-m" text-anchor="middle">15</text>
+<path d="M60.0 240.0 L560.0 240.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M60.0 30.0 L60.0 240.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="310.0" y="272.0" class="t t-s t-m" text-anchor="middle">plazo (años)</text>
+<text x="60.0" y="22.0" class="t t-s t-m" text-anchor="start">choque (pb)</text>
+<path d="M60.0 69.4 L63.1 69.4 L66.2 69.4 L69.4 69.4 L72.5 69.4 L75.6 69.4 L78.8 69.4 L81.9 69.4 L85.0 69.4 L88.1 69.4 L91.2 69.4 L94.4 69.4 L97.5 69.4 L100.6 69.4 L103.8 69.4 L106.9 69.4 L110.0 69.4 L113.1 69.4 L116.2 69.4 L119.4 69.4 L122.5 69.4 L125.6 69.4 L128.8 69.4 L131.9 69.4 L135.0 69.4 L138.1 69.4 L141.2 69.4 L144.4 69.4 L147.5 69.4 L150.6 69.4 L153.8 69.4 L156.9 69.4 L160.0 69.4 L163.1 69.4 L166.2 69.4 L169.4 69.4 L172.5 69.4 L175.6 69.4 L178.8 69.4 L181.9 69.4 L185.0 69.4 L188.1 69.4 L191.2 69.4 L194.4 69.4 L197.5 69.4 L200.6 69.4 L203.8 69.4 L206.9 69.4 L210.0 69.4 L213.1 69.4 L216.2 69.4 L219.4 69.4 L222.5 69.4 L225.6 69.4 L228.8 69.4 L231.9 69.4 L235.0 69.4 L238.1 69.4 L241.2 69.4 L244.4 69.4 L247.5 69.4 L250.6 69.4 L253.8 69.4 L256.9 69.4 L260.0 69.4 L263.1 69.4 L266.2 69.4 L269.4 69.4 L272.5 69.4 L275.6 69.4 L278.8 69.4 L281.9 69.4 L285.0 69.4 L288.1 69.4 L291.2 69.4 L294.4 69.4 L297.5 69.4 L300.6 69.4 L303.8 69.4 L306.9 69.4 L310.0 69.4 L313.1 69.4 L316.2 69.4 L319.4 69.4 L322.5 69.4 L325.6 69.4 L328.8 69.4 L331.9 69.4 L335.0 69.4 L338.1 69.4 L341.2 69.4 L344.4 69.4 L347.5 69.4 L350.6 69.4 L353.8 69.4 L356.9 69.4 L360.0 69.4 L363.1 69.4 L366.2 69.4 L369.4 69.4 L372.5 69.4 L375.6 69.4 L378.8 69.4 L381.9 69.4 L385.0 69.4 L388.1 69.4 L391.2 69.4 L394.4 69.4 L397.5 69.4 L400.6 69.4 L403.8 69.4 L406.9 69.4 L410.0 69.4 L413.1 69.4 L416.2 69.4 L419.4 69.4 L422.5 69.4 L425.6 69.4 L428.8 69.4 L431.9 69.4 L435.0 69.4 L438.1 69.4 L441.2 69.4 L444.4 69.4 L447.5 69.4 L450.6 69.4 L453.8 69.4 L456.9 69.4 L460.0 69.4 L463.1 69.4 L466.2 69.4 L469.4 69.4 L472.5 69.4 L475.6 69.4 L478.8 69.4 L481.9 69.4 L485.0 69.4 L488.1 69.4 L491.2 69.4 L494.4 69.4 L497.5 69.4 L500.6 69.4 L503.8 69.4 L506.9 69.4 L510.0 69.4 L513.1 69.4 L516.2 69.4 L519.4 69.4 L522.5 69.4 L525.6 69.4 L528.8 69.4 L531.9 69.4 L535.0 69.4 L538.1 69.4 L541.2 69.4 L544.4 69.4 L547.5 69.4 L550.6 69.4 L553.8 69.4 L556.9 69.4 L560.0 69.4" style="stroke:var(--warm);stroke-width:2.2;fill:none"/>
+<path d="M580.0 55.0 L610.0 55.0" style="stroke:var(--warm);stroke-width:2.6;fill:none"/>
+<text x="618.0" y="59.0" class="t t-s" text-anchor="start">paralelo al alza</text>
+<path d="M60.0 200.6 L63.1 200.6 L66.2 200.6 L69.4 200.6 L72.5 200.6 L75.6 200.6 L78.8 200.6 L81.9 200.6 L85.0 200.6 L88.1 200.6 L91.2 200.6 L94.4 200.6 L97.5 200.6 L100.6 200.6 L103.8 200.6 L106.9 200.6 L110.0 200.6 L113.1 200.6 L116.2 200.6 L119.4 200.6 L122.5 200.6 L125.6 200.6 L128.8 200.6 L131.9 200.6 L135.0 200.6 L138.1 200.6 L141.2 200.6 L144.4 200.6 L147.5 200.6 L150.6 200.6 L153.8 200.6 L156.9 200.6 L160.0 200.6 L163.1 200.6 L166.2 200.6 L169.4 200.6 L172.5 200.6 L175.6 200.6 L178.8 200.6 L181.9 200.6 L185.0 200.6 L188.1 200.6 L191.2 200.6 L194.4 200.6 L197.5 200.6 L200.6 200.6 L203.8 200.6 L206.9 200.6 L210.0 200.6 L213.1 200.6 L216.2 200.6 L219.4 200.6 L222.5 200.6 L225.6 200.6 L228.8 200.6 L231.9 200.6 L235.0 200.6 L238.1 200.6 L241.2 200.6 L244.4 200.6 L247.5 200.6 L250.6 200.6 L253.8 200.6 L256.9 200.6 L260.0 200.6 L263.1 200.6 L266.2 200.6 L269.4 200.6 L272.5 200.6 L275.6 200.6 L278.8 200.6 L281.9 200.6 L285.0 200.6 L288.1 200.6 L291.2 200.6 L294.4 200.6 L297.5 200.6 L300.6 200.6 L303.8 200.6 L306.9 200.6 L310.0 200.6 L313.1 200.6 L316.2 200.6 L319.4 200.6 L322.5 200.6 L325.6 200.6 L328.8 200.6 L331.9 200.6 L335.0 200.6 L338.1 200.6 L341.2 200.6 L344.4 200.6 L347.5 200.6 L350.6 200.6 L353.8 200.6 L356.9 200.6 L360.0 200.6 L363.1 200.6 L366.2 200.6 L369.4 200.6 L372.5 200.6 L375.6 200.6 L378.8 200.6 L381.9 200.6 L385.0 200.6 L388.1 200.6 L391.2 200.6 L394.4 200.6 L397.5 200.6 L400.6 200.6 L403.8 200.6 L406.9 200.6 L410.0 200.6 L413.1 200.6 L416.2 200.6 L419.4 200.6 L422.5 200.6 L425.6 200.6 L428.8 200.6 L431.9 200.6 L435.0 200.6 L438.1 200.6 L441.2 200.6 L444.4 200.6 L447.5 200.6 L450.6 200.6 L453.8 200.6 L456.9 200.6 L460.0 200.6 L463.1 200.6 L466.2 200.6 L469.4 200.6 L472.5 200.6 L475.6 200.6 L478.8 200.6 L481.9 200.6 L485.0 200.6 L488.1 200.6 L491.2 200.6 L494.4 200.6 L497.5 200.6 L500.6 200.6 L503.8 200.6 L506.9 200.6 L510.0 200.6 L513.1 200.6 L516.2 200.6 L519.4 200.6 L522.5 200.6 L525.6 200.6 L528.8 200.6 L531.9 200.6 L535.0 200.6 L538.1 200.6 L541.2 200.6 L544.4 200.6 L547.5 200.6 L550.6 200.6 L553.8 200.6 L556.9 200.6 L560.0 200.6" style="stroke:var(--c-tra);stroke-width:2.2;fill:none;stroke-dasharray:5 4"/>
+<path d="M580.0 83.0 L610.0 83.0" style="stroke:var(--c-tra);stroke-width:2.6;fill:none;stroke-dasharray:5 4"/>
+<text x="618.0" y="87.0" class="t t-s" text-anchor="start">paralelo a la baja</text>
+<path d="M60.0 199.0 L63.1 196.0 L66.2 193.0 L69.4 190.1 L72.5 187.3 L75.6 184.6 L78.8 181.9 L81.9 179.2 L85.0 176.7 L88.1 174.2 L91.2 171.7 L94.4 169.3 L97.5 167.0 L100.6 164.7 L103.8 162.5 L106.9 160.3 L110.0 158.2 L113.1 156.1 L116.2 154.1 L119.4 152.1 L122.5 150.2 L125.6 148.3 L128.8 146.4 L131.9 144.6 L135.0 142.9 L138.1 141.1 L141.2 139.5 L144.4 137.8 L147.5 136.2 L150.6 134.7 L153.8 133.1 L156.9 131.6 L160.0 130.2 L163.1 128.7 L166.2 127.3 L169.4 126.0 L172.5 124.7 L175.6 123.4 L178.8 122.1 L181.9 120.8 L185.0 119.6 L188.1 118.4 L191.2 117.3 L194.4 116.2 L197.5 115.1 L200.6 114.0 L203.8 112.9 L206.9 111.9 L210.0 110.9 L213.1 109.9 L216.2 109.0 L219.4 108.0 L222.5 107.1 L225.6 106.2 L228.8 105.3 L231.9 104.5 L235.0 103.7 L238.1 102.8 L241.2 102.1 L244.4 101.3 L247.5 100.5 L250.6 99.8 L253.8 99.1 L256.9 98.3 L260.0 97.7 L263.1 97.0 L266.2 96.3 L269.4 95.7 L272.5 95.1 L275.6 94.4 L278.8 93.8 L281.9 93.3 L285.0 92.7 L288.1 92.1 L291.2 91.6 L294.4 91.0 L297.5 90.5 L300.6 90.0 L303.8 89.5 L306.9 89.0 L310.0 88.6 L313.1 88.1 L316.2 87.6 L319.4 87.2 L322.5 86.8 L325.6 86.3 L328.8 85.9 L331.9 85.5 L335.0 85.1 L338.1 84.8 L341.2 84.4 L344.4 84.0 L347.5 83.7 L350.6 83.3 L353.8 83.0 L356.9 82.6 L360.0 82.3 L363.1 82.0 L366.2 81.7 L369.4 81.4 L372.5 81.1 L375.6 80.8 L378.8 80.5 L381.9 80.2 L385.0 80.0 L388.1 79.7 L391.2 79.4 L394.4 79.2 L397.5 78.9 L400.6 78.7 L403.8 78.5 L406.9 78.2 L410.0 78.0 L413.1 77.8 L416.2 77.6 L419.4 77.4 L422.5 77.2 L425.6 77.0 L428.8 76.8 L431.9 76.6 L435.0 76.4 L438.1 76.2 L441.2 76.0 L444.4 75.9 L447.5 75.7 L450.6 75.5 L453.8 75.4 L456.9 75.2 L460.0 75.0 L463.1 74.9 L466.2 74.8 L469.4 74.6 L472.5 74.5 L475.6 74.3 L478.8 74.2 L481.9 74.1 L485.0 73.9 L488.1 73.8 L491.2 73.7 L494.4 73.6 L497.5 73.5 L500.6 73.3 L503.8 73.2 L506.9 73.1 L510.0 73.0 L513.1 72.9 L516.2 72.8 L519.4 72.7 L522.5 72.6 L525.6 72.5 L528.8 72.4 L531.9 72.3 L535.0 72.3 L538.1 72.2 L541.2 72.1 L544.4 72.0 L547.5 71.9 L550.6 71.8 L553.8 71.8 L556.9 71.7 L560.0 71.6" style="stroke:var(--accent);stroke-width:2.2;fill:none"/>
+<path d="M580.0 111.0 L610.0 111.0" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<text x="618.0" y="115.0" class="t t-s" text-anchor="start">empinamiento</text>
+<path d="M60.0 56.2 L63.1 59.1 L66.2 61.9 L69.4 64.6 L72.5 67.3 L75.6 69.9 L78.8 72.4 L81.9 74.9 L85.0 77.3 L88.1 79.7 L91.2 82.0 L94.4 84.2 L97.5 86.4 L100.6 88.6 L103.8 90.7 L106.9 92.7 L110.0 94.7 L113.1 96.7 L116.2 98.6 L119.4 100.5 L122.5 102.3 L125.6 104.1 L128.8 105.8 L131.9 107.5 L135.0 109.2 L138.1 110.8 L141.2 112.4 L144.4 113.9 L147.5 115.5 L150.6 116.9 L153.8 118.4 L156.9 119.8 L160.0 121.2 L163.1 122.5 L166.2 123.8 L169.4 125.1 L172.5 126.4 L175.6 127.6 L178.8 128.8 L181.9 130.0 L185.0 131.1 L188.1 132.2 L191.2 133.3 L194.4 134.4 L197.5 135.4 L200.6 136.4 L203.8 137.4 L206.9 138.4 L210.0 139.3 L213.1 140.3 L216.2 141.2 L219.4 142.1 L222.5 142.9 L225.6 143.8 L228.8 144.6 L231.9 145.4 L235.0 146.2 L238.1 146.9 L241.2 147.7 L244.4 148.4 L247.5 149.1 L250.6 149.8 L253.8 150.5 L256.9 151.2 L260.0 151.8 L263.1 152.5 L266.2 153.1 L269.4 153.7 L272.5 154.3 L275.6 154.9 L278.8 155.4 L281.9 156.0 L285.0 156.5 L288.1 157.1 L291.2 157.6 L294.4 158.1 L297.5 158.6 L300.6 159.1 L303.8 159.5 L306.9 160.0 L310.0 160.4 L313.1 160.9 L316.2 161.3 L319.4 161.7 L322.5 162.1 L325.6 162.5 L328.8 162.9 L331.9 163.3 L335.0 163.7 L338.1 164.0 L341.2 164.4 L344.4 164.7 L347.5 165.1 L350.6 165.4 L353.8 165.7 L356.9 166.0 L360.0 166.3 L363.1 166.6 L366.2 166.9 L369.4 167.2 L372.5 167.5 L375.6 167.8 L378.8 168.0 L381.9 168.3 L385.0 168.5 L388.1 168.8 L391.2 169.0 L394.4 169.3 L397.5 169.5 L400.6 169.7 L403.8 170.0 L406.9 170.2 L410.0 170.4 L413.1 170.6 L416.2 170.8 L419.4 171.0 L422.5 171.2 L425.6 171.4 L428.8 171.6 L431.9 171.7 L435.0 171.9 L438.1 172.1 L441.2 172.2 L444.4 172.4 L447.5 172.6 L450.6 172.7 L453.8 172.9 L456.9 173.0 L460.0 173.2 L463.1 173.3 L466.2 173.5 L469.4 173.6 L472.5 173.7 L475.6 173.8 L478.8 174.0 L481.9 174.1 L485.0 174.2 L488.1 174.3 L491.2 174.5 L494.4 174.6 L497.5 174.7 L500.6 174.8 L503.8 174.9 L506.9 175.0 L510.0 175.1 L513.1 175.2 L516.2 175.3 L519.4 175.4 L522.5 175.5 L525.6 175.6 L528.8 175.6 L531.9 175.7 L535.0 175.8 L538.1 175.9 L541.2 176.0 L544.4 176.0 L547.5 176.1 L550.6 176.2 L553.8 176.3 L556.9 176.3 L560.0 176.4" style="stroke:var(--good);stroke-width:2.2;fill:none;stroke-dasharray:5 4"/>
+<path d="M580.0 139.0 L610.0 139.0" style="stroke:var(--good);stroke-width:2.6;fill:none;stroke-dasharray:5 4"/>
+<text x="618.0" y="143.0" class="t t-s" text-anchor="start">aplanamiento</text>
+<path d="M60.0 36.6 L63.1 38.8 L66.2 41.1 L69.4 43.2 L72.5 45.4 L75.6 47.4 L78.8 49.5 L81.9 51.5 L85.0 53.4 L88.1 55.3 L91.2 57.1 L94.4 58.9 L97.5 60.7 L100.6 62.4 L103.8 64.1 L106.9 65.7 L110.0 67.3 L113.1 68.9 L116.2 70.4 L119.4 71.9 L122.5 73.4 L125.6 74.8 L128.8 76.2 L131.9 77.6 L135.0 78.9 L138.1 80.2 L141.2 81.5 L144.4 82.7 L147.5 83.9 L150.6 85.1 L153.8 86.3 L156.9 87.4 L160.0 88.5 L163.1 89.6 L166.2 90.6 L169.4 91.7 L172.5 92.7 L175.6 93.6 L178.8 94.6 L181.9 95.5 L185.0 96.5 L188.1 97.3 L191.2 98.2 L194.4 99.1 L197.5 99.9 L200.6 100.7 L203.8 101.5 L206.9 102.3 L210.0 103.0 L213.1 103.8 L216.2 104.5 L219.4 105.2 L222.5 105.9 L225.6 106.6 L228.8 107.2 L231.9 107.9 L235.0 108.5 L238.1 109.1 L241.2 109.7 L244.4 110.3 L247.5 110.9 L250.6 111.4 L253.8 112.0 L256.9 112.5 L260.0 113.0 L263.1 113.5 L266.2 114.0 L269.4 114.5 L272.5 115.0 L275.6 115.5 L278.8 115.9 L281.9 116.4 L285.0 116.8 L288.1 117.2 L291.2 117.6 L294.4 118.0 L297.5 118.4 L300.6 118.8 L303.8 119.2 L306.9 119.5 L310.0 119.9 L313.1 120.3 L316.2 120.6 L319.4 120.9 L322.5 121.3 L325.6 121.6 L328.8 121.9 L331.9 122.2 L335.0 122.5 L338.1 122.8 L341.2 123.1 L344.4 123.3 L347.5 123.6 L350.6 123.9 L353.8 124.1 L356.9 124.4 L360.0 124.6 L363.1 124.9 L366.2 125.1 L369.4 125.3 L372.5 125.6 L375.6 125.8 L378.8 126.0 L381.9 126.2 L385.0 126.4 L388.1 126.6 L391.2 126.8 L394.4 127.0 L397.5 127.2 L400.6 127.3 L403.8 127.5 L406.9 127.7 L410.0 127.9 L413.1 128.0 L416.2 128.2 L419.4 128.4 L422.5 128.5 L425.6 128.7 L428.8 128.8 L431.9 128.9 L435.0 129.1 L438.1 129.2 L441.2 129.4 L444.4 129.5 L447.5 129.6 L450.6 129.7 L453.8 129.9 L456.9 130.0 L460.0 130.1 L463.1 130.2 L466.2 130.3 L469.4 130.4 L472.5 130.5 L475.6 130.6 L478.8 130.7 L481.9 130.8 L485.0 130.9 L488.1 131.0 L491.2 131.1 L494.4 131.2 L497.5 131.3 L500.6 131.4 L503.8 131.5 L506.9 131.6 L510.0 131.6 L513.1 131.7 L516.2 131.8 L519.4 131.9 L522.5 131.9 L525.6 132.0 L528.8 132.1 L531.9 132.1 L535.0 132.2 L538.1 132.3 L541.2 132.3 L544.4 132.4 L547.5 132.5 L550.6 132.5 L553.8 132.6 L556.9 132.6 L560.0 132.7" style="stroke:var(--ink);stroke-width:2.2;fill:none"/>
+<path d="M580.0 167.0 L610.0 167.0" style="stroke:var(--ink);stroke-width:2.6;fill:none"/>
+<text x="618.0" y="171.0" class="t t-s" text-anchor="start">corto al alza</text>
+<path d="M60.0 233.4 L63.1 231.2 L66.2 228.9 L69.4 226.8 L72.5 224.6 L75.6 222.6 L78.8 220.5 L81.9 218.5 L85.0 216.6 L88.1 214.7 L91.2 212.9 L94.4 211.1 L97.5 209.3 L100.6 207.6 L103.8 205.9 L106.9 204.3 L110.0 202.7 L113.1 201.1 L116.2 199.6 L119.4 198.1 L122.5 196.6 L125.6 195.2 L128.8 193.8 L131.9 192.4 L135.0 191.1 L138.1 189.8 L141.2 188.5 L144.4 187.3 L147.5 186.1 L150.6 184.9 L153.8 183.7 L156.9 182.6 L160.0 181.5 L163.1 180.4 L166.2 179.4 L169.4 178.3 L172.5 177.3 L175.6 176.4 L178.8 175.4 L181.9 174.5 L185.0 173.5 L188.1 172.7 L191.2 171.8 L194.4 170.9 L197.5 170.1 L200.6 169.3 L203.8 168.5 L206.9 167.7 L210.0 167.0 L213.1 166.2 L216.2 165.5 L219.4 164.8 L222.5 164.1 L225.6 163.4 L228.8 162.8 L231.9 162.1 L235.0 161.5 L238.1 160.9 L241.2 160.3 L244.4 159.7 L247.5 159.1 L250.6 158.6 L253.8 158.0 L256.9 157.5 L260.0 157.0 L263.1 156.5 L266.2 156.0 L269.4 155.5 L272.5 155.0 L275.6 154.5 L278.8 154.1 L281.9 153.6 L285.0 153.2 L288.1 152.8 L291.2 152.4 L294.4 152.0 L297.5 151.6 L300.6 151.2 L303.8 150.8 L306.9 150.5 L310.0 150.1 L313.1 149.7 L316.2 149.4 L319.4 149.1 L322.5 148.7 L325.6 148.4 L328.8 148.1 L331.9 147.8 L335.0 147.5 L338.1 147.2 L341.2 146.9 L344.4 146.7 L347.5 146.4 L350.6 146.1 L353.8 145.9 L356.9 145.6 L360.0 145.4 L363.1 145.1 L366.2 144.9 L369.4 144.7 L372.5 144.4 L375.6 144.2 L378.8 144.0 L381.9 143.8 L385.0 143.6 L388.1 143.4 L391.2 143.2 L394.4 143.0 L397.5 142.8 L400.6 142.7 L403.8 142.5 L406.9 142.3 L410.0 142.1 L413.1 142.0 L416.2 141.8 L419.4 141.6 L422.5 141.5 L425.6 141.3 L428.8 141.2 L431.9 141.1 L435.0 140.9 L438.1 140.8 L441.2 140.6 L444.4 140.5 L447.5 140.4 L450.6 140.3 L453.8 140.1 L456.9 140.0 L460.0 139.9 L463.1 139.8 L466.2 139.7 L469.4 139.6 L472.5 139.5 L475.6 139.4 L478.8 139.3 L481.9 139.2 L485.0 139.1 L488.1 139.0 L491.2 138.9 L494.4 138.8 L497.5 138.7 L500.6 138.6 L503.8 138.5 L506.9 138.4 L510.0 138.4 L513.1 138.3 L516.2 138.2 L519.4 138.1 L522.5 138.1 L525.6 138.0 L528.8 137.9 L531.9 137.9 L535.0 137.8 L538.1 137.7 L541.2 137.7 L544.4 137.6 L547.5 137.5 L550.6 137.5 L553.8 137.4 L556.9 137.4 L560.0 137.3" style="stroke:var(--muted);stroke-width:2.2;fill:none;stroke-dasharray:5 4"/>
+<path d="M580.0 195.0 L610.0 195.0" style="stroke:var(--muted);stroke-width:2.6;fill:none;stroke-dasharray:5 4"/>
+<text x="618.0" y="199.0" class="t t-s" text-anchor="start">corto a la baja</text>
+<text x="30.0" y="300.0" class="t t-s t-b" text-anchor="start">ΔEVE (M)</text>
+<path d="M40.0 390.0 L730.0 390.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<rect x="70.0" y="390.0" width="60.0" height="57.4" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.75"/>
+<text x="100.0" y="460.4" class="t t-s t-b" text-anchor="middle">−44,1</text>
+<text x="100.0" y="490.0" class="t t-s t-m" text-anchor="middle">par. al alza</text>
+<text x="100.0" y="505.0" class="t t-s" text-anchor="middle">NII +2,1</text>
+<rect x="182.0" y="313.4" width="60.0" height="76.6" rx="2" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1;fill-opacity:0.75"/>
+<text x="212.0" y="308.4" class="t t-s t-b" text-anchor="middle">+58,9</text>
+<text x="212.0" y="490.0" class="t t-s t-m" text-anchor="middle">par. baja</text>
+<text x="212.0" y="505.0" class="t t-s" text-anchor="middle">NII −2,1</text>
+<rect x="294.0" y="390.0" width="60.0" height="66.6" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.75"/>
+<text x="324.0" y="469.6" class="t t-s t-b" text-anchor="middle">−51,2</text>
+<text x="324.0" y="490.0" class="t t-s t-m" text-anchor="middle">empinamiento</text>
+<text x="324.0" y="505.0" class="t t-s" text-anchor="middle">NII −2,4</text>
+<rect x="406.0" y="335.1" width="60.0" height="54.9" rx="2" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1;fill-opacity:0.75"/>
+<text x="436.0" y="330.1" class="t t-s t-b" text-anchor="middle">+42,2</text>
+<text x="436.0" y="490.0" class="t t-s t-m" text-anchor="middle">aplanamiento</text>
+<text x="436.0" y="505.0" class="t t-s" text-anchor="middle">NII +2,8</text>
+<rect x="518.0" y="384.7" width="60.0" height="5.3" rx="2" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1;fill-opacity:0.75"/>
+<text x="548.0" y="379.7" class="t t-s t-b" text-anchor="middle">+4,1</text>
+<text x="548.0" y="490.0" class="t t-s t-m" text-anchor="middle">corto al alza</text>
+<text x="548.0" y="505.0" class="t t-s" text-anchor="middle">NII +3,4</text>
+<rect x="630.0" y="390.0" width="60.0" height="5.6" rx="2" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1;fill-opacity:0.75"/>
+<text x="660.0" y="408.6" class="t t-s t-b" text-anchor="middle">−4,3</text>
+<text x="660.0" y="490.0" class="t t-s t-m" text-anchor="middle">corto baja</text>
+<text x="660.0" y="505.0" class="t t-s" text-anchor="middle">NII −3,4</text>
+<path d="M40.0 425.1 L730.0 425.1" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:6 4"/>
+<text x="730.0" y="420.1" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">15 % del CET1</text>
+</svg></div><figcaption><b>Los seis escenarios y su efecto.</b> Arriba, la forma de cada choque; abajo, el cambio del EVE (barras) y del NII (cifra).</figcaption></figure><div class="prose"><div class="tbl"><table><thead><tr><th>escenario</th><th>ΔEVE (M)</th><th>% del CET1</th><th>ΔNII (M)</th></tr></thead><tbody><tr><td>paralelo al alza</td><td>−44,13</td><td>24,5</td><td>+2,13</td></tr><tr><td>paralelo a la baja</td><td>+58,93</td><td>—</td><td>−2,13</td></tr><tr><td>empinamiento</td><td>−51,20</td><td>28,4</td><td>−2,36</td></tr><tr><td>aplanamiento</td><td>+42,23</td><td>—</td><td>+2,82</td></tr><tr><td>corto al alza</td><td>+4,05</td><td>—</td><td>+3,40</td></tr><tr><td>corto a la baja</td><td>−4,28</td><td>2,4</td><td>−3,40</td></tr></tbody></table></div><p>El peor para el valor es el <b>empinamiento</b>: −51,20 M, el 28,4 % del CET1. Para el margen, el peor es el corto a la baja.</p><p>¿Por qué el empinamiento hace más daño que el paralelo, si en ninguna banda sube 200 pb? Porque importa <b>dónde</b> sube. En las bandas de más de 5 años, con brecha positiva, sube algo menos que el paralelo (141 y 193 pb) y aun así pierde 54,35 M, frente a 64,53. Pero en la banda de 3 a 5 años, con brecha de −220 M, sube solo 56 pb: la ganancia que compensaba la pérdida cae de 16,91 a 4,90 M. Y en los plazos de menos de 3 años las tasas bajan, y lo que aportan esas bandas pasa de +3,49 a −1,75 M. Con la calibración anterior (<span class="math">L_o=150</span>) la parte larga subía menos, el empinamiento daba −36,41 M y el peor era el paralelo: la calibración decide cuál manda.</p></div><div class="enunciado enunciado-proposicion" id="rf16-linealidad"><p class="enunciado-t"><b>Proposición 16.14</b> <span class="nombre">(los escenarios se combinan en primer orden)</span></p><p>Para choques pequeños, <span class="math">\Delta\mathrm{EVE}\approx-\sum_jg_jt_j\,\delta(t_j)</span>, lineal en <span class="math">\delta</span>. En particular, el efecto del empinamiento es <span class="math">-0{,}65</span> veces el del corto al alza más <span class="math">0{,}9</span> veces el del largo al alza, hasta términos de segundo orden.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf16-linealidad">Proposición 16.14</a></summary><p><span class="math">\Delta\mathrm{EVE}(\delta)=\sum_jg_j(e^{-\delta_jt_j}-1)</span>, con <span class="math">\delta_j=\delta(t_j)</span>. Cada término es <span class="math">-\delta_jt_j+O(\delta_j^2t_j^2)</span>, de modo que la suma es lineal salvo un resto cuadrático. El empinamiento es la combinación <span class="math">-0{,}65\,\delta_{\text{corto}}+0{,}9\,\delta_{\text{largo}}</span>, y la parte lineal respeta la combinación. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>NII y EVE del Banco Ejemplo con la curva del Tesoro de EE. UU.</h3></div><p>Calcula los dos cambios ante +200 pb con la curva publicada del año. Trabaja en la carpeta <code>rfin</code> del <a href="01-perdidas-y-factores.html">cap. 1</a>, con el entorno activado.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\rfin</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl.exe -O https://aaramirez.github.io/mate-riesgo-financiero/datos/rf.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/rfin</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -O https://aaramirez.github.io/mate-riesgo-financiero/datos/rf.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>balance_tasas.py</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Cap. 16: NII y EVE del Banco Ejemplo ante +200 pb con la curva del Tesoro de EE. UU."""</span>
+<span class="ln">import datetime as dt</span>
+<span class="ln">import io</span>
+<span class="ln">import urllib.request</span>
+<span class="ln"></span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import pandas as pd</span>
+<span class="ln"></span>
+<span class="ln">from rf import BALANCE, MEDIO, BANDAS, CET1, curva</span>
+<span class="ln"></span>
+<span class="ln">URL = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"</span>
+<span class="ln">       "daily-treasury-rates.csv/{a}/all?type=daily_treasury_yield_curve"</span>
+<span class="ln">       "&amp;field_tdr_date_value={a}&amp;page&amp;_format=csv")</span>
+<span class="ln">PLAZOS = {"1 Mo": 1/12, "2 Mo": 1/6, "3 Mo": .25, "6 Mo": .5, "1 Yr": 1, "2 Yr": 2,</span>
+<span class="ln">          "3 Yr": 3, "5 Yr": 5, "7 Yr": 7, "10 Yr": 10, "20 Yr": 20, "30 Yr": 30}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def curva_tesoro():</span>
+<span class="ln">    """Última curva publicada del año, como tasas continuas en el punto medio de cada banda."""</span>
+<span class="ln">    anio = dt.date.today().year</span>
+<span class="ln">    for a in (anio, anio - 1):</span>
+<span class="ln">        try:</span>
+<span class="ln">            pet = urllib.request.Request(URL.format(a=a), headers={"User-Agent": "Mozilla/5.0"})</span>
+<span class="ln">            texto = urllib.request.urlopen(pet, timeout=30).read().decode()</span>
+<span class="ln">            fila = pd.read_csv(io.StringIO(texto)).iloc[0]</span>
+<span class="ln">            cols = [c for c in PLAZOS if pd.notna(fila.get(c))]</span>
+<span class="ln">            y = np.interp(MEDIO, [PLAZOS[c] for c in cols], [fila[c] / 100 for c in cols])</span>
+<span class="ln">            return 2 * np.log(1 + y / 2), f"Tesoro de EE. UU., {fila['Date']}"</span>
+<span class="ln">        except Exception as e:</span>
+<span class="ln">            print("no se pudo leer", a, "-", e)</span>
+<span class="ln">    return curva(MEDIO), "curva base del curso (sin conexión)"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">saldos = {k: np.array(v, float) for k, v in BALANCE.items()}</span>
+<span class="ln">brecha = sum(saldos.values())</span>
+<span class="ln">y, fuente = curva_tesoro()</span>
+<span class="ln">choque = 0.02</span>
+<span class="ln">peso = np.maximum(1 - MEDIO, 0)</span>
+<span class="ln"></span>
+<span class="ln">dnii = (brecha * choque * peso).sum()</span>
+<span class="ln"># convención del capítulo: cada saldo ya es un valor presente</span>
+<span class="ln">deve_vp = (brecha * (np.exp(-choque * MEDIO) - 1)).sum()</span>
+<span class="ln"># variante: cada saldo es un pago de principal en el punto medio, descontado con la curva</span>
+<span class="ln">deve_pago = (brecha * np.exp(-y * MEDIO) * (np.exp(-choque * MEDIO) - 1)).sum()</span>
+<span class="ln"></span>
+<span class="ln"># empinamiento: bajan las tasas cortas (hasta 300 pb) y suben las largas (hasta 225 pb)</span>
+<span class="ln">corto, largo = 0.03 * np.exp(-MEDIO / 4), 0.0225 * (1 - np.exp(-MEDIO / 4))</span>
+<span class="ln">emp = -0.65 * corto + 0.9 * largo</span>
+<span class="ln">emp_vp = (brecha * (np.exp(-emp * MEDIO) - 1)).sum()</span>
+<span class="ln">emp_pago = (brecha * np.exp(-y * MEDIO) * (np.exp(-emp * MEDIO) - 1)).sum()</span>
+<span class="ln"></span>
+<span class="ln">print("curva:", fuente)</span>
+<span class="ln">print("tasas continuas (%):", np.round(100 * y, 2))</span>
+<span class="ln">print(f"cambio del NII a 12 meses: {dnii:+.2f} M")</span>
+<span class="ln">print(f"cambio del EVE (saldo = valor presente): {deve_vp:+.2f} M ({100 * deve_vp / CET1:+.1f} % del CET1)")</span>
+<span class="ln">print(f"cambio del EVE (saldo = pago descontado): {deve_pago:+.2f} M ({100 * deve_pago / CET1:+.1f} % del CET1)")</span>
+<span class="ln">print(f"empinamiento (saldo = valor presente): {emp_vp:+.2f} M ({100 * emp_vp / CET1:+.1f} % del CET1)")</span>
+<span class="ln">print(f"empinamiento (saldo = pago descontado): {emp_pago:+.2f} M ({100 * emp_pago / CET1:+.1f} % del CET1)")</span>
+<span class="ln"></span>
+<span class="ln">x = np.arange(len(BANDAS))</span>
+<span class="ln">plt.bar(x - 0.2, brecha * choque * peso, 0.4, label="aporte al NII")</span>
+<span class="ln">plt.bar(x + 0.2, brecha * np.exp(-y * MEDIO) * (np.exp(-choque * MEDIO) - 1), 0.4, label="aporte al EVE")</span>
+<span class="ln">plt.xticks(x, BANDAS, rotation=45)</span>
+<span class="ln">plt.axhline(0, color="black", linewidth=.8)</span>
+<span class="ln">plt.ylabel("M")</span>
+<span class="ln">plt.legend()</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("balance_tasas.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 70 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo.</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python balance_tasas.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 balance_tasas.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> con el paralelo, el NII sube 2,13 M y el EVE cae en las dos variantes: los dos indicadores se mueven en sentidos opuestos. Pero la cifra del valor depende de la convención. Con la del capítulo son −44,13 M (la curva no interviene); si los saldos fueran pagos descontados con la curva del 24 de diciembre de 2026 serían −20,20 M, un 11,2 % del CET1, por debajo del umbral. El empinamiento, peor en las dos convenciones, da −51,20 M y −28,26 M (15,7 %): sigue pasando el umbral. Con otra fecha las cifras descontadas cambian. Pide siempre qué significa cada saldo antes de creer un EVE.</p></div></section>
+<section><h2>Prepagos como opción: la duración efectiva y la convexidad negativa</h2><div class="prose"><p>Quien tiene una hipoteca a tasa fija puede pagarla antes y volver a endeudarse cuando las tasas bajan. Ese <b>prepago</b> (<i>prepayment</i>) es una opción que el banco vendió: el cliente la ejerce cuando le conviene a él. La duración y la convexidad que la incluyen se llaman <b>efectivas</b> (<i>effective duration</i>, <i>effective convexity</i>): se miden recalculando los flujos, no con la fórmula de un calendario fijo.</p></div><div class="enunciado enunciado-definicion" id="rf16-prepago"><p class="enunciado-t"><b>Definición 16.15</b> <span class="nombre">(cartera con prepago continuo)</span></p><p>Una cartera de saldo <span class="math">1</span> paga cupón continuo <span class="math">c</span> y se prepaga a una tasa <span class="math">\lambda(y)</span> que depende de la tasa de mercado <span class="math">y</span>, con <span class="math">\lambda</span> decreciente. El saldo en <span class="math">t</span> es <span class="math">e^{-\lambda t}</span> y el flujo por unidad de tiempo, <span class="math">(c+\lambda)e^{-\lambda t}</span> (interés más principal). Descontado a <span class="math">y</span> vale <span class="math">V(y)=(c+\lambda(y))/(y+\lambda(y))</span>, y la <b>duración efectiva</b> es <span class="math">-V'(y)/V(y)</span>.</p></div><div class="prose"><p>El valor sale de <span class="math">\int_0^\infty(c+\lambda)e^{-(y+\lambda)t}dt</span>. Es un modelo muy simple: supone que la velocidad de prepago se fija con la tasa de hoy y no cambia después. El banco tiene 600 M en hipotecas; con <span class="math">c=4{,}5\,\%</span>, <span class="math">\lambda=8\,\%</span> anual a la tasa de partida y <span class="math">\lambda(y)=0{,}08\,e^{-\beta(y-c)}</span> (con un tope de 60 %). El parámetro <span class="math">\beta\ge0</span> mide cuánto reaccionan los deudores.</p></div><div class="lab" id="16-lab-6"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Prepagos: sube la sensibilidad y mira la duración, la convexidad y la asimetría entre ganar y perder</h3></div><p class="hint">Arranca sin reacción (<span class="math">\beta=0</span>) y a la tasa de partida. <b>Apuesta antes</b>: con <span class="math">\beta=40</span>, si las tasas bajan 200 pb, ¿la duración efectiva se alarga, queda igual o se acorta? Compara lo que se gana y lo que se pierde.</p><style>
+[id="16-lab-6"] canvas{display:block;width:100%;max-width:780px;margin:0 auto}[id="16-lab-6"] .ctl select{grid-column:1/-1;width:100%}
+</style>
+
+<div class="ctls">
+  <label class="ctl">sensibilidad del prepago β <output id="rf16f-b-o"></output><input id="rf16f-b" type="range" min="0" max="80" step="2.5" value="0"></label>
+  <label class="ctl">cambio de la tasa (pb) <output id="rf16f-d-o"></output><input id="rf16f-d" type="range" min="-300" max="300" step="25" value="0"></label>
+  <label class="ctl">apuesta: con β = 40, si las tasas bajan 200 pb la duración efectiva<select id="rf16f-ap"><option value="">elige…</option><option value="sube">se alarga</option><option value="igual">queda igual</option><option value="baja">se acorta</option></select></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="rf16f-go">β = 40 y −200 pb</button></div>
+<canvas id="rf16f-c" role="img" aria-label="Valor de la cartera hipotecaria según el cambio de la tasa, con y sin sensibilidad del prepago."></canvas>
+<div class="legend"><span><i style="background:var(--muted)"></i>prepago fijo (β = 0)</span><span><i style="background:var(--accent)"></i>con tu β</span></div>
+<div class="readout texto" id="rf16f-out" aria-live="polite"></div></div><div class="enunciado enunciado-teorema" id="rf16-convexidad-negativa"><p class="enunciado-t"><b>Teorema 16.16</b> <span class="nombre">(cuándo la convexidad es negativa)</span></p><p>Si <span class="math">\lambda</span> es dos veces derivable, en la tasa a la par <span class="math">y=c</span> se tiene <span class="math">V=1</span>, <span class="math">V'(c)=-1/(c+\lambda(c))</span> y</p><div class="math-display" id="eq:rf16-convex">V''(c)=\frac{2\,(1+\lambda'(c))}{(c+\lambda(c))^2}.\tag{16.5}</div><p>La convexidad es negativa si y solo si <span class="math">\lambda'(c)&lt;-1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf16-convexidad-negativa">Teorema 16.16</a></summary><p>Escribe <span class="math">V=1+(c-y)\,q(y)</span> con <span class="math">q=1/(y+\lambda(y))</span>, porque <span class="math">(c+\lambda)/(y+\lambda)=1+(c-y)/(y+\lambda)</span>. Entonces <span class="math">V'=-q+(c-y)q'</span> y <span class="math">V''=-2q'+(c-y)q''</span>. En <span class="math">y=c</span> se anulan los términos con <span class="math">(c-y)</span>: <span class="math">V'(c)=-q(c)</span> y <span class="math">V''(c)=-2q'(c)</span>. Como <span class="math">q'=-(1+\lambda')/(y+\lambda)^2</span>, resulta <a class="ref" href="#eq:rf16-convex">(16.5)</a>. El signo de <span class="math">V''(c)</span> es el de <span class="math">1+\lambda'(c)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>A la par, el prepago <b>no cambia la duración local</b> (<span class="math">1/(c+\lambda)=8</span> años), pero sí su forma: con <span class="math">\lambda'(c)=-0{,}08\beta</span> la convexidad es negativa a partir de <span class="math">\beta=12{,}5</span>. Con <span class="math">\beta=40</span> vale <span class="math">-281{,}6</span>. Al bajar las tasas 200 pb, el prepago sube a 17,8 % y la duración efectiva cae a 1,78 años; la ganancia es de 59,1 M, y en una subida igual se pierden 118,9 M. Sin reacción la cartera ganaría 114,3 y perdería 82,8. El banco cede la subida de valor y se queda con la caída.</p></div><figure class="fig fig-grafica" id="16-diagrama-9"><div class="lienzo"><svg viewBox="0 0 720 370" role="img" aria-label="Valor de una cartera hipotecaria de 600 millones según el cambio de la tasa. Con prepago fijo la curva es convexa y gana más de lo que pierde. Con prepago sensible a la tasa, al bajar las tasas el valor sube poco: la curva se aplana y la convexidad es negativa.">
+<path d="M70.0 300.0 L690.0 300.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="304.0" class="t t-s t-m" text-anchor="end">450</text>
+<path d="M70.0 261.4 L690.0 261.4" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="265.4" class="t t-s t-m" text-anchor="end">500</text>
+<path d="M70.0 222.9 L690.0 222.9" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="226.9" class="t t-s t-m" text-anchor="end">550</text>
+<path d="M70.0 184.3 L690.0 184.3" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="188.3" class="t t-s t-m" text-anchor="end">600</text>
+<path d="M70.0 145.7 L690.0 145.7" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="149.7" class="t t-s t-m" text-anchor="end">650</text>
+<path d="M70.0 107.1 L690.0 107.1" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="111.1" class="t t-s t-m" text-anchor="end">700</text>
+<path d="M70.0 68.6 L690.0 68.6" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="72.6" class="t t-s t-m" text-anchor="end">750</text>
+<path d="M70.0 30.0 L690.0 30.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="64.0" y="34.0" class="t t-s t-m" text-anchor="end">800</text>
+<path d="M70.0 30.0 L70.0 300.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="70.0" y="316.0" class="t t-s t-m" text-anchor="middle">−300</text>
+<path d="M173.3 30.0 L173.3 300.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="173.3" y="316.0" class="t t-s t-m" text-anchor="middle">−200</text>
+<path d="M276.7 30.0 L276.7 300.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="276.7" y="316.0" class="t t-s t-m" text-anchor="middle">−100</text>
+<path d="M380.0 30.0 L380.0 300.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="380.0" y="316.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M483.3 30.0 L483.3 300.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="483.3" y="316.0" class="t t-s t-m" text-anchor="middle">100</text>
+<path d="M586.7 30.0 L586.7 300.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="586.7" y="316.0" class="t t-s t-m" text-anchor="middle">200</text>
+<path d="M690.0 30.0 L690.0 300.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="690.0" y="316.0" class="t t-s t-m" text-anchor="middle">300</text>
+<path d="M70.0 300.0 L690.0 300.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 30.0 L70.0 300.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="380.0" y="332.0" class="t t-s t-m" text-anchor="middle">cambio de la tasa (pb)</text>
+<text x="70.0" y="22.0" class="t t-s t-m" text-anchor="start">valor (M)</text>
+<path d="M160.9 89.8 L164.2 91.5 L167.5 93.2 L170.9 94.9 L174.2 96.5 L177.5 98.2 L180.8 99.9 L184.1 101.5 L187.4 103.2 L190.7 104.8 L194.0 106.4 L197.3 108.0 L200.6 109.6 L203.9 111.2 L207.2 112.8 L210.5 114.4 L213.8 116.0 L217.1 117.5 L220.5 119.1 L223.8 120.6 L227.1 122.1 L230.4 123.6 L233.7 125.2 L237.0 126.7 L240.3 128.2 L243.6 129.6 L246.9 131.1 L250.2 132.6 L253.5 134.0 L256.8 135.5 L260.1 136.9 L263.4 138.4 L266.7 139.8 L270.1 141.2 L273.4 142.6 L276.7 144.0 L280.0 145.4 L283.3 146.8 L286.6 148.2 L289.9 149.6 L293.2 150.9 L296.5 152.3 L299.8 153.6 L303.1 155.0 L306.4 156.3 L309.7 157.7 L313.0 159.0 L316.3 160.3 L319.7 161.6 L323.0 162.9 L326.3 164.2 L329.6 165.5 L332.9 166.8 L336.2 168.0 L339.5 169.3 L342.8 170.6 L346.1 171.8 L349.4 173.1 L352.7 174.3 L356.0 175.5 L359.3 176.8 L362.6 178.0 L365.9 179.2 L369.3 180.4 L372.6 181.6 L375.9 182.8 L379.2 184.0 L382.5 185.2 L385.8 186.4 L389.1 187.5 L392.4 188.7 L395.7 189.8 L399.0 191.0 L402.3 192.1 L405.6 193.3 L408.9 194.4 L412.2 195.6 L415.5 196.7 L418.9 197.8 L422.2 198.9 L425.5 200.0 L428.8 201.1 L432.1 202.2 L435.4 203.3 L438.7 204.4 L442.0 205.5 L445.3 206.6 L448.6 207.6 L451.9 208.7 L455.2 209.8 L458.5 210.8 L461.8 211.9 L465.1 212.9 L468.5 214.0 L471.8 215.0 L475.1 216.0 L478.4 217.0 L481.7 218.1 L485.0 219.1 L488.3 220.1 L491.6 221.1 L494.9 222.1 L498.2 223.1 L501.5 224.1 L504.8 225.1 L508.1 226.1 L511.4 227.0 L514.7 228.0 L518.1 229.0 L521.4 229.9 L524.7 230.9 L528.0 231.9 L531.3 232.8 L534.6 233.8 L537.9 234.7 L541.2 235.6 L544.5 236.6 L547.8 237.5 L551.1 238.4 L554.4 239.4 L557.7 240.3 L561.0 241.2 L564.3 242.1 L567.7 243.0 L571.0 243.9 L574.3 244.8 L577.6 245.7 L580.9 246.6 L584.2 247.5 L587.5 248.3 L590.8 249.2 L594.1 250.1 L597.4 251.0 L600.7 251.8 L604.0 252.7 L607.3 253.6 L610.6 254.4 L613.9 255.3 L617.3 256.1 L620.6 257.0 L623.9 257.8 L627.2 258.6 L630.5 259.5 L633.8 260.3 L637.1 261.1 L640.4 261.9 L643.7 262.8 L647.0 263.6 L650.3 264.4 L653.6 265.2 L656.9 266.0 L660.2 266.8 L663.5 267.6 L666.9 268.4 L670.2 269.2 L673.5 270.0 L676.8 270.8 L680.1 271.5 L683.4 272.3 L686.7 273.1 L690.0 273.9" style="stroke:var(--muted);stroke-width:2.4;fill:none;stroke-dasharray:6 4"/>
+<path d="M70.0 134.8 L73.9 134.8 L77.8 134.8 L81.6 134.8 L85.5 134.8 L89.4 134.8 L93.2 134.9 L97.1 134.9 L101.0 135.0 L104.9 135.1 L108.8 135.2 L112.6 135.3 L116.5 135.4 L120.4 135.5 L124.2 135.7 L128.1 135.8 L132.0 136.0 L135.9 136.2 L139.8 136.4 L143.6 136.6 L147.5 136.8 L151.4 137.0 L155.2 137.3 L159.1 137.6 L163.0 137.8 L166.9 138.2 L170.8 138.5 L174.6 138.8 L178.5 139.2 L182.4 139.5 L186.2 139.9 L190.1 140.3 L194.0 140.7 L197.9 141.2 L201.8 141.6 L205.6 142.1 L209.5 142.6 L213.4 143.1 L217.2 143.7 L221.1 144.2 L225.0 144.8 L228.9 145.4 L232.8 146.0 L236.6 146.6 L240.5 147.3 L244.4 147.9 L248.2 148.6 L252.1 149.3 L256.0 150.1 L259.9 150.8 L263.8 151.6 L267.6 152.4 L271.5 153.2 L275.4 154.0 L279.2 154.9 L283.1 155.7 L287.0 156.6 L290.9 157.6 L294.8 158.5 L298.6 159.4 L302.5 160.4 L306.4 161.4 L310.2 162.4 L314.1 163.5 L318.0 164.5 L321.9 165.6 L325.8 166.7 L329.6 167.9 L333.5 169.0 L337.4 170.2 L341.2 171.4 L345.1 172.6 L349.0 173.8 L352.9 175.0 L356.8 176.3 L360.6 177.6 L364.5 178.9 L368.4 180.2 L372.2 181.5 L376.1 182.9 L380.0 184.3 L383.9 185.7 L387.8 187.1 L391.6 188.5 L395.5 190.0 L399.4 191.5 L403.2 192.9 L407.1 194.4 L411.0 196.0 L414.9 197.5 L418.8 199.0 L422.6 200.6 L426.5 202.2 L430.4 203.8 L434.2 205.4 L438.1 207.0 L442.0 208.7 L445.9 210.3 L449.8 212.0 L453.6 213.7 L457.5 215.3 L461.4 217.0 L465.2 218.8 L469.1 220.5 L473.0 222.2 L476.9 224.0 L480.8 225.7 L484.6 227.5 L488.5 229.3 L492.4 231.0 L496.2 232.8 L500.1 234.6 L504.0 236.4 L507.9 238.3 L511.8 240.1 L515.6 241.9 L519.5 243.7 L523.4 245.6 L527.2 247.4 L531.1 249.3 L535.0 251.1 L538.9 253.0 L542.8 254.8 L546.6 256.7 L550.5 258.5 L554.4 260.4 L558.2 262.3 L562.1 264.1 L566.0 266.0 L569.9 267.9 L573.8 269.8 L577.6 271.6 L581.5 273.5 L585.4 275.4 L589.2 277.2 L593.1 279.1 L597.0 281.0 L600.9 282.8 L604.8 284.7 L608.6 286.5 L612.5 288.4 L616.4 290.3 L620.2 292.1 L624.1 293.9 L628.0 295.8 L631.9 297.6 L635.8 299.4 L639.6 301.3 L643.5 303.1 L647.4 304.9 L651.2 306.7 L655.1 308.5 L659.0 310.3 L662.9 312.1 L666.8 313.9 L670.6 315.7 L674.5 317.4 L678.4 319.2 L682.2 320.9 L686.1 322.7 L690.0 324.4" style="stroke:var(--accent);stroke-width:3;fill:none"/>
+<circle cx="173.3" cy="138.7" r="5" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="586.7" cy="276.0" r="5" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<text x="173.3" y="163.9" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">−200 pb: 659</text>
+<text x="524.7" y="287.7" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">+200 pb: 481</text>
+<text x="256.0" y="53.1" class="t t-s t-b" text-anchor="start" style="fill:var(--muted)">prepago fijo (β = 0)</text>
+<text x="442.0" y="153.4" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">prepago sensible (β = 40)</text>
+<circle cx="380.0" cy="184.3" r="4.5" style="fill:var(--ink);stroke:var(--card);stroke-width:1.5"/>
+</svg></div><figcaption><b>La hipoteca pierde la mitad buena.</b> La curva con prepago se aplana al bajar las tasas.</figcaption></figure><div class="prose"><p>En la práctica, la velocidad de prepago se estima con el historial y depende de la tasa, de la antigüedad del préstamo y de la estación del año; los escenarios de Basilea piden moverla con la curva.</p></div></section>
+<section><h2>Las razones LCR y NSFR como cocientes ponderados y su sensibilidad a los supuestos</h2><div class="prose"><p>Las brechas de arriba son el modelo propio del banco. El supervisor además exige dos razones fijas. La <b>razón de cobertura de liquidez</b> (LCR, <i>liquidity coverage ratio</i>) compara los activos líquidos de alta calidad (HQLA, <i>high-quality liquid assets</i>) con las salidas netas de 30 días de un estrés. La <b>razón de fondeo estable neto</b> (NSFR, <i>net stable funding ratio</i>) mira un año. Las dos deben ser al menos 100 %.</p></div><div class="enunciado enunciado-definicion" id="rf16-razones"><p class="enunciado-t"><b>Definición 16.17</b> <span class="nombre">(LCR y NSFR)</span></p><div class="math-display" id="eq:rf16-lcr">\begin{gathered}\mathrm{LCR}=\frac{\mathrm{HQLA}}{O-\min(I,\,0{,}75\,O)},\\ \mathrm{NSFR}=\frac{\sum_ia_iF_i}{\sum_kr_kA_k},\end{gathered}\tag{16.6}</div><p>con <span class="math">O=\sum_iw_iB_i</span> las salidas (saldo <span class="math">B_i</span> por su factor de retiro <span class="math">w_i</span>), <span class="math">I</span> las entradas previstas, <span class="math">a_i</span> el factor de <b>fondeo estable disponible</b> (ASF, <i>available stable funding</i>) del pasivo <span class="math">F_i</span> y <span class="math">r_k</span> el de <b>fondeo estable requerido</b> (RSF, <i>required stable funding</i>) del activo <span class="math">A_k</span>.</p></div><div class="prose"><p>Los factores vienen del <a href="https://www.bis.org/committees/bcbs/basel-framework/LCR/standard.pdf" target="_blank" rel="noopener">LCR</a> y del <a href="https://www.bis.org/committees/bcbs/basel-framework/NSF/standard.pdf" target="_blank" rel="noopener">NSFR</a> de Basilea. El curso usa estos supuestos: HQLA 260; depósitos estables 500 con retiro de 5 %, menos estables 300 con 20 % (el mínimo de Basilea es 10 %), plazo por vencer 60 con 10 %, mayorista 60 con 100 %, líneas comprometidas 300 con 10 %; y entradas de 120 al 50 %. En el NSFR: patrimonio y fondeo de más de un año 100 %, depósitos estables 95 %, menos estables y a plazo de menos de un año 90 %, mayorista de 6 a 12 meses 50 % y de menos de 6 meses 0 %; en los activos, títulos del Estado 5 %, créditos de menos de un año 50 %, de más de un año 85 %, otros activos 100 % y líneas 5 %. El 85 % para todo crédito de más de un año es una simplificación: el NSFR pide 65 % a las hipotecas, y a otros créditos a no financieras, cuya ponderación por riesgo no pasa de 35 %.</p></div><figure class="fig fig-esquema" id="16-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 470" role="img" aria-label="Las dos razones como sumas ponderadas. LCR: 260 millones de activos líquidos sobre salidas netas de 121, igual a 215 por ciento. NSFR: 1 732 de fondeo estable disponible sobre 1 192,5 requerido, igual a 145 por ciento.">
+<text x="20.0" y="24.0" class="t t-b" text-anchor="start">LCR = HQLA / (salidas − entradas) = 260 / (181 − 60) = 215 %</text>
+<text x="235.0" y="56.0" class="t t-s" text-anchor="end">vista estable 500 × 5 %</text>
+<rect x="245.0" y="44.0" width="100.0" height="18.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.7"/>
+<text x="350.0" y="57.0" class="t t-s t-b" text-anchor="start">25</text>
+<text x="235.0" y="82.0" class="t t-s" text-anchor="end">vista menos estable 300 × 20 %</text>
+<rect x="245.0" y="70.0" width="240.0" height="18.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.7"/>
+<text x="490.0" y="83.0" class="t t-s t-b" text-anchor="start">60</text>
+<text x="235.0" y="108.0" class="t t-s" text-anchor="end">plazo 60 × 10 %</text>
+<rect x="245.0" y="96.0" width="24.0" height="18.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.7"/>
+<text x="274.0" y="109.0" class="t t-s t-b" text-anchor="start">6</text>
+<text x="235.0" y="134.0" class="t t-s" text-anchor="end">mayorista 60 × 100 %</text>
+<rect x="245.0" y="122.0" width="240.0" height="18.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.7"/>
+<text x="490.0" y="135.0" class="t t-s t-b" text-anchor="start">60</text>
+<text x="235.0" y="160.0" class="t t-s" text-anchor="end">líneas 300 × 10 %</text>
+<rect x="245.0" y="148.0" width="120.0" height="18.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.7"/>
+<text x="370.0" y="161.0" class="t t-s t-b" text-anchor="start">30</text>
+<text x="235.0" y="188.0" class="t t-s" text-anchor="end">HQLA</text>
+<rect x="245.0" y="176.0" width="416.0" height="18.0" rx="2" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.7"/>
+<text x="666.0" y="189.0" class="t t-s t-b" text-anchor="start">260 (otra escala)</text>
+<text x="20.0" y="232.0" class="t t-b" text-anchor="start">NSFR = ASF / RSF = 1 732 / 1 192,5 = 145 %</text>
+<text x="20.0" y="268.0" class="t t-s t-b" text-anchor="start">Disponible (ASF)</text>
+<rect x="20.0" y="276.0" width="82.0" height="30.0" rx="2" style="fill:var(--good);stroke:var(--card);stroke-width:1.5;fill-opacity:0.85"/>
+<rect x="102.0" y="276.0" width="305.4" height="30.0" rx="2" style="fill:var(--good);stroke:var(--card);stroke-width:1.5;fill-opacity:0.6699999999999999"/>
+<rect x="407.4" y="276.0" width="265.3" height="30.0" rx="2" style="fill:var(--good);stroke:var(--card);stroke-width:1.5;fill-opacity:0.49"/>
+<rect x="672.7" y="276.0" width="57.4" height="30.0" rx="2" style="fill:var(--good);stroke:var(--card);stroke-width:1.5;fill-opacity:0.30999999999999994"/>
+<rect x="20.0" y="318.0" width="11.0" height="11.0" rx="2" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.85"/>
+<text x="36.0" y="328.0" class="t t-s" text-anchor="start">patrimonio: 200</text>
+<rect x="205.0" y="318.0" width="11.0" height="11.0" rx="2" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.6699999999999999"/>
+<text x="221.0" y="328.0" class="t t-s" text-anchor="start">depósitos a la vista: 745</text>
+<rect x="390.0" y="318.0" width="11.0" height="11.0" rx="2" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.49"/>
+<text x="406.0" y="328.0" class="t t-s" text-anchor="start">depósitos a plazo: 647</text>
+<rect x="575.0" y="318.0" width="11.0" height="11.0" rx="2" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.30999999999999994"/>
+<text x="591.0" y="328.0" class="t t-s" text-anchor="start">mayorista y bonos: 140</text>
+<text x="20.0" y="378.0" class="t t-s t-b" text-anchor="start">Requerido (RSF)</text>
+<rect x="20.0" y="386.0" width="123.0" height="30.0" rx="2" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5;fill-opacity:0.85"/>
+<rect x="143.0" y="386.0" width="313.6" height="30.0" rx="2" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5;fill-opacity:0.6699999999999999"/>
+<rect x="456.6" y="386.0" width="41.0" height="30.0" rx="2" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5;fill-opacity:0.49"/>
+<rect x="497.6" y="386.0" width="11.3" height="30.0" rx="2" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5;fill-opacity:0.30999999999999994"/>
+<rect x="20.0" y="428.0" width="11.0" height="11.0" rx="2" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.85"/>
+<text x="36.0" y="438.0" class="t t-s" text-anchor="start">créditos &lt; 1 año: 300</text>
+<rect x="205.0" y="428.0" width="11.0" height="11.0" rx="2" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.6699999999999999"/>
+<text x="221.0" y="438.0" class="t t-s" text-anchor="start">créditos &gt; 1 año: 765</text>
+<rect x="390.0" y="428.0" width="11.0" height="11.0" rx="2" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.49"/>
+<text x="406.0" y="438.0" class="t t-s" text-anchor="start">otros activos: 100</text>
+<rect x="575.0" y="428.0" width="11.0" height="11.0" rx="2" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.30999999999999994"/>
+<text x="591.0" y="438.0" class="t t-s" text-anchor="start">títulos y líneas: 27,5</text>
+</svg></div><figcaption><b>Dos sumas ponderadas.</b> Arriba, qué salidas pesan en el LCR; abajo, qué aporta y qué exige fondeo estable.</figcaption></figure><div class="prose"><p>Resulta: salidas 181, entradas 60, <span class="math">\mathrm{LCR}=260/121=214{,}9\,\%</span>, y <span class="math">\mathrm{NSFR}=1\,732/1\,192{,}5=145{,}2\,\%</span>. El NSFR sale de estos saldos (M), cada uno por su factor:</p><div class="tbl"><table><thead><tr><th>fondeo disponible</th><th>saldo × factor</th><th>M</th><th>fondeo requerido</th><th>saldo × factor</th><th>M</th></tr></thead><tbody><tr><td>patrimonio</td><td>200 × 100 %</td><td>200</td><td>caja</td><td>× 0 %</td><td>0</td></tr><tr><td>depósitos estables</td><td>500 × 95 %</td><td>475</td><td>títulos del Estado</td><td>250 × 5 %</td><td>12,5</td></tr><tr><td>depósitos menos estables</td><td>300 × 90 %</td><td>270</td><td>créditos de menos de 1 año</td><td>600 × 50 %</td><td>300</td></tr><tr><td>plazo de menos de 1 año</td><td>530 × 90 %</td><td>477</td><td>créditos de más de 1 año</td><td>900 × 85 %</td><td>765</td></tr><tr><td>plazo de más de 1 año</td><td>170 × 100 %</td><td>170</td><td>otros activos</td><td>100 × 100 %</td><td>100</td></tr><tr><td>mayorista de 6 a 12 meses</td><td>20 × 50 %</td><td>10</td><td>líneas comprometidas</td><td>300 × 5 %</td><td>15</td></tr><tr><td>mayorista de más de 1 año</td><td>30 × 100 %</td><td>30</td><td></td><td></td><td></td></tr><tr><td>bonos</td><td>100 × 100 %</td><td>100</td><td></td><td></td><td></td></tr><tr><td><b>total</b></td><td></td><td><b>1 732</b></td><td><b>total</b></td><td></td><td><b>1 192,5</b></td></tr></tbody></table></div></div><div class="enunciado enunciado-proposicion" id="rf16-sensibilidad"><p class="enunciado-t"><b>Proposición 16.18</b> <span class="nombre">(cuánto pesa cada supuesto)</span></p><p>Con <span class="math">N=O-\min(I,0{,}75O)</span> las salidas netas, si el tope de las entradas no actúa (<span class="math">I&lt;0{,}75\,O</span>), <span class="math">\partial\,\mathrm{LCR}/\partial w_i=-\mathrm{LCR}\cdot B_i/N</span>; si actúa, <span class="math">N=0{,}25\,O</span> y la derivada es <span class="math">-\mathrm{LCR}\cdot 0{,}25B_i/N</span>. En el NSFR, <span class="math">\partial\,\mathrm{NSFR}/\partial a_i=F_i/\sum_kr_kA_k</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf16-sensibilidad">Proposición 16.18</a></summary><p><span class="math">\mathrm{LCR}=\mathrm{HQLA}/N</span>, luego <span class="math">\partial\mathrm{LCR}/\partial w_i=-(\mathrm{HQLA}/N^2)\,\partial N/\partial w_i</span>. Sin tope, <span class="math">\partial N/\partial w_i=B_i</span>; con tope, <span class="math">0{,}25B_i</span>. En el NSFR el denominador no depende de <span class="math">a_i</span> y el numerador es lineal en él. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por cada punto que suba el retiro de los depósitos estables, el LCR baja 8,9 puntos; por cada punto de los menos estables, 5,3. Para llevar el LCR al 100 % el retiro estable tendría que pasar de 5 % a 32,8 %. Con 10 % ya queda en 178 %.</p><p>Aquí aparece la advertencia del capítulo: <b>el LCR cumple holgado, pero la corrida del banco se queda sin caja entre 2 y 7 días</b>. El LCR supone salidas de 181 M en 30 días; la vista de corrida solo de los depósitos a la vista supone 340 M. El 100 % regulatorio es un piso, no un pronóstico. La quiebra de Silicon Valley Bank en 2023, con tasa y liquidez mal gestionadas, está documentada en la <a href="https://www.federalreserve.gov/publications/review-of-the-federal-reserves-supervision-and-regulation-of-silicon-valley-bank.htm" target="_blank" rel="noopener">revisión de la Reserva Federal</a>.</p></div><div class="ml"><b>En la práctica</b><p>Estos cálculos viven en los sistemas de <b>gestión de activos y pasivos</b> (ALM, <i>asset and liability management</i>) del banco: cargan cada contrato desde los sistemas centrales, generan sus flujos con los supuestos de comportamiento, los reprecian bajo cada curva y arman los reportes para el comité de activos y pasivos y para el supervisor. Hay plataformas comerciales, y proyectos libres como <a href="https://www.quantlib.org/" target="_blank" rel="noopener">QuantLib</a> o el <a href="https://github.com/OpenSourceRisk/Engine" target="_blank" rel="noopener">Open Source Risk Engine</a> sirven para calcular curvas y flujos. Lo difícil no es la aritmética, sino la calidad del dato y la gobernanza de los supuestos.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="rf16-ej-1"><p class="enunciado-t"><b>Ejercicio 16.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con intensidad de corrida 0,5 (a medio camino entre calma y corrida), las brechas acumuladas son 98, 65, 65, −50, −145, −185 y 100. ¿Cuál es el horizonte de supervivencia?</p></div><details class="pista"><summary>Pista</summary><p>Busca la primera negativa.</p></details><details class="solucion"><summary>Solución</summary><p>La banda de 1 a 3 meses, con −50 M.</p></details><div class="ejercicio" id="rf16-ej-2"><p class="enunciado-t"><b>Ejercicio 16.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Si los depósitos estables se retiran al 10 %, ¿cuál es el LCR?</p></div><details class="pista"><summary>Pista</summary><p>Salidas: se suman 25 M más.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">O=206</span>, <span class="math">N=206-60=146</span>, <span class="math">\mathrm{LCR}=260/146=178\,\%</span>.</p></details><div class="ejercicio" id="rf16-ej-3"><p class="enunciado-t"><b>Ejercicio 16.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula la duración y el valor presente por unidad de un depósito con <span class="math">c=0{,}7</span>, <span class="math">k=0{,}5</span> e <span class="math">y=4\,\%</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa <a class="ref" href="#eq:rf16-dep">(16.1)</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">PV=0{,}3+0{,}7\cdot0{,}5/0{,}54=0{,}948</span>. <span class="math">D=(0{,}7\cdot0{,}5/0{,}54^2)/0{,}948=1{,}27</span> años.</p></details><div class="ejercicio" id="rf16-ej-4"><p class="enunciado-t"><b>Ejercicio 16.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Generaliza la fórmula del NII a un horizonte de <span class="math">H</span> años y calcula el cambio a 2 años ante +200 pb con la brecha del banco.</p></div><details class="pista"><summary>Pista</summary><p>Un saldo que se reprecia en <span class="math">t_j&lt;H</span> gana la tasa nueva durante <span class="math">H-t_j</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Con balance constante, <span class="math">\Delta\mathrm{NII}_H=\sum_jg_j\delta(t_j)(H-t_j)^+</span>. Con <span class="math">H=2</span> entran las bandas hasta 1-2 años: <span class="math">135(1{,}96)+60(1{,}83)-195(1{,}375)-30(0{,}5)=91{,}3</span>, que por 0,02 da <span class="math">+1{,}83</span> M, menos que la cifra de un año porque la banda de 3 a 12 meses, negativa, pesa más.</p></details><div class="ejercicio" id="rf16-ej-5"><p class="enunciado-t"><b>Ejercicio 16.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si las salidas de una banda se adelantan a una banda anterior, sin cambiar el total, el horizonte de supervivencia no se alarga.</p></div><details class="pista"><summary>Pista</summary><p>Mira la brecha acumulada antes, entre y después de las dos bandas.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">s&gt;0</span> el monto que pasa de la banda <span class="math">b</span> a la banda <span class="math">a&lt;b</span>. La brecha acumulada no cambia para <span class="math">j&lt;a</span> ni para <span class="math">j\ge b</span>, y baja en <span class="math">s</span> para <span class="math">a\le j&lt;b</span>. Luego <span class="math">G'_j\le G_j</span> para todo <span class="math">j</span> y vale <a class="ref" href="#rf16-horizonte">Proposición 16.4</a>.</p></details><div class="ejercicio" id="rf16-ej-6"><p class="enunciado-t"><b>Ejercicio 16.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Nieves propone un <b>swap</b> que paga fija y recibe variable para proteger el valor: suma <span class="math">N</span> M a la banda ≤1 mes y resta <span class="math">N</span> a la de 3 a 5 años. ¿Qué <span class="math">N</span> deja la pérdida del paralelo al alza en el 15 % del CET1? ¿Sirve para el peor escenario? ¿Qué <span class="math">N</span> haría falta si el swap fuera de 5 a 10 años y el objetivo, el empinamiento?</p></div><details class="pista"><summary>Pista</summary><p>Con el paralelo el swap aporta <span class="math">N[(e^{-0{,}02\cdot0{,}04}-1)-(e^{-0{,}02\cdot4}-1)]</span> al ΔEVE y hay que ganar 17,13 M. Para el segundo, usa los choques de cada banda en <span class="math">t=0{,}04</span> y <span class="math">t=7{,}5</span> y busca ganar 24,20 M.</p></details><details class="solucion"><summary>Solución</summary><p>El aporte es <span class="math">0{,}0761N</span>, así que <span class="math">N=225</span> M. El paralelo queda en −27,0 M, pero el empinamiento, que ya era el peor, mejora poco: queda en −46,0 M (25,6 % del CET1), porque a 4 años sube solo 56 pb. Con el swap de 5 a 10 años el empinamiento baja las tasas en <span class="math">t=0{,}04</span> (−191 pb) y las sube 141,5 pb en <span class="math">t=7{,}5</span>: el aporte es <span class="math">0{,}1015N</span> y <span class="math">N=238</span> M, con lo que el empinamiento queda en −27,0 M y el paralelo en −11,1 M. El NII ante +200 sube a +6,70 M, así que el margen queda más expuesto a una bajada.</p></details><div class="ejercicio" id="rf16-ej-7"><p class="enunciado-t"><b>Ejercicio 16.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En el modelo de prepago, con <span class="math">\beta=10</span>, ¿la convexidad en la par es positiva o negativa? Calcúlala.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\lambda'(c)=-\beta\lambda(c)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\lambda'(c)=-0{,}8&gt;-1</span>, así que es positiva: <span class="math">V''(c)=2(0{,}2)/0{,}125^2=25{,}6</span>.</p></details><div class="ejercicio" id="rf16-ej-8"><p class="enunciado-t"><b>Ejercicio 16.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">D_A=D_L=D</span> y <span class="math">A&gt;L</span>, una subida pequeña de tasas reduce el patrimonio, y calcula el efecto de primer orden del banco con <span class="math">D=2{,}89</span> y +200 pb.</p></div><details class="pista"><summary>Pista</summary><p>Usa <a class="ref" href="#rf16-duracion">Teorema 16.11</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">K_1=D(A-L)&gt;0</span>, así que <span class="math">\Delta E=-K_1\delta+O(\delta^2)&lt;0</span> para <span class="math">\delta&gt;0</span> pequeño. Con <span class="math">D=2{,}8946</span> y <span class="math">A-L=100</span>: <span class="math">-289{,}46\cdot0{,}02=-5{,}79</span> M.</p></details><div class="ejercicio" id="rf16-ej-9"><p class="enunciado-t"><b>Ejercicio 16.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>En el modelo de prepago con <span class="math">\lambda</span> constante, demuestra que <span class="math">V(y)</span> es convexa en todo <span class="math">y&gt;-\lambda</span> cuando <span class="math">c+\lambda&gt;0</span>, y explica por qué una <span class="math">\lambda</span> variable puede romperlo.</p></div><details class="pista"><summary>Pista</summary><p>Deriva dos veces <span class="math">(c+\lambda)/(y+\lambda)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">V=(c+\lambda)/(y+\lambda)</span>, <span class="math">V''=2(c+\lambda)/(y+\lambda)^3&gt;0</span>. Si <span class="math">\lambda</span> depende de <span class="math">y</span>, aparecen términos con <span class="math">\lambda'</span> y <span class="math">\lambda''</span>; a la par, <a class="ref" href="#eq:rf16-convex">(16.5)</a> muestra que basta <span class="math">\lambda'(c)&lt;-1</span> para que la curvatura cambie de signo.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Defiende mis supuestos de balance</h3></div><div class="code-copia"><pre><code>Te doy mis supuestos de depósitos sin vencimiento (núcleo, decaimiento), de prepago y los resultados de NII y EVE. Actúa como auditor: pregúntame, de una en una, qué evidencia tengo de cada supuesto, qué pasa si se duplica la velocidad de salida y qué escenario de curva no he mirado. No inventes cifras.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Las brechas de liquidez miran cuándo entra y sale la caja; la corrida y el comportamiento de los depositantes deciden el horizonte de supervivencia, no el contrato. El margen mira los 12 meses siguientes y depende de las bandas cortas; el valor económico mira todos los flujos y depende de la duración. Con el balance del Banco Ejemplo, +200 pb suman 2,13 M al margen y restan 44,13 M al valor. Las opciones que el banco vendió, como el prepago, hacen que la sensibilidad cambie con las tasas, y las razones regulatorias son un piso que un escenario propio puede superar.</p><p><i>El mismo choque de tasas puede subir el margen del año y bajar el valor del banco: hay que mirar los dos.</i></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuál es la diferencia entre una brecha de liquidez y una de reprecio?</summary><p>La primera usa fechas en que entra o sale el dinero; la segunda, fechas en que cambia la tasa.</p></details><details><summary>¿Qué es el horizonte de supervivencia?</summary><p>La primera banda con brecha acumulada negativa.</p></details><details><summary>¿Por qué el NII ignora las bandas de más de un año?</summary><p>Porque en 12 meses sus saldos no cambian de tasa.</p></details><details><summary>¿Igualar las duraciones de activos y pasivos inmuniza el patrimonio?</summary><p>No; hay que igualar <span class="math">D_AA</span> con <span class="math">D_LL</span>.</p></details><details><summary>¿Por qué el prepago da convexidad negativa?</summary><p>Porque al bajar las tasas se prepaga más y la cartera gana menos de lo que perdería al subir.</p></details><details><summary>¿Qué mide el LCR?</summary><p>Los activos líquidos sobre las salidas netas de 30 días de estrés.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo se estima la beta de depósitos con datos históricos y por qué cambia de un ciclo de tasas a otro?<small>Pista: busca «deposit beta estimation».</small></li><li>¿Qué distingue un activo líquido de nivel 1 de uno de nivel 2 en el LCR?<small>Pista: busca «HQLA level 1 level 2».</small></li><li>¿Cómo cubre un banco la tasa con swaps y qué contabilidad de cobertura necesita?<small>Pista: busca «macro hedge accounting IRRBB».</small></li><li>¿Qué es la liquidez intradía y por qué no la ve un reporte diario?<small>Pista: busca «intraday liquidity Basel».</small></li><li>¿Cómo se modela el prepago con datos de préstamos y qué es la tasa de prepago condicional?<small>Pista: busca «conditional prepayment rate».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.bis.org/bcbs/publ/d368.htm" target="_blank" rel="noopener">Comité de Basilea: Interest rate risk in the banking book (2016) <small>el estándar con los seis escenarios y el criterio de banco atípico</small></a><a class="vid" href="https://www.bis.org/bcbs/publ/d578.htm" target="_blank" rel="noopener">Comité de Basilea: recalibración de los choques (2024) <small>los tamaños vigentes desde 2026</small></a><a class="vid" href="https://www.bis.org/committees/bcbs/basel-framework/standard/srp/31/inforce/2026-01-01/published/2024-07-16" target="_blank" rel="noopener">Marco de Basilea: capítulo de IRRBB <small>el texto consolidado sobre IRRBB</small></a><a class="vid" href="https://www.bis.org/publ/bcbs238.htm" target="_blank" rel="noopener">Comité de Basilea: LCR <small>activos líquidos y factores de retiro</small></a><a class="vid" href="https://www.bis.org/bcbs/publ/d295.htm" target="_blank" rel="noopener">Comité de Basilea: NSFR <small>factores de fondeo disponible y requerido</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Bond_convexity" target="_blank" rel="noopener">Convexidad de bonos (Wikipedia) <small>duración, convexidad y convexidad negativa, en inglés</small></a><a class="vid" href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener">Curva del Tesoro de EE. UU. <small>los datos de la práctica</small></a><a class="vid" href="https://opensourcerisk.org/" target="_blank" rel="noopener">Open Source Risk Engine <small>motor libre de valoración y riesgo</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+const {tok,canvasWidget}=window.Lab;
+const $=id=>document.getElementById(id);
+const agrupa=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const coma=(v,d)=>{if(!isFinite(v))return '—';let r=v.toFixed(d||0);if(/^-0([.]0*)?$/.test(r))r=r.slice(1);const neg=r[0]==='-';if(neg)r=r.slice(1);const q=r.split('.');return (neg?'−':'')+agrupa(q[0])+(q[1]?','+q[1]:'');};
+const signo=(v,d)=>(v>=Math.pow(10,-(d||0))/2?'+':'')+coma(v,d);
+function ticks(a,b,n){const raw=(b-a)/n,m=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/m,s=(f<1.5?1:f<3.5?2:f<7.5?5:10)*m,out=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)out.push(Math.abs(v)<1e-12?0:v);return out;}
+function texto(ctx,t,x,y,col,al,base,font){ctx.font=font||('600 11px '+tok('--f-body'));ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline=base||'top';ctx.fillText(t,x,y);}
+// o={x0,x1,y0,y1,titulo,fx,fy,l,nx,ny,xl,sinx,b}
+function marco(ctx,w,h,o){const l=o.l||44,r=14,t=24,b=o.b||(o.xl?34:22),pw=w-l-r,ph=h-t-b;
+  const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  ctx.clearRect(0,0,w,h);ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+  for(const v of ticks(o.y0,o.y1,o.ny||5)){ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();ctx.fillText(o.fy?o.fy(v):coma(v,0),l-4,Y(v));}
+  if(!o.sinx){ctx.textAlign='center';ctx.textBaseline='top';for(const v of ticks(o.x0,o.x1,Math.max(3,Math.min(o.nx||7,Math.floor(pw/55))))){ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();ctx.fillText((o.fx||(q=>coma(q,0)))(v),X(v),t+ph+4);}}
+  ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(l,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.lineTo(l+pw,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.stroke();
+  if(o.titulo)texto(ctx,o.titulo,4,4,tok('--ink'),'left','top','700 12px '+tok('--f-body'));
+  if(o.xl)texto(ctx,o.xl,l+pw/2,h-13,tok('--muted'),'center');
+  return {X,Y,l,t,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(l,t,pw,ph);ctx.clip();}};}
+function linea(ctx,F,xs,ys,col,lw,dash){F.clip();ctx.strokeStyle=col;ctx.lineWidth=lw||1.8;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<ys.length;i++){const a=F.X(xs[i]),b=F.Y(ys[i]);i?ctx.lineTo(a,b):ctx.moveTo(a,b);}ctx.stroke();ctx.setLineDash([]);ctx.restore();}
+function punto(ctx,F,x,y,col,r){F.clip();ctx.fillStyle=col;ctx.beginPath();ctx.arc(F.X(x),F.Y(y),r||4,0,6.2832);ctx.fill();ctx.restore();}
+function barra(ctx,F,x0,x1,v,col,alfa){const a=F.X(x0),b=F.X(x1),y0=F.Y(0),y=F.Y(v);ctx.globalAlpha=alfa===undefined?0.85:alfa;ctx.fillStyle=col;ctx.fillRect(a,Math.min(y,y0),b-a,Math.abs(y-y0));ctx.globalAlpha=1;}
+const RESTO=[140.0, 45.0, 25.0, -60.0, -30.0, -20.0, 0.0],CRED=[5.0, 15.0, 100.0, 130.0, 150.0, 200.0, 900.0],PLAZO=[-2.0, -13.0, -45.0, -120.0, -170.0, -180.0, -170.0],CALMA=[-10.0, -20.0, -40.0, -40.0, -30.0, -30.0, -630.0],ESTRES=[-80.0, -140.0, -120.0, -90.0, -60.0, -50.0, -260.0],VCON=[-800.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+
+const BANDAS=["1 día","2-7 d","8-30 d","1-3 m","3-6 m","6-12 m",">1 año"];
+function brechas(){const r=+$('rf16a-r').value,fc=+$('rf16a-c').value/100,fp=+$('rf16a-p').value/100,contr=$('rf16a-v').value==='contr';
+  const g=RESTO.slice();for(let i=0;i<7;i++){g[i]+=CRED[i]+PLAZO[i];g[i]+=contr?VCON[i]:CALMA[i]+r*(ESTRES[i]-CALMA[i]);}
+  let mc=0,mp=0;for(let i=0;i<6;i++){g[i]-=fc*CRED[i]+fp*PLAZO[i];mc+=fc*CRED[i];mp+=fp*PLAZO[i];}g[6]+=mc+mp;return g;}
+const dib=canvasWidget($('rf16a-c2'),w=>w<520?0.9:0.5,(ctx,w,h)=>{const g=brechas(),a=[];g.reduce((s,x,i)=>a[i]=s+x,0);
+  const lo=Math.min(-100,...g,...a)*1.12,hi=Math.max(200,...g,...a)*1.12;
+  const F=marco(ctx,w,h,{x0:0,x1:7,y0:lo,y1:hi,titulo:'millones de dólares (M)',sinx:true,b:22});
+  g.forEach((v,i)=>{barra(ctx,F,i+0.18,i+0.82,v,tok(v<0?'--warm':'--c-tra'),0.7);texto(ctx,BANDAS[i],F.X(i+0.5),F.t+F.ph+5,tok('--muted'),'center','top','600 '+(w<520?9:11)+'px '+tok('--f-body'));});
+  linea(ctx,F,a.map((v,i)=>i+0.5),a,tok('--accent'),2.4);a.forEach((v,i)=>punto(ctx,F,i+0.5,v,tok(v<0?'--warm':'--accent'),4));});
+const NOMBRE=["1 día","2-7 días","8-30 días","1-3 meses","3-6 meses","6-12 meses","más de 1 año"];
+function act(){const g=brechas(),a=[];g.reduce((s,x,i)=>a[i]=s+x,0);const r=+$('rf16a-r').value,contr=$('rf16a-v').value==='contr';
+  $('rf16a-r-o').textContent=coma(r,2);$('rf16a-c-o').textContent=$('rf16a-c').value+' %';$('rf16a-p-o').textContent=$('rf16a-p').value+' %';
+  const k=a.findIndex(v=>v<-1e-9);
+  let t='<span class="big">'+(k<0?'La brecha acumulada no baja de cero en ninguna banda.':'La caja se acaba en la banda «'+NOMBRE[k]+'» (acumulada '+coma(a[k],0)+' M).')+'</span>'+
+   '<span>acumulada: '+a.map(v=>coma(v,0)).join(' · ')+'</span><span>mínimo acumulado: '+coma(Math.min(...a),0)+' M</span>';
+  const ap=$('rf16a-ap').value;
+  if(ap&&!contr&&Math.abs(r-1)<1e-9&&+$('rf16a-p').value===0)t+='<span>Tu apuesta: '+(ap==='1'?'acertaste':'fallaste')+': se acaba entre 2 y 7 días.</span>';
+  $('rf16a-out').innerHTML=t;dib();}
+['rf16a-r','rf16a-c','rf16a-p','rf16a-v','rf16a-ap'].forEach(i=>$(i).addEventListener('input',act));
+$('rf16a-go').addEventListener('click',()=>{$('rf16a-r').value=1;$('rf16a-v').value='comp';act();});
+$('rf16a-z').addEventListener('click',()=>{$('rf16a-r').value=0;$('rf16a-v').value='comp';$('rf16a-c').value=50;$('rf16a-p').value=0;act();});act();
+
+})();
+</script>
+<script>
+(function(){
+const {tok,canvasWidget}=window.Lab;
+const $=id=>document.getElementById(id);
+const agrupa=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const coma=(v,d)=>{if(!isFinite(v))return '—';let r=v.toFixed(d||0);if(/^-0([.]0*)?$/.test(r))r=r.slice(1);const neg=r[0]==='-';if(neg)r=r.slice(1);const q=r.split('.');return (neg?'−':'')+agrupa(q[0])+(q[1]?','+q[1]:'');};
+const signo=(v,d)=>(v>=Math.pow(10,-(d||0))/2?'+':'')+coma(v,d);
+function ticks(a,b,n){const raw=(b-a)/n,m=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/m,s=(f<1.5?1:f<3.5?2:f<7.5?5:10)*m,out=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)out.push(Math.abs(v)<1e-12?0:v);return out;}
+function texto(ctx,t,x,y,col,al,base,font){ctx.font=font||('600 11px '+tok('--f-body'));ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline=base||'top';ctx.fillText(t,x,y);}
+// o={x0,x1,y0,y1,titulo,fx,fy,l,nx,ny,xl,sinx,b}
+function marco(ctx,w,h,o){const l=o.l||44,r=14,t=24,b=o.b||(o.xl?34:22),pw=w-l-r,ph=h-t-b;
+  const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  ctx.clearRect(0,0,w,h);ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+  for(const v of ticks(o.y0,o.y1,o.ny||5)){ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();ctx.fillText(o.fy?o.fy(v):coma(v,0),l-4,Y(v));}
+  if(!o.sinx){ctx.textAlign='center';ctx.textBaseline='top';for(const v of ticks(o.x0,o.x1,Math.max(3,Math.min(o.nx||7,Math.floor(pw/55))))){ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();ctx.fillText((o.fx||(q=>coma(q,0)))(v),X(v),t+ph+4);}}
+  ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(l,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.lineTo(l+pw,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.stroke();
+  if(o.titulo)texto(ctx,o.titulo,4,4,tok('--ink'),'left','top','700 12px '+tok('--f-body'));
+  if(o.xl)texto(ctx,o.xl,l+pw/2,h-13,tok('--muted'),'center');
+  return {X,Y,l,t,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(l,t,pw,ph);ctx.clip();}};}
+function linea(ctx,F,xs,ys,col,lw,dash){F.clip();ctx.strokeStyle=col;ctx.lineWidth=lw||1.8;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<ys.length;i++){const a=F.X(xs[i]),b=F.Y(ys[i]);i?ctx.lineTo(a,b):ctx.moveTo(a,b);}ctx.stroke();ctx.setLineDash([]);ctx.restore();}
+function punto(ctx,F,x,y,col,r){F.clip();ctx.fillStyle=col;ctx.beginPath();ctx.arc(F.X(x),F.Y(y),r||4,0,6.2832);ctx.fill();ctx.restore();}
+function barra(ctx,F,x0,x1,v,col,alfa){const a=F.X(x0),b=F.X(x1),y0=F.Y(0),y=F.Y(v);ctx.globalAlpha=alfa===undefined?0.85:alfa;ctx.fillStyle=col;ctx.fillRect(a,Math.min(y,y0),b-a,Math.abs(y-y0));ctx.globalAlpha=1;}
+const MED=[0.04, 0.17, 0.625, 1.5, 2.5, 4.0, 7.5, 15.0],GAP=[135.0, 60.0, -195.0, -30.0, -10.0, -220.0, 240.0, 120.0],VISTA_BANCO=[120.0, 20.0, 60.0, 150.0, 150.0, 300.0, -0.0, -0.0];
+const PESO=MED.map(t=>Math.max(1-t,0));
+const niiDe=(g,d)=>g.reduce((s,x,i)=>s+x*PESO[i]*d[i],0);
+const eveDe=(g,d)=>g.reduce((s,x,i)=>s+x*(Math.exp(-d[i]*MED[i])-1),0);
+const plano=v=>MED.map(()=>v);
+const BORDES=[0.0, 0.083333, 0.25, 1.0, 2.0, 3.0, 5.0, 10.0, 1000000000.0];
+
+const B8=["≤1 m","1-3 m","3-12 m","1-2 a","2-3 a","3-5 a","5-10 a",">10 a"];
+function modelo(c,k){const s=BORDES.map(t=>t<0?0:Math.exp(-k*t)),p=[];for(let i=0;i<8;i++)p.push(c*800*(s[i]-s[i+1]));p[0]+=(1-c)*800;return p;}
+function fila(){return $('rf16b-m').value==='banco'?VISTA_BANCO:modelo(+$('rf16b-c').value,+$('rf16b-k').value);}
+const dib=canvasWidget($('rf16b-c2'),w=>w<520?0.85:0.45,(ctx,w,h)=>{const p=fila(),m=$('rf16b-m').value;
+  const hi=Math.max(320,...p)*1.1,F=marco(ctx,w,h,{x0:0,x1:8,y0:0,y1:hi,titulo:'depósitos a la vista por banda (M)',sinx:true,b:22});
+  p.forEach((v,i)=>{if(m==='modelo')barra(ctx,F,i+0.18,i+0.82,v,tok('--accent'),0.75);
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=2;const x=F.X(i+0.18),x2=F.X(i+0.82),y=F.Y(VISTA_BANCO[i]);ctx.strokeRect(x,y,x2-x,F.Y(0)-y);
+    texto(ctx,B8[i],F.X(i+0.5),F.t+F.ph+5,tok('--muted'),'center','top','600 '+(w<520?9:11)+'px '+tok('--f-body'));});});
+function act(){const c=+$('rf16b-c').value,k=+$('rf16b-k').value,m=$('rf16b-m').value,p=fila();
+  $('rf16b-c-o').textContent=coma(c,2);$('rf16b-k-o').textContent=coma(k,2);
+  const vida=p.reduce((s,v,i)=>s+v*MED[i],0)/800,y=0.04;
+  let t='<span class="big">plazo medio de reprecio del depósito: '+coma(vida,2)+' años</span>'+
+    '<span>banda ≤1 mes: '+coma(p[0],0)+' M · más de 3 años: '+coma(p[5]+p[6]+p[7],0)+' M</span>';
+  if(m==='modelo'){const pv=1-c+c*k/(k+y),D=c*k/Math.pow(k+y,2)/pv;
+    t+='<span>duración del pasivo a la vista (descuento al 4 %): '+coma(D,2)+' años · valor presente: '+coma(100*pv,1)+' % del saldo · vida media del núcleo 1/k = '+coma(1/k,2)+' años</span>'+
+      '<span>topes de Basilea para minoristas transaccionales: núcleo ≤ 90 % '+(c<=0.9+1e-9?'(cumple)':'<span class="warn">(se pasa)</span>')+', plazo medio del núcleo ≤ 5 años '+(1/k<=5?'(cumple)':'<span class="warn">(se pasa)</span>')+'</span>';}
+  const ap=$('rf16b-ap').value;
+  if(ap&&m==='modelo'&&Math.abs(k-0.74)<0.005&&Math.abs(c-0.85)<0.001){t+='<span>Tu apuesta: '+(ap==='sube'?'acertaste':'fallaste')+': pasa de 91,7 % a 95,6 %. El banco debe lo mismo, pero antes, y pierde parte de la ventaja de un fondeo que no paga interés.</span>';}
+  $('rf16b-out').innerHTML=t;dib();}
+$('rf16b-m').addEventListener('input',act);$('rf16b-ap').addEventListener('input',act);
+['rf16b-c','rf16b-k'].forEach(i=>$(i).addEventListener('input',()=>{$('rf16b-m').value='modelo';act();}));
+$('rf16b-go').addEventListener('click',()=>{$('rf16b-m').value='modelo';$('rf16b-c').value=0.85;$('rf16b-k').value=0.74;act();});act();
+
+})();
+</script>
+<script>
+(function(){
+const {tok,canvasWidget}=window.Lab;
+const $=id=>document.getElementById(id);
+const agrupa=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const coma=(v,d)=>{if(!isFinite(v))return '—';let r=v.toFixed(d||0);if(/^-0([.]0*)?$/.test(r))r=r.slice(1);const neg=r[0]==='-';if(neg)r=r.slice(1);const q=r.split('.');return (neg?'−':'')+agrupa(q[0])+(q[1]?','+q[1]:'');};
+const signo=(v,d)=>(v>=Math.pow(10,-(d||0))/2?'+':'')+coma(v,d);
+function ticks(a,b,n){const raw=(b-a)/n,m=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/m,s=(f<1.5?1:f<3.5?2:f<7.5?5:10)*m,out=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)out.push(Math.abs(v)<1e-12?0:v);return out;}
+function texto(ctx,t,x,y,col,al,base,font){ctx.font=font||('600 11px '+tok('--f-body'));ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline=base||'top';ctx.fillText(t,x,y);}
+// o={x0,x1,y0,y1,titulo,fx,fy,l,nx,ny,xl,sinx,b}
+function marco(ctx,w,h,o){const l=o.l||44,r=14,t=24,b=o.b||(o.xl?34:22),pw=w-l-r,ph=h-t-b;
+  const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  ctx.clearRect(0,0,w,h);ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+  for(const v of ticks(o.y0,o.y1,o.ny||5)){ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();ctx.fillText(o.fy?o.fy(v):coma(v,0),l-4,Y(v));}
+  if(!o.sinx){ctx.textAlign='center';ctx.textBaseline='top';for(const v of ticks(o.x0,o.x1,Math.max(3,Math.min(o.nx||7,Math.floor(pw/55))))){ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();ctx.fillText((o.fx||(q=>coma(q,0)))(v),X(v),t+ph+4);}}
+  ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(l,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.lineTo(l+pw,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.stroke();
+  if(o.titulo)texto(ctx,o.titulo,4,4,tok('--ink'),'left','top','700 12px '+tok('--f-body'));
+  if(o.xl)texto(ctx,o.xl,l+pw/2,h-13,tok('--muted'),'center');
+  return {X,Y,l,t,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(l,t,pw,ph);ctx.clip();}};}
+function linea(ctx,F,xs,ys,col,lw,dash){F.clip();ctx.strokeStyle=col;ctx.lineWidth=lw||1.8;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<ys.length;i++){const a=F.X(xs[i]),b=F.Y(ys[i]);i?ctx.lineTo(a,b):ctx.moveTo(a,b);}ctx.stroke();ctx.setLineDash([]);ctx.restore();}
+function punto(ctx,F,x,y,col,r){F.clip();ctx.fillStyle=col;ctx.beginPath();ctx.arc(F.X(x),F.Y(y),r||4,0,6.2832);ctx.fill();ctx.restore();}
+function barra(ctx,F,x0,x1,v,col,alfa){const a=F.X(x0),b=F.X(x1),y0=F.Y(0),y=F.Y(v);ctx.globalAlpha=alfa===undefined?0.85:alfa;ctx.fillStyle=col;ctx.fillRect(a,Math.min(y,y0),b-a,Math.abs(y-y0));ctx.globalAlpha=1;}
+const MED=[0.04, 0.17, 0.625, 1.5, 2.5, 4.0, 7.5, 15.0],GAP=[135.0, 60.0, -195.0, -30.0, -10.0, -220.0, 240.0, 120.0],VISTA_BANCO=[120.0, 20.0, 60.0, 150.0, 150.0, 300.0, -0.0, -0.0];
+const PESO=MED.map(t=>Math.max(1-t,0));
+const niiDe=(g,d)=>g.reduce((s,x,i)=>s+x*PESO[i]*d[i],0);
+const eveDe=(g,d)=>g.reduce((s,x,i)=>s+x*(Math.exp(-d[i]*MED[i])-1),0);
+const plano=v=>MED.map(()=>v);
+
+let visto={0:1};
+const dib=canvasWidget($('rf16c-c'),w=>w<520?0.85:0.45,(ctx,w,h)=>{const F=marco(ctx,w,h,{x0:-300,x1:300,y0:-90,y1:100,titulo:'cambio (M) según el choque (pb)',xl:'choque paralelo (pb)',ny:6});
+  const ds=Object.keys(visto).map(Number).sort((a,b)=>a-b),act=+$('rf16c-d').value;
+  for(const d of ds){const v=d/10000,r=d===act?7:4;punto(ctx,F,d,niiDe(GAP,plano(v)),tok('--c-tra'),r);punto(ctx,F,d,eveDe(GAP,plano(v)),tok('--warm'),r);}});
+function act(){const d=+$('rf16c-d').value,v=d/10000,n=niiDe(GAP,plano(v)),e=eveDe(GAP,plano(v));visto[d]=1;
+  $('rf16c-d-o').textContent=signo(d,0);
+  let t='<span class="big">'+signo(d,0)+' pb: ΔNII = '+signo(n,2)+' M · ΔEVE = '+signo(e,2)+' M ('+signo(e/1.8,1)+' % del CET1)</span>';
+  const ap=$('rf16c-ap').value;
+  if(ap&&d===200)t+='<span>Tu apuesta: '+(ap==='sb'?'acertaste':'fallaste')+': el margen de 12 meses sube y el valor económico baja.</span>';
+  $('rf16c-out').innerHTML=t;dib();}
+$('rf16c-d').addEventListener('input',act);$('rf16c-ap').addEventListener('input',act);
+$('rf16c-go').addEventListener('click',()=>{$('rf16c-d').value=200;act();});$('rf16c-m').addEventListener('click',()=>{$('rf16c-d').value=-200;act();});
+$('rf16c-z').addEventListener('click',()=>{visto={0:1};$('rf16c-d').value=0;act();});act();
+
+})();
+</script>
+<script>
+(function(){
+const {tok,canvasWidget}=window.Lab;
+const $=id=>document.getElementById(id);
+const agrupa=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const coma=(v,d)=>{if(!isFinite(v))return '—';let r=v.toFixed(d||0);if(/^-0([.]0*)?$/.test(r))r=r.slice(1);const neg=r[0]==='-';if(neg)r=r.slice(1);const q=r.split('.');return (neg?'−':'')+agrupa(q[0])+(q[1]?','+q[1]:'');};
+const signo=(v,d)=>(v>=Math.pow(10,-(d||0))/2?'+':'')+coma(v,d);
+function ticks(a,b,n){const raw=(b-a)/n,m=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/m,s=(f<1.5?1:f<3.5?2:f<7.5?5:10)*m,out=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)out.push(Math.abs(v)<1e-12?0:v);return out;}
+function texto(ctx,t,x,y,col,al,base,font){ctx.font=font||('600 11px '+tok('--f-body'));ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline=base||'top';ctx.fillText(t,x,y);}
+// o={x0,x1,y0,y1,titulo,fx,fy,l,nx,ny,xl,sinx,b}
+function marco(ctx,w,h,o){const l=o.l||44,r=14,t=24,b=o.b||(o.xl?34:22),pw=w-l-r,ph=h-t-b;
+  const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  ctx.clearRect(0,0,w,h);ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+  for(const v of ticks(o.y0,o.y1,o.ny||5)){ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();ctx.fillText(o.fy?o.fy(v):coma(v,0),l-4,Y(v));}
+  if(!o.sinx){ctx.textAlign='center';ctx.textBaseline='top';for(const v of ticks(o.x0,o.x1,Math.max(3,Math.min(o.nx||7,Math.floor(pw/55))))){ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();ctx.fillText((o.fx||(q=>coma(q,0)))(v),X(v),t+ph+4);}}
+  ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(l,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.lineTo(l+pw,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.stroke();
+  if(o.titulo)texto(ctx,o.titulo,4,4,tok('--ink'),'left','top','700 12px '+tok('--f-body'));
+  if(o.xl)texto(ctx,o.xl,l+pw/2,h-13,tok('--muted'),'center');
+  return {X,Y,l,t,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(l,t,pw,ph);ctx.clip();}};}
+function linea(ctx,F,xs,ys,col,lw,dash){F.clip();ctx.strokeStyle=col;ctx.lineWidth=lw||1.8;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<ys.length;i++){const a=F.X(xs[i]),b=F.Y(ys[i]);i?ctx.lineTo(a,b):ctx.moveTo(a,b);}ctx.stroke();ctx.setLineDash([]);ctx.restore();}
+function punto(ctx,F,x,y,col,r){F.clip();ctx.fillStyle=col;ctx.beginPath();ctx.arc(F.X(x),F.Y(y),r||4,0,6.2832);ctx.fill();ctx.restore();}
+function barra(ctx,F,x0,x1,v,col,alfa){const a=F.X(x0),b=F.X(x1),y0=F.Y(0),y=F.Y(v);ctx.globalAlpha=alfa===undefined?0.85:alfa;ctx.fillStyle=col;ctx.fillRect(a,Math.min(y,y0),b-a,Math.abs(y-y0));ctx.globalAlpha=1;}
+const MED=[0.04, 0.17, 0.625, 1.5, 2.5, 4.0, 7.5, 15.0],GAP=[135.0, 60.0, -195.0, -30.0, -10.0, -220.0, 240.0, 120.0],VISTA_BANCO=[120.0, 20.0, 60.0, 150.0, 150.0, 300.0, -0.0, -0.0];
+const PESO=MED.map(t=>Math.max(1-t,0));
+const niiDe=(g,d)=>g.reduce((s,x,i)=>s+x*PESO[i]*d[i],0);
+const eveDe=(g,d)=>g.reduce((s,x,i)=>s+x*(Math.exp(-d[i]*MED[i])-1),0);
+const plano=v=>MED.map(()=>v);
+
+const A=1900,L=1800;
+const lin=(d)=>-(+$('rf16d-a').value*A-+$('rf16d-l').value*L)*d;
+const base=()=>Math.abs(+$('rf16d-a').value-2.8946)<1e-4&&Math.abs(+$('rf16d-l').value-1.6423)<1e-4;
+const dib=canvasWidget($('rf16d-c'),w=>w<520?0.8:0.42,(ctx,w,h)=>{const xs=[],y=[],z=[];for(let d=-300;d<=300;d+=10){xs.push(d);y.push(lin(d/1e4));z.push(eveDe(GAP,plano(d/1e4)));}
+  const m=Math.max(90,...y.map(Math.abs))*1.1,F=marco(ctx,w,h,{x0:-300,x1:300,y0:-m,y1:m,titulo:'cambio del patrimonio (M)',xl:'choque paralelo (pb)'});
+  if(base())linea(ctx,F,xs,z,tok('--good'),2,[6,4]);linea(ctx,F,xs,y,tok('--accent'),2.4);punto(ctx,F,200,lin(0.02),tok('--warm'),6);});
+function act(){const a=+$('rf16d-a').value,l=+$('rf16d-l').value,v=lin(0.02);
+  $('rf16d-a-o').textContent=coma(a,2);$('rf16d-l-o').textContent=coma(l,2);
+  let t='<span class="big">+200 pb: ΔE ≈ '+signo(v,2)+' M</span><span>D<sub>A</sub>·A − D<sub>L</sub>·L = '+coma(a*A-l*L,0)+' M·año · duración del patrimonio (E = 100) = '+coma((a*A-l*L)/100,1)+' años</span>';
+  if(base())t+='<span>Revaluando banda por banda: '+signo(eveDe(GAP,plano(0.02)),2)+' M. La diferencia es la convexidad, que la recta no ve.</span>';
+  const ap=$('rf16d-ap').value;
+  if(ap&&Math.abs(a-l)<1e-3&&a>0)t+='<span>Tu apuesta: '+(ap==='pierde'?'acertaste':'fallaste')+': con la misma duración sigue perdiendo, porque los activos (1 900) superan a los pasivos (1 800).</span>';
+  $('rf16d-out').innerHTML=t;dib();}
+['rf16d-a','rf16d-l','rf16d-ap'].forEach(i=>$(i).addEventListener('input',act));
+$('rf16d-ig').addEventListener('click',()=>{$('rf16d-l').value=$('rf16d-a').value;act();});
+$('rf16d-z').addEventListener('click',()=>{$('rf16d-a').value=2.8946;$('rf16d-l').value=1.6423;act();});act();
+
+})();
+</script>
+<script>
+(function(){
+const {tok,canvasWidget}=window.Lab;
+const $=id=>document.getElementById(id);
+const agrupa=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const coma=(v,d)=>{if(!isFinite(v))return '—';let r=v.toFixed(d||0);if(/^-0([.]0*)?$/.test(r))r=r.slice(1);const neg=r[0]==='-';if(neg)r=r.slice(1);const q=r.split('.');return (neg?'−':'')+agrupa(q[0])+(q[1]?','+q[1]:'');};
+const signo=(v,d)=>(v>=Math.pow(10,-(d||0))/2?'+':'')+coma(v,d);
+function ticks(a,b,n){const raw=(b-a)/n,m=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/m,s=(f<1.5?1:f<3.5?2:f<7.5?5:10)*m,out=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)out.push(Math.abs(v)<1e-12?0:v);return out;}
+function texto(ctx,t,x,y,col,al,base,font){ctx.font=font||('600 11px '+tok('--f-body'));ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline=base||'top';ctx.fillText(t,x,y);}
+// o={x0,x1,y0,y1,titulo,fx,fy,l,nx,ny,xl,sinx,b}
+function marco(ctx,w,h,o){const l=o.l||44,r=14,t=24,b=o.b||(o.xl?34:22),pw=w-l-r,ph=h-t-b;
+  const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  ctx.clearRect(0,0,w,h);ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+  for(const v of ticks(o.y0,o.y1,o.ny||5)){ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();ctx.fillText(o.fy?o.fy(v):coma(v,0),l-4,Y(v));}
+  if(!o.sinx){ctx.textAlign='center';ctx.textBaseline='top';for(const v of ticks(o.x0,o.x1,Math.max(3,Math.min(o.nx||7,Math.floor(pw/55))))){ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();ctx.fillText((o.fx||(q=>coma(q,0)))(v),X(v),t+ph+4);}}
+  ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(l,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.lineTo(l+pw,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.stroke();
+  if(o.titulo)texto(ctx,o.titulo,4,4,tok('--ink'),'left','top','700 12px '+tok('--f-body'));
+  if(o.xl)texto(ctx,o.xl,l+pw/2,h-13,tok('--muted'),'center');
+  return {X,Y,l,t,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(l,t,pw,ph);ctx.clip();}};}
+function linea(ctx,F,xs,ys,col,lw,dash){F.clip();ctx.strokeStyle=col;ctx.lineWidth=lw||1.8;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<ys.length;i++){const a=F.X(xs[i]),b=F.Y(ys[i]);i?ctx.lineTo(a,b):ctx.moveTo(a,b);}ctx.stroke();ctx.setLineDash([]);ctx.restore();}
+function punto(ctx,F,x,y,col,r){F.clip();ctx.fillStyle=col;ctx.beginPath();ctx.arc(F.X(x),F.Y(y),r||4,0,6.2832);ctx.fill();ctx.restore();}
+function barra(ctx,F,x0,x1,v,col,alfa){const a=F.X(x0),b=F.X(x1),y0=F.Y(0),y=F.Y(v);ctx.globalAlpha=alfa===undefined?0.85:alfa;ctx.fillStyle=col;ctx.fillRect(a,Math.min(y,y0),b-a,Math.abs(y-y0));ctx.globalAlpha=1;}
+const MED=[0.04, 0.17, 0.625, 1.5, 2.5, 4.0, 7.5, 15.0],GAP=[135.0, 60.0, -195.0, -30.0, -10.0, -220.0, 240.0, 120.0],VISTA_BANCO=[120.0, 20.0, 60.0, 150.0, 150.0, 300.0, -0.0, -0.0];
+const PESO=MED.map(t=>Math.max(1-t,0));
+const niiDe=(g,d)=>g.reduce((s,x,i)=>s+x*PESO[i]*d[i],0);
+const eveDe=(g,d)=>g.reduce((s,x,i)=>s+x*(Math.exp(-d[i]*MED[i])-1),0);
+const plano=v=>MED.map(()=>v);
+
+const NOM=['paralelo al alza','paralelo a la baja','empinamiento','aplanamiento','corto al alza','corto a la baja'],CORTO=['par +','par −','empin.','aplan.','corto +','corto −'];
+for(const i of ['rf16e-ae','rf16e-an'])NOM.forEach((n,k)=>$(i).add(new Option(n,k)));
+let visto=false;
+function esc(){const p=+$('rf16e-p').value/1e4,s=+$('rf16e-s').value/1e4,l=+$('rf16e-l').value/1e4;const fs=t=>s*Math.exp(-t/4),fl=t=>l*(1-Math.exp(-t/4));
+  return [t=>p,t=>-p,t=>-0.65*fs(t)+0.9*fl(t),t=>0.8*fs(t)-0.6*fl(t),t=>fs(t),t=>-fs(t)];}
+const dib=canvasWidget($('rf16e-c'),w=>visto?(w<520?1.45:0.8):(w<520?0.8:0.42),(ctx,w,h)=>{const E=esc();
+  if(!visto){const col=['--warm','--c-tra','--accent','--good','--ink','--muted'];const F=marco(ctx,w,h,{x0:0,x1:15,y0:-520,y1:520,titulo:'choque (pb) según el plazo (años)',xl:'plazo en años'});
+    E.forEach((f,k)=>{const xs=[],ys=[];for(let t=0;t<=15;t+=0.25){xs.push(t);ys.push(f(t)*1e4);}linea(ctx,F,xs,ys,tok(col[k]),2,k===1||k===3||k===5?[5,4]:[]);
+      const tx=[14.9,14.9,10,13,5,3][k];texto(ctx,CORTO[k],F.X(tx),F.Y(f(tx)*1e4)+(k===2||k===3?3:-13),tok(col[k]),'right');});return;}
+  const H=h/2;
+  [['ΔEVE (M)',eveDe],['ΔNII a 12 meses (M)',niiDe]].forEach(([tit,fn],j)=>{const v=E.map(f=>fn(GAP,MED.map(f))),m=Math.max(1,...v.map(Math.abs))*1.3;
+    ctx.save();ctx.translate(0,j*H);const F=marcoSin(ctx,w,H,{x0:0,x1:6,y0:-m,y1:m,titulo:tit,sinx:true,b:20});
+    const peor=v.indexOf(Math.min(...v));
+    v.forEach((x,k)=>{barra(ctx,F,k+0.2,k+0.8,x,tok(k===peor?'--warm':'--c-tra'),k===peor?0.95:0.6);texto(ctx,signo(x,1),F.X(k+0.5),F.Y(x)+(x<0?2:-13),tok('--ink'),'center','top','600 '+(w<520?10:11)+'px '+tok('--f-mono'));texto(ctx,CORTO[k],F.X(k+0.5),F.t+F.ph+5,tok('--muted'),'center');});
+    if(!j&&m>=27){ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle=tok('--warm');ctx.beginPath();ctx.moveTo(F.l,F.Y(-27));ctx.lineTo(F.l+F.pw,F.Y(-27));ctx.stroke();ctx.restore();texto(ctx,'15 % del CET1',F.l+F.pw,F.Y(-27)+2,tok('--warm'),'right');}
+    ctx.restore();});});
+function marcoSin(ctx,w,h,o){const c=ctx.clearRect;ctx.clearRect=function(){};const F=marco(ctx,w,h,o);ctx.clearRect=c;return F;}
+function act(){['p','s','l'].forEach(k=>$('rf16e-'+k+'-o').textContent=$('rf16e-'+k).value);const E=esc();
+  if(!visto){$('rf16e-out').innerHTML='<span>Arriba, la forma de los seis choques. Apuesta cuál hace más daño y pulsa «Aplicar».</span>';dib();return;}
+  const v=E.map(f=>eveDe(GAP,MED.map(f))),n=E.map(f=>niiDe(GAP,MED.map(f))),ke=v.indexOf(Math.min(...v)),kn=n.indexOf(Math.min(...n));
+  let t='<span class="big">peor EVE: '+NOM[ke]+' ('+signo(v[ke],1)+' M, '+coma(-v[ke]/1.8,1)+' % del CET1) · peor NII: '+NOM[kn]+' ('+signo(n[kn],2)+' M)</span>';
+  t+='<span>'+(-v[ke]>27?'<span class="warn">Supera el 15 % del CET1 (27 M): el banco quedaría marcado como atípico.</span>':'Dentro del 15 % del CET1 (27 M).')+'</span>';
+  const a=$('rf16e-ae').value,b=$('rf16e-an').value,vig=+$('rf16e-p').value===200&&+$('rf16e-s').value===300&&+$('rf16e-l').value===225;
+  if(+$('rf16e-l').value===150)t+='<span>Estás usando el choque largo de la calibración anterior (150 pb); la vigente es 225 pb.</span>';
+  if(vig&&(a!==''||b!==''))t+='<span>'+(a!==''?'EVE: '+(+a===ke?'acertaste':'fallaste')+'. ':'')+(b!==''?'NII: '+(+b===kn?'acertaste':'fallaste')+'.':'')+'</span>';
+  $('rf16e-out').innerHTML=t;dib();}
+['rf16e-p','rf16e-s','rf16e-l','rf16e-ae','rf16e-an'].forEach(i=>$(i).addEventListener('input',act));
+$('rf16e-ant').addEventListener('click',()=>{$('rf16e-p').value=200;$('rf16e-s').value=300;$('rf16e-l').value=150;act();});
+$('rf16e-go').addEventListener('click',()=>{visto=true;act();});
+$('rf16e-z').addEventListener('click',()=>{visto=false;$('rf16e-p').value=200;$('rf16e-s').value=300;$('rf16e-l').value=225;act();});act();
+
+})();
+</script>
+<script>
+(function(){
+const {tok,canvasWidget}=window.Lab;
+const $=id=>document.getElementById(id);
+const agrupa=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const coma=(v,d)=>{if(!isFinite(v))return '—';let r=v.toFixed(d||0);if(/^-0([.]0*)?$/.test(r))r=r.slice(1);const neg=r[0]==='-';if(neg)r=r.slice(1);const q=r.split('.');return (neg?'−':'')+agrupa(q[0])+(q[1]?','+q[1]:'');};
+const signo=(v,d)=>(v>=Math.pow(10,-(d||0))/2?'+':'')+coma(v,d);
+function ticks(a,b,n){const raw=(b-a)/n,m=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/m,s=(f<1.5?1:f<3.5?2:f<7.5?5:10)*m,out=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)out.push(Math.abs(v)<1e-12?0:v);return out;}
+function texto(ctx,t,x,y,col,al,base,font){ctx.font=font||('600 11px '+tok('--f-body'));ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline=base||'top';ctx.fillText(t,x,y);}
+// o={x0,x1,y0,y1,titulo,fx,fy,l,nx,ny,xl,sinx,b}
+function marco(ctx,w,h,o){const l=o.l||44,r=14,t=24,b=o.b||(o.xl?34:22),pw=w-l-r,ph=h-t-b;
+  const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  ctx.clearRect(0,0,w,h);ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+  for(const v of ticks(o.y0,o.y1,o.ny||5)){ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();ctx.fillText(o.fy?o.fy(v):coma(v,0),l-4,Y(v));}
+  if(!o.sinx){ctx.textAlign='center';ctx.textBaseline='top';for(const v of ticks(o.x0,o.x1,Math.max(3,Math.min(o.nx||7,Math.floor(pw/55))))){ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();ctx.fillText((o.fx||(q=>coma(q,0)))(v),X(v),t+ph+4);}}
+  ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(l,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.lineTo(l+pw,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.stroke();
+  if(o.titulo)texto(ctx,o.titulo,4,4,tok('--ink'),'left','top','700 12px '+tok('--f-body'));
+  if(o.xl)texto(ctx,o.xl,l+pw/2,h-13,tok('--muted'),'center');
+  return {X,Y,l,t,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(l,t,pw,ph);ctx.clip();}};}
+function linea(ctx,F,xs,ys,col,lw,dash){F.clip();ctx.strokeStyle=col;ctx.lineWidth=lw||1.8;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<ys.length;i++){const a=F.X(xs[i]),b=F.Y(ys[i]);i?ctx.lineTo(a,b):ctx.moveTo(a,b);}ctx.stroke();ctx.setLineDash([]);ctx.restore();}
+function punto(ctx,F,x,y,col,r){F.clip();ctx.fillStyle=col;ctx.beginPath();ctx.arc(F.X(x),F.Y(y),r||4,0,6.2832);ctx.fill();ctx.restore();}
+function barra(ctx,F,x0,x1,v,col,alfa){const a=F.X(x0),b=F.X(x1),y0=F.Y(0),y=F.Y(v);ctx.globalAlpha=alfa===undefined?0.85:alfa;ctx.fillStyle=col;ctx.fillRect(a,Math.min(y,y0),b-a,Math.abs(y-y0));ctx.globalAlpha=1;}
+const N=600.0,C=0.045,LAM=0.08,TOPE=0.6;
+
+const lam=(d,b)=>Math.min(TOPE,LAM*Math.exp(-b*d)),V=(d,b)=>N*(C+lam(d,b))/(C+d+lam(d,b));
+const dib=canvasWidget($('rf16f-c'),w=>w<520?0.8:0.45,(ctx,w,h)=>{const b=+$('rf16f-b').value,d=+$('rf16f-d').value;
+  const F=marco(ctx,w,h,{x0:-300,x1:300,y0:350,y1:850,titulo:'valor de la cartera (M)',xl:'cambio de la tasa (pb)'});
+  const xs=[],a=[],c=[];for(let x=-300;x<=300;x+=5){xs.push(x);a.push(V(x/1e4,0));c.push(V(x/1e4,b));}
+  linea(ctx,F,xs,a,tok('--muted'),2,[6,4]);linea(ctx,F,xs,c,tok('--accent'),2.6);punto(ctx,F,d,V(d/1e4,b),tok('--warm'),6);});
+function act(){const b=+$('rf16f-b').value,d=+$('rf16f-d').value,x=d/1e4,h=1e-4,v0=V(x,b),vm=V(x-h,b),vp=V(x+h,b);
+  $('rf16f-b-o').textContent=coma(b,1);$('rf16f-d-o').textContent=signo(d,0);
+  const D=(vm-vp)/(2*h*v0),Cx=(vm+vp-2*v0)/(h*h*v0);
+  let t='<span class="big">duración efectiva '+coma(D,2)+' años · convexidad efectiva '+coma(Cx,0)+'</span>'+
+   '<span>prepago anual '+coma(100*lam(x,b),1)+' % · valor '+coma(v0,1)+' M</span>'+
+   '<span>desde la tasa de partida: con −200 pb gana '+coma(V(-0.02,b)-N,1)+' M y con +200 pb pierde '+coma(N-V(0.02,b),1)+' M</span>';
+  const ap=$('rf16f-ap').value;
+  if(ap&&b===40&&d===-200)t+='<span>Tu apuesta: '+(ap==='baja'?'acertaste':'fallaste')+': pasa de 8 años a menos de 2.</span>';
+  $('rf16f-out').innerHTML=t;dib();}
+['rf16f-b','rf16f-d','rf16f-ap'].forEach(i=>$(i).addEventListener('input',act));
+$('rf16f-go').addEventListener('click',()=>{$('rf16f-b').value=40;$('rf16f-d').value=-200;act();});act();
+
+})();
+</script>
+</body>
+</html>

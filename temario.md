@@ -125,7 +125,7 @@ Estimar el cuantil sin suponer una distribución: la simulación histórica y su
 
 **La idea clave:** La simulación histórica no supone normalidad, pero supone algo más fuerte: que la ventana elegida representa al mañana.
 
-### 05. *Expected shortfall*: estimación, error y horizonte
+### 05. Expected shortfall: estimación, error y horizonte
 
 Del ES como promedio de la cola a su estimación por cada método, su error estadístico y los horizontes de liquidez.
 
@@ -151,7 +151,7 @@ Del ES como promedio de la cola a su estimación por cada método, su error esta
 
 **La idea clave:** El ES mira toda la cola, pero se estima con pocas observaciones: su precio es más error estadístico.
 
-### 06. *Backtesting* de VaR y de *expected shortfall*
+### 06. Backtesting de VaR y de expected shortfall
 
 Comprobar un modelo de riesgo contra las pérdidas observadas: excepciones, pruebas de cobertura e independencia, el semáforo de Basilea y las pruebas para el ES.
 
@@ -267,7 +267,7 @@ La pérdida de un crédito como producto de tres variables aleatorias, la PD a l
 
 **La idea clave:** La pérdida esperada es un producto de tres números solo si son independientes; la PD a varios años sale de una cadena de Markov.
 
-### 10. *Scoring* de crédito: regresión logística, discriminación, calibración y estabilidad
+### 10. Scoring de crédito: regresión logística, discriminación, calibración y estabilidad
 
 Estimar la PD de cada solicitante con un modelo y medir si ordena bien, si acierta en nivel y si sigue valiendo en el tiempo.
 
@@ -427,7 +427,7 @@ Frecuencia por severidad en cada celda de riesgo, la cola dominada por un evento
 
 - Frecuencia y severidad: elige la frecuencia anual y la cola de la severidad y mira la distribución de pérdidas anuales y su percentil 99,9 %
 - Datos truncados: ajusta una lognormal ignorando el umbral de registro y teniéndolo en cuenta, y mira cómo cambia la cola
-- Un solo siniestro grande: compara el cuantil simulado con la aproximación subexponencial al engrosar la cola
+- Un solo siniestro grande: compara el cuantil exacto con la aproximación subexponencial al engrosar la cola
 - Escenario de experto: traduce «un evento de este tamaño cada veinte años» en parámetros de la severidad y mira su efecto en el capital
 - Inestabilidad del cuantil: reestima el modelo quitando o agregando la mayor pérdida y mira el capital saltar
 - Celdas juntas: suma ocho celdas comonótonas, independientes o con cópula t y mira el capital total
@@ -552,7 +552,7 @@ Medir la volatilidad de un día con datos intradía, leer la que el mercado espe
 
 **La idea clave:** La volatilidad realizada mide lo que pasó con datos finos; la implícita cotiza lo que el mercado teme, y la diferencia entre las dos es una prima por riesgo.
 
-### 20. Sobreajuste en el *backtesting* de estrategias: sesgo de selección, *deflated Sharpe ratio* y validación con purga
+### 20. Sobreajuste en el backtesting de estrategias: sesgo de selección, deflated Sharpe ratio y validación con purga
 
 Por qué el mejor de muchos *backtests* casi siempre decepciona, cómo corregir el Sharpe por el número de pruebas y cómo validar sin fugas de información en series de tiempo.
 

@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elasticidad y precios · Matemática del riesgo financiero · Matemática del riesgo financiero</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática de los modelos de riesgo de un banco: factores de riesgo, volatilidad condicional, VaR paramétrico, histórico y Monte Carlo, *expected shortfall* y *backtesting*, cópulas, modelos de crédito de Merton a Vasicek y CreditRisk+, *scoring* y su validación, riesgo de contraparte, riesgo operacional y ciberriesgo, liquidez y balance, agregación y asignación de capital, pruebas de estrés, volatilidad realizada e implícita, sobreajuste en el *backtesting* de estrategias y optimización de precios con restricciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="elasticidad-y-precios">
+<header class="topbar"><a class="brand" href="index.html">Matemática del <b>riesgo financiero</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 21 DE 21</span><h1>Elasticidad de la demanda y optimización de precios con restricciones en banca y seguros</h1><p class="lede">Banco Ejemplo sabe medir la probabilidad de que un cliente no pague. Falta la última decisión: a qué tasa ofrecerle el crédito. Una tasa alta deja más margen y menos clientes; una baja, al revés. El capítulo estima cuánto responde cada cliente al precio, explica por qué los datos de siempre pueden engañar, calcula el precio que maximiza el margen ajustado por riesgo y lo somete a las restricciones de volumen, de pérdida esperada, de equidad y de la regulación.</p><p class="descargas"><a href="21-elasticidad-y-precios.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>Los veinte capítulos anteriores midieron pérdidas: en la mesa, en los créditos, en las operaciones, en el balance. El último usa esas medidas para <b>decidir</b>. La <b>probabilidad de incumplimiento</b> (PD, <i>probability of default</i>) del <a href="10-scoring-y-validacion.html">cap. 10</a>, la <b>pérdida dado el incumplimiento</b> (LGD, <i>loss given default</i>) del <a href="09-perdida-esperada-y-migracion.html">cap. 9</a> y el costo de fondeo (aquí un dato; el balance que lo genera está en el <a href="16-liquidez-y-balance.html">cap. 16</a>) entran en una sola cuenta: el precio.</p></div><div class="enunciado enunciado-observacion"><p class="enunciado-t"><b>Observación 21.1</b> <span class="nombre">(El caso de Banco Ejemplo)</span></p><p><b>Banco Ejemplo</b> es un banco mediano ficticio de la región, con 2 000 millones de dólares de activos; <b>Fausto Arismendi</b>, su director de riesgos, pregunta a qué tasa conviene ofrecer un crédito de consumo de 10 000 dólares a un año. La aseguradora <b>Seguros Ejemplo</b>, también ficticia, quiere fijar la prima anual de su póliza de auto. Los datos son simulados y están en <a href="https://aaramirez.github.io/mate-riesgo-financiero/datos/rf.py" target="_blank" rel="noopener"><code>rf.py</code></a>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un puesto de jugos a la salida del metro. Si sube el precio, gana más por vaso y vende menos vasos. La pregunta es cuál precio deja más dinero al final del día. Un banco tiene además una complicación: algunos clientes no devuelven el vaso.</p></div></section>
+<section><h2>Elasticidad precio de la demanda: definición, elasticidad constante y la regla del margen inverso a la elasticidad (demostración)</h2><div class="prose"><p>Sea <span class="math">Q(p)</span> la cantidad que se vende al precio <span class="math">p</span> (vasos, créditos, pólizas). Lo que importa no es cuántas unidades se pierden al subir el precio, sino qué <b>fracción</b> de ellas se pierde por cada fracción de subida.</p></div><div class="enunciado enunciado-definicion" id="rf21-elasticidad"><p class="enunciado-t"><b>Definición 21.2</b> <span class="nombre">(elasticidad precio de la demanda)</span></p><p>Si <span class="math">Q&gt;0</span> es derivable, la <b>elasticidad precio de la demanda</b> (<i>price elasticity of demand</i>) en <span class="math">p</span> es</p><div class="math-display" id="eq:rf21-elasticidad">\varepsilon(p)=\frac{p\,Q'(p)}{Q(p)}=\frac{d\ln Q}{d\ln p}.\tag{21.1}</div><p>Como la demanda baja al subir el precio, <span class="math">\varepsilon&lt;0</span>. La demanda es <b>elástica</b> si <span class="math">|\varepsilon|&gt;1</span> e <b>inelástica</b> si <span class="math">|\varepsilon|&lt;1</span>.</p></div><div class="prose"><p>Una elasticidad de −2 quiere decir que un 1 % más de precio quita cerca de un 2 % de las ventas. El ingreso <span class="math">pQ(p)</span> tiene derivada <span class="math">Q(p)\,(1+\varepsilon)</span>: subir el precio aumenta el ingreso solo si la demanda es inelástica.</p></div><div class="enunciado enunciado-teorema" id="rf21-inverso"><p class="enunciado-t"><b>Teorema 21.3</b> <span class="nombre">(la regla del margen inverso a la elasticidad)</span></p><p>Sea <span class="math">c&gt;0</span> el costo por unidad y <span class="math">\pi(p)=(p-c)\,Q(p)</span> la ganancia. Si <span class="math">\pi</span> alcanza un máximo en un <span class="math">p^*&gt;c</span>, entonces</p><div class="math-display" id="eq:rf21-lerner">\frac{p^*-c}{p^*}=\frac{1}{|\varepsilon(p^*)|},\tag{21.2}</div><p>y en particular <span class="math">|\varepsilon(p^*)|&gt;1</span>. Si la elasticidad es constante, <span class="math">Q(p)=Ap^{-\eta}</span> con <span class="math">\eta&gt;0</span>, el máximo existe solo si <span class="math">\eta&gt;1</span> y es <span class="math">p^*=\eta c/(\eta-1)</span>.</p></div><div class="prose"><p>La idea: en el máximo, lo que se gana por unidad extra de precio se compensa con las ventas que se pierden.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf21-inverso">Teorema 21.3</a></summary><p>En un máximo interior la derivada se anula: <span class="math">\pi'(p^*)=Q(p^*)+(p^*-c)\,Q'(p^*)=0</span>. Dividiendo por <span class="math">Q(p^*)</span> y multiplicando por <span class="math">p^*</span>, <span class="math">p^*+(p^*-c)\,\varepsilon(p^*)=0</span>, es decir, <span class="math">(p^*-c)/p^*=-1/\varepsilon(p^*)</span>. El lado izquierdo es menor que 1, luego <span class="math">|\varepsilon|&gt;1</span>.</p><p>Con <span class="math">Q=Ap^{-\eta}</span>, la derivada es <span class="math">\pi'(p)=Ap^{-\eta-1}\bigl[(1-\eta)p+\eta c\bigr]</span>. Si <span class="math">\eta&gt;1</span>, el corchete es positivo antes de <span class="math">p^*=\eta c/(\eta-1)</span> y negativo después: es el único máximo. Si <span class="math">\eta\le1</span>, el corchete es positivo para todo <span class="math">p&gt;0</span>, la ganancia crece siempre y no hay máximo. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por ejemplo, con costo <span class="math">c=8</span> y elasticidad 2,1, el precio es <span class="math">2{,}1\cdot8/1{,}1=15{,}27</span>. El cociente de <a class="ref" href="#eq:rf21-lerner">(21.2)</a> es el <b>índice de Lerner</b> (<i>Lerner index</i>), que mide el poder de fijar precio.</p></div><figure class="fig fig-grafica" id="21-diagrama-1"><div class="lienzo"><svg viewBox="0 0 720 320" role="img" aria-label="Ganancia frente al precio con demanda de elasticidad constante y costo 8. Con elasticidad 2,1 en valor absoluto la ganancia tiene un máximo en el precio 15,27. Con elasticidad 0,8 la ganancia sigue creciendo al subir el precio: no hay precio óptimo.">
+<path d="M52.0 270.0 L692.0 270.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="274.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M52.0 210.0 L692.0 210.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="214.0" class="t t-s t-m" text-anchor="end">3</text>
+<path d="M52.0 150.0 L692.0 150.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="154.0" class="t t-s t-m" text-anchor="end">6</text>
+<path d="M52.0 90.0 L692.0 90.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="94.0" class="t t-s t-m" text-anchor="end">9</text>
+<path d="M52.0 30.0 L692.0 30.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="34.0" class="t t-s t-m" text-anchor="end">12</text>
+<path d="M52.0 30.0 L52.0 270.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="52.0" y="286.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M138.2 30.0 L138.2 270.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="138.2" y="286.0" class="t t-s t-m" text-anchor="middle">15</text>
+<path d="M322.8 30.0 L322.8 270.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="322.8" y="286.0" class="t t-s t-m" text-anchor="middle">30</text>
+<path d="M507.4 30.0 L507.4 270.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="507.4" y="286.0" class="t t-s t-m" text-anchor="middle">45</text>
+<path d="M692.0 30.0 L692.0 270.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="692.0" y="286.0" class="t t-s t-m" text-anchor="middle">60</text>
+<path d="M52.0 270.0 L692.0 270.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M52.0 30.0 L52.0 270.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="372.0" y="302.0" class="t t-s t-m" text-anchor="middle">precio p</text>
+<text x="52.0" y="22.0" class="t t-s t-m" text-anchor="start">ganancia (p − c)·Q(p)</text>
+<path d="M52.0 270.0 L56.0 264.0 L60.0 259.0 L64.0 254.7 L68.0 251.0 L72.0 248.0 L76.0 245.3 L80.0 243.1 L84.0 241.2 L88.0 239.6 L92.0 238.2 L96.0 237.1 L100.0 236.1 L104.0 235.3 L108.0 234.7 L112.0 234.1 L116.0 233.7 L120.0 233.3 L124.0 233.0 L128.0 232.9 L132.0 232.7 L136.0 232.6 L140.0 232.6 L144.0 232.6 L148.0 232.6 L152.0 232.7 L156.0 232.8 L160.0 232.9 L164.0 233.1 L168.0 233.2 L172.0 233.4 L176.0 233.6 L180.0 233.8 L184.0 234.0 L188.0 234.3 L192.0 234.5 L196.0 234.7 L200.0 235.0 L204.0 235.2 L208.0 235.5 L212.0 235.7 L216.0 236.0 L220.0 236.3 L224.0 236.5 L228.0 236.8 L232.0 237.0 L236.0 237.3 L240.0 237.6 L244.0 237.8 L248.0 238.1 L252.0 238.3 L256.0 238.6 L260.0 238.9 L264.0 239.1 L268.0 239.4 L272.0 239.6 L276.0 239.9 L280.0 240.1 L284.0 240.3 L288.0 240.6 L292.0 240.8 L296.0 241.1 L300.0 241.3 L304.0 241.5 L308.0 241.8 L312.0 242.0 L316.0 242.2 L320.0 242.4 L324.0 242.7 L328.0 242.9 L332.0 243.1 L336.0 243.3 L340.0 243.5 L344.0 243.7 L348.0 243.9 L352.0 244.1 L356.0 244.3 L360.0 244.5 L364.0 244.7 L368.0 244.9 L372.0 245.1 L376.0 245.3 L380.0 245.5 L384.0 245.6 L388.0 245.8 L392.0 246.0 L396.0 246.2 L400.0 246.4 L404.0 246.5 L408.0 246.7 L412.0 246.9 L416.0 247.0 L420.0 247.2 L424.0 247.4 L428.0 247.5 L432.0 247.7 L436.0 247.8 L440.0 248.0 L444.0 248.1 L448.0 248.3 L452.0 248.4 L456.0 248.6 L460.0 248.7 L464.0 248.9 L468.0 249.0 L472.0 249.2 L476.0 249.3 L480.0 249.4 L484.0 249.6 L488.0 249.7 L492.0 249.8 L496.0 250.0 L500.0 250.1 L504.0 250.2 L508.0 250.3 L512.0 250.5 L516.0 250.6 L520.0 250.7 L524.0 250.8 L528.0 251.0 L532.0 251.1 L536.0 251.2 L540.0 251.3 L544.0 251.4 L548.0 251.5 L552.0 251.6 L556.0 251.7 L560.0 251.9 L564.0 252.0 L568.0 252.1 L572.0 252.2 L576.0 252.3 L580.0 252.4 L584.0 252.5 L588.0 252.6 L592.0 252.7 L596.0 252.8 L600.0 252.9 L604.0 253.0 L608.0 253.1 L612.0 253.2 L616.0 253.3 L620.0 253.4 L624.0 253.5 L628.0 253.5 L632.0 253.6 L636.0 253.7 L640.0 253.8 L644.0 253.9 L648.0 254.0 L652.0 254.1 L656.0 254.2 L660.0 254.2 L664.0 254.3 L668.0 254.4 L672.0 254.5 L676.0 254.6 L680.0 254.6 L684.0 254.7 L688.0 254.8 L692.0 254.9" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M52.0 270.0 L56.0 263.7 L60.0 257.8 L64.0 252.2 L68.0 247.0 L72.0 242.0 L76.0 237.2 L80.0 232.8 L84.0 228.5 L88.0 224.4 L92.0 220.5 L96.0 216.8 L100.0 213.2 L104.0 209.8 L108.0 206.5 L112.0 203.4 L116.0 200.3 L120.0 197.4 L124.0 194.6 L128.0 191.9 L132.0 189.2 L136.0 186.7 L140.0 184.2 L144.0 181.8 L148.0 179.5 L152.0 177.2 L156.0 175.1 L160.0 172.9 L164.0 170.9 L168.0 168.9 L172.0 166.9 L176.0 165.0 L180.0 163.2 L184.0 161.4 L188.0 159.6 L192.0 157.9 L196.0 156.2 L200.0 154.6 L204.0 153.0 L208.0 151.4 L212.0 149.9 L216.0 148.4 L220.0 146.9 L224.0 145.5 L228.0 144.1 L232.0 142.7 L236.0 141.3 L240.0 140.0 L244.0 138.7 L248.0 137.4 L252.0 136.2 L256.0 134.9 L260.0 133.7 L264.0 132.5 L268.0 131.4 L272.0 130.2 L276.0 129.1 L280.0 128.0 L284.0 126.9 L288.0 125.8 L292.0 124.8 L296.0 123.7 L300.0 122.7 L304.0 121.7 L308.0 120.7 L312.0 119.7 L316.0 118.8 L320.0 117.8 L324.0 116.9 L328.0 116.0 L332.0 115.0 L336.0 114.1 L340.0 113.3 L344.0 112.4 L348.0 111.5 L352.0 110.7 L356.0 109.8 L360.0 109.0 L364.0 108.2 L368.0 107.4 L372.0 106.6 L376.0 105.8 L380.0 105.0 L384.0 104.2 L388.0 103.5 L392.0 102.7 L396.0 102.0 L400.0 101.3 L404.0 100.5 L408.0 99.8 L412.0 99.1 L416.0 98.4 L420.0 97.7 L424.0 97.0 L428.0 96.3 L432.0 95.7 L436.0 95.0 L440.0 94.3 L444.0 93.7 L448.0 93.0 L452.0 92.4 L456.0 91.8 L460.0 91.1 L464.0 90.5 L468.0 89.9 L472.0 89.3 L476.0 88.7 L480.0 88.1 L484.0 87.5 L488.0 86.9 L492.0 86.3 L496.0 85.8 L500.0 85.2 L504.0 84.6 L508.0 84.1 L512.0 83.5 L516.0 83.0 L520.0 82.4 L524.0 81.9 L528.0 81.3 L532.0 80.8 L536.0 80.3 L540.0 79.8 L544.0 79.2 L548.0 78.7 L552.0 78.2 L556.0 77.7 L560.0 77.2 L564.0 76.7 L568.0 76.2 L572.0 75.7 L576.0 75.2 L580.0 74.8 L584.0 74.3 L588.0 73.8 L592.0 73.3 L596.0 72.9 L600.0 72.4 L604.0 71.9 L608.0 71.5 L612.0 71.0 L616.0 70.6 L620.0 70.1 L624.0 69.7 L628.0 69.2 L632.0 68.8 L636.0 68.3 L640.0 67.9 L644.0 67.5 L648.0 67.0 L652.0 66.6 L656.0 66.2 L660.0 65.8 L664.0 65.4 L668.0 64.9 L672.0 64.5 L676.0 64.1 L680.0 63.7 L684.0 63.3 L688.0 62.9 L692.0 62.5" style="stroke:var(--warm);stroke-width:2.6;fill:none"/>
+<path d="M141.5 270.0 L141.5 232.6" style="stroke:var(--good);stroke-width:1.6;fill:none;stroke-dasharray:5 4"/>
+<circle cx="141.5" cy="232.6" r="5" style="fill:var(--good);stroke:var(--card);stroke-width:1.5"/>
+<text x="149.5" y="222.6" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">p* = 15,27</text>
+<text x="692.0" y="53.5" class="t t-s" text-anchor="end" style="fill:var(--warm)">sigue subiendo</text>
+<path d="M440.0 170.0 L464.0 170.0" style="stroke:var(--accent);stroke-width:3;fill:none"/>
+<text x="470.0" y="174.0" class="t t-s" text-anchor="start">elasticidad 2,1: hay máximo</text>
+<path d="M440.0 188.0 L464.0 188.0" style="stroke:var(--warm);stroke-width:3;fill:none"/>
+<text x="470.0" y="192.0" class="t t-s" text-anchor="start">elasticidad 0,8: no hay máximo</text>
+</svg></div><figcaption><b>Elasticidad constante.</b> Con elasticidad mayor que 1 hay un precio que maximiza la ganancia; con menor que 1, el modelo dice «sube siempre», y eso delata al modelo antes que al mercado.</figcaption></figure></section>
+<section><h2>Demanda de un crédito o de una póliza como elección binaria: el modelo logit de aceptación y su elasticidad (la regresión logística está en Modelos lineales)</h2><div class="prose"><p>Cada cliente recibe una oferta con una tasa <span class="math">r</span> (en %) y la acepta o no. Supón que el atractivo de aceptar es <span class="math">U=a-br+e</span>, donde <span class="math">a</span> resume lo que no es la tasa, <span class="math">b&gt;0</span> es la <b>sensibilidad al precio</b> y <span class="math">e</span> es un término aleatorio logístico; acepta si <span class="math">U&gt;0</span>.</p></div><div class="enunciado enunciado-definicion" id="rf21-logit"><p class="enunciado-t"><b>Definición 21.4</b> <span class="nombre">(modelo logit de aceptación)</span></p><p>La <b>probabilidad de aceptación</b> (<i>take-up probability</i>) es</p><div class="math-display" id="eq:rf21-logit">\begin{gathered}P(r)=\Lambda(a-br)\\ =\frac{1}{1+e^{-(a-br)}},\\ b&gt;0,\end{gathered}\tag{21.3}</div><p>donde <span class="math">\Lambda</span> es la función logística. Este es el <b>modelo logit</b> (<i>logit model</i>). Su estimación por máxima verosimilitud es la <a href="https://aaramirez.github.io/mate-modelos-lineales/11-regresion-logistica-y-glm.html" target="_blank" rel="noopener">regresión logística</a>.</p></div><div class="prose"><p>Banco Ejemplo usa <span class="math">a=4{,}2</span> y <span class="math">b=0{,}30</span> por punto de tasa. Con esas cifras, a 14 % acepta exactamente la mitad.</p></div><div class="lab" id="21-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Curva de aceptación: mueve los coeficientes del logit y la tasa ofrecida y mira la probabilidad de aceptación y la elasticidad en cada punto</h3></div><p class="hint"><b>Apuesta antes</b>: de 14 a 15 % la tasa sube un 7 % en proporción. ¿En qué proporción cae la probabilidad de aceptar? Después sube <span class="math">b</span> y mira qué le pasa a la elasticidad.</p><style>
+[id="21-lab-1"] canvas{display:block;width:100%;max-width:780px;margin:0 auto}[id="21-lab-1"] .ctl select{grid-column:1/-1;width:100%}
+</style>
+<div class="ctls">
+  <label class="ctl">apuesta: la tasa sube de 14 a 15 %. ¿Cuánto cae, en proporción, la probabilidad de aceptar?<select id="rf21a-ap"><option value="">elige…</option><option value="7">un 7 %, como la tasa</option><option value="15">cerca de un 15 %</option><option value="30">cerca de un 30 %</option></select></label>
+  <label class="ctl">constante a <output id="rf21a-a-o"></output><input id="rf21a-a" type="range" min="2" max="7" step="0.1" value="4.2" disabled></label>
+  <label class="ctl">sensibilidad b (por punto) <output id="rf21a-b-o"></output><input id="rf21a-b" type="range" min="0.1" max="0.6" step="0.01" value="0.3" disabled></label>
+  <label class="ctl">tasa ofrecida (%) <output id="rf21a-r-o"></output><input id="rf21a-r" type="range" min="8" max="24" step="0.25" value="14" disabled></label>
+</div>
+<canvas id="rf21a-c" role="img" aria-label="Probabilidad de aceptar y elasticidad en valor absoluto frente a la tasa. La elasticidad aparece después de apostar."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>probabilidad de aceptar</span><span><i style="background:var(--c-tra)"></i>elasticidad en valor absoluto ÷ 15</span></div>
+<div class="readout texto" id="rf21a-out" aria-live="polite"></div></div><div class="enunciado enunciado-proposicion" id="rf21-elast-logit"><p class="enunciado-t"><b>Proposición 21.5</b> <span class="nombre">(la elasticidad del logit)</span></p><p>En el modelo <a class="ref" href="#eq:rf21-logit">(21.3)</a>, <span class="math">P'(r)=-bP(1-P)</span> y la elasticidad es</p><div class="math-display" id="eq:rf21-elast">\varepsilon(r)=-b\,r\,\bigl(1-P(r)\bigr).\tag{21.4}</div><p>Su valor absoluto crece estrictamente con <span class="math">r&gt;0</span>, de 0 a infinito.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf21-elast-logit">Proposición 21.5</a></summary><p>Como <span class="math">\Lambda'=\Lambda(1-\Lambda)</span>, la regla de la cadena da <span class="math">P'=-bP(1-P)</span>. Entonces <span class="math">\varepsilon=rP'/P=-br(1-P)</span>. Para <span class="math">r&gt;0</span>, <span class="math">br</span> y <span class="math">1-P(r)</span> son positivos y crecientes, así que su producto crece; tiende a 0 en <span class="math">r=0</span> y a infinito cuando <span class="math">r\to\infty</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>A 14 % la elasticidad es <span class="math">-0{,}30\cdot14\cdot0{,}5=-2{,}1</span>: la demanda es elástica. A 12 % es −1,28 y a 16 %, −3,10. No es constante: el mismo punto de más cuesta más clientes cuando la tasa ya es alta.</p></div><figure class="fig fig-grafica" id="21-diagrama-2"><div class="lienzo"><svg viewBox="0 0 720 420" role="img" aria-label="Dos paneles con a = 4,2 y b = 0,30. Arriba, la probabilidad de aceptar cae en forma de S con la tasa: 0,65 al 12 %, 0,50 al 14 % y 0,35 al 16 %. Abajo, el valor absoluto de la elasticidad crece con la tasa: 1,28 al 12 %, 2,1 al 14 % y 3,1 al 16 %; vale 1 en 11,16 %.">
+<path d="M52.0 170.0 L692.0 170.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="174.0" class="t t-s t-m" text-anchor="end">0,0</text>
+<path d="M52.0 100.0 L692.0 100.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="104.0" class="t t-s t-m" text-anchor="end">0,5</text>
+<path d="M52.0 30.0 L692.0 30.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="34.0" class="t t-s t-m" text-anchor="end">1,0</text>
+<path d="M52.0 30.0 L52.0 170.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="52.0" y="186.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M143.4 30.0 L143.4 170.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="143.4" y="186.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M234.9 30.0 L234.9 170.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="234.9" y="186.0" class="t t-s t-m" text-anchor="middle">12</text>
+<path d="M326.3 30.0 L326.3 170.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="326.3" y="186.0" class="t t-s t-m" text-anchor="middle">14</text>
+<path d="M417.7 30.0 L417.7 170.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="417.7" y="186.0" class="t t-s t-m" text-anchor="middle">16</text>
+<path d="M509.1 30.0 L509.1 170.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="509.1" y="186.0" class="t t-s t-m" text-anchor="middle">18</text>
+<path d="M600.6 30.0 L600.6 170.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="600.6" y="186.0" class="t t-s t-m" text-anchor="middle">20</text>
+<path d="M692.0 30.0 L692.0 170.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="692.0" y="186.0" class="t t-s t-m" text-anchor="middle">22</text>
+<path d="M52.0 170.0 L692.0 170.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M52.0 30.0 L52.0 170.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="372.0" y="202.0" class="t t-s t-m" text-anchor="middle">tasa (%)</text>
+<text x="52.0" y="22.0" class="t t-s t-m" text-anchor="start">probabilidad de aceptar</text>
+<path d="M52.0 49.9 L56.0 50.3 L60.0 50.8 L64.0 51.2 L68.0 51.7 L72.0 52.2 L76.0 52.7 L80.0 53.2 L84.0 53.7 L88.0 54.2 L92.0 54.8 L96.0 55.3 L100.0 55.9 L104.0 56.4 L108.0 57.0 L112.0 57.6 L116.0 58.1 L120.0 58.7 L124.0 59.3 L128.0 60.0 L132.0 60.6 L136.0 61.2 L140.0 61.8 L144.0 62.5 L148.0 63.2 L152.0 63.8 L156.0 64.5 L160.0 65.2 L164.0 65.9 L168.0 66.6 L172.0 67.3 L176.0 68.0 L180.0 68.8 L184.0 69.5 L188.0 70.3 L192.0 71.0 L196.0 71.8 L200.0 72.5 L204.0 73.3 L208.0 74.1 L212.0 74.9 L216.0 75.7 L220.0 76.5 L224.0 77.4 L228.0 78.2 L232.0 79.0 L236.0 79.8 L240.0 80.7 L244.0 81.5 L248.0 82.4 L252.0 83.3 L256.0 84.1 L260.0 85.0 L264.0 85.9 L268.0 86.8 L272.0 87.7 L276.0 88.6 L280.0 89.4 L284.0 90.3 L288.0 91.3 L292.0 92.2 L296.0 93.1 L300.0 94.0 L304.0 94.9 L308.0 95.8 L312.0 96.7 L316.0 97.6 L320.0 98.6 L324.0 99.5 L328.0 100.4 L332.0 101.3 L336.0 102.2 L340.0 103.1 L344.0 104.1 L348.0 105.0 L352.0 105.9 L356.0 106.8 L360.0 107.7 L364.0 108.6 L368.0 109.5 L372.0 110.4 L376.0 111.3 L380.0 112.2 L384.0 113.1 L388.0 114.0 L392.0 114.9 L396.0 115.7 L400.0 116.6 L404.0 117.5 L408.0 118.3 L412.0 119.2 L416.0 120.0 L420.0 120.9 L424.0 121.7 L428.0 122.5 L432.0 123.4 L436.0 124.2 L440.0 125.0 L444.0 125.8 L448.0 126.6 L452.0 127.3 L456.0 128.1 L460.0 128.9 L464.0 129.6 L468.0 130.4 L472.0 131.1 L476.0 131.9 L480.0 132.6 L484.0 133.3 L488.0 134.0 L492.0 134.7 L496.0 135.4 L500.0 136.1 L504.0 136.7 L508.0 137.4 L512.0 138.1 L516.0 138.7 L520.0 139.3 L524.0 140.0 L528.0 140.6 L532.0 141.2 L536.0 141.8 L540.0 142.4 L544.0 142.9 L548.0 143.5 L552.0 144.1 L556.0 144.6 L560.0 145.2 L564.0 145.7 L568.0 146.2 L572.0 146.7 L576.0 147.2 L580.0 147.7 L584.0 148.2 L588.0 148.7 L592.0 149.2 L596.0 149.6 L600.0 150.1 L604.0 150.5 L608.0 151.0 L612.0 151.4 L616.0 151.8 L620.0 152.2 L624.0 152.6 L628.0 153.0 L632.0 153.4 L636.0 153.8 L640.0 154.2 L644.0 154.5 L648.0 154.9 L652.0 155.2 L656.0 155.6 L660.0 155.9 L664.0 156.2 L668.0 156.6 L672.0 156.9 L676.0 157.2 L680.0 157.5 L684.0 157.8 L688.0 158.1 L692.0 158.4" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="234.9" cy="79.6" r="4.5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="241.9" y="70.6" class="t t-s t-b" text-anchor="start">0,65</text>
+<circle cx="326.3" cy="100.0" r="4.5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="333.3" y="91.0" class="t t-s t-b" text-anchor="start">0,50</text>
+<circle cx="417.7" cy="120.4" r="4.5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="424.7" y="111.4" class="t t-s t-b" text-anchor="start">0,35</text>
+<path d="M52.0 370.0 L692.0 370.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="374.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M52.0 323.3 L692.0 323.3" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="327.3" class="t t-s t-m" text-anchor="end">2</text>
+<path d="M52.0 276.7 L692.0 276.7" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="280.7" class="t t-s t-m" text-anchor="end">4</text>
+<path d="M52.0 230.0 L692.0 230.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="234.0" class="t t-s t-m" text-anchor="end">6</text>
+<path d="M52.0 230.0 L52.0 370.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="52.0" y="386.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M143.4 230.0 L143.4 370.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="143.4" y="386.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M234.9 230.0 L234.9 370.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="234.9" y="386.0" class="t t-s t-m" text-anchor="middle">12</text>
+<path d="M326.3 230.0 L326.3 370.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="326.3" y="386.0" class="t t-s t-m" text-anchor="middle">14</text>
+<path d="M417.7 230.0 L417.7 370.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="417.7" y="386.0" class="t t-s t-m" text-anchor="middle">16</text>
+<path d="M509.1 230.0 L509.1 370.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="509.1" y="386.0" class="t t-s t-m" text-anchor="middle">18</text>
+<path d="M600.6 230.0 L600.6 370.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="600.6" y="386.0" class="t t-s t-m" text-anchor="middle">20</text>
+<path d="M692.0 230.0 L692.0 370.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="692.0" y="386.0" class="t t-s t-m" text-anchor="middle">22</text>
+<path d="M52.0 370.0 L692.0 370.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M52.0 230.0 L52.0 370.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="372.0" y="402.0" class="t t-s t-m" text-anchor="middle">tasa (%)</text>
+<text x="52.0" y="222.0" class="t t-s t-m" text-anchor="start">elasticidad en valor absoluto</text>
+<path d="M52.0 362.1 L56.0 361.8 L60.0 361.5 L64.0 361.2 L68.0 360.9 L72.0 360.6 L76.0 360.3 L80.0 360.0 L84.0 359.7 L88.0 359.4 L92.0 359.0 L96.0 358.7 L100.0 358.3 L104.0 357.9 L108.0 357.6 L112.0 357.2 L116.0 356.8 L120.0 356.4 L124.0 356.0 L128.0 355.5 L132.0 355.1 L136.0 354.6 L140.0 354.2 L144.0 353.7 L148.0 353.3 L152.0 352.8 L156.0 352.3 L160.0 351.8 L164.0 351.2 L168.0 350.7 L172.0 350.2 L176.0 349.6 L180.0 349.1 L184.0 348.5 L188.0 347.9 L192.0 347.3 L196.0 346.7 L200.0 346.1 L204.0 345.5 L208.0 344.8 L212.0 344.2 L216.0 343.5 L220.0 342.8 L224.0 342.2 L228.0 341.5 L232.0 340.7 L236.0 340.0 L240.0 339.3 L244.0 338.6 L248.0 337.8 L252.0 337.0 L256.0 336.3 L260.0 335.5 L264.0 334.7 L268.0 333.9 L272.0 333.1 L276.0 332.2 L280.0 331.4 L284.0 330.5 L288.0 329.7 L292.0 328.8 L296.0 327.9 L300.0 327.1 L304.0 326.2 L308.0 325.3 L312.0 324.3 L316.0 323.4 L320.0 322.5 L324.0 321.5 L328.0 320.6 L332.0 319.6 L336.0 318.7 L340.0 317.7 L344.0 316.7 L348.0 315.7 L352.0 314.7 L356.0 313.7 L360.0 312.7 L364.0 311.7 L368.0 310.7 L372.0 309.7 L376.0 308.7 L380.0 307.6 L384.0 306.6 L388.0 305.5 L392.0 304.5 L396.0 303.4 L400.0 302.4 L404.0 301.3 L408.0 300.3 L412.0 299.2 L416.0 298.1 L420.0 297.1 L424.0 296.0 L428.0 294.9 L432.0 293.9 L436.0 292.8 L440.0 291.7 L444.0 290.6 L448.0 289.6 L452.0 288.5 L456.0 287.4 L460.0 286.3 L464.0 285.2 L468.0 284.2 L472.0 283.1 L476.0 282.0 L480.0 280.9 L484.0 279.9 L488.0 278.8 L492.0 277.7 L496.0 276.7 L500.0 275.6 L504.0 274.5 L508.0 273.5 L512.0 272.4 L516.0 271.4 L520.0 270.3 L524.0 269.3 L528.0 268.2 L532.0 267.2 L536.0 266.1 L540.0 265.1 L544.0 264.0 L548.0 263.0 L552.0 262.0 L556.0 261.0 L560.0 260.0 L564.0 258.9 L568.0 257.9 L572.0 256.9 L576.0 255.9 L580.0 254.9 L584.0 253.9 L588.0 252.9 L592.0 252.0 L596.0 251.0 L600.0 250.0 L604.0 249.0 L608.0 248.1 L612.0 247.1 L616.0 246.1 L620.0 245.2 L624.0 244.2 L628.0 243.3 L632.0 242.4 L636.0 241.4 L640.0 240.5 L644.0 239.6 L648.0 238.6 L652.0 237.7 L656.0 236.8 L660.0 235.9 L664.0 235.0 L668.0 234.1 L672.0 233.2 L676.0 232.3 L680.0 231.4 L684.0 230.6 L688.0 229.7 L692.0 228.8" style="stroke:var(--c-tra);stroke-width:2.6;fill:none"/>
+<circle cx="234.9" cy="340.2" r="4.5" style="fill:var(--c-tra);stroke:var(--card);stroke-width:1.5"/>
+<text x="230.9" y="331.2" class="t t-s t-b" text-anchor="end">1,28</text>
+<circle cx="326.3" cy="321.0" r="4.5" style="fill:var(--c-tra);stroke:var(--card);stroke-width:1.5"/>
+<text x="322.3" y="312.0" class="t t-s t-b" text-anchor="end">2,10</text>
+<circle cx="417.7" cy="297.7" r="4.5" style="fill:var(--c-tra);stroke:var(--card);stroke-width:1.5"/>
+<text x="413.7" y="288.7" class="t t-s t-b" text-anchor="end">3,10</text>
+<path d="M52.0 346.7 L692.0 346.7" style="stroke:var(--warm);stroke-width:1.4;fill:none;stroke-dasharray:5 4"/>
+<text x="687.4" y="340.7" class="t t-s" text-anchor="end" style="fill:var(--warm)">elasticidad 1</text>
+</svg></div><figcaption><b>Dos curvas del mismo modelo.</b> La probabilidad cae en forma de S; la elasticidad crece sin parar. La elasticidad vale 1 en 11,16 %: por debajo, subir la tasa aumentaría el ingreso aun sin mirar costos.</figcaption></figure></section>
+<section><h2>Logit multinomial entre productos o competidores: la independencia de alternativas irrelevantes y sus límites</h2><div class="prose"><p>El cliente no elige entre «sí» y «no» a secas: compara con otras ofertas. Con <span class="math">J</span> ofertas y la opción de no tomar el crédito, la utilidad de cada una es <span class="math">U_j=V_j+e_j</span>, con <span class="math">V_0=0</span> para no tomarlo, y elige la mayor.</p></div><div class="enunciado enunciado-teorema" id="rf21-multinomial"><p class="enunciado-t"><b>Teorema 21.6</b> <span class="nombre">(el logit multinomial)</span></p><p>Si los <span class="math">e_j</span> son independientes con distribución de Gumbel, <span class="math">F(e)=\exp(-e^{-e})</span>, entonces la probabilidad de elegir <span class="math">j</span> es</p><div class="math-display" id="eq:rf21-multi">P_j=\frac{e^{V_j}}{\sum_{k}e^{V_k}} .\tag{21.5}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf21-multinomial">Teorema 21.6</a></summary><p>Se elige <span class="math">j</span> si <span class="math">e_k&lt;e_j+V_j-V_k</span> para todo <span class="math">k\ne j</span>. Condicionando en <span class="math">e_j=e</span>,</p><div class="math-display">\begin{gathered}P_j=\int_{-\infty}^{\infty}f(e)\\ \times\prod_{k\ne j}F(e+V_j-V_k)\,de,\\ f(e)=e^{-e}F(e).\end{gathered}</div><p>El integrando es <span class="math">e^{-e}\exp\bigl(-e^{-e}S_j\bigr)</span>, con <span class="math">S_j=\sum_ke^{-(V_j-V_k)}</span> (el término <span class="math">k=j</span> es el 1 que aporta <span class="math">f</span>). Con <span class="math">t=e^{-e}</span>, <span class="math">dt=-e^{-e}de</span> y <span class="math">P_j=\int_0^\infty e^{-tS_j}dt=1/S_j</span>, que es <a class="ref" href="#eq:rf21-multi">(21.5)</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con dos opciones (<span class="math">j=1</span> y no tomarlo) se recupera el logit binario con <span class="math">V_1=a-br</span>. Para la comparación, pon <span class="math">V_j=4{,}2-0{,}30\,r_j</span> y tres ofertas: Banco Ejemplo a 14 %, un competidor A a 13,5 % y un competidor B a 16 % (cifras supuestas). Quedan 26,9 %, 31,3 % y 14,8 %; sin crédito, 26,9 %.</p></div><div class="enunciado enunciado-proposicion" id="rf21-iia"><p class="enunciado-t"><b>Proposición 21.7</b> <span class="nombre">(independencia de alternativas irrelevantes)</span></p><p>En el logit multinomial, <span class="math">P_j/P_k=e^{V_j-V_k}</span> no depende de las demás ofertas. Si <span class="math">V_j=a_j-br_j</span>, la elasticidad cruzada de <span class="math">P_k</span> respecto de la tasa de <span class="math">j\ne k</span> es <span class="math">br_jP_j</span>, la <b>misma para todo</b> <span class="math">k</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf21-iia">Proposición 21.7</a></summary><p>El cociente sale de dividir <a class="ref" href="#eq:rf21-multi">(21.5)</a> para <span class="math">j</span> y para <span class="math">k</span>: el denominador se cancela. Para la elasticidad, <span class="math">\ln P_k=V_k-\ln\sum_me^{V_m}</span>, y al derivar respecto de <span class="math">r_j</span> queda <span class="math">\partial\ln P_k/\partial r_j=-e^{V_j}(-b)/\sum_me^{V_m}=bP_j</span>. Multiplicando por <span class="math">r_j</span> sale <span class="math">br_jP_j</span>, que no depende de <span class="math">k</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Es la <b>independencia de alternativas irrelevantes</b> (IIA, <i>independence of irrelevant alternatives</i>). Cómoda para estimar, y a veces absurda. Si aparece una copia exacta de A, el logit quita a todos la misma fracción: Banco Ejemplo pasa de 26,9 a 20,5 %, A de 31,3 a 23,8 % (igual que su copia) y «sin crédito» de 26,9 a 20,5 %. En la realidad la copia debería robar sobre todo a A.</p></div><figure class="fig fig-grafica" id="21-diagrama-3"><div class="lienzo"><svg viewBox="0 0 720 320" role="img" aria-label="Participaciones con el logit multinomial. Con tres ofertas y la opción de no tomar el crédito: Banco Ejemplo 26,9 %, competidor A 31,3 %, competidor B 14,8 % y sin crédito 26,9 %. Al agregar una copia exacta de A, todos bajan en la misma proporción: Banco Ejemplo 20,5 %, A 23,8 %, copia de A 23,8 %, B 11,3 % y sin crédito 20,5 %.">
+<path d="M52.0 260.0 L702.0 260.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="264.0" class="t t-s t-m" text-anchor="end">0 %</text>
+<path d="M52.0 205.0 L702.0 205.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="209.0" class="t t-s t-m" text-anchor="end">10 %</text>
+<path d="M52.0 150.0 L702.0 150.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="154.0" class="t t-s t-m" text-anchor="end">20 %</text>
+<path d="M52.0 95.0 L702.0 95.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="99.0" class="t t-s t-m" text-anchor="end">30 %</text>
+<path d="M52.0 40.0 L702.0 40.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="44.0" class="t t-s t-m" text-anchor="end">40 %</text>
+<path d="M52.0 260.0 L702.0 260.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M52.0 40.0 L52.0 260.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<rect x="70.2" y="111.8" width="44.2" height="148.2" rx="2" style="fill:var(--muted);stroke:var(--muted);stroke-width:1;fill-opacity:0.75"/>
+<text x="92.3" y="106.8" class="t t-s" text-anchor="middle">26,9</text>
+<rect x="117.0" y="147.1" width="44.2" height="112.9" rx="2" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.75"/>
+<text x="139.1" y="142.1" class="t t-s" text-anchor="middle">20,5</text>
+<text x="117.0" y="278.0" class="t t-s t-b" text-anchor="middle">Banco Ejemplo</text>
+<rect x="200.2" y="87.8" width="44.2" height="172.2" rx="2" style="fill:var(--muted);stroke:var(--muted);stroke-width:1;fill-opacity:0.75"/>
+<text x="222.3" y="82.8" class="t t-s" text-anchor="middle">31,3</text>
+<rect x="247.0" y="128.9" width="44.2" height="131.1" rx="2" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.75"/>
+<text x="269.1" y="123.9" class="t t-s" text-anchor="middle">23,8</text>
+<text x="247.0" y="278.0" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="377.0" y="128.9" width="44.2" height="131.1" rx="2" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.75"/>
+<text x="399.1" y="123.9" class="t t-s" text-anchor="middle">23,8</text>
+<text x="377.0" y="278.0" class="t t-s t-b" text-anchor="middle">copia de A</text>
+<rect x="460.2" y="178.7" width="44.2" height="81.3" rx="2" style="fill:var(--muted);stroke:var(--muted);stroke-width:1;fill-opacity:0.75"/>
+<text x="482.3" y="173.7" class="t t-s" text-anchor="middle">14,8</text>
+<rect x="507.0" y="198.1" width="44.2" height="61.9" rx="2" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.75"/>
+<text x="529.1" y="193.1" class="t t-s" text-anchor="middle">11,3</text>
+<text x="507.0" y="278.0" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="590.2" y="111.8" width="44.2" height="148.2" rx="2" style="fill:var(--muted);stroke:var(--muted);stroke-width:1;fill-opacity:0.75"/>
+<text x="612.3" y="106.8" class="t t-s" text-anchor="middle">26,9</text>
+<rect x="637.0" y="147.1" width="44.2" height="112.9" rx="2" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.75"/>
+<text x="659.1" y="142.1" class="t t-s" text-anchor="middle">20,5</text>
+<text x="637.0" y="278.0" class="t t-s t-b" text-anchor="middle">sin crédito</text>
+<path d="M480.0 30.0 L504.0 30.0" style="stroke:var(--muted);stroke-width:3;fill:none"/>
+<text x="510.0" y="34.0" class="t t-s" text-anchor="start">tres ofertas</text>
+<path d="M480.0 48.0 L504.0 48.0" style="stroke:var(--accent);stroke-width:3;fill:none"/>
+<text x="510.0" y="52.0" class="t t-s" text-anchor="start">con la copia de A</text>
+</svg></div><figcaption><b>Una copia que no debería pesar tanto.</b> Con la copia de A, los demás pierden en la misma proporción.</figcaption></figure><div class="prose"><p>Las salidas habituales son el <b>logit anidado</b> (<i>nested logit</i>), que agrupa ofertas parecidas en nidos, y el <b>logit mixto</b> (<i>mixed logit</i>), que deja variar <span class="math">b</span> entre clientes.</p></div></section>
+<section><h2>Endogeneidad del precio: por qué los datos históricos sesgan la elasticidad, experimentos aleatorios de precio y variables instrumentales</h2><div class="prose"><p>Lo natural es ajustar el logit a las ofertas pasadas. El banco tiene 8 000: en 5 000 la tasa la puso el proceso de siempre y en 3 000 se sorteó entre 9 y 20 %. En el modelo que generó los datos, la sensibilidad verdadera es la misma, <span class="math">b=0{,}30</span>.</p></div><div class="lab" id="21-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Sesgo por endogeneidad: compara la elasticidad estimada con precios históricos y con un experimento aleatorio sobre los mismos clientes simulados con semilla</h3></div><p class="hint"><b>Apuesta antes</b> el signo y el tamaño del coeficiente de la tasa con precios históricos. Después pon en cero la subida de tasa por urgencia y mira qué cambia.</p><style>
+[id="21-lab-2"] canvas{display:block;width:100%;max-width:780px;margin:0 auto}[id="21-lab-2"] .ctl select{grid-column:1/-1;width:100%}
+</style>
+<div class="ctls">
+  <label class="ctl">apuesta: con los precios históricos, ¿qué coeficiente de la tasa sale? (el verdadero es −0,30)<select id="rf21b-ap"><option value="">elige…</option><option value="v">cerca de −0,30</option><option value="m">negativo pero menor, cerca de −0,15</option><option value="p">positivo</option></select></label>
+  <label class="ctl">cuánto sube el banco la tasa por la urgencia (puntos) <output id="rf21b-g-o"></output><input id="rf21b-g" type="range" min="0" max="3" step="0.2" value="1.6" disabled></label>
+  <label class="ctl">cuánto sube la urgencia la aceptación <output id="rf21b-d-o"></output><input id="rf21b-d" type="range" min="0" max="1.5" step="0.1" value="0.9" disabled></label>
+</div>
+<div class="btns"><button type="button" id="rf21b-s" disabled>Otra semilla</button></div>
+<canvas id="rf21b-c" role="img" aria-label="Proporción que acepta por tramos de tasa, con precios históricos y con tasas sorteadas, sobre los mismos clientes simulados."></canvas>
+<div class="legend"><span><i style="background:var(--warm)"></i>histórico</span><span><i style="background:var(--c-tra)"></i>experimento</span><span><i style="background:var(--good)"></i>respuesta verdadera sin urgencia</span></div>
+<div class="readout texto" id="rf21b-out" aria-live="polite"></div></div><div class="prose"><p>Con las ofertas del banco, un logit con la tasa y la PD da un coeficiente <b>positivo</b>, <span class="math">+0{,}139</span> (error estándar 0,016), en el histórico, y <span class="math">-0{,}256</span> (0,013) en el experimento. Según los datos viejos, subir la tasa atraería clientes y el margen no tendría tope. El motivo es la <b>endogeneidad</b> (<i>endogeneity</i>): el precio depende de algo que también mueve la demanda y que no está en los datos. Aquí es la <b>urgencia</b>: quien la tiene recibe una tasa más alta y acepta más.</p></div><figure class="fig fig-flujo" id="21-diagrama-4"><div class="lienzo"><svg viewBox="0 0 720 300" role="img" aria-label="Grafo de la endogeneidad. La urgencia del cliente, que no se observa, sube la tasa que le cobra el banco y sube también la probabilidad de que acepte. La PD influye en la tasa y en la aceptación. Con datos históricos el efecto de la tasa se mezcla con el de la urgencia. En el experimento un sorteo fija la tasa y corta las flechas que llegan a ella.">
+<defs><marker id="rf21-4-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="rf21-4-m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="rf21-4-m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="rf21-4-m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="285.0" y="21.0" width="150.0" height="48.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.3"/>
+<text x="360.0" y="41.0" class="t t-s t-b" text-anchor="middle">urgencia u</text>
+<text x="360.0" y="57.0" class="t t-s" text-anchor="middle">no observada</text>
+<rect x="95.0" y="136.0" width="150.0" height="48.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="170.0" y="164.0" class="t t-s t-b" text-anchor="middle">tasa r</text>
+<rect x="475.0" y="136.0" width="150.0" height="48.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.3"/>
+<text x="550.0" y="164.0" class="t t-s t-b" text-anchor="middle">acepta</text>
+<rect x="285.0" y="231.0" width="150.0" height="48.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.3"/>
+<text x="360.0" y="259.0" class="t t-s t-b" text-anchor="middle">PD (observada)</text>
+<path d="M300.0 68.0 L205.0 134.0" style="stroke:var(--warm);stroke-width:2.2;fill:none;stroke-dasharray:7 4" marker-end="url(#rf21-4-m0)"/>
+<path d="M420.0 68.0 L515.0 134.0" style="stroke:var(--warm);stroke-width:2.2;fill:none;stroke-dasharray:7 4" marker-end="url(#rf21-4-m0)"/>
+<path d="M246.0 160.0 L472.0 160.0" style="stroke:var(--accent);stroke-width:2.6;fill:none" marker-end="url(#rf21-4-m1)"/>
+<text x="360.0" y="150.0" class="t t-s t-b" text-anchor="middle">efecto buscado: −b</text>
+<path d="M290.0 235.0 L215.0 187.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf21-4-m2)"/>
+<path d="M430.0 235.0 L505.0 187.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf21-4-m2)"/>
+<rect x="12.0" y="24.0" width="150.0" height="48.0" rx="8" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.3"/>
+<text x="87.0" y="44.0" class="t t-s t-b" text-anchor="middle">sorteo (experimento)</text>
+<text x="87.0" y="60.0" class="t t-s" text-anchor="middle">fija la tasa</text>
+<path d="M100.0 72.0 L140.0 134.0" style="stroke:var(--c-tra);stroke-width:2.4;fill:none" marker-end="url(#rf21-4-m3)"/>
+<text x="70.0" y="110.0" class="t t-s t-b" text-anchor="start" style="fill:var(--c-tra)">✂ corta u → r</text>
+</svg></div><figcaption><b>Por qué los datos viejos mienten.</b> El camino por la urgencia se suma al efecto de la tasa. El sorteo corta la flecha que llega a la tasa.</figcaption></figure><figure class="fig fig-grafica" id="21-diagrama-5"><div class="lienzo"><svg viewBox="0 0 720 330" role="img" aria-label="Tasa de aceptación observada por tramos de un punto en las 8 000 ofertas. En los datos históricos, 5 000 ofertas, la aceptación apenas cambia y tiende a subir con la tasa. En el experimento, 3 000 ofertas con la tasa sorteada entre 9 y 20, cae con la tasa, de cerca de 0,76 a cerca de 0,25.">
+<path d="M52.0 280.0 L692.0 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="284.0" class="t t-s t-m" text-anchor="end">0,00</text>
+<path d="M52.0 217.5 L692.0 217.5" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="221.5" class="t t-s t-m" text-anchor="end">0,25</text>
+<path d="M52.0 155.0 L692.0 155.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="159.0" class="t t-s t-m" text-anchor="end">0,50</text>
+<path d="M52.0 92.5 L692.0 92.5" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="96.5" class="t t-s t-m" text-anchor="end">0,75</text>
+<path d="M52.0 30.0 L692.0 30.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="34.0" class="t t-s t-m" text-anchor="end">1,00</text>
+<path d="M94.7 30.0 L94.7 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="94.7" y="296.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M180.0 30.0 L180.0 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="180.0" y="296.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M265.3 30.0 L265.3 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="265.3" y="296.0" class="t t-s t-m" text-anchor="middle">12</text>
+<path d="M350.7 30.0 L350.7 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="350.7" y="296.0" class="t t-s t-m" text-anchor="middle">14</text>
+<path d="M436.0 30.0 L436.0 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="436.0" y="296.0" class="t t-s t-m" text-anchor="middle">16</text>
+<path d="M521.3 30.0 L521.3 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="521.3" y="296.0" class="t t-s t-m" text-anchor="middle">18</text>
+<path d="M606.7 30.0 L606.7 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="606.7" y="296.0" class="t t-s t-m" text-anchor="middle">20</text>
+<path d="M692.0 30.0 L692.0 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="692.0" y="296.0" class="t t-s t-m" text-anchor="middle">22</text>
+<path d="M52.0 280.0 L692.0 280.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M52.0 30.0 L52.0 280.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="372.0" y="312.0" class="t t-s t-m" text-anchor="middle">tasa (%)</text>
+<text x="52.0" y="22.0" class="t t-s t-m" text-anchor="start">proporción que acepta</text>
+<path d="M71.8 178.9 L121.0 157.9 L160.7 157.4 L202.5 150.5 L244.9 147.4 L286.2 152.8 L328.1 144.6 L371.6 141.1 L413.7 130.1 L455.5 124.5 L498.9 151.1 L539.5 159.0 L585.1 145.1" style="stroke:var(--warm);stroke-width:2.2;fill:none"/>
+<circle cx="71.8" cy="178.9" r="3.4793792286287206" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="121.0" cy="157.9" r="3.824802642213672" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="160.7" cy="157.4" r="4.8167535343181225" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="202.5" cy="150.5" r="5.613499245386196" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="244.9" cy="147.4" r="6.17006645104718" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="286.2" cy="152.8" r="6.570801956792859" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="328.1" cy="144.6" r="6.458973274443148" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="371.6" cy="141.1" r="6.186710828732554" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="413.7" cy="130.1" r="5.503399434518377" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="455.5" cy="124.5" r="5.118614682831908" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="498.9" cy="151.1" r="4.479486637221574" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="539.5" cy="159.0" r="4.103567451474547" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="585.1" cy="145.1" r="3.6338934190276815" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<path d="M158.5 90.7 L201.2 100.7 L243.5 115.2 L286.5 140.3 L330.4 141.3 L370.7 164.3 L414.5 189.6 L456.2 191.7 L499.7 210.0 L542.4 217.9 L585.4 219.4" style="stroke:var(--c-tra);stroke-width:2.2;fill:none"/>
+<circle cx="158.5" cy="90.7" r="4.856060357495807" style="fill:var(--c-tra);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="201.2" cy="100.7" r="4.873321103690879" style="fill:var(--c-tra);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="243.5" cy="115.2" r="4.847382389307855" style="fill:var(--c-tra);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="286.5" cy="140.3" r="4.745176235071673" style="fill:var(--c-tra);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="330.4" cy="141.3" r="4.785714285714286" style="fill:var(--c-tra);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="370.7" cy="164.3" r="4.957807219155036" style="fill:var(--c-tra);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="414.5" cy="189.6" r="4.803502213799586" style="fill:var(--c-tra);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="456.2" cy="191.7" r="4.915933503612537" style="fill:var(--c-tra);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="499.7" cy="210.0" r="4.790174220268771" style="fill:var(--c-tra);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="542.4" cy="217.9" r="4.898979374820952" style="fill:var(--c-tra);stroke:var(--card);stroke-width:1.5"/>
+<circle cx="585.4" cy="219.4" r="4.96195541994487" style="fill:var(--c-tra);stroke:var(--card);stroke-width:1.5"/>
+<path d="M440.0 40.0 L464.0 40.0" style="stroke:var(--warm);stroke-width:3;fill:none"/>
+<text x="470.0" y="44.0" class="t t-s" text-anchor="start">histórico (tasa decidida)</text>
+<path d="M440.0 58.0 L464.0 58.0" style="stroke:var(--c-tra);stroke-width:3;fill:none"/>
+<text x="470.0" y="62.0" class="t t-s" text-anchor="start">experimento (tasa sorteada)</text>
+</svg></div><figcaption><b>Las 8 000 ofertas, por tramos de tasa.</b> El tamaño del punto crece con el número de ofertas; los tramos con menos de 40 no se dibujan.</figcaption></figure><div class="prose"><p>La versión <b>probit</b> (<i>probit model</i>: error normal en vez de logístico, con <span class="math">\Phi</span> en lugar de <span class="math">\Lambda</span>) da el sesgo exacto.</p></div><div class="enunciado enunciado-teorema" id="rf21-sesgo"><p class="enunciado-t"><b>Teorema 21.8</b> <span class="nombre">(el sesgo de un precio endógeno)</span></p><p>Sea <span class="math">y=1</span> si <span class="math">\alpha-\beta r+\gamma u+e&gt;0</span>, con <span class="math">e\sim N(0,1)</span> independiente de <span class="math">(r,u)</span>, y <span class="math">u\mid r\sim N(\kappa(r-\mu),\tau^2)</span>. Entonces</p><div class="math-display" id="eq:rf21-sesgo">\begin{gathered}P(y=1\mid r)=\Phi(z),\\ z=\\ \frac{\alpha+(\gamma\kappa-\beta)\,r-\gamma\kappa\mu}{\sqrt{1+\gamma^2\tau^2}}.\end{gathered}\tag{21.6}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf21-sesgo">Teorema 21.8</a></summary><p>Dado <span class="math">r</span>, la suma <span class="math">\gamma u+e</span> es normal con media <span class="math">\gamma\kappa(r-\mu)</span> y varianza <span class="math">1+\gamma^2\tau^2</span>. Entonces <span class="math">P(y=1\mid r)</span> es la probabilidad de que esa normal supere <span class="math">-(\alpha-\beta r)</span>; al estandarizar queda <a class="ref" href="#eq:rf21-sesgo">(21.6)</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El estimador no converge a <span class="math">-\beta</span> sino a <span class="math">(\gamma\kappa-\beta)/\sqrt{1+\gamma^2\tau^2}</span>. Hay dos efectos:</p><ul><li><b>El sesgo</b> <span class="math">\gamma\kappa</span>: si el precio sube con la urgencia (<span class="math">\kappa&gt;0</span>) y la urgencia sube la aceptación (<span class="math">\gamma&gt;0</span>), el coeficiente se corre hacia arriba y puede cambiar de signo.</li><li><b>La atenuación</b> <span class="math">1/\sqrt{1+\gamma^2\tau^2}</span>: existe <b>aun con el precio sorteado</b> (<span class="math">\kappa=0</span>), porque lo no observado dispersa las respuestas.</li></ul><p>En el logit la fórmula es aproximada: se usa reemplazando <span class="math">\tau</span> por <span class="math">c\,\tau</span> con <span class="math">c=16\sqrt3/(15\pi)\approx0{,}588</span>. Con las cifras del generador (<span class="math">\beta=0{,}30</span>, <span class="math">\gamma=0{,}9</span>, <span class="math">\kappa=0{,}5</span>, <span class="math">\tau^2=0{,}2</span> en el histórico; <span class="math">\kappa=0</span>, <span class="math">\tau^2=1</span> en el experimento) se predice <span class="math">+0{,}146</span> y <span class="math">-0{,}265</span>, cerca de lo estimado. Que el experimento dé −0,256 y no −0,30 no es un error: es la sensibilidad <b>promedio</b> de clientes distintos, que es la que sirve para fijar un precio común a ellos.</p><h3>Experimentos e instrumentos</h3><p>El remedio directo es el <b>experimento aleatorio de precio</b> (<i>randomized price experiment</i>): sortear la tasa dentro de límites aceptables, con un número de ofertas suficiente y una regla escrita. La alternativa es una <b>variable instrumental</b> (<i>instrumental variable</i>): algo que mueve el precio y no la demanda por ningún otro camino, por ejemplo un descuento de campaña asignado sin mirar al cliente.</p></div><div class="enunciado enunciado-proposicion" id="rf21-instrumento"><p class="enunciado-t"><b>Proposición 21.9</b> <span class="nombre">(el estimador con un instrumento)</span></p><p>Si <span class="math">y=\alpha-\beta r+w</span>, con <span class="math">\operatorname{Cov}(z,w)=0</span> y <span class="math">\operatorname{Cov}(z,r)\ne0</span>, entonces</p><div class="math-display" id="eq:rf21-wald">-\beta=\frac{\operatorname{Cov}(z,y)}{\operatorname{Cov}(z,r)} .\tag{21.7}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf21-instrumento">Proposición 21.9</a></summary><p><span class="math">\operatorname{Cov}(z,y)=-\beta\operatorname{Cov}(z,r)+\operatorname{Cov}(z,w)</span> y el último término es cero. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En el logit se usa la <b>función de control</b> (<i>control function</i>): se regresa la tasa sobre el instrumento y las variables observadas y se agrega el residuo al logit, para que absorba la parte de la tasa que viene de lo no observado. En una simulación propia de 20 000 ofertas con un descuento sorteado, el logit corriente da <span class="math">-0{,}05</span> y la función de control, <span class="math">-0{,}29</span>. La teoría de los instrumentos está en <a href="https://aaramirez.github.io/mate-econometria/07-variables-instrumentales.html" target="_blank" rel="noopener">Econometría</a>.</p></div></section>
+<section><h2>El precio óptimo de un cliente: margen ajustado por riesgo (PD, LGD y costo de fondeo, o siniestralidad esperada) por probabilidad de aceptación, y la condición de primer orden en el logit (demostración)</h2><div class="prose"><p>Para un crédito a un año, con PD, LGD <span class="math">\ell=0{,}5</span> y costo de fondeo y operación <span class="math">f=6</span> puntos: si paga, el banco cobra <span class="math">r</span>; si no, pierde <span class="math">\ell</span> del capital y no cobra interés. El margen esperado, en puntos sobre el monto, es</p><div class="math-display" id="eq:rf21-margen">\begin{gathered}m(r)=(1-\mathrm{PD})\,r\\ {}-100\,\mathrm{PD}\,\ell-f\\ =(1-\mathrm{PD})(r-r_0),\\ r_0=\frac{100\,\mathrm{PD}\,\ell+f}{1-\mathrm{PD}},\end{gathered}\tag{21.8}</div><p>con <span class="math">r_0</span> la <b>tasa de equilibrio</b> (<i>break-even rate</i>). Un punto de 10 000 dólares son 100 dólares. Lo que el banco optimiza es el margen por oferta: margen por aceptado <b>por</b> probabilidad de aceptar,</p><div class="math-display">\pi(r)=m(r)\,P(r).</div><p>Para la póliza, <span class="math">m(p)=p-C</span>, con <span class="math">C=360</span> dólares la <b>siniestralidad esperada</b> (el costo de siniestros que se espera pagar).</p></div><figure class="fig fig-flujo" id="21-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 300" role="img" aria-label="Procedimiento del experimento al precio: diseñar el experimento con límites de tasa; sortear la tasa; registrar quién acepta; estimar el logit de aceptación; calcular el margen ajustado por riesgo; resolver el precio óptimo con las restricciones; revisar equidad y regla; publicar y vigilar, y volver a experimentar cuando cambia el mercado.">
+<defs><marker id="rf21-6-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="rf21-6-m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="20.0" y="30.0" width="156.0" height="62.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="98.0" y="57.0" class="t t-s t-b" text-anchor="middle">Diseñar el</text>
+<text x="98.0" y="73.0" class="t t-s" text-anchor="middle">experimento</text>
+<rect x="208.0" y="30.0" width="156.0" height="62.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="286.0" y="57.0" class="t t-s t-b" text-anchor="middle">Sortear la</text>
+<text x="286.0" y="73.0" class="t t-s" text-anchor="middle">tasa ofrecida</text>
+<rect x="396.0" y="30.0" width="156.0" height="62.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="474.0" y="57.0" class="t t-s t-b" text-anchor="middle">Registrar quién</text>
+<text x="474.0" y="73.0" class="t t-s" text-anchor="middle">acepta</text>
+<rect x="584.0" y="30.0" width="156.0" height="62.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3"/>
+<text x="662.0" y="57.0" class="t t-s t-b" text-anchor="middle">Estimar el</text>
+<text x="662.0" y="73.0" class="t t-s" text-anchor="middle">logit (a, b)</text>
+<rect x="584.0" y="170.0" width="156.0" height="62.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.3"/>
+<text x="662.0" y="197.0" class="t t-s t-b" text-anchor="middle">Margen ajustado</text>
+<text x="662.0" y="213.0" class="t t-s" text-anchor="middle">por riesgo</text>
+<rect x="396.0" y="170.0" width="156.0" height="62.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.3"/>
+<text x="474.0" y="197.0" class="t t-s t-b" text-anchor="middle">Optimizar con</text>
+<text x="474.0" y="213.0" class="t t-s" text-anchor="middle">restricciones</text>
+<rect x="208.0" y="170.0" width="156.0" height="62.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.3"/>
+<text x="286.0" y="197.0" class="t t-s t-b" text-anchor="middle">Revisar equidad</text>
+<text x="286.0" y="213.0" class="t t-s" text-anchor="middle">y regulación</text>
+<rect x="20.0" y="170.0" width="156.0" height="62.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.3"/>
+<text x="98.0" y="197.0" class="t t-s t-b" text-anchor="middle">Publicar y</text>
+<text x="98.0" y="213.0" class="t t-s" text-anchor="middle">vigilar</text>
+<path d="M176.0 61.0 L206.0 61.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf21-6-m0)"/>
+<path d="M584.0 201.0 L556.0 201.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf21-6-m0)"/>
+<path d="M364.0 61.0 L394.0 61.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf21-6-m0)"/>
+<path d="M396.0 201.0 L368.0 201.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf21-6-m0)"/>
+<path d="M552.0 61.0 L582.0 61.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf21-6-m0)"/>
+<path d="M208.0 201.0 L180.0 201.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf21-6-m0)"/>
+<path d="M662.0 92.0 L662.0 168.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#rf21-6-m0)"/>
+<path d="M98 232 C98 290 8 270 8 180 C8 100 40 110 98 96" style="stroke:var(--c-tra);stroke-width:1.8;fill:none;stroke-dasharray:6 4" marker-end="url(#rf21-6-m1)"/>
+<text x="120.0" y="275.0" class="t t-s" text-anchor="start" style="fill:var(--c-tra)">el mercado cambia: se vuelve a sortear</text>
+</svg></div><figcaption><b>Del experimento al precio.</b> Cada paso tiene su capítulo: el riesgo, el logit, la optimización y las reglas.</figcaption></figure><div class="lab" id="21-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Margen por probabilidad: mueve el precio de un crédito y mira la curva del margen esperado y su máximo, que cambia con la PD del cliente</h3></div><p class="hint">Primero busca a mano la mejor tasa para PD 3 %. <b>Apuesta antes</b>: si la PD pasa a 10 %, la tasa de equilibrio sube 4,5 puntos. ¿Cuánto sube la tasa óptima?</p><style>
+[id="21-lab-3"] canvas{display:block;width:100%;max-width:780px;margin:0 auto}[id="21-lab-3"] .ctl select{grid-column:1/-1;width:100%}
+</style>
+<div class="ctls">
+  <label class="ctl">tasa ofrecida (%) <output id="rf21c-r-o"></output><input id="rf21c-r" type="range" min="7" max="26" step="0.1" value="14"></label>
+  <label class="ctl">apuesta: la PD pasa de 3 a 10 % y la tasa de equilibrio sube 4,5 puntos. ¿Cuánto sube la tasa óptima?<select id="rf21c-ap"><option value="">elige…</option><option value="igual">lo mismo, 4,5 puntos</option><option value="menos">menos de 4,5</option><option value="mas">más de 4,5</option><option value="nada">casi nada</option></select></label>
+  <label class="ctl">PD del cliente (%) <output id="rf21c-pd-o"></output><input id="rf21c-pd" type="range" min="0.5" max="15" step="0.5" value="3" disabled></label>
+</div>
+<canvas id="rf21c-c" role="img" aria-label="Margen esperado por oferta frente a la tasa, con el precio elegido; la curva y el máximo aparecen al apostar."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>margen esperado por oferta</span><span><i style="background:var(--good)"></i>máximo</span><span><i style="background:var(--c-tra)"></i>tu precio</span></div>
+<div class="readout texto" id="rf21c-out" aria-live="polite"></div></div><div class="enunciado enunciado-teorema" id="rf21-optimo"><p class="enunciado-t"><b>Teorema 21.10</b> <span class="nombre">(el precio óptimo en el logit)</span></p><p>Con <span class="math">P(r)=\Lambda(a-br)</span> y <span class="math">\mathrm{PD}&lt;1</span>, <span class="math">\pi</span> tiene un único máximo <span class="math">r^*&gt;r_0</span>, solución de</p><div class="math-display" id="eq:rf21-foc">r^*-r_0=\frac{1}{b\,\bigl(1-P(r^*)\bigr)},\tag{21.9}</div><p>que en forma cerrada es</p><div class="math-display" id="eq:rf21-lambert">\begin{gathered}r^*=r_0+\frac{1+W(z)}{b},\\ z=e^{\,a-br_0-1},\end{gathered}\tag{21.10}</div><p>donde <span class="math">W</span> es la función de Lambert, la inversa de <span class="math">x\mapsto xe^x</span> para <span class="math">x\ge0</span>. Además <span class="math">\pi</span> crece antes de <span class="math">r^*</span> y decrece después.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf21-optimo">Teorema 21.10</a></summary><p>Derivando y usando <span class="math">P'=-bP(1-P)</span>,</p><div class="math-display">\begin{gathered}\pi'(r)=(1-\mathrm{PD})\,P(r)\\ \times\bigl[1-b\,(r-r_0)\,(1-P(r))\bigr].\end{gathered}</div><p>Sea <span class="math">g</span> el corchete. Si <span class="math">r\le r_0</span>, <span class="math">g\ge1&gt;0</span>. Si <span class="math">r&gt;r_0</span>, <span class="math">r-r_0</span> y <span class="math">1-P</span> son positivos y crecientes, así que <span class="math">g</span> decrece estrictamente, desde <span class="math">1</span> en <span class="math">r_0</span> hasta <span class="math">-\infty</span>. Hay un único cero, con <span class="math">\pi'&gt;0</span> antes y <span class="math">\pi'&lt;0</span> después, y es <a class="ref" href="#eq:rf21-foc">(21.9)</a>.</p><p>Como <span class="math">1/(1-P)=1+e^{a-br}</span>, la condición es <span class="math">b(r-r_0)=1+e^{a-br}</span>. Con <span class="math">v=b(r-r_0)-1</span>, queda <span class="math">v=e^{a-br_0-1-v}</span>, es decir, <span class="math">ve^v=e^{a-br_0-1}</span>, de donde <span class="math">v=W(e^{a-br_0-1})</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Es la regla del margen inverso escrita para el logit: <span class="math">(r^*-r_0)/r^*=1/|\varepsilon(r^*)|</span>.</p></div><div class="enunciado enunciado-corolario" id="rf21-traslado"><p class="enunciado-t"><b>Corolario 21.11</b> <span class="nombre">(cuánto del costo pasa al precio)</span></p><div class="math-display" id="eq:rf21-traslado">\begin{gathered}\frac{dr^*}{dr_0}=1-P(r^*)\\ \in(0,1).\end{gathered}\tag{21.11}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf21-traslado">Corolario 21.11</a></summary><p>Deriva <span class="math">b(r^*-r_0)=1+e^{a-br^*}</span> respecto de <span class="math">r_0</span>: <span class="math">b(r^{*\prime}-1)=-be^{a-br^*}r^{*\prime}</span>, de donde <span class="math">r^{*\prime}=1/(1+e^{a-br^*})=1-P(r^*)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para los cuatro tipos de cliente del capítulo:</p><div class="tbl"><table><thead><tr><th>PD</th><th><span class="math">r_0</span> (%)</th><th><span class="math">r^*</span> (%)</th><th>aceptación</th><th>margen por aceptado (puntos)</th><th>margen por oferta (dólares)</th></tr></thead><tbody><tr><td>1 %</td><td>6,57</td><td>13,63</td><td>52,8 %</td><td>6,99</td><td>369,07</td></tr><tr><td>3 %</td><td>7,73</td><td>14,20</td><td>48,5 %</td><td>6,28</td><td>304,29</td></tr><tr><td>5 %</td><td>8,95</td><td>14,86</td><td>43,6 %</td><td>5,61</td><td>244,82</td></tr><tr><td>10 %</td><td>12,22</td><td>16,94</td><td>29,3 %</td><td>4,24</td><td>124,31</td></tr></tbody></table></div><p>El banco no traslada todo el riesgo: entre PD 3 y 10 %, el equilibrio sube 4,49 puntos y la tasa, 2,73. El resto lo absorbe el margen, porque cobrarlo ahuyentaría demasiados clientes.</p></div><figure class="fig fig-grafica" id="21-diagrama-7"><div class="lienzo"><svg viewBox="0 0 720 340" role="img" aria-label="Margen esperado por oferta en dólares frente a la tasa, para PD de 1, 3, 5 y 10 %. Cada curva sube, alcanza un máximo y baja. El máximo está en 13,63 % con PD 1 %, 14,20 % con 3 %, 14,86 % con 5 % y 16,94 % con 10 %, y su altura baja de 369 a 124 dólares.">
+<path d="M52.0 290.0 L692.0 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="294.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M52.0 232.2 L692.0 232.2" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="236.2" class="t t-s t-m" text-anchor="end">100</text>
+<path d="M52.0 174.4 L692.0 174.4" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="178.4" class="t t-s t-m" text-anchor="end">200</text>
+<path d="M52.0 116.7 L692.0 116.7" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="120.7" class="t t-s t-m" text-anchor="end">300</text>
+<path d="M52.0 58.9 L692.0 58.9" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="62.9" class="t t-s t-m" text-anchor="end">400</text>
+<path d="M89.6 30.0 L89.6 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="89.6" y="306.0" class="t t-s t-m" text-anchor="middle">8</text>
+<path d="M164.9 30.0 L164.9 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="164.9" y="306.0" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M240.2 30.0 L240.2 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="240.2" y="306.0" class="t t-s t-m" text-anchor="middle">12</text>
+<path d="M315.5 30.0 L315.5 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="315.5" y="306.0" class="t t-s t-m" text-anchor="middle">14</text>
+<path d="M390.8 30.0 L390.8 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="390.8" y="306.0" class="t t-s t-m" text-anchor="middle">16</text>
+<path d="M466.1 30.0 L466.1 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="466.1" y="306.0" class="t t-s t-m" text-anchor="middle">18</text>
+<path d="M541.4 30.0 L541.4 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="541.4" y="306.0" class="t t-s t-m" text-anchor="middle">20</text>
+<path d="M616.7 30.0 L616.7 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="616.7" y="306.0" class="t t-s t-m" text-anchor="middle">22</text>
+<path d="M692.0 30.0 L692.0 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="692.0" y="306.0" class="t t-s t-m" text-anchor="middle">24</text>
+<path d="M52.0 290.0 L692.0 290.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M52.0 30.0 L52.0 290.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="372.0" y="322.0" class="t t-s t-m" text-anchor="middle">tasa (%)</text>
+<text x="52.0" y="22.0" class="t t-s t-m" text-anchor="start">margen esperado por oferta (dólares)</text>
+<path d="M35.6 290.0 L39.8 284.4 L43.9 278.8 L48.0 273.3 L52.1 267.8 L56.2 262.3 L60.3 256.9 L64.4 251.6 L68.5 246.2 L72.6 241.0 L76.7 235.8 L80.8 230.6 L84.9 225.5 L89.0 220.4 L93.1 215.4 L97.2 210.5 L101.3 205.6 L105.4 200.8 L109.5 196.0 L113.6 191.3 L117.7 186.7 L121.8 182.1 L125.9 177.7 L130.0 173.3 L134.1 168.9 L138.2 164.7 L142.3 160.5 L146.4 156.4 L150.5 152.4 L154.6 148.5 L158.7 144.7 L162.8 140.9 L166.9 137.3 L171.0 133.7 L175.1 130.3 L179.2 126.9 L183.3 123.6 L187.4 120.5 L191.5 117.4 L195.6 114.4 L199.7 111.6 L203.8 108.8 L207.9 106.2 L212.0 103.7 L216.1 101.3 L220.2 98.9 L224.3 96.7 L228.5 94.7 L232.6 92.7 L236.7 90.8 L240.8 89.1 L244.9 87.5 L249.0 85.9 L253.1 84.6 L257.2 83.3 L261.3 82.1 L265.4 81.1 L269.5 80.1 L273.6 79.3 L277.7 78.6 L281.8 78.0 L285.9 77.5 L290.0 77.2 L294.1 76.9 L298.2 76.8 L302.3 76.8 L306.4 76.8 L310.5 77.0 L314.6 77.3 L318.7 77.7 L322.8 78.2 L326.9 78.8 L331.0 79.4 L335.1 80.2 L339.2 81.1 L343.3 82.0 L347.4 83.1 L351.5 84.2 L355.6 85.4 L359.7 86.7 L363.8 88.1 L367.9 89.5 L372.0 91.0 L376.1 92.6 L380.2 94.3 L384.3 96.0 L388.4 97.7 L392.5 99.5 L396.6 101.4 L400.7 103.4 L404.8 105.3 L408.9 107.3 L413.1 109.4 L417.2 111.5 L421.3 113.6 L425.4 115.8 L429.5 118.0 L433.6 120.2 L437.7 122.5 L441.8 124.8 L445.9 127.1 L450.0 129.4 L454.1 131.7 L458.2 134.0 L462.3 136.4 L466.4 138.8 L470.5 141.1 L474.6 143.5 L478.7 145.9 L482.8 148.2 L486.9 150.6 L491.0 152.9 L495.1 155.3 L499.2 157.6 L503.3 160.0 L507.4 162.3 L511.5 164.6 L515.6 166.9 L519.7 169.2 L523.8 171.5 L527.9 173.7 L532.0 176.0 L536.1 178.2 L540.2 180.4 L544.3 182.5 L548.4 184.7 L552.5 186.8 L556.6 188.9 L560.7 191.0 L564.8 193.0 L568.9 195.0 L573.0 197.0 L577.1 199.0 L581.2 201.0 L585.3 202.9 L589.4 204.8 L593.5 206.6 L597.6 208.4 L601.8 210.2 L605.9 212.0 L610.0 213.8 L614.1 215.5 L618.2 217.2 L622.3 218.8 L626.4 220.5 L630.5 222.1 L634.6 223.6 L638.7 225.2 L642.8 226.7 L646.9 228.2 L651.0 229.6 L655.1 231.1 L659.2 232.5 L663.3 233.8 L667.4 235.2 L671.5 236.5 L675.6 237.8 L679.7 239.1 L683.8 240.3 L687.9 241.5 L692.0 242.7" style="stroke:var(--good);stroke-width:2.4;fill:none"/>
+<circle cx="301.5" cy="76.8" r="5" style="fill:var(--good);stroke:var(--card);stroke-width:1.5"/>
+<path d="M79.6 290.0 L83.4 285.1 L87.2 280.2 L91.0 275.4 L94.9 270.6 L98.7 265.8 L102.5 261.1 L106.4 256.4 L110.2 251.8 L114.0 247.3 L117.8 242.8 L121.7 238.3 L125.5 233.9 L129.3 229.6 L133.1 225.3 L137.0 221.1 L140.8 217.0 L144.6 212.9 L148.5 208.9 L152.3 204.9 L156.1 201.0 L159.9 197.2 L163.8 193.4 L167.6 189.8 L171.4 186.2 L175.3 182.6 L179.1 179.2 L182.9 175.8 L186.7 172.5 L190.6 169.3 L194.4 166.2 L198.2 163.2 L202.0 160.2 L205.9 157.3 L209.7 154.5 L213.5 151.8 L217.4 149.2 L221.2 146.7 L225.0 144.3 L228.8 142.0 L232.7 139.7 L236.5 137.6 L240.3 135.5 L244.2 133.6 L248.0 131.7 L251.8 129.9 L255.6 128.2 L259.5 126.7 L263.3 125.2 L267.1 123.8 L270.9 122.5 L274.8 121.3 L278.6 120.2 L282.4 119.2 L286.3 118.3 L290.1 117.5 L293.9 116.7 L297.7 116.1 L301.6 115.6 L305.4 115.1 L309.2 114.8 L313.1 114.5 L316.9 114.3 L320.7 114.2 L324.5 114.2 L328.4 114.3 L332.2 114.4 L336.0 114.7 L339.8 115.0 L343.7 115.4 L347.5 115.8 L351.3 116.4 L355.2 117.0 L359.0 117.7 L362.8 118.4 L366.6 119.2 L370.5 120.1 L374.3 121.1 L378.1 122.1 L382.0 123.1 L385.8 124.2 L389.6 125.4 L393.4 126.6 L397.3 127.9 L401.1 129.2 L404.9 130.6 L408.7 132.0 L412.6 133.5 L416.4 134.9 L420.2 136.5 L424.1 138.0 L427.9 139.6 L431.7 141.2 L435.5 142.9 L439.4 144.6 L443.2 146.2 L447.0 148.0 L450.9 149.7 L454.7 151.5 L458.5 153.2 L462.3 155.0 L466.2 156.8 L470.0 158.6 L473.8 160.4 L477.6 162.3 L481.5 164.1 L485.3 165.9 L489.1 167.8 L493.0 169.6 L496.8 171.4 L500.6 173.3 L504.4 175.1 L508.3 176.9 L512.1 178.8 L515.9 180.6 L519.8 182.4 L523.6 184.2 L527.4 186.0 L531.2 187.8 L535.1 189.6 L538.9 191.3 L542.7 193.1 L546.5 194.8 L550.4 196.5 L554.2 198.2 L558.0 199.9 L561.9 201.6 L565.7 203.2 L569.5 204.9 L573.3 206.5 L577.2 208.1 L581.0 209.7 L584.8 211.2 L588.7 212.8 L592.5 214.3 L596.3 215.8 L600.1 217.3 L604.0 218.8 L607.8 220.2 L611.6 221.6 L615.4 223.0 L619.3 224.4 L623.1 225.8 L626.9 227.1 L630.8 228.4 L634.6 229.7 L638.4 231.0 L642.2 232.3 L646.1 233.5 L649.9 234.7 L653.7 235.9 L657.6 237.1 L661.4 238.2 L665.2 239.4 L669.0 240.5 L672.9 241.6 L676.7 242.7 L680.5 243.7 L684.3 244.7 L688.2 245.8 L692.0 246.8" style="stroke:var(--accent);stroke-width:2.4;fill:none"/>
+<circle cx="323.1" cy="114.2" r="5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<path d="M125.3 290.0 L128.9 285.8 L132.4 281.6 L135.9 277.5 L139.5 273.4 L143.0 269.4 L146.6 265.4 L150.1 261.5 L153.6 257.6 L157.2 253.8 L160.7 250.0 L164.3 246.3 L167.8 242.6 L171.4 239.0 L174.9 235.5 L178.4 232.0 L182.0 228.6 L185.5 225.2 L189.1 221.9 L192.6 218.7 L196.1 215.5 L199.7 212.4 L203.2 209.4 L206.8 206.4 L210.3 203.5 L213.9 200.6 L217.4 197.9 L220.9 195.2 L224.5 192.6 L228.0 190.0 L231.6 187.6 L235.1 185.2 L238.7 182.8 L242.2 180.6 L245.7 178.4 L249.3 176.3 L252.8 174.3 L256.4 172.4 L259.9 170.5 L263.4 168.7 L267.0 167.0 L270.5 165.4 L274.1 163.8 L277.6 162.3 L281.2 160.9 L284.7 159.6 L288.2 158.4 L291.8 157.2 L295.3 156.1 L298.9 155.1 L302.4 154.2 L305.9 153.3 L309.5 152.5 L313.0 151.8 L316.6 151.2 L320.1 150.6 L323.7 150.1 L327.2 149.7 L330.7 149.3 L334.3 149.0 L337.8 148.8 L341.4 148.7 L344.9 148.6 L348.4 148.5 L352.0 148.6 L355.5 148.7 L359.1 148.9 L362.6 149.1 L366.2 149.4 L369.7 149.7 L373.2 150.1 L376.8 150.6 L380.3 151.1 L383.9 151.6 L387.4 152.2 L390.9 152.9 L394.5 153.5 L398.0 154.3 L401.6 155.1 L405.1 155.9 L408.7 156.8 L412.2 157.7 L415.7 158.6 L419.3 159.6 L422.8 160.6 L426.4 161.6 L429.9 162.7 L433.4 163.8 L437.0 164.9 L440.5 166.0 L444.1 167.2 L447.6 168.4 L451.2 169.6 L454.7 170.9 L458.2 172.1 L461.8 173.4 L465.3 174.7 L468.9 176.0 L472.4 177.3 L476.0 178.6 L479.5 180.0 L483.0 181.3 L486.6 182.7 L490.1 184.0 L493.7 185.4 L497.2 186.8 L500.7 188.2 L504.3 189.5 L507.8 190.9 L511.4 192.3 L514.9 193.7 L518.5 195.1 L522.0 196.5 L525.5 197.8 L529.1 199.2 L532.6 200.6 L536.2 201.9 L539.7 203.3 L543.2 204.6 L546.8 206.0 L550.3 207.3 L553.9 208.7 L557.4 210.0 L561.0 211.3 L564.5 212.6 L568.0 213.9 L571.6 215.2 L575.1 216.4 L578.7 217.7 L582.2 218.9 L585.7 220.2 L589.3 221.4 L592.8 222.6 L596.4 223.8 L599.9 225.0 L603.5 226.2 L607.0 227.3 L610.5 228.5 L614.1 229.6 L617.6 230.7 L621.2 231.8 L624.7 232.9 L628.2 234.0 L631.8 235.0 L635.3 236.1 L638.9 237.1 L642.4 238.1 L646.0 239.1 L649.5 240.1 L653.0 241.1 L656.6 242.0 L660.1 243.0 L663.7 243.9 L667.2 244.8 L670.7 245.7 L674.3 246.6 L677.8 247.5 L681.4 248.3 L684.9 249.2 L688.5 250.0 L692.0 250.8" style="stroke:var(--c-tra);stroke-width:2.4;fill:none"/>
+<circle cx="347.8" cy="148.5" r="5" style="fill:var(--c-tra);stroke:var(--card);stroke-width:1.5"/>
+<path d="M248.6 290.0 L251.4 287.6 L254.1 285.3 L256.9 282.9 L259.7 280.7 L262.5 278.4 L265.2 276.2 L268.0 274.1 L270.8 272.0 L273.5 269.9 L276.3 267.9 L279.1 265.9 L281.9 264.0 L284.6 262.1 L287.4 260.2 L290.2 258.4 L292.9 256.6 L295.7 254.9 L298.5 253.2 L301.3 251.6 L304.0 250.0 L306.8 248.4 L309.6 246.9 L312.3 245.4 L315.1 244.0 L317.9 242.6 L320.7 241.3 L323.4 240.0 L326.2 238.7 L329.0 237.5 L331.7 236.3 L334.5 235.1 L337.3 234.1 L340.1 233.0 L342.8 232.0 L345.6 231.0 L348.4 230.1 L351.1 229.2 L353.9 228.3 L356.7 227.5 L359.5 226.7 L362.2 226.0 L365.0 225.3 L367.8 224.6 L370.5 224.0 L373.3 223.4 L376.1 222.8 L378.8 222.3 L381.6 221.8 L384.4 221.3 L387.2 220.9 L389.9 220.5 L392.7 220.2 L395.5 219.8 L398.2 219.5 L401.0 219.3 L403.8 219.0 L406.6 218.8 L409.3 218.7 L412.1 218.5 L414.9 218.4 L417.6 218.3 L420.4 218.2 L423.2 218.2 L426.0 218.2 L428.7 218.2 L431.5 218.2 L434.3 218.3 L437.0 218.4 L439.8 218.5 L442.6 218.6 L445.4 218.7 L448.1 218.9 L450.9 219.1 L453.7 219.3 L456.4 219.5 L459.2 219.8 L462.0 220.0 L464.8 220.3 L467.5 220.6 L470.3 220.9 L473.1 221.2 L475.8 221.6 L478.6 221.9 L481.4 222.3 L484.2 222.7 L486.9 223.1 L489.7 223.5 L492.5 223.9 L495.2 224.3 L498.0 224.8 L500.8 225.2 L503.6 225.7 L506.3 226.1 L509.1 226.6 L511.9 227.1 L514.6 227.6 L517.4 228.1 L520.2 228.6 L523.0 229.1 L525.7 229.6 L528.5 230.1 L531.3 230.7 L534.0 231.2 L536.8 231.7 L539.6 232.3 L542.4 232.8 L545.1 233.4 L547.9 233.9 L550.7 234.5 L553.4 235.0 L556.2 235.6 L559.0 236.1 L561.8 236.7 L564.5 237.3 L567.3 237.8 L570.1 238.4 L572.8 238.9 L575.6 239.5 L578.4 240.1 L581.2 240.6 L583.9 241.2 L586.7 241.7 L589.5 242.3 L592.2 242.9 L595.0 243.4 L597.8 244.0 L600.5 244.5 L603.3 245.1 L606.1 245.6 L608.9 246.2 L611.6 246.7 L614.4 247.3 L617.2 247.8 L619.9 248.3 L622.7 248.9 L625.5 249.4 L628.3 249.9 L631.0 250.5 L633.8 251.0 L636.6 251.5 L639.3 252.0 L642.1 252.5 L644.9 253.0 L647.7 253.5 L650.4 254.0 L653.2 254.5 L656.0 255.0 L658.7 255.5 L661.5 256.0 L664.3 256.4 L667.1 256.9 L669.8 257.4 L672.6 257.8 L675.4 258.3 L678.1 258.8 L680.9 259.2 L683.7 259.6 L686.5 260.1 L689.2 260.5 L692.0 261.0" style="stroke:var(--warm);stroke-width:2.4;fill:none"/>
+<circle cx="426.1" cy="218.2" r="5" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<path d="M590.0 50.0 L614.0 50.0" style="stroke:var(--good);stroke-width:3;fill:none"/>
+<text x="620.0" y="54.0" class="t t-s" text-anchor="start">PD 1 %</text>
+<path d="M590.0 68.0 L614.0 68.0" style="stroke:var(--accent);stroke-width:3;fill:none"/>
+<text x="620.0" y="72.0" class="t t-s" text-anchor="start">PD 3 %</text>
+<path d="M590.0 86.0 L614.0 86.0" style="stroke:var(--c-tra);stroke-width:3;fill:none"/>
+<text x="620.0" y="90.0" class="t t-s" text-anchor="start">PD 5 %</text>
+<path d="M590.0 104.0 L614.0 104.0" style="stroke:var(--warm);stroke-width:3;fill:none"/>
+<text x="620.0" y="108.0" class="t t-s" text-anchor="start">PD 10 %</text>
+</svg></div><figcaption><b>Cuatro clientes, cuatro máximos.</b> Con más PD la curva baja y su cima se corre a la derecha, menos de lo que sube el costo.</figcaption></figure><div class="prose"><p>Con el logit <b>estimado</b> en el experimento (<span class="math">b=0{,}256</span>), el óptimo para PD 3 % sería 14,61 %, y con las cifras verdaderas daría 303,13 dólares, apenas 1 menos que el máximo: la cima es plana. Con el logit histórico no hay óptimo, y «subir a 26 %» dejaría 47,13 dólares: el error está en el signo.</p></div></section>
+<section><h2>Optimización de la cartera con restricciones: volumen mínimo, siniestralidad o pérdida esperada máxima, multiplicadores de Lagrange y su lectura como precio sombra (demostración de las condiciones de Karush-Kuhn-Tucker)</h2><div class="prose"><p>Fausto no quiere el óptimo de cada cliente por separado: tiene una meta de colocación, un límite de pérdida y una tasa máxima. Con <span class="math">n_i</span> ofertas a clientes del tipo <span class="math">i</span>, <span class="math">P_i(r_i)</span> su aceptación y <span class="math">c_i=100\,\mathrm{PD}_i\,\ell</span> su pérdida esperada en puntos, el problema es maximizar <span class="math">\sum_in_im_i(r_i)P_i(r_i)</span> con</p><div class="math-display" id="eq:rf21-cartera">\begin{gathered}\sum_in_iP_i\ge V,\\ \sum_in_iP_i\,(c_i-\bar c)\le0,\\ r_i\le\bar r ,\end{gathered}\tag{21.12}</div><p>es decir, al menos <span class="math">V</span> créditos aceptados, pérdida esperada media de los aceptados no mayor que <span class="math">\bar c</span> y tasa máxima <span class="math">\bar r</span>.</p><p>Toma cuatro tipos de cliente, los de la tabla, con 1 000 ofertas cada uno. Sin restricciones aceptan 1 742 y el margen es 1 042 492 dólares.</p></div><div class="lab" id="21-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Precio sombra: fija una meta de volumen y mira cómo baja el precio óptimo y cuánto margen cuesta cada unidad adicional de la restricción</h3></div><p class="hint"><b>Apuesta antes</b>: para colocar más, ¿a qué cliente conviene bajarle más la tasa? Luego baja la tasa máxima y mira qué pasa con el multiplicador.</p><style>
+[id="21-lab-4"] canvas{display:block;width:100%;max-width:780px;margin:0 auto}[id="21-lab-4"] .ctl select{grid-column:1/-1;width:100%}
+</style>
+<div class="ctls">
+  <label class="ctl">apuesta: al exigir más volumen, ¿a quién conviene bajarle más la tasa?<select id="rf21d-ap"><option value="">elige…</option><option value="1">al de PD 1 %</option><option value="10">al de PD 10 %</option><option value="t">a todos lo mismo</option></select></label>
+  <label class="ctl">meta: créditos aceptados (de 4 000 ofertas) <output id="rf21d-v-o"></output><input id="rf21d-v" type="range" min="1700" max="2600" step="10" value="1700" disabled></label>
+  <label class="ctl">tasa máxima (%) <output id="rf21d-t-o"></output><input id="rf21d-t" type="range" min="14" max="25" step="0.5" value="25"></label>
+</div>
+<canvas id="rf21d-c" role="img" aria-label="Arriba, la tasa óptima de cada tipo de cliente; abajo, el margen de la cartera frente a la meta de volumen."></canvas>
+<div class="legend"><span><i style="background:var(--c-tra)"></i>tasa sin meta</span><span><i style="background:var(--accent)"></i>tasa con meta</span><span><i style="background:var(--warm)"></i>tope</span></div>
+<div class="readout texto" id="rf21d-out" aria-live="polite"></div></div><div class="prose"><h3>Las condiciones de Karush-Kuhn-Tucker</h3><p>Son las condiciones <b>KKT</b> (Karush-Kuhn-Tucker). Escribe un problema general: maximizar <span class="math">f(x)</span> con <span class="math">g_i(x)\le0</span>, <span class="math">i=1,\dots,k</span>, en <span class="math">\mathbb R^n</span>, con funciones de derivada continua. Una restricción está <b>activa</b> en <span class="math">x</span> si <span class="math">g_i(x)=0</span>.</p></div><div class="enunciado enunciado-teorema" id="rf21-kkt"><p class="enunciado-t"><b>Teorema 21.12</b> <span class="nombre">(Karush-Kuhn-Tucker)</span></p><p>Sea <span class="math">x^*</span> un máximo local factible en el que los gradientes de las restricciones activas son linealmente independientes. Entonces existen <b>multiplicadores de Lagrange</b> (<i>Lagrange multipliers</i>) <span class="math">\lambda_i\ge0</span> con</p><div class="math-display" id="eq:rf21-kkt">\begin{gathered}\nabla f(x^*)\\ =\sum_i\lambda_i\nabla g_i(x^*),\\ \lambda_i\,g_i(x^*)=0\ \ \forall i.\end{gathered}\tag{21.13}</div><p>Si además <span class="math">f</span> es cóncava y las <span class="math">g_i</span> convexas, un punto factible que cumple <a class="ref" href="#eq:rf21-kkt">(21.13)</a> es un máximo <b>global</b>.</p></div><div class="prose"><p>La idea: en vez de prohibir salir de la región, se castiga salir cada vez más fuerte y se mira el límite.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf21-kkt">Teorema 21.12</a></summary><p>Sea <span class="math">B</span> una bola cerrada centrada en <span class="math">x^*</span> donde <span class="math">x^*</span> maximiza <span class="math">f</span> entre los factibles, y <span class="math">g_i^+=\max(g_i,0)</span>. Para cada entero <span class="math">k</span> sea <span class="math">x_k</span> un máximo en <span class="math">B</span> de</p><div class="math-display">\begin{gathered}F_k(x)=f(x)\\ -\frac k2\sum_i g_i^+(x)^2\\ -\frac12\|x-x^*\|^2,\end{gathered}</div><p>que existe porque <span class="math">B</span> es compacta. Como <span class="math">F_k(x_k)\ge F_k(x^*)=f(x^*)</span>, el castigo <span class="math">\frac k2\sum g_i^+(x_k)^2\le f(x_k)-f(x^*)</span> está acotado, así que <span class="math">g_i^+(x_k)\to0</span>. Si <span class="math">\bar x</span> es un punto límite de <span class="math">x_k</span>, es factible, y al pasar al límite en <span class="math">F_k(x_k)\ge f(x^*)</span> queda <span class="math">f(\bar x)-\frac12\|\bar x-x^*\|^2\ge f(x^*)\ge f(\bar x)</span>. Luego <span class="math">\bar x=x^*</span>: <span class="math">x_k\to x^*</span>.</p><p>Para <span class="math">k</span> grande, <span class="math">x_k</span> está en el interior de <span class="math">B</span> y <span class="math">\nabla F_k(x_k)=0</span> (<span class="math">g_i^{+2}</span> tiene derivada continua):</p><div class="math-display">\begin{gathered}\nabla f(x_k)-(x_k-x^*)\\ =\sum_i\mu_i^k\,\nabla g_i(x_k),\\ \mu_i^k=k\,g_i^+(x_k)\ge0 .\end{gathered}</div><p>Las restricciones inactivas en <span class="math">x^*</span> tienen <span class="math">g_i(x_k)&lt;0</span>, así que <span class="math">\mu_i^k=0</span>. Sea <span class="math">J_k</span> la matriz cuyas columnas son los gradientes activos en <span class="math">x_k</span>: por la independencia lineal en <span class="math">x^*</span> y la continuidad, tiene rango completo para <span class="math">k</span> grande, y <span class="math">\mu^k=(J_k^\top J_k)^{-1}J_k^\top\bigl(\nabla f(x_k)-(x_k-x^*)\bigr)</span>. El lado derecho converge; su límite <span class="math">\lambda\ge0</span> cumple <a class="ref" href="#eq:rf21-kkt">(21.13)</a>.</p><p>Suficiencia: si <span class="math">x</span> es factible, la concavidad de <span class="math">f</span> y la convexidad de las <span class="math">g_i</span> dan</p><div class="math-display">\begin{gathered}f(x)-f(x^*)\\ \le\nabla f(x^*)^\top(x-x^*)\\ =\sum_i\lambda_i\nabla g_i(x^*)^\top(x-x^*)\\ \le\sum_i\lambda_i\bigl(g_i(x)-g_i(x^*)\bigr)\le0,\end{gathered}</div><p>porque <span class="math">\lambda_ig_i(x^*)=0</span> y <span class="math">g_i(x)\le0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-proposicion" id="rf21-concava"><p class="enunciado-t"><b>Proposición 21.13</b> <span class="nombre">(el problema de precios es cóncavo en la aceptación)</span></p><p>Con <span class="math">q_i=P_i(r_i)</span> como variable, el objetivo de <a class="ref" href="#eq:rf21-cartera">(21.12)</a> es estrictamente cóncavo y las tres restricciones son lineales en <span class="math">q</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf21-concava">Proposición 21.13</a></summary><p>La tasa es <span class="math">r_i(q)=(a_i-\ln\frac{q}{1-q})/b_i</span>. El término del cliente es <span class="math">(1-\mathrm{PD}_i)\,q\,(r_i(q)-r_{0i})</span>. Derivando dos veces <span class="math">q\,r_i(q)</span> queda <span class="math">-1/\bigl(b_iq(1-q)^2\bigr)&lt;0</span>, y el resto es lineal. Las dos primeras restricciones son lineales en <span class="math">q</span>; <span class="math">r_i\le\bar r</span> equivale a <span class="math">q_i\ge P_i(\bar r)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por eso lo que cumple las condiciones es el óptimo global. Sean <span class="math">\lambda</span> el multiplicador del volumen y <span class="math">\nu</span> el de la pérdida. Reuniendo los términos del cliente <span class="math">i</span> en el lagrangiano,</p><div class="math-display" id="eq:rf21-ajustado">\begin{gathered}P_i\,(1-\mathrm{PD}_i)\,(r_i-\tilde r_{0i}),\\ \tilde r_{0i}=r_{0i}-\frac{\lambda-\nu\,(c_i-\bar c)}{1-\mathrm{PD}_i},\end{gathered}\tag{21.14}</div><p>donde <span class="math">\tilde r_{0i}</span> es el <b>equilibrio ajustado</b>. Es el problema de un solo cliente con otra tasa de equilibrio: su solución es la de <a class="ref" href="#eq:rf21-lambert">(21.10)</a> con ese valor, recortada a <span class="math">\bar r</span>. La meta de volumen <b>abarata</b> a cada cliente en <span class="math">\lambda/(1-\mathrm{PD}_i)</span> puntos; el límite de pérdida encarece a los de pérdida mayor que <span class="math">\bar c</span> y abarata a los demás. Como el traslado es <span class="math">1-P</span>, mayor en quien acepta poco, la tasa del cliente de más PD es la que más baja. Aquí <span class="math">\lambda</span> va en puntos: los 96 dólares de la tabla son <span class="math">\lambda=0{,}96</span>.</p></div><div class="enunciado enunciado-proposicion" id="rf21-sombra"><p class="enunciado-t"><b>Proposición 21.14</b> <span class="nombre">(el multiplicador es el precio sombra)</span></p><p>Sea <span class="math">V^*(s)</span> el máximo de <span class="math">f</span> con <span class="math">g_i(x)\le s_i</span>, y supón que la solución <span class="math">x(s)</span> y los multiplicadores son derivables cerca de <span class="math">s=0</span> con el mismo conjunto activo. Entonces <span class="math">\partial V^*/\partial s_i=\lambda_i</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf21-sombra">Proposición 21.14</a></summary><p><span class="math">V^*(s)=f(x(s))</span>, así que <span class="math">\partial V^*/\partial s_i=\nabla f^\top\partial x/\partial s_i=\sum_j\lambda_j\nabla g_j^\top\partial x/\partial s_i</span>. Para una activa, <span class="math">g_j(x(s))=s_j</span>, de donde <span class="math">\nabla g_j^\top\partial x/\partial s_i</span> vale 1 si <span class="math">j=i</span> y 0 si no; las inactivas tienen <span class="math">\lambda_j=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El multiplicador es el <b>precio sombra</b> (<i>shadow price</i>): lo que cuesta, en margen, pedir una unidad más.</p><div class="tbl"><table><thead><tr><th>meta</th><th>tasas (PD 1, 3, 5, 10 %)</th><th><span class="math">\lambda</span> (dólares por aceptado)</th><th>margen que cuesta</th></tr></thead><tbody><tr><td>sin meta (1 742)</td><td>13,63 · 14,20 · 14,86 · 16,94</td><td>0</td><td>0</td></tr><tr><td>1 900</td><td>13,18 · 13,71 · 14,31 · 16,21</td><td>96</td><td>7 557</td></tr><tr><td>2 000</td><td>12,91 · 13,40 · 13,97 · 15,75</td><td>160</td><td>20 346</td></tr><tr><td>2 200</td><td>12,36 · 12,80 · 13,29 · 14,85</td><td>296</td><td>65 736</td></tr></tbody></table></div><p>Colocar 258 créditos más (un 15 %) cuesta un 2 % del margen, pero cada crédito adicional sale más caro que el anterior. Con un límite de pérdida de 1,8 % (sin límite es 2,04 %) sale <span class="math">\nu=0{,}75</span>: la tasa del cliente de PD 10 % sube a 18,97 %, la del de PD 1 % baja a 13,18 %, se aceptan 1 652 y el margen es 1 027 534.</p></div><figure class="fig fig-grafica" id="21-diagrama-8"><div class="lienzo"><svg viewBox="0 0 720 340" role="img" aria-label="Margen máximo de la cartera de cuatro tipos de cliente frente a la meta de aceptados. Hasta 1 742 la meta no restringe y el margen es 1 042 miles de dólares. Después la curva cae cada vez más rápido: en 2 000 el margen es 1 022 miles y la pendiente de la tangente, el multiplicador, es de 160 dólares por aceptado.">
+<path d="M66.0 290.0 L696.0 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="60.0" y="294.0" class="t t-s t-m" text-anchor="end">900</text>
+<path d="M66.0 225.0 L696.0 225.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="60.0" y="229.0" class="t t-s t-m" text-anchor="end">940</text>
+<path d="M66.0 160.0 L696.0 160.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="60.0" y="164.0" class="t t-s t-m" text-anchor="end">980</text>
+<path d="M66.0 95.0 L696.0 95.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="60.0" y="99.0" class="t t-s t-m" text-anchor="end">1 020</text>
+<path d="M66.0 30.0 L696.0 30.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="60.0" y="34.0" class="t t-s t-m" text-anchor="end">1 060</text>
+<path d="M66.0 30.0 L66.0 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="66.0" y="306.0" class="t t-s t-m" text-anchor="middle">1 600</text>
+<path d="M223.5 30.0 L223.5 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="223.5" y="306.0" class="t t-s t-m" text-anchor="middle">1 800</text>
+<path d="M381.0 30.0 L381.0 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="381.0" y="306.0" class="t t-s t-m" text-anchor="middle">2 000</text>
+<path d="M538.5 30.0 L538.5 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="538.5" y="306.0" class="t t-s t-m" text-anchor="middle">2 200</text>
+<path d="M696.0 30.0 L696.0 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="696.0" y="306.0" class="t t-s t-m" text-anchor="middle">2 400</text>
+<path d="M66.0 290.0 L696.0 290.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M66.0 30.0 L66.0 290.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="381.0" y="322.0" class="t t-s t-m" text-anchor="middle">meta de créditos aceptados</text>
+<text x="66.0" y="22.0" class="t t-s t-m" text-anchor="start">margen máximo (miles de dólares)</text>
+<path d="M66.0 58.5 L177.6 58.5 L186.4 58.5 L195.2 58.7 L204.0 59.0 L212.8 59.4 L221.6 60.0 L230.4 60.6 L239.1 61.4 L247.9 62.3 L256.7 63.4 L265.5 64.5 L274.3 65.8 L283.1 67.2 L291.9 68.8 L300.6 70.4 L309.4 72.2 L318.2 74.1 L327.0 76.2 L335.8 78.3 L344.6 80.6 L353.4 83.0 L362.1 85.6 L370.9 88.3 L379.7 91.1 L388.5 94.0 L397.3 97.1 L406.1 100.3 L414.9 103.7 L423.6 107.1 L432.4 110.8 L441.2 114.5 L450.0 118.4 L458.8 122.4 L467.6 126.6 L476.4 130.9 L485.1 135.3 L493.9 139.9 L502.7 144.6 L511.5 149.4 L520.3 154.4 L529.1 159.6 L537.9 164.9 L546.6 170.3 L555.4 175.9 L564.2 181.6 L573.0 187.5 L581.8 193.5 L590.6 199.7 L599.4 206.0 L608.1 212.5 L616.9 219.2 L625.7 225.9 L634.5 232.9 L643.3 240.0 L652.1 247.3 L660.9 254.7 L669.6 262.3 L678.4 270.0 L687.2 278.0 L696.0 286.0" style="stroke:var(--accent);stroke-width:2.8;fill:none"/>
+<path d="M262.9 52.5 L538.5 143.5" style="stroke:var(--warm);stroke-width:1.8;fill:none;stroke-dasharray:6 4"/>
+<circle cx="381.0" cy="91.5" r="5" style="fill:var(--warm);stroke:var(--card);stroke-width:1.5"/>
+<text x="388.9" y="79.5" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">pendiente = −160 dólares por aceptado</text>
+<circle cx="177.6" cy="58.5" r="5" style="fill:var(--good);stroke:var(--card);stroke-width:1.5"/>
+<text x="177.6" y="48.5" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sin restricción: 1 742</text>
+</svg></div><figcaption><b>El costo de la meta.</b> La pendiente de la curva en cada punto es, con signo contrario, el multiplicador.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Simula en Python una cartera de solicitantes de crédito con PD y sensibilidad al precio distintas, estima un logit de aceptación con <code>statsmodels</code> y resuelve con <code>scipy.optimize.minimize</code> las tasas que maximizan el margen ajustado por riesgo con una meta de volumen y una tasa máxima</h3></div><p>Trabaja en la carpeta <code>rfin</code> del <a href="01-perdidas-y-factores.html">cap. 1</a>, con el entorno activado.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\rfin</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl.exe -O https://aaramirez.github.io/mate-riesgo-financiero/datos/rf.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/rfin</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -O https://aaramirez.github.io/mate-riesgo-financiero/datos/rf.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>precios_cartera.py</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Cap. 21: logit de aceptación y tasas óptimas con meta de volumen y tasa máxima."""</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import pandas as pd</span>
+<span class="ln">import statsmodels.api as sm</span>
+<span class="ln">from scipy import optimize</span>
+<span class="ln"></span>
+<span class="ln">from rf import CREDITO</span>
+<span class="ln"></span>
+<span class="ln">LGD, FONDEO = CREDITO["lgd"], CREDITO["fondeo"]     # 0,5 y 6 puntos</span>
+<span class="ln">L = lambda x: 1 / (1 + np.exp(-x))</span>
+<span class="ln">rng = np.random.default_rng(2026)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def solicitantes(n):</span>
+<span class="ln">    """PD de cada uno y canal: en línea (1) compara más que oficina (0)."""</span>
+<span class="ln">    pd_ = np.clip(rng.beta(1.6, 38, n), 0.003, 0.15)</span>
+<span class="ln">    linea = (rng.random(n) &lt; 0.5).astype(int)</span>
+<span class="ln">    return pd.DataFrame({"pd": pd_, "linea": linea})</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># 1) experimento: la tasa se sortea, así no depende de nada del cliente</span>
+<span class="ln">d = solicitantes(20_000)</span>
+<span class="ln">d["tasa"] = rng.uniform(9, 22, len(d))</span>
+<span class="ln">sens = np.where(d["linea"] == 1, 0.40, 0.22)                      # sensibilidad verdadera</span>
+<span class="ln">eta = np.where(d["linea"] == 1, 5.6, 3.4) - sens * d["tasa"] + 12 * (d["pd"] - 0.04)</span>
+<span class="ln">d["acepta"] = (rng.random(len(d)) &lt; L(eta)).astype(int)</span>
+<span class="ln"></span>
+<span class="ln"># 2) logit de aceptación: el canal cambia la constante y la pendiente</span>
+<span class="ln">d["tasa_linea"] = d["tasa"] * d["linea"]</span>
+<span class="ln">X = sm.add_constant(d[["tasa", "linea", "tasa_linea", "pd"]])</span>
+<span class="ln">m = sm.Logit(d["acepta"], X).fit(disp=0)</span>
+<span class="ln">print(m.params.round(4).to_string())</span>
+<span class="ln"></span>
+<span class="ln"># 3) cartera nueva de 200 solicitantes con sus coeficientes estimados</span>
+<span class="ln">c = solicitantes(200)</span>
+<span class="ln">p = m.params</span>
+<span class="ln">a = (p["const"] + p["linea"] * c["linea"] + p["pd"] * c["pd"]).to_numpy()</span>
+<span class="ln">b = -(p["tasa"] + p["tasa_linea"] * c["linea"]).to_numpy()</span>
+<span class="ln">pdc = c["pd"].to_numpy()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def aceptacion(r):</span>
+<span class="ln">    return L(a - b * r)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def margen(r):                                   # margen esperado total, en dólares</span>
+<span class="ln">    return float((100 * ((1 - pdc) * r - 100 * pdc * LGD - FONDEO) * aceptacion(r)).sum())</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def grad_margen(r):</span>
+<span class="ln">    q = aceptacion(r)</span>
+<span class="ln">    m_ = (1 - pdc) * r - 100 * pdc * LGD - FONDEO</span>
+<span class="ln">    return 100 * ((1 - pdc) * q - m_ * b * q * (1 - q))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def resolver(meta, rmax):</span>
+<span class="ln">    cons = []</span>
+<span class="ln">    if meta:</span>
+<span class="ln">        cons = [{"type": "ineq", "fun": lambda r: aceptacion(r).sum() - meta,</span>
+<span class="ln">                 "jac": lambda r: -b * aceptacion(r) * (1 - aceptacion(r))}]</span>
+<span class="ln">    s = optimize.minimize(lambda r: -margen(r) / 1000, np.full(len(c), 13.0), jac=lambda r: -grad_margen(r) / 1000,</span>
+<span class="ln">                          method="SLSQP", bounds=[(6, rmax)] * len(c), constraints=cons,</span>
+<span class="ln">                          options={"maxiter": 500, "ftol": 1e-12})</span>
+<span class="ln">    assert s.success, s.message</span>
+<span class="ln">    return s.x</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">RMAX = 17.0</span>
+<span class="ln">libre = resolver(0, 30.0)</span>
+<span class="ln">con_tope = resolver(0, RMAX)</span>
+<span class="ln">META = round(aceptacion(con_tope).sum() + 10)</span>
+<span class="ln">r = resolver(META, RMAX)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def multiplicador(r, rmax):</span>
+<span class="ln">    """λ de la meta de volumen, leído en los clientes que no tocan la tasa máxima."""</span>
+<span class="ln">    q = aceptacion(r)</span>
+<span class="ln">    libres = (r &lt; rmax - 1e-6) &amp; (r &gt; 6 + 1e-6)</span>
+<span class="ln">    lam = (1 - pdc) / (b * (1 - q)) - ((1 - pdc) * r - 100 * pdc * LGD - FONDEO)</span>
+<span class="ln">    return 100 * np.median(lam[libres])</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for nombre, x, tope in (("sin restricciones", libre, 30.0), ("con tasa máxima", con_tope, RMAX),</span>
+<span class="ln">                        ("tasa máxima y meta", r, RMAX)):</span>
+<span class="ln">    print(f"{nombre:20s} aceptados {aceptacion(x).sum():6.1f}  margen {margen(x):9,.0f}  "</span>
+<span class="ln">          f"tasa media {x.mean():5.2f}  en el tope {int((x &gt; tope - 1e-6).sum())}")</span>
+<span class="ln"></span>
+<span class="ln">lam = multiplicador(r, RMAX)</span>
+<span class="ln">extra = (margen(resolver(META - 1, RMAX)) - margen(resolver(META + 1, RMAX))) / 2</span>
+<span class="ln">print(f"meta: {META} aceptados; multiplicador lambda = {lam:.1f} dólares de margen por aceptado adicional")</span>
+<span class="ln">print(f"comprobación: (margen con {META - 1} - margen con {META + 1}) / 2 = {extra:.1f} dólares")</span>
+<span class="ln">c["tasa"] = r</span>
+<span class="ln">c["en_tope"] = r &gt; RMAX - 1e-6</span>
+<span class="ln">print(c.groupby(["linea", "en_tope"]).agg(clientes=("pd", "size"), pd_media=("pd", "mean"), tasa=("tasa", "mean")).round(4))</span>
+<span class="ln"></span>
+<span class="ln">metas = np.arange(round(aceptacion(con_tope).sum()), round(aceptacion(con_tope).sum()) + 31, 3)</span>
+<span class="ln">plt.figure(figsize=(8, 3.6))</span>
+<span class="ln">plt.subplot(1, 2, 1)</span>
+<span class="ln">plt.scatter(100 * c["pd"], r, c=c["linea"], s=14)</span>
+<span class="ln">plt.axhline(RMAX, color="black", linestyle=":")</span>
+<span class="ln">plt.xlabel("PD (%)")</span>
+<span class="ln">plt.ylabel("tasa óptima (%)")</span>
+<span class="ln">plt.subplot(1, 2, 2)</span>
+<span class="ln">plt.plot(metas, [margen(resolver(k, RMAX)) / 1000 for k in metas])</span>
+<span class="ln">plt.xlabel("meta de aceptados")</span>
+<span class="ln">plt.ylabel("margen (miles de dólares)")</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("precios_cartera.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 110 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo (tarda unos 20 segundos).</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python precios_cartera.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 precios_cartera.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> el multiplicador de la meta de volumen y qué clientes quedan en la tasa máxima. Los coeficientes estimados quedan cerca de los del generador (pendiente 0,22 en oficina y 0,40 en línea). Con tasa máxima de 17 %, 36 clientes tocan el tope; al pedir 109 aceptados bajan a 20, casi todos de oficina (19 con PD media 8,3 %) y solo uno en línea: quien compara poco y tiene PD alta es el que el banco querría cobrar más. El multiplicador, 153,4 dólares, coincide con lo que cae el margen por cada unidad que sube la meta.</p></div></section>
+<section><h2>Equidad: prohibición de variables protegidas, discriminación indirecta por variables sustitutas y medidas de paridad (la equidad en modelos de aprendizaje automático está en IA responsable)</h2><div class="prose"><p>Una <b>variable protegida</b> (<i>protected attribute</i>) es una característica que la ley no deja usar para el precio o la decisión, como el sexo o el origen. En los seguros de la Unión Europea (UE), el Tribunal de Justicia resolvió en 2011 (caso <i>Test-Achats</i>, C-236/09) que el sexo no puede diferenciar primas ni prestaciones desde el 21 de diciembre de 2012. La prohibición de usar la variable no basta.</p><p>Banco Ejemplo supone dos grupos de igual tamaño y PD 3 %: el A compara más (<span class="math">b=0{,}36</span>) y el B, menos (<span class="math">b=0{,}24</span>). Una <b>variable sustituta</b> (<i>proxy variable</i>), como el barrio, está correlacionada <span class="math">\rho</span> con el grupo.</p></div><div class="lab" id="21-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Equidad a prueba: quita la variable protegida, deja una sustituta correlacionada y mira la diferencia de precio entre grupos que sobrevive</h3></div><p class="hint">Arranca usando el grupo. <b>Apuesta antes</b>: con <span class="math">\rho=0{,}5</span>, ¿qué parte de la diferencia sobrevive al quitarlo? Prueba después sin sustituta y con <span class="math">\rho</span> cerca de 1.</p><style>
+[id="21-lab-5"] canvas{display:block;width:100%;max-width:780px;margin:0 auto}[id="21-lab-5"] .ctl select{grid-column:1/-1;width:100%}
+</style>
+<div class="ctls">
+  <label class="ctl">apuesta: quitas el grupo y dejas una sustituta con correlación 0,5. ¿Cuánta brecha de tasa sobrevive?<select id="rf21e-ap"><option value="">elige…</option><option value="todo">casi toda</option><option value="medio">cerca de la mitad</option><option value="cuarto">cerca de un cuarto o un tercio</option><option value="nada">nada</option></select></label>
+  <label class="ctl">qué usa el modelo de precios<select id="rf21e-m" disabled><option value="g">el grupo (variable protegida)</option><option value="z">solo la sustituta</option><option value="n">ni el grupo ni la sustituta</option></select></label>
+  <label class="ctl">correlación ρ entre la sustituta y el grupo <output id="rf21e-r-o"></output><input id="rf21e-r" type="range" min="0" max="1" step="0.05" value="0.5" disabled></label>
+</div>
+<canvas id="rf21e-c" role="img" aria-label="Tasa media que paga cada grupo y, tras apostar, brecha entre grupos según la correlación de la sustituta."></canvas>
+<div class="legend"><span><i style="background:var(--c-tra)"></i>grupo A</span><span><i style="background:var(--accent)"></i>grupo B</span><span><i style="background:var(--warm)"></i>brecha B − A</span></div>
+<div class="readout texto" id="rf21e-out" aria-live="polite"></div></div><div class="prose"><p>Es <b>discriminación indirecta</b> (<i>indirect discrimination</i>): el modelo no ve el grupo pero lo reconstruye a través de otra variable. Para una respuesta lineal hay una fórmula exacta.</p></div><div class="enunciado enunciado-teorema" id="rf21-sustituta"><p class="enunciado-t"><b>Teorema 21.15</b> <span class="nombre">(lo que sobrevive al quitar la variable protegida)</span></p><p>Sea <span class="math">G</span> binaria con <span class="math">P(G=1)=g\in(0,1)</span>, <span class="math">Z</span> cualquier conjunto de variables y un valor <span class="math">v=\alpha+\gamma G</span> que solo depende del grupo. El mejor predictor sin <span class="math">G</span> es <span class="math">\hat v(Z)=E[v\mid Z]</span>, y</p><div class="math-display" id="eq:rf21-eta">\begin{gathered}E[\hat v\mid G=1]\\ {}-E[\hat v\mid G=0]=\gamma\,\eta^2,\\ \eta^2=\frac{\operatorname{Var}(E[G\mid Z])}{\operatorname{Var}G} .\end{gathered}\tag{21.15}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf21-sustituta">Teorema 21.15</a></summary><p>Sea <span class="math">h=E[G\mid Z]</span>, de modo que <span class="math">\hat v=\alpha+\gamma h</span> y <span class="math">E[h]=g</span>. Como <span class="math">h</span> es función de <span class="math">Z</span>, <span class="math">E[hG]=E[h\,E[G\mid Z]]=E[h^2]</span>. Entonces <span class="math">E[h\mid G=1]=E[h^2]/g</span> y <span class="math">E[h\mid G=0]=(g-E[h^2])/(1-g)</span>. La resta es <span class="math">(E[h^2]-g^2)/\bigl(g(1-g)\bigr)=\operatorname{Var}h/\operatorname{Var}G</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El número <span class="math">\eta^2</span> es la <b>razón de correlación</b>: cuánto del grupo se adivina con <span class="math">Z</span>. Para una sustituta binaria simétrica es <span class="math">\rho^2</span>. Sirve para cualquier número de variables, y muchas variables inocentes juntas pueden adivinar el grupo casi por completo.</p><p>El precio óptimo no es lineal en lo que se predice, así que la regla es aproximada: con grupo, 12,54 % al A y 16,81 % al B (4,27 puntos de diferencia); con la sustituta y <span class="math">\rho=0{,}5</span> quedan 1,26 puntos, el 29 % (frente a <span class="math">\rho^2=25\,\%</span>); con <span class="math">\rho=0{,}8</span>, 2,93, el 69 %. Sin grupo ni sustituta, todos pagan 15,07 % y el margen por oferta baja de 336,74 a 309,21 dólares. Pero el precio común tampoco es neutro: acepta el 22,7 % del grupo A y el 64,2 % del B.</p></div><figure class="fig fig-grafica" id="21-diagrama-9"><div class="lienzo"><svg viewBox="0 0 720 330" role="img" aria-label="Fracción de la brecha de tasa entre grupos que sobrevive al quitar la variable protegida, según la correlación de la variable sustituta. La curva del modelo de precios va de 0 a 1 y queda cerca de la parábola del cuadrado de la correlación, algo por encima: 0,29 con correlación 0,5 y 0,69 con 0,8.">
+<path d="M60.0 280.0 L680.0 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="54.0" y="284.0" class="t t-s t-m" text-anchor="end">0,00</text>
+<path d="M60.0 217.5 L680.0 217.5" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="54.0" y="221.5" class="t t-s t-m" text-anchor="end">0,25</text>
+<path d="M60.0 155.0 L680.0 155.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="54.0" y="159.0" class="t t-s t-m" text-anchor="end">0,50</text>
+<path d="M60.0 92.5 L680.0 92.5" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="54.0" y="96.5" class="t t-s t-m" text-anchor="end">0,75</text>
+<path d="M60.0 30.0 L680.0 30.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="54.0" y="34.0" class="t t-s t-m" text-anchor="end">1,00</text>
+<path d="M60.0 30.0 L60.0 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="60.0" y="296.0" class="t t-s t-m" text-anchor="middle">0,0</text>
+<path d="M184.0 30.0 L184.0 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="184.0" y="296.0" class="t t-s t-m" text-anchor="middle">0,2</text>
+<path d="M308.0 30.0 L308.0 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="308.0" y="296.0" class="t t-s t-m" text-anchor="middle">0,4</text>
+<path d="M432.0 30.0 L432.0 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="432.0" y="296.0" class="t t-s t-m" text-anchor="middle">0,6</text>
+<path d="M556.0 30.0 L556.0 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="556.0" y="296.0" class="t t-s t-m" text-anchor="middle">0,8</text>
+<path d="M680.0 30.0 L680.0 280.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="680.0" y="296.0" class="t t-s t-m" text-anchor="middle">1,0</text>
+<path d="M60.0 280.0 L680.0 280.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M60.0 30.0 L60.0 280.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="370.0" y="312.0" class="t t-s t-m" text-anchor="middle">correlación ρ entre la sustituta y el grupo</text>
+<text x="60.0" y="22.0" class="t t-s t-m" text-anchor="start">fracción de la brecha que sobrevive</text>
+<path d="M60.0 280.0 L63.9 280.0 L67.8 280.0 L71.6 279.9 L75.5 279.8 L79.4 279.8 L83.2 279.6 L87.1 279.5 L91.0 279.4 L94.9 279.2 L98.8 279.0 L102.6 278.8 L106.5 278.6 L110.4 278.3 L114.2 278.1 L118.1 277.8 L122.0 277.5 L125.9 277.2 L129.8 276.8 L133.6 276.5 L137.5 276.1 L141.4 275.7 L145.2 275.3 L149.1 274.8 L153.0 274.4 L156.9 273.9 L160.8 273.4 L164.6 272.9 L168.5 272.3 L172.4 271.8 L176.2 271.2 L180.1 270.6 L184.0 270.0 L187.9 269.4 L191.8 268.7 L195.6 268.0 L199.5 267.3 L203.4 266.6 L207.2 265.9 L211.1 265.1 L215.0 264.4 L218.9 263.6 L222.8 262.8 L226.6 261.9 L230.5 261.1 L234.4 260.2 L238.2 259.3 L242.1 258.4 L246.0 257.5 L249.9 256.6 L253.8 255.6 L257.6 254.6 L261.5 253.6 L265.4 252.6 L269.2 251.5 L273.1 250.5 L277.0 249.4 L280.9 248.3 L284.8 247.1 L288.6 246.0 L292.5 244.8 L296.4 243.7 L300.2 242.5 L304.1 241.2 L308.0 240.0 L311.9 238.7 L315.8 237.5 L319.6 236.2 L323.5 234.8 L327.4 233.5 L331.2 232.1 L335.1 230.8 L339.0 229.4 L342.9 228.0 L346.8 226.5 L350.6 225.1 L354.5 223.6 L358.4 222.1 L362.2 220.6 L366.1 219.1 L370.0 217.5 L373.9 215.9 L377.8 214.3 L381.6 212.7 L385.5 211.1 L389.4 209.4 L393.2 207.8 L397.1 206.1 L401.0 204.4 L404.9 202.6 L408.8 200.9 L412.6 199.1 L416.5 197.3 L420.4 195.5 L424.2 193.7 L428.1 191.9 L432.0 190.0 L435.9 188.1 L439.8 186.2 L443.6 184.3 L447.5 182.3 L451.4 180.4 L455.2 178.4 L459.1 176.4 L463.0 174.4 L466.9 172.3 L470.8 170.3 L474.6 168.2 L478.5 166.1 L482.4 164.0 L486.2 161.8 L490.1 159.7 L494.0 157.5 L497.9 155.3 L501.8 153.1 L505.6 150.8 L509.5 148.6 L513.4 146.3 L517.2 144.0 L521.1 141.7 L525.0 139.4 L528.9 137.0 L532.8 134.6 L536.6 132.3 L540.5 129.8 L544.4 127.4 L548.2 125.0 L552.1 122.5 L556.0 120.0 L559.9 117.5 L563.8 115.0 L567.6 112.4 L571.5 109.8 L575.4 107.3 L579.2 104.6 L583.1 102.0 L587.0 99.4 L590.9 96.7 L594.8 94.0 L598.6 91.3 L602.5 88.6 L606.4 85.8 L610.2 83.1 L614.1 80.3 L618.0 77.5 L621.9 74.7 L625.8 71.8 L629.6 69.0 L633.5 66.1 L637.4 63.2 L641.2 60.3 L645.1 57.3 L649.0 54.4 L652.9 51.4 L656.8 48.4 L660.6 45.4 L664.5 42.3 L668.4 39.3 L672.2 36.2 L676.1 33.1 L680.0 30.0" style="stroke:var(--good);stroke-width:2.2;fill:none;stroke-dasharray:6 4"/>
+<path d="M60.0 280.0 L75.5 279.8 L91.0 279.2 L106.5 278.2 L122.0 276.8 L137.5 275.0 L153.0 272.9 L168.5 270.3 L184.0 267.4 L199.5 264.1 L215.0 260.4 L230.5 256.4 L246.0 252.1 L261.5 247.4 L277.0 242.4 L292.5 237.1 L308.0 231.5 L323.5 225.6 L339.0 219.4 L354.5 213.0 L370.0 206.3 L385.5 199.3 L401.0 192.1 L416.5 184.6 L432.0 177.0 L447.5 169.1 L463.0 161.0 L478.5 152.7 L494.0 144.3 L509.5 135.6 L525.0 126.8 L540.5 117.7 L556.0 108.6 L571.5 99.2 L587.0 89.8 L602.5 80.1 L618.0 70.4 L633.5 60.5 L649.0 50.4 L664.5 40.3 L680.0 30.0" style="stroke:var(--accent);stroke-width:2.8;fill:none"/>
+<circle cx="370.0" cy="206.3" r="5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="362.0" y="198.3" class="t t-s t-b" text-anchor="end">0,29</text>
+<circle cx="556.0" cy="108.6" r="5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="548.0" y="100.6" class="t t-s t-b" text-anchor="end">0,69</text>
+<path d="M90.0 60.0 L114.0 60.0" style="stroke:var(--accent);stroke-width:3;fill:none"/>
+<text x="120.0" y="64.0" class="t t-s" text-anchor="start">precio óptimo recalculado</text>
+<path d="M90.0 78.0 L114.0 78.0" style="stroke:var(--good);stroke-width:3;fill:none"/>
+<text x="120.0" y="82.0" class="t t-s" text-anchor="start">ρ² (modelo lineal)</text>
+</svg></div><figcaption><b>La brecha que sobrevive.</b> La curva del precio recalculado queda algo por encima del cuadrado de la correlación.</figcaption></figure><div class="prose"><h3>Medidas de paridad</h3></div><div class="enunciado enunciado-definicion" id="rf21-paridad"><p class="enunciado-t"><b>Definición 21.16</b> <span class="nombre">(tres medidas de paridad)</span></p><p><b>Paridad de precio</b>: <span class="math">E[r\mid G=1]=E[r\mid G=0]</span>. <b>Paridad de acceso</b>: igual proporción de aceptados en los dos grupos. <b>Paridad condicional</b>: <span class="math">E[r\mid X,G=1]=E[r\mid X,G=0]</span>, con <span class="math">X</span> las variables de riesgo que se consideran legítimas (PD, plazo, garantía).</p></div><div class="prose"><p>No pueden cumplirse todas a la vez salvo en casos particulares: en el ejemplo, igualar el precio separa las tasas de acceso. Elegir cuál importa es una decisión. Una propuesta para seguros (Lindholm, Richman, Tsanakas y Wüthrich, 2022) es el <b>precio sin discriminación</b> (<i>discrimination-free price</i>): estimar el costo <span class="math">\mu(X,G)</span> <b>con</b> el grupo y promediarlo con la distribución del grupo en la cartera, <span class="math">\mu^*(X)=\sum_g\mu(X,g)\,P(G=g)</span>, sin usar <span class="math">X</span> para adivinarlo. Si el costo solo depende de <span class="math">G</span>, <span class="math">\mu^*</span> es constante. Para aplicarlo hay que observar <span class="math">G</span> al construir el modelo, aunque luego no se use para cobrar. La equidad en modelos de decisión está en <a href="https://aaramirez.github.io/ia-responsable/02-sesgo-y-equidad.html" target="_blank" rel="noopener">IA responsable</a>.</p></div></section>
+<section><h2>Restricciones regulatorias: tasas máximas, prohibición de cobrar más en la renovación que a un cliente nuevo y topes de dispersión de precios como restricciones del problema</h2><div class="prose"><p>Las reglas entran en el problema como restricciones, y cada una tiene su multiplicador: el costo en margen de cumplirla.</p><p><b>Tasa máxima.</b> Muchos países fijan un tope legal. Como <span class="math">\pi</span> sube hasta <span class="math">r^*</span> y baja después (<a class="ref" href="#rf21-optimo">Teorema 21.10</a>), con <span class="math">r\le\bar r</span> el óptimo es <span class="math">\min(r^*,\bar r)</span>; y si <span class="math">\bar r&lt;r_0</span> conviene <b>no prestar</b>. Para PD 10 %, con <span class="math">r_0=12{,}22\,\%</span>: un tope de 16 % deja 120,48 dólares por oferta, uno de 14 %, 80, y uno de 12 % saca a ese cliente del mercado. El tope protege el precio de quien consigue crédito y puede dejar sin él al más riesgoso.</p><p><b>Renovación.</b> Las aseguradoras sabían que quien renueva compara menos, y le subían la prima cada año (<i>price walking</i>). Seguros Ejemplo estima una retención <span class="math">\Lambda(6{,}5-0{,}010\,p)</span> en las renovaciones y captación <span class="math">\Lambda(8-0{,}020\,p)</span> en los clientes nuevos, con el mismo costo de 360 dólares.</p></div><div class="lab" id="21-lab-6"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Regla de renovación: activa la prohibición de cobrar más al cliente que renueva y mira el nuevo precio óptimo y la pérdida de margen de la cartera de seguros</h3></div><p class="hint"><b>Apuesta antes</b>: ¿qué le pasa a la prima de los clientes nuevos al activar la regla? Luego cambia cuántos nuevos hay por cada renovación.</p><style>
+[id="21-lab-6"] canvas{display:block;width:100%;max-width:780px;margin:0 auto}[id="21-lab-6"] .ctl select{grid-column:1/-1;width:100%}
+</style>
+<div class="ctls">
+  <label class="ctl">apuesta: si se prohíbe cobrar más al que renueva, ¿qué le pasa a la prima del cliente nuevo?<select id="rf21f-ap"><option value="">elige…</option><option value="igual">se queda en 435</option><option value="poco">sube algo, sin pasar de 500</option><option value="mucho">sube hasta cerca de 600</option><option value="baja">baja</option></select></label>
+  <label class="ctl">regla de renovación<select id="rf21f-t" disabled><option value="no">sin regla: dos primas</option><option value="si">prohibido cobrar más al que renueva</option></select></label>
+  <label class="ctl">clientes nuevos por cada renovación <output id="rf21f-w-o"></output><input id="rf21f-w" type="range" min="0.25" max="4" step="0.25" value="1"></label>
+  <label class="ctl">sensibilidad de los nuevos (por dólar) <output id="rf21f-b-o"></output><input id="rf21f-b" type="range" min="0.012" max="0.03" step="0.001" value="0.02"></label>
+</div>
+<canvas id="rf21f-c" role="img" aria-label="Margen esperado frente a la prima para clientes nuevos, renovaciones y la suma ponderada, con los precios elegidos."></canvas>
+<div class="legend"><span><i style="background:var(--c-tra)"></i>nuevos</span><span><i style="background:var(--accent)"></i>renovaciones</span><span><i style="background:var(--ink)"></i>cartera</span></div>
+<div class="readout texto" id="rf21f-out" aria-live="polite"></div></div><div class="enunciado enunciado-proposicion" id="rf21-renovacion"><p class="enunciado-t"><b>Proposición 21.17</b> <span class="nombre">(la regla aprieta y los precios se juntan)</span></p><p>Sean <span class="math">\pi_R,\pi_N</span> ganancias que crecen estrictamente antes de sus óptimos <span class="math">p_R^*&gt;p_N^*</span> y decrecen estrictamente después, y <span class="math">\delta\in[0,p_R^*-p_N^*)</span>. Un máximo de <span class="math">\pi_R(p_R)+w\,\pi_N(p_N)</span>, con <span class="math">w&gt;0</span> y <span class="math">p_R-p_N\le\delta</span>, cumple <span class="math">p_R=p_N+\delta</span> y <span class="math">p_N\in[p_N^*,p_R^*-\delta]</span>. En particular, con <span class="math">\delta=0</span>, la prima común está entre las dos óptimas.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rf21-renovacion">Proposición 21.17</a></summary><p>Si <span class="math">p_R-p_N&lt;\delta&lt;p_R^*-p_N^*</span>, entonces <span class="math">p_R&lt;p_R^*</span> o <span class="math">p_N&gt;p_N^*</span>. Mover un poco ese precio hacia su óptimo sigue siendo factible y gana estrictamente: contradicción. Luego <span class="math">p_R=p_N+\delta</span>. Si <span class="math">p_N&lt;p_N^*</span>, entonces <span class="math">p_R&lt;p_N^*+\delta&lt;p_R^*</span> y subir los dos a la vez gana en ambos términos; el caso <span class="math">p_N&gt;p_R^*-\delta</span> es simétrico. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Sin regla: 609,67 dólares a las renovaciones (retiene el 59,9 %) y 434,89 a los nuevos (capta el 33,2 %). Con la prohibición y un nuevo por renovación, la prima única es 598,38: los renovados pagan 11 dólares menos y los nuevos, <b>163 más</b>. El margen por pareja baja de 174,56 a 153,71, un 11,9 %, y la captación cae al 1,9 %. La prima única queda cerca de la de renovación porque allí está casi todo el margen. Con cuatro nuevos por renovación, baja a 482,42. Las dos ganancias son de la forma de <a class="ref" href="#rf21-optimo">Teorema 21.10</a>, así que la proposición se aplica.</p></div><figure class="fig fig-grafica" id="21-diagrama-10"><div class="lienzo"><svg viewBox="0 0 720 340" role="img" aria-label="Margen esperado por cliente frente a la prima. La curva de los nuevos tiene su máximo en 435 dólares y la de las renovaciones en 610. La suma, que es lo que se maximiza con prima única, alcanza su máximo en 598 dólares, muy cerca del óptimo de las renovaciones.">
+<path d="M52.0 290.0 L692.0 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="294.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M52.0 225.0 L692.0 225.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="229.0" class="t t-s t-m" text-anchor="end">50</text>
+<path d="M52.0 160.0 L692.0 160.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="164.0" class="t t-s t-m" text-anchor="end">100</text>
+<path d="M52.0 95.0 L692.0 95.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="99.0" class="t t-s t-m" text-anchor="end">150</text>
+<path d="M52.0 30.0 L692.0 30.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="46.0" y="34.0" class="t t-s t-m" text-anchor="end">200</text>
+<path d="M52.0 30.0 L52.0 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="52.0" y="306.0" class="t t-s t-m" text-anchor="middle">360</text>
+<path d="M158.7 30.0 L158.7 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="158.7" y="306.0" class="t t-s t-m" text-anchor="middle">450</text>
+<path d="M336.4 30.0 L336.4 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="336.4" y="306.0" class="t t-s t-m" text-anchor="middle">600</text>
+<path d="M514.2 30.0 L514.2 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="514.2" y="306.0" class="t t-s t-m" text-anchor="middle">750</text>
+<path d="M692.0 30.0 L692.0 290.0" style="stroke:var(--grid);stroke-width:0.8;fill:none"/>
+<text x="692.0" y="306.0" class="t t-s t-m" text-anchor="middle">900</text>
+<path d="M52.0 290.0 L692.0 290.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M52.0 30.0 L52.0 290.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="372.0" y="322.0" class="t t-s t-m" text-anchor="middle">prima anual (dólares)</text>
+<text x="52.0" y="22.0" class="t t-s t-m" text-anchor="start">margen esperado (dólares)</text>
+<path d="M52.0 290.0 L56.0 287.0 L60.0 284.2 L64.0 281.5 L68.0 279.0 L72.0 276.5 L76.0 274.3 L80.0 272.2 L84.0 270.2 L88.0 268.4 L92.0 266.7 L96.0 265.2 L100.0 263.8 L104.0 262.6 L108.0 261.5 L112.0 260.6 L116.0 259.8 L120.0 259.1 L124.0 258.6 L128.0 258.2 L132.0 257.9 L136.0 257.7 L140.0 257.7 L144.0 257.7 L148.0 257.8 L152.0 258.0 L156.0 258.3 L160.0 258.7 L164.0 259.1 L168.0 259.6 L172.0 260.1 L176.0 260.7 L180.0 261.3 L184.0 262.0 L188.0 262.7 L192.0 263.4 L196.0 264.1 L200.0 264.9 L204.0 265.6 L208.0 266.4 L212.0 267.2 L216.0 267.9 L220.0 268.7 L224.0 269.5 L228.0 270.2 L232.0 271.0 L236.0 271.7 L240.0 272.4 L244.0 273.1 L248.0 273.8 L252.0 274.5 L256.0 275.1 L260.0 275.8 L264.0 276.4 L268.0 277.0 L272.0 277.6 L276.0 278.1 L280.0 278.7 L284.0 279.2 L288.0 279.7 L292.0 280.2 L296.0 280.6 L300.0 281.1 L304.0 281.5 L308.0 281.9 L312.0 282.3 L316.0 282.7 L320.0 283.1 L324.0 283.4 L328.0 283.7 L332.0 284.1 L336.0 284.4 L340.0 284.6 L344.0 284.9 L348.0 285.2 L352.0 285.4 L356.0 285.7 L360.0 285.9 L364.0 286.1 L368.0 286.3 L372.0 286.5 L376.0 286.7 L380.0 286.9 L384.0 287.0 L388.0 287.2 L392.0 287.3 L396.0 287.5 L400.0 287.6 L404.0 287.8 L408.0 287.9 L412.0 288.0 L416.0 288.1 L420.0 288.2 L424.0 288.3 L428.0 288.4 L432.0 288.5 L436.0 288.6 L440.0 288.6 L444.0 288.7 L448.0 288.8 L452.0 288.9 L456.0 288.9 L460.0 289.0 L464.0 289.0 L468.0 289.1 L472.0 289.1 L476.0 289.2 L480.0 289.2 L484.0 289.3 L488.0 289.3 L492.0 289.4 L496.0 289.4 L500.0 289.4 L504.0 289.5 L508.0 289.5 L512.0 289.5 L516.0 289.6 L520.0 289.6 L524.0 289.6 L528.0 289.6 L532.0 289.6 L536.0 289.7 L540.0 289.7 L544.0 289.7 L548.0 289.7 L552.0 289.7 L556.0 289.8 L560.0 289.8 L564.0 289.8 L568.0 289.8 L572.0 289.8 L576.0 289.8 L580.0 289.8 L584.0 289.8 L588.0 289.8 L592.0 289.9 L596.0 289.9 L600.0 289.9 L604.0 289.9 L608.0 289.9 L612.0 289.9 L616.0 289.9 L620.0 289.9 L624.0 289.9 L628.0 289.9 L632.0 289.9 L636.0 289.9 L640.0 289.9 L644.0 289.9 L648.0 289.9 L652.0 289.9 L656.0 289.9 L660.0 289.9 L664.0 290.0 L668.0 290.0 L672.0 290.0 L676.0 290.0 L680.0 290.0 L684.0 290.0 L688.0 290.0 L692.0 290.0" style="stroke:var(--c-tra);stroke-width:2.4;fill:none"/>
+<path d="M52.0 290.0 L56.0 285.8 L60.0 281.7 L64.0 277.6 L68.0 273.5 L72.0 269.4 L76.0 265.3 L80.0 261.3 L84.0 257.3 L88.0 253.3 L92.0 249.3 L96.0 245.3 L100.0 241.4 L104.0 237.4 L108.0 233.6 L112.0 229.7 L116.0 225.9 L120.0 222.0 L124.0 218.3 L128.0 214.5 L132.0 210.8 L136.0 207.1 L140.0 203.5 L144.0 199.9 L148.0 196.3 L152.0 192.8 L156.0 189.3 L160.0 185.8 L164.0 182.4 L168.0 179.0 L172.0 175.7 L176.0 172.4 L180.0 169.2 L184.0 166.0 L188.0 162.9 L192.0 159.8 L196.0 156.8 L200.0 153.8 L204.0 150.9 L208.0 148.0 L212.0 145.2 L216.0 142.5 L220.0 139.8 L224.0 137.2 L228.0 134.7 L232.0 132.2 L236.0 129.8 L240.0 127.5 L244.0 125.2 L248.0 123.0 L252.0 120.9 L256.0 118.9 L260.0 116.9 L264.0 115.0 L268.0 113.2 L272.0 111.5 L276.0 109.9 L280.0 108.3 L284.0 106.9 L288.0 105.5 L292.0 104.2 L296.0 103.0 L300.0 101.9 L304.0 100.8 L308.0 99.9 L312.0 99.0 L316.0 98.3 L320.0 97.6 L324.0 97.0 L328.0 96.5 L332.0 96.1 L336.0 95.8 L340.0 95.6 L344.0 95.5 L348.0 95.4 L352.0 95.5 L356.0 95.6 L360.0 95.8 L364.0 96.1 L368.0 96.5 L372.0 97.0 L376.0 97.6 L380.0 98.2 L384.0 98.9 L388.0 99.7 L392.0 100.6 L396.0 101.6 L400.0 102.6 L404.0 103.7 L408.0 104.9 L412.0 106.1 L416.0 107.4 L420.0 108.8 L424.0 110.2 L428.0 111.7 L432.0 113.3 L436.0 114.9 L440.0 116.5 L444.0 118.2 L448.0 120.0 L452.0 121.8 L456.0 123.6 L460.0 125.5 L464.0 127.4 L468.0 129.4 L472.0 131.3 L476.0 133.4 L480.0 135.4 L484.0 137.5 L488.0 139.6 L492.0 141.7 L496.0 143.8 L500.0 145.9 L504.0 148.1 L508.0 150.3 L512.0 152.4 L516.0 154.6 L520.0 156.8 L524.0 159.0 L528.0 161.2 L532.0 163.4 L536.0 165.6 L540.0 167.8 L544.0 169.9 L548.0 172.1 L552.0 174.3 L556.0 176.4 L560.0 178.6 L564.0 180.7 L568.0 182.8 L572.0 184.9 L576.0 187.0 L580.0 189.0 L584.0 191.1 L588.0 193.1 L592.0 195.1 L596.0 197.0 L600.0 199.0 L604.0 200.9 L608.0 202.8 L612.0 204.7 L616.0 206.6 L620.0 208.4 L624.0 210.2 L628.0 212.0 L632.0 213.7 L636.0 215.5 L640.0 217.2 L644.0 218.8 L648.0 220.5 L652.0 222.1 L656.0 223.7 L660.0 225.3 L664.0 226.8 L668.0 228.3 L672.0 229.8 L676.0 231.2 L680.0 232.6 L684.0 234.0 L688.0 235.4 L692.0 236.7" style="stroke:var(--accent);stroke-width:2.4;fill:none"/>
+<path d="M52.0 290.0 L56.0 282.9 L60.0 275.9 L64.0 269.1 L68.0 262.4 L72.0 255.9 L76.0 249.6 L80.0 243.4 L84.0 237.4 L88.0 231.6 L92.0 226.0 L96.0 220.5 L100.0 215.2 L104.0 210.0 L108.0 205.1 L112.0 200.3 L116.0 195.6 L120.0 191.2 L124.0 186.9 L128.0 182.7 L132.0 178.7 L136.0 174.8 L140.0 171.1 L144.0 167.5 L148.0 164.1 L152.0 160.8 L156.0 157.6 L160.0 154.5 L164.0 151.5 L168.0 148.6 L172.0 145.8 L176.0 143.1 L180.0 140.5 L184.0 138.0 L188.0 135.5 L192.0 133.2 L196.0 130.9 L200.0 128.7 L204.0 126.5 L208.0 124.4 L212.0 122.4 L216.0 120.4 L220.0 118.5 L224.0 116.7 L228.0 114.9 L232.0 113.2 L236.0 111.5 L240.0 109.9 L244.0 108.3 L248.0 106.8 L252.0 105.4 L256.0 104.0 L260.0 102.7 L264.0 101.4 L268.0 100.2 L272.0 99.1 L276.0 98.0 L280.0 97.0 L284.0 96.1 L288.0 95.2 L292.0 94.4 L296.0 93.6 L300.0 93.0 L304.0 92.4 L308.0 91.8 L312.0 91.4 L316.0 91.0 L320.0 90.7 L324.0 90.4 L328.0 90.3 L332.0 90.2 L336.0 90.2 L340.0 90.2 L344.0 90.4 L348.0 90.6 L352.0 90.9 L356.0 91.3 L360.0 91.7 L364.0 92.2 L368.0 92.8 L372.0 93.5 L376.0 94.3 L380.0 95.1 L384.0 96.0 L388.0 96.9 L392.0 98.0 L396.0 99.1 L400.0 100.2 L404.0 101.5 L408.0 102.7 L412.0 104.1 L416.0 105.5 L420.0 107.0 L424.0 108.5 L428.0 110.1 L432.0 111.7 L436.0 113.4 L440.0 115.2 L444.0 116.9 L448.0 118.8 L452.0 120.6 L456.0 122.5 L460.0 124.5 L464.0 126.4 L468.0 128.4 L472.0 130.5 L476.0 132.5 L480.0 134.6 L484.0 136.7 L488.0 138.9 L492.0 141.0 L496.0 143.2 L500.0 145.4 L504.0 147.6 L508.0 149.8 L512.0 152.0 L516.0 154.2 L520.0 156.4 L524.0 158.6 L528.0 160.8 L532.0 163.0 L536.0 165.2 L540.0 167.4 L544.0 169.6 L548.0 171.8 L552.0 174.0 L556.0 176.2 L560.0 178.3 L564.0 180.5 L568.0 182.6 L572.0 184.7 L576.0 186.8 L580.0 188.8 L584.0 190.9 L588.0 192.9 L592.0 194.9 L596.0 196.9 L600.0 198.9 L604.0 200.8 L608.0 202.7 L612.0 204.6 L616.0 206.5 L620.0 208.3 L624.0 210.1 L628.0 211.9 L632.0 213.7 L636.0 215.4 L640.0 217.1 L644.0 218.8 L648.0 220.4 L652.0 222.0 L656.0 223.6 L660.0 225.2 L664.0 226.7 L668.0 228.2 L672.0 229.7 L676.0 231.2 L680.0 232.6 L684.0 234.0 L688.0 235.4 L692.0 236.7" style="stroke:var(--ink);stroke-width:2.6;fill:none"/>
+<circle cx="140.8" cy="257.6" r="5" style="fill:var(--c-tra);stroke:var(--card);stroke-width:1.5"/>
+<text x="140.8" y="248.6" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-tra)">435</text>
+<circle cx="347.9" cy="95.4" r="5" style="fill:var(--accent);stroke:var(--card);stroke-width:1.5"/>
+<text x="361.9" y="86.4" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">610</text>
+<circle cx="334.5" cy="90.2" r="5" style="fill:var(--ink);stroke:var(--card);stroke-width:1.5"/>
+<text x="334.5" y="81.2" class="t t-s t-b" text-anchor="middle" style="fill:var(--ink)">598</text>
+<path d="M540.0 50.0 L564.0 50.0" style="stroke:var(--c-tra);stroke-width:3;fill:none"/>
+<text x="570.0" y="54.0" class="t t-s" text-anchor="start">nuevos</text>
+<path d="M540.0 68.0 L564.0 68.0" style="stroke:var(--accent);stroke-width:3;fill:none"/>
+<text x="570.0" y="72.0" class="t t-s" text-anchor="start">renovaciones</text>
+<path d="M540.0 86.0 L564.0 86.0" style="stroke:var(--ink);stroke-width:3;fill:none"/>
+<text x="570.0" y="90.0" class="t t-s" text-anchor="start">suma</text>
+</svg></div><figcaption><b>Dos cimas y una sola prima.</b> El máximo de la suma queda entre las dos cimas.</figcaption></figure><div class="prose"><p>En el Reino Unido, la FCA (<i>Financial Conduct Authority</i>, la autoridad de conducta financiera) exige desde el 1 de enero de 2022 que el precio de renovación de un seguro de hogar o de auto no supere el precio equivalente para un cliente nuevo por el mismo canal (documento PS21/5).</p><p><b>Topes de dispersión.</b> Una regla puede limitar la diferencia entre precios, <span class="math">\max_ip_i-\min_ip_i\le\delta</span>. La proposición dice qué pasa con dos grupos: el tope se alcanza y los dos precios se mueven hacia adentro. Con <span class="math">\delta=0</span> se recupera el precio único. Ese tope es lineal en los precios, no en las aceptaciones: con muchos grupos hay que comprobar que el máximo es global.</p></div><div class="ml"><b>En la práctica</b><p>Los motores de precios de bancos y aseguradoras encadenan el modelo de riesgo, el de aceptación y un optimizador con las restricciones del negocio y de la ley, y vigilan con experimentos continuos que la elasticidad no haya cambiado. Se construyen con <code>statsmodels</code> y <code>scikit-learn</code> para los modelos y con <code>scipy.optimize</code> o solucionadores de optimización para la cartera, o se compran como plataformas comerciales de precios. La gestión en la empresa está en <a href="https://aaramirez.github.io/riesgos-en-banca-y-seguros/temario.html" target="_blank" rel="noopener">Riesgos en banca y seguros</a>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="rf21-ej-1"><p class="enunciado-t"><b>Ejercicio 21.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con <span class="math">a=4{,}2</span>, <span class="math">b=0{,}30</span>, calcula la aceptación y la elasticidad a 16 % y di qué hace un 1 % más de tasa.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">P=\Lambda(a-br)</span> y <a class="ref" href="#eq:rf21-elast">(21.4)</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">P=\Lambda(-0{,}6)=0{,}354</span> y <span class="math">\varepsilon=-0{,}30\cdot16\cdot0{,}646=-3{,}10</span>. Un 1 % más de tasa (16,16 %) quita cerca de un 3,1 % de los que aceptan.</p></details><div class="ejercicio" id="rf21-ej-2"><p class="enunciado-t"><b>Ejercicio 21.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Un cliente tiene PD 5 %. Calcula <span class="math">r_0</span> y comprueba con <a class="ref" href="#eq:rf21-foc">(21.9)</a> que <span class="math">r^*=14{,}86</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">c=100\,\mathrm{PD}\,\ell=2{,}5</span> puntos.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">r_0=(2{,}5+6)/0{,}95=8{,}95</span>. En <span class="math">r=14{,}86</span>, <span class="math">P=\Lambda(4{,}2-4{,}458)=0{,}436</span> y <span class="math">1/(b(1-P))=1/(0{,}30\cdot0{,}564)=5{,}91</span>, que es <span class="math">14{,}86-8{,}95</span>.</p></details><div class="ejercicio" id="rf21-ej-3"><p class="enunciado-t"><b>Ejercicio 21.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con demanda de elasticidad constante <span class="math">Q=Ap^{-\eta}</span>, demuestra qué hace el ingreso <span class="math">pQ(p)</span> al subir <span class="math">p</span> según <span class="math">\eta</span>.</p></div><details class="pista"><summary>Pista</summary><p>Deriva <span class="math">Ap^{1-\eta}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>La derivada es <span class="math">A(1-\eta)p^{-\eta}</span>: positiva si <span class="math">\eta&lt;1</span>, cero si <span class="math">\eta=1</span> y negativa si <span class="math">\eta&gt;1</span>. El ingreso crece, es constante o decrece, respectivamente.</p></details><div class="ejercicio" id="rf21-ej-4"><p class="enunciado-t"><b>Ejercicio 21.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que en el óptimo del logit <span class="math">|\varepsilon(r^*)|=r^*/(r^*-r_0)</span> y calcula el caso de PD 3 %.</p></div><details class="pista"><summary>Pista</summary><p>Combina <a class="ref" href="#eq:rf21-elast">(21.4)</a> con <a class="ref" href="#eq:rf21-foc">(21.9)</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">|\varepsilon|=br^*(1-P)</span> y <span class="math">b(1-P)=1/(r^*-r_0)</span>, así que <span class="math">|\varepsilon|=r^*/(r^*-r_0)</span>. Con <span class="math">r^*=14{,}20</span> y <span class="math">r_0=7{,}73</span> sale 2,20.</p></details><div class="ejercicio" id="rf21-ej-5"><p class="enunciado-t"><b>Ejercicio 21.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En el ejemplo de tres ofertas, el competidor B se retira. ¿Qué participación queda a Banco Ejemplo? Compara con lo que implica la IIA.</p></div><details class="pista"><summary>Pista</summary><p>Divide la participación anterior por <span class="math">1-P_B</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">26{,}9/(1-0{,}148)=31{,}6\,\%</span>. Todos los que quedan, incluida la opción «sin crédito», suben en la misma proporción.</p></details><div class="ejercicio" id="rf21-ej-6"><p class="enunciado-t"><b>Ejercicio 21.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>El banco quiere cargar al precio el capital del crédito: supón un capital de 8 % del monto con un costo de 12 % (como en el <a href="17-agregacion-y-asignacion.html">cap. 17</a>). Para PD 3 %, ¿cómo cambian <span class="math">r_0</span> y <span class="math">r^*</span>?</p></div><details class="pista"><summary>Pista</summary><p>El costo del capital se suma a <span class="math">f</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Son <span class="math">0{,}12\cdot8=0{,}96</span> puntos, así que <span class="math">r_0=7{,}73+0{,}96/0{,}97=8{,}72</span>. De <a class="ref" href="#eq:rf21-lambert">(21.10)</a>, <span class="math">r^*=14{,}73\,\%</span> y la aceptación 44,5 %: sube 0,53 puntos, cerca de lo que predice el traslado: <span class="math">(1-P)\cdot0{,}99\approx0{,}51</span>.</p></details><div class="ejercicio" id="rf21-ej-7"><p class="enunciado-t"><b>Ejercicio 21.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con <span class="math">g=1/2</span> y una sustituta binaria con <span class="math">P(Z=G)=(1+\rho)/2</span>, demuestra que <span class="math">\eta^2=\rho^2</span>.</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">E[G\mid Z]</span> en los dos valores de <span class="math">Z</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Por simetría, <span class="math">E[G\mid Z]</span> vale <span class="math">(1\pm\rho)/2</span>, con probabilidad 1/2 cada uno. Su varianza es <span class="math">\rho^2/4</span> y la de <span class="math">G</span>, <span class="math">1/4</span>: el cociente es <span class="math">\rho^2</span>.</p></details><div class="ejercicio" id="rf21-ej-8"><p class="enunciado-t"><b>Ejercicio 21.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">\ln\pi(r)</span> es cóncava en <span class="math">r&gt;r_0</span> y deduce de otra forma que el máximo es único.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\ln\pi=\ln(1-\mathrm{PD})+\ln(r-r_0)+\ln P(r)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>La segunda derivada de <span class="math">\ln(r-r_0)</span> es <span class="math">-1/(r-r_0)^2&lt;0</span>. Además <span class="math">(\ln P)'=-b(1-P)</span> y <span class="math">(\ln P)''=bP'=-b^2P(1-P)&lt;0</span>. La suma es estrictamente cóncava, tiende a <span class="math">-\infty</span> en <span class="math">r_0</span> y en el infinito, así que tiene un solo máximo, y <span class="math">\ln</span> no cambia dónde está.</p></details><div class="ejercicio" id="rf21-ej-9"><p class="enunciado-t"><b>Ejercicio 21.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">f</span> es cóncava y las <span class="math">g_i</span> convexas, <span class="math">V^*(s)=\max\{f(x):g(x)\le s\}</span> es cóncava en <span class="math">s</span>. ¿Qué dice del precio sombra de una meta?</p></div><details class="pista"><summary>Pista</summary><p>Mezcla dos soluciones óptimas.</p></details><details class="solucion"><summary>Solución</summary><p>Sean <span class="math">x_1,x_2</span> óptimas para <span class="math">s_1,s_2</span> y <span class="math">x_t=tx_1+(1-t)x_2</span>. Por convexidad, <span class="math">g(x_t)\le ts_1+(1-t)s_2</span>; por concavidad, <span class="math">V^*(ts_1+(1-t)s_2)\ge f(x_t)\ge tV^*(s_1)+(1-t)V^*(s_2)</span>. Entonces la derivada de <span class="math">V^*</span> es decreciente: cada unidad adicional de holgura vale menos, o sea que cada unidad adicional <b>exigida</b> cuesta más. Es lo que muestra la tabla de metas.</p></details><div class="ejercicio" id="rf21-ej-10"><p class="enunciado-t"><b>Ejercicio 21.10</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con <span class="math">\nu=0{,}75</span> y <span class="math">\bar c=1{,}8</span>, ¿cuánto cambia el equilibrio ajustado de los clientes de PD 1 % y 10 %?</p></div><details class="pista"><summary>Pista</summary><p><a class="ref" href="#eq:rf21-ajustado">(21.14)</a> con <span class="math">\lambda=0</span>; <span class="math">c_i=50\,\mathrm{PD}_i</span> en puntos.</p></details><details class="solucion"><summary>Solución</summary><p>El ajuste es <span class="math">+\nu(c_i-\bar c)/(1-\mathrm{PD}_i)</span>. Para PD 1 %, <span class="math">0{,}75\cdot(0{,}5-1{,}8)/0{,}99=-0{,}98</span> puntos. Para PD 10 %, <span class="math">0{,}75\cdot(5-1{,}8)/0{,}9=+2{,}67</span>. Las tasas pasan de 13,63 a 13,18 y de 16,94 a 18,97.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Audita mi experimento de precios</h3></div><div class="code-copia"><pre><code>Quiero sortear tasas para estimar la elasticidad de un crédito. Te cuento el rango, el tamaño de muestra y los grupos. Pregúntame, de una en una, qué puede romper la aleatorización, qué clientes quedan fuera, qué límites éticos y legales tengo y cómo sabré que la muestra basta. No inventes cifras.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Busca la discriminación indirecta</h3></div><div class="code-copia"><pre><code>Te doy la lista de variables de mi modelo de precios. Para cada una, pregúntame si podría ser sustituta de una variable protegida, cómo lo mediría con datos y qué paridad de las tres (precio, acceso o condicional) sería la relevante.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>La elasticidad dice cuánto se pierde de demanda por subir el precio, y solo se estima bien si el precio no se decidió mirando algo que también mueve la demanda. El precio óptimo de un cliente iguala el margen que se gana por cada aceptado con la pérdida de clientes, <span class="math">r^*-r_0=1/(b(1-P))</span>. Las metas y los límites de la cartera se traducen en un costo ajustado por cliente, y sus multiplicadores dicen cuánto cuestan. La equidad y la ley son restricciones: quitar una variable no las cumple por sí solo.</p><p>Fin del curso: en el precio, la PD, la LGD, el capital y el fondeo dejan de ser informes y pasan a ser una tasa que alguien acepta o rechaza.</p><p><i>El mejor precio no es el más alto ni el más competitivo: es el que iguala el margen marginal con la pérdida de clientes, dentro de lo que la equidad y la regulación permiten.</i></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué en el óptimo la demanda debe ser elástica?</summary><p>Porque el margen relativo <span class="math">(p-c)/p</span> es menor que 1 y es igual a <span class="math">1/|\varepsilon|</span>.</p></details><details><summary>¿Qué significa la IIA?</summary><p>Que el cociente de dos participaciones no depende de las demás ofertas.</p></details><details><summary>¿Por qué el logit de datos históricos puede salir con la tasa positiva?</summary><p>Porque la tasa se fijó mirando algo no observado, como la urgencia, que también sube la aceptación.</p></details><details><summary>¿Cuánto del aumento de costo pasa al precio en el logit?</summary><p>La fracción <span class="math">1-P(r^*)</span>.</p></details><details><summary>¿Qué mide el multiplicador de la meta de volumen?</summary><p>El margen que cuesta un aceptado adicional.</p></details><details><summary>¿Por qué quitar la variable protegida no basta?</summary><p>Porque las sustitutas la reconstruyen; en el caso lineal sobrevive una fracción <span class="math">\eta^2</span> de la brecha.</p></details><details><summary>¿Qué pasa con la prima de nuevos si se prohíbe cobrar más al renovar?</summary><p>Sube, hasta igualarse con la de renovación.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la selección adversa en el precio de un crédito y por qué haría depender la PD de la tasa?<small>Pista: busca «adverse selection loan pricing».</small></li><li>¿Qué es un sistema de precios de transferencia de fondos y de dónde sale el costo de fondeo de cada crédito?<small>Pista: busca «funds transfer pricing».</small></li><li>¿Cómo se estima un logit mixto con coeficientes aleatorios?<small>Pista: mira el libro de Train.</small></li><li>¿Qué son los algoritmos de bandido para experimentar con precios sin perder tanto margen?<small>Pista: busca «multi-armed bandit pricing».</small></li><li>¿Cuántas ofertas hacen falta para estimar la sensibilidad con un error dado?<small>Pista: busca «power analysis logistic regression».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://eml.berkeley.edu/books/choice2.html" target="_blank" rel="noopener">Kenneth Train: Discrete Choice Methods with Simulation <small>libro en línea sobre logit, logit anidado y mixto, y endogeneidad</small></a><a class="vid" href="https://www.nobelprize.org/prizes/economic-sciences/2000/mcfadden/lecture/" target="_blank" rel="noopener">Daniel McFadden: conferencia Nobel <small>el origen de los modelos de elección discreta</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Lerner_index" target="_blank" rel="noopener">Índice de Lerner (Wikipedia) <small>el margen relativo y el poder de mercado, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Independence_of_irrelevant_alternatives" target="_blank" rel="noopener">Independencia de alternativas irrelevantes (Wikipedia) <small>el ejemplo del bus rojo y el bus azul, en inglés</small></a><a class="vid" href="https://web.stanford.edu/~boyd/cvxbook/" target="_blank" rel="noopener">Boyd y Vandenberghe: Convex Optimization <small>dualidad y condiciones KKT, libro libre</small></a><a class="vid" href="https://www.statsmodels.org/stable/generated/statsmodels.discrete.discrete_model.Logit.html" target="_blank" rel="noopener">statsmodels: Logit <small>la estimación de la práctica</small></a><a class="vid" href="https://docs.scipy.org/doc/scipy/reference/optimize.minimize-slsqp.html" target="_blank" rel="noopener">SciPy: método SLSQP <small>optimización con restricciones</small></a><a class="vid" href="https://openaccess.city.ac.uk/id/eprint/26658" target="_blank" rel="noopener">Lindholm, Richman, Tsanakas y Wüthrich: Discrimination-free insurance pricing <small>el precio que no adivina la variable protegida</small></a><a class="vid" href="https://curia.europa.eu/jcms/upload/docs/application/pdf/2011-03/cp110012en.pdf" target="_blank" rel="noopener">Tribunal de Justicia de la UE: nota sobre Test-Achats <small>primas sin distinción de sexo, en inglés</small></a><a class="vid" href="https://www.fca.org.uk/publication/policy/ps21-5.pdf" target="_blank" rel="noopener">FCA: PS21/5 <small>la regla británica sobre precios de renovación</small></a><a class="vid" href="https://www.consumerfinance.gov/rules-policy/regulations/1002/" target="_blank" rel="noopener">Reglamento B de la ley de igualdad de crédito de EE. UU. <small>variables protegidas en el crédito</small></a><a class="vid" href="https://aaramirez.github.io/mate-econometria/07-variables-instrumentales.html" target="_blank" rel="noopener">Econometría: variables instrumentales <small>la teoría de los instrumentos</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+const {tok,canvasWidget}=window.Lab;
+const $=id=>document.getElementById(id);
+const agrupa=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const coma=(v,d)=>{if(!isFinite(v))return '—';let r=v.toFixed(d||0);if(/^-0([.]0*)?$/.test(r))r=r.slice(1);const neg=r[0]==='-';if(neg)r=r.slice(1);const q=r.split('.');return (neg?'−':'')+agrupa(q[0])+(q[1]?','+q[1]:'');};
+const signo=(v,d)=>(v>=Math.pow(10,-(d||0))/2?'+':'')+coma(v,d);
+function ticks(a,b,n){const raw=(b-a)/n,m=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/m,s=(f<1.5?1:f<3.5?2:f<7.5?5:10)*m,out=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)out.push(Math.abs(v)<1e-12?0:v);return out;}
+function texto(ctx,t,x,y,col,al,base,font){ctx.font=font||('600 11px '+tok('--f-body'));ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline=base||'top';ctx.fillText(t,x,y);}
+// o={x0,x1,y0,y1,titulo,fx,fy,l,nx,ny,xl,sinx,b}
+function marco(ctx,w,h,o){const l=o.l||44,r=14,t=24,b=o.b||(o.xl?34:22),pw=w-l-r,ph=h-t-b;
+  const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  ctx.clearRect(0,0,w,h);ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+  for(const v of ticks(o.y0,o.y1,o.ny||5)){ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();ctx.fillText(o.fy?o.fy(v):coma(v,0),l-4,Y(v));}
+  if(!o.sinx){ctx.textAlign='center';ctx.textBaseline='top';for(const v of ticks(o.x0,o.x1,Math.max(3,Math.min(o.nx||7,Math.floor(pw/55))))){ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();ctx.fillText((o.fx||(q=>coma(q,0)))(v),X(v),t+ph+4);}}
+  ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(l,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.lineTo(l+pw,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.stroke();
+  if(o.titulo)texto(ctx,o.titulo,4,4,tok('--ink'),'left','top','700 12px '+tok('--f-body'));
+  if(o.xl)texto(ctx,o.xl,l+pw/2,h-13,tok('--muted'),'center');
+  return {X,Y,l,t,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(l,t,pw,ph);ctx.clip();}};}
+function linea(ctx,F,xs,ys,col,lw,dash){F.clip();ctx.strokeStyle=col;ctx.lineWidth=lw||1.8;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<ys.length;i++){const a=F.X(xs[i]),b=F.Y(ys[i]);i?ctx.lineTo(a,b):ctx.moveTo(a,b);}ctx.stroke();ctx.setLineDash([]);ctx.restore();}
+function punto(ctx,F,x,y,col,r){F.clip();ctx.fillStyle=col;ctx.beginPath();ctx.arc(F.X(x),F.Y(y),r||4,0,6.2832);ctx.fill();ctx.restore();}
+function barra(ctx,F,x0,x1,v,col,alfa){const a=F.X(x0),b=F.X(x1),y0=F.Y(0),y=F.Y(v);ctx.globalAlpha=alfa===undefined?0.85:alfa;ctx.fillStyle=col;ctx.fillRect(a,Math.min(y,y0),b-a,Math.abs(y-y0));ctx.globalAlpha=1;}
+const LG=x=>1/(1+Math.exp(-x));
+const AA=4.2,BB=0.3,LGD=0.5,FON=6.0,COSTO=360.0;
+const r0=pd=>(100*pd*LGD+FON)/(1-pd);
+function optimo(c,a,b){let lo=c,hi=c+1/b+1;const f=p=>b*(p-c)-1-Math.exp(a-b*p);while(f(hi)<0)hi*=2;for(let i=0;i<70;i++){const m=(lo+hi)/2;f(m)<0?lo=m:hi=m;}return (lo+hi)/2;}
+
+const ids=['rf21a-a','rf21a-b','rf21a-r'];
+const visto=()=>$('rf21a-ap').value!=='';
+const dib=canvasWidget($('rf21a-c'),w=>w<520?0.85:0.5,(ctx,w,h)=>{const a=+$('rf21a-a').value,b=+$('rf21a-b').value,r=+$('rf21a-r').value;
+  const F=marco(ctx,w,h,{x0:8,x1:24,y0:0,y1:1,titulo:'probabilidad',xl:'tasa (%)',fy:v=>coma(v,1)});
+  if(!visto()){punto(ctx,F,14,LG(AA-BB*14),tok('--accent'),6);texto(ctx,'a 14 %: 50 %',F.X(14.3),F.Y(0.56),tok('--ink'));return;}
+  const xs=[];for(let x=8;x<=24;x+=0.2)xs.push(x);
+  linea(ctx,F,xs,xs.map(x=>LG(a-b*x)),tok('--accent'),2.6);
+  linea(ctx,F,xs,xs.map(x=>b*x*(1-LG(a-b*x))/15),tok('--c-tra'),2,[6,4]);
+  punto(ctx,F,r,LG(a-b*r),tok('--accent'),6);punto(ctx,F,r,b*r*(1-LG(a-b*r))/15,tok('--c-tra'),5);});
+function act(){const a=+$('rf21a-a').value,b=+$('rf21a-b').value,r=+$('rf21a-r').value,q=LG(a-b*r),el=-b*r*(1-q);
+  ids.forEach(i=>$(i).disabled=!visto());
+  $('rf21a-a-o').textContent=coma(a,1);$('rf21a-b-o').textContent=coma(b,2);$('rf21a-r-o').textContent=coma(r,2)+' %';
+  let t='';
+  if(!visto())t='<span class="big">A 14 % acepta la mitad de los clientes.</span><span>Elige tu apuesta para ver la curva y mover los controles.</span>';
+  else{const q14=LG(AA-BB*14),q15=LG(AA-BB*15),ap=$('rf21a-ap').value;
+    t='<span class="big">A '+coma(r,2)+' % acepta el '+coma(100*q,1)+' % y la elasticidad es '+coma(el,2)+'.</span>'+
+     '<span>un 1 % más de tasa (no un punto) quita cerca de un '+coma(-el,1)+' % de los que aceptan</span>'+
+     '<span>Tu apuesta: '+(ap==='15'?'acertaste':'fallaste')+': de 14 a 15 %, con a = 4,2 y b = 0,30, pasa de '+coma(100*q14,1)+' % a '+coma(100*q15,1)+' %, una caída del '+coma(100*(1-q15/q14),1)+' %.</span>';}
+  $('rf21a-out').innerHTML=t;dib();}
+['rf21a-ap',...ids].forEach(i=>$(i).addEventListener('input',act));act();
+})();
+</script>
+<script>
+(function(){
+const {tok,canvasWidget}=window.Lab;
+const $=id=>document.getElementById(id);
+const agrupa=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const coma=(v,d)=>{if(!isFinite(v))return '—';let r=v.toFixed(d||0);if(/^-0([.]0*)?$/.test(r))r=r.slice(1);const neg=r[0]==='-';if(neg)r=r.slice(1);const q=r.split('.');return (neg?'−':'')+agrupa(q[0])+(q[1]?','+q[1]:'');};
+const signo=(v,d)=>(v>=Math.pow(10,-(d||0))/2?'+':'')+coma(v,d);
+function ticks(a,b,n){const raw=(b-a)/n,m=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/m,s=(f<1.5?1:f<3.5?2:f<7.5?5:10)*m,out=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)out.push(Math.abs(v)<1e-12?0:v);return out;}
+function texto(ctx,t,x,y,col,al,base,font){ctx.font=font||('600 11px '+tok('--f-body'));ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline=base||'top';ctx.fillText(t,x,y);}
+// o={x0,x1,y0,y1,titulo,fx,fy,l,nx,ny,xl,sinx,b}
+function marco(ctx,w,h,o){const l=o.l||44,r=14,t=24,b=o.b||(o.xl?34:22),pw=w-l-r,ph=h-t-b;
+  const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  ctx.clearRect(0,0,w,h);ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+  for(const v of ticks(o.y0,o.y1,o.ny||5)){ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();ctx.fillText(o.fy?o.fy(v):coma(v,0),l-4,Y(v));}
+  if(!o.sinx){ctx.textAlign='center';ctx.textBaseline='top';for(const v of ticks(o.x0,o.x1,Math.max(3,Math.min(o.nx||7,Math.floor(pw/55))))){ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();ctx.fillText((o.fx||(q=>coma(q,0)))(v),X(v),t+ph+4);}}
+  ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(l,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.lineTo(l+pw,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.stroke();
+  if(o.titulo)texto(ctx,o.titulo,4,4,tok('--ink'),'left','top','700 12px '+tok('--f-body'));
+  if(o.xl)texto(ctx,o.xl,l+pw/2,h-13,tok('--muted'),'center');
+  return {X,Y,l,t,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(l,t,pw,ph);ctx.clip();}};}
+function linea(ctx,F,xs,ys,col,lw,dash){F.clip();ctx.strokeStyle=col;ctx.lineWidth=lw||1.8;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<ys.length;i++){const a=F.X(xs[i]),b=F.Y(ys[i]);i?ctx.lineTo(a,b):ctx.moveTo(a,b);}ctx.stroke();ctx.setLineDash([]);ctx.restore();}
+function punto(ctx,F,x,y,col,r){F.clip();ctx.fillStyle=col;ctx.beginPath();ctx.arc(F.X(x),F.Y(y),r||4,0,6.2832);ctx.fill();ctx.restore();}
+function barra(ctx,F,x0,x1,v,col,alfa){const a=F.X(x0),b=F.X(x1),y0=F.Y(0),y=F.Y(v);ctx.globalAlpha=alfa===undefined?0.85:alfa;ctx.fillStyle=col;ctx.fillRect(a,Math.min(y,y0),b-a,Math.abs(y-y0));ctx.globalAlpha=1;}
+const LG=x=>1/(1+Math.exp(-x));
+const AA=4.2,BB=0.3,LGD=0.5,FON=6.0,COSTO=360.0;
+const r0=pd=>(100*pd*LGD+FON)/(1-pd);
+function optimo(c,a,b){let lo=c,hi=c+1/b+1;const f=p=>b*(p-c)-1-Math.exp(a-b*p);while(f(hi)<0)hi*=2;for(let i=0;i<70;i++){const m=(lo+hi)/2;f(m)<0?lo=m:hi=m;}return (lo+hi)/2;}
+
+let semilla=2026,cache=null;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function clientes(g,d){const R=mulberry32(semilla),nz=()=>Math.sqrt(-2*Math.log(1-R()))*Math.cos(6.283185307*R());
+  const gama=k=>{const dd=k-1/3,c=1/Math.sqrt(9*dd);for(;;){const z=nz(),v=Math.pow(1+c*z,3);if(v>0&&Math.log(1-R())<0.5*z*z+dd-dd*v+dd*Math.log(v))return dd*v;}};
+  const H=[],E=[];
+  for(let i=0;i<4000;i++){const x=gama(1.6),y=gama(38),pd=Math.min(0.15,Math.max(0.003,x/(x+y))),u=nz(),eps=nz(),sorteo=R(),a1=R();
+    const th=Math.min(26,Math.max(7,11+60*pd+g*u+0.8*eps)),te=9+11*sorteo;
+    const p=t=>LG(4.2-0.30*t+12*(pd-0.04)+d*u);
+    H.push([th,pd,a1<p(th)?1:0]);E.push([te,pd,a1<p(te)?1:0]);}
+  return {H,E};}
+function resolver(M,v){const n=v.length,A=M.map((f,i)=>f.concat(v[i]));for(let i=0;i<n;i++){let p=i;for(let k=i+1;k<n;k++)if(Math.abs(A[k][i])>Math.abs(A[p][i]))p=k;[A[i],A[p]]=[A[p],A[i]];for(let k=i+1;k<n;k++){const f=A[k][i]/A[i][i];for(let j=i;j<=n;j++)A[k][j]-=f*A[i][j];}}
+  const x=Array(n).fill(0);for(let i=n-1;i>=0;i--){let s=A[i][n];for(let j=i+1;j<n;j++)s-=A[i][j]*x[j];x[i]=s/A[i][i];}return x;}
+function logit(D){let beta=[0,0,0];for(let it=0;it<25;it++){const g=[0,0,0],Hs=[[0,0,0],[0,0,0],[0,0,0]];
+    for(const [t,pd,y] of D){const x=[1,t-14,10*(pd-0.04)],p=LG(x[0]*beta[0]+x[1]*beta[1]+x[2]*beta[2]),w=p*(1-p);
+      for(let i=0;i<3;i++){g[i]+=(y-p)*x[i];for(let j=0;j<3;j++)Hs[i][j]+=w*x[i]*x[j];}}
+    const s=resolver(Hs,g);beta=beta.map((b,i)=>b+s[i]);if(Math.max(...s.map(Math.abs))<1e-8)break;}
+  return beta;}
+function tramos(D){const m={};for(const [t,pd,y] of D){const k=Math.floor(t);(m[k]=m[k]||[0,0,0]);m[k][0]++;m[k][1]+=y;m[k][2]+=t;}
+  return Object.keys(m).map(Number).sort((a,b)=>a-b).filter(k=>m[k][0]>=40).map(k=>[m[k][2]/m[k][0],m[k][1]/m[k][0]]);}
+const visto=()=>$('rf21b-ap').value!=='';
+const dib=canvasWidget($('rf21b-c'),w=>w<520?0.85:0.5,(ctx,w,h)=>{
+  const F=marco(ctx,w,h,{x0:7,x1:23,y0:0,y1:1,titulo:'proporción que acepta',xl:'tasa (%)',fy:v=>coma(v,1)});
+  if(!visto()||!cache){texto(ctx,'los datos aparecen al apostar',F.X(15),F.Y(0.55),tok('--muted'),'center');return;}
+  const xs=[];for(let x=7;x<=23;x+=0.25)xs.push(x);
+  linea(ctx,F,xs,xs.map(x=>LG(4.2-0.3*x)),tok('--good'),2,[6,4]);
+  for(const [D,col] of [[cache.H,'--warm'],[cache.E,'--c-tra']]){const t=tramos(D);linea(ctx,F,t.map(p=>p[0]),t.map(p=>p[1]),tok(col),2.2);t.forEach(p=>punto(ctx,F,p[0],p[1],tok(col),3.5));}});
+function act(){const g=+$('rf21b-g').value,d=+$('rf21b-d').value;['rf21b-g','rf21b-d','rf21b-s'].forEach(i=>$(i).disabled=!visto());
+  $('rf21b-g-o').textContent=coma(g,1);$('rf21b-d-o').textContent=coma(d,1);
+  if(!visto()){$('rf21b-out').innerHTML='<span class="big">4 000 clientes, cada uno con su PD y una urgencia que el banco ve en la ventanilla y no anota.</span><span>Elige tu apuesta para ver los dos estimadores.</span>';dib();return;}
+  cache=clientes(g,d);const H=logit(cache.H),X=logit(cache.E),bh=H[1],be=X[1],ap=$('rf21b-ap').value;
+  const el=m=>m[1]*14*(1-LG(m[0]));
+  $('rf21b-out').innerHTML='<span class="big">Coeficiente de la tasa: histórico '+coma(bh,3)+' · experimento '+coma(be,3)+'.</span>'+
+   '<span>elasticidad a 14 % (PD 4 %): histórico '+coma(el(H),2)+' · experimento '+coma(el(X),2)+'</span>'+
+   '<span>semilla '+semilla+'; verdadero por cliente −0,30 (elasticidad −2,10 sin urgencia)</span>'+
+   '<span>en las 8 000 ofertas del banco (el caso): histórico +0,139 · experimento −0,256</span>'+
+   '<span>Tu apuesta: '+(ap==='p'?'acertaste':'fallaste')+' para los datos del banco, donde sale positivo.</span>';dib();}
+['rf21b-ap','rf21b-g','rf21b-d'].forEach(i=>$(i).addEventListener('input',act));
+$('rf21b-s').addEventListener('click',()=>{semilla++;act();});act();
+})();
+</script>
+<script>
+(function(){
+const {tok,canvasWidget}=window.Lab;
+const $=id=>document.getElementById(id);
+const agrupa=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const coma=(v,d)=>{if(!isFinite(v))return '—';let r=v.toFixed(d||0);if(/^-0([.]0*)?$/.test(r))r=r.slice(1);const neg=r[0]==='-';if(neg)r=r.slice(1);const q=r.split('.');return (neg?'−':'')+agrupa(q[0])+(q[1]?','+q[1]:'');};
+const signo=(v,d)=>(v>=Math.pow(10,-(d||0))/2?'+':'')+coma(v,d);
+function ticks(a,b,n){const raw=(b-a)/n,m=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/m,s=(f<1.5?1:f<3.5?2:f<7.5?5:10)*m,out=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)out.push(Math.abs(v)<1e-12?0:v);return out;}
+function texto(ctx,t,x,y,col,al,base,font){ctx.font=font||('600 11px '+tok('--f-body'));ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline=base||'top';ctx.fillText(t,x,y);}
+// o={x0,x1,y0,y1,titulo,fx,fy,l,nx,ny,xl,sinx,b}
+function marco(ctx,w,h,o){const l=o.l||44,r=14,t=24,b=o.b||(o.xl?34:22),pw=w-l-r,ph=h-t-b;
+  const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  ctx.clearRect(0,0,w,h);ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+  for(const v of ticks(o.y0,o.y1,o.ny||5)){ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();ctx.fillText(o.fy?o.fy(v):coma(v,0),l-4,Y(v));}
+  if(!o.sinx){ctx.textAlign='center';ctx.textBaseline='top';for(const v of ticks(o.x0,o.x1,Math.max(3,Math.min(o.nx||7,Math.floor(pw/55))))){ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();ctx.fillText((o.fx||(q=>coma(q,0)))(v),X(v),t+ph+4);}}
+  ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(l,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.lineTo(l+pw,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.stroke();
+  if(o.titulo)texto(ctx,o.titulo,4,4,tok('--ink'),'left','top','700 12px '+tok('--f-body'));
+  if(o.xl)texto(ctx,o.xl,l+pw/2,h-13,tok('--muted'),'center');
+  return {X,Y,l,t,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(l,t,pw,ph);ctx.clip();}};}
+function linea(ctx,F,xs,ys,col,lw,dash){F.clip();ctx.strokeStyle=col;ctx.lineWidth=lw||1.8;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<ys.length;i++){const a=F.X(xs[i]),b=F.Y(ys[i]);i?ctx.lineTo(a,b):ctx.moveTo(a,b);}ctx.stroke();ctx.setLineDash([]);ctx.restore();}
+function punto(ctx,F,x,y,col,r){F.clip();ctx.fillStyle=col;ctx.beginPath();ctx.arc(F.X(x),F.Y(y),r||4,0,6.2832);ctx.fill();ctx.restore();}
+function barra(ctx,F,x0,x1,v,col,alfa){const a=F.X(x0),b=F.X(x1),y0=F.Y(0),y=F.Y(v);ctx.globalAlpha=alfa===undefined?0.85:alfa;ctx.fillStyle=col;ctx.fillRect(a,Math.min(y,y0),b-a,Math.abs(y-y0));ctx.globalAlpha=1;}
+const LG=x=>1/(1+Math.exp(-x));
+const AA=4.2,BB=0.3,LGD=0.5,FON=6.0,COSTO=360.0;
+const r0=pd=>(100*pd*LGD+FON)/(1-pd);
+function optimo(c,a,b){let lo=c,hi=c+1/b+1;const f=p=>b*(p-c)-1-Math.exp(a-b*p);while(f(hi)<0)hi*=2;for(let i=0;i<70;i++){const m=(lo+hi)/2;f(m)<0?lo=m:hi=m;}return (lo+hi)/2;}
+
+const E=(r,pd)=>100*((1-pd)*r-100*pd*LGD-FON)*LG(AA-BB*r);
+const dib=canvasWidget($('rf21c-c'),w=>w<520?0.85:0.5,(ctx,w,h)=>{const pd=+$('rf21c-pd').value/100,r=+$('rf21c-r').value,ro=optimo(r0(pd),AA,BB);
+  const F=marco(ctx,w,h,{x0:7,x1:26,y0:-200,y1:450,titulo:'dólares por oferta',xl:'tasa (%)'});
+  const xs=[];for(let x=7;x<=26;x+=0.2)xs.push(x);
+  if($('rf21c-ap').value){linea(ctx,F,xs,xs.map(x=>E(x,pd)),tok('--accent'),2.6);
+    punto(ctx,F,ro,E(ro,pd),tok('--good'),6);}else texto(ctx,'la curva y el máximo aparecen al apostar',F.X(16.5),F.Y(-100),tok('--muted'),'center');
+  punto(ctx,F,r,E(r,pd),tok('--c-tra'),5);});
+function act(){const pd=+$('rf21c-pd').value/100,r=+$('rf21c-r').value,c=r0(pd),ro=optimo(c,AA,BB),ap=$('rf21c-ap').value;
+  $('rf21c-pd').disabled=!ap;
+  $('rf21c-r-o').textContent=coma(r,1)+' %';$('rf21c-pd-o').textContent=coma(100*pd,1)+' %';
+  let t='<span class="big">A tu precio: '+coma(E(r,pd),2)+' dólares por oferta ('+coma(100*LG(AA-BB*r),1)+' % acepta).</span>'+
+   '<span>tasa de equilibrio '+coma(c,2)+' %</span>';
+  if(!ap)t+='<span>Elige tu apuesta para ver la curva y el máximo y mover la PD.</span>';
+  else t+='<span>Máximo: tasa '+coma(ro,2)+' %, margen esperado '+coma(E(ro,pd),2)+' dólares (acepta el '+coma(100*LG(AA-BB*ro),1)+' %)</span>'+
+   '<span>Tu apuesta: '+(ap==='menos'?'acertaste':'fallaste')+': con PD 10 % el equilibrio sube '+coma(r0(0.1)-r0(0.03),2)+' puntos y la tasa óptima '+coma(optimo(r0(0.1),AA,BB)-optimo(r0(0.03),AA,BB),2)+'.</span>';
+  $('rf21c-out').innerHTML=t;dib();}
+['rf21c-r','rf21c-ap','rf21c-pd'].forEach(i=>$(i).addEventListener('input',act));act();
+})();
+</script>
+<script>
+(function(){
+const {tok,canvasWidget}=window.Lab;
+const $=id=>document.getElementById(id);
+const agrupa=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const coma=(v,d)=>{if(!isFinite(v))return '—';let r=v.toFixed(d||0);if(/^-0([.]0*)?$/.test(r))r=r.slice(1);const neg=r[0]==='-';if(neg)r=r.slice(1);const q=r.split('.');return (neg?'−':'')+agrupa(q[0])+(q[1]?','+q[1]:'');};
+const signo=(v,d)=>(v>=Math.pow(10,-(d||0))/2?'+':'')+coma(v,d);
+function ticks(a,b,n){const raw=(b-a)/n,m=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/m,s=(f<1.5?1:f<3.5?2:f<7.5?5:10)*m,out=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)out.push(Math.abs(v)<1e-12?0:v);return out;}
+function texto(ctx,t,x,y,col,al,base,font){ctx.font=font||('600 11px '+tok('--f-body'));ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline=base||'top';ctx.fillText(t,x,y);}
+// o={x0,x1,y0,y1,titulo,fx,fy,l,nx,ny,xl,sinx,b}
+function marco(ctx,w,h,o){const l=o.l||44,r=14,t=24,b=o.b||(o.xl?34:22),pw=w-l-r,ph=h-t-b;
+  const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  ctx.clearRect(0,0,w,h);ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+  for(const v of ticks(o.y0,o.y1,o.ny||5)){ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();ctx.fillText(o.fy?o.fy(v):coma(v,0),l-4,Y(v));}
+  if(!o.sinx){ctx.textAlign='center';ctx.textBaseline='top';for(const v of ticks(o.x0,o.x1,Math.max(3,Math.min(o.nx||7,Math.floor(pw/55))))){ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();ctx.fillText((o.fx||(q=>coma(q,0)))(v),X(v),t+ph+4);}}
+  ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(l,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.lineTo(l+pw,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.stroke();
+  if(o.titulo)texto(ctx,o.titulo,4,4,tok('--ink'),'left','top','700 12px '+tok('--f-body'));
+  if(o.xl)texto(ctx,o.xl,l+pw/2,h-13,tok('--muted'),'center');
+  return {X,Y,l,t,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(l,t,pw,ph);ctx.clip();}};}
+function linea(ctx,F,xs,ys,col,lw,dash){F.clip();ctx.strokeStyle=col;ctx.lineWidth=lw||1.8;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<ys.length;i++){const a=F.X(xs[i]),b=F.Y(ys[i]);i?ctx.lineTo(a,b):ctx.moveTo(a,b);}ctx.stroke();ctx.setLineDash([]);ctx.restore();}
+function punto(ctx,F,x,y,col,r){F.clip();ctx.fillStyle=col;ctx.beginPath();ctx.arc(F.X(x),F.Y(y),r||4,0,6.2832);ctx.fill();ctx.restore();}
+function barra(ctx,F,x0,x1,v,col,alfa){const a=F.X(x0),b=F.X(x1),y0=F.Y(0),y=F.Y(v);ctx.globalAlpha=alfa===undefined?0.85:alfa;ctx.fillStyle=col;ctx.fillRect(a,Math.min(y,y0),b-a,Math.abs(y-y0));ctx.globalAlpha=1;}
+const LG=x=>1/(1+Math.exp(-x));
+const AA=4.2,BB=0.3,LGD=0.5,FON=6.0,COSTO=360.0;
+const r0=pd=>(100*pd*LGD+FON)/(1-pd);
+function optimo(c,a,b){let lo=c,hi=c+1/b+1;const f=p=>b*(p-c)-1-Math.exp(a-b*p);while(f(hi)<0)hi*=2;for(let i=0;i<70;i++){const m=(lo+hi)/2;f(m)<0?lo=m:hi=m;}return (lo+hi)/2;}
+
+const PDS=[0.01,0.03,0.05,0.10],N=1000;
+const tasas=(l,t)=>PDS.map(p=>Math.min(optimo(r0(p)-l/(1-p),AA,BB),t));
+const vol=rs=>rs.reduce((s,r)=>s+N*LG(AA-BB*r),0);
+const mar=rs=>rs.reduce((s,r,i)=>s+N*100*((1-PDS[i])*r-100*PDS[i]*LGD-FON)*LG(AA-BB*r),0);
+function cartera(meta,t){let l=0;if(vol(tasas(0,t))<meta){let lo=0,hi=1;while(vol(tasas(hi,t))<meta)hi*=2;for(let i=0;i<50;i++){const m=(lo+hi)/2;vol(tasas(m,t))<meta?lo=m:hi=m;}l=(lo+hi)/2;}
+  const rs=tasas(l,t);return {l,rs,v:vol(rs),m:mar(rs)};}
+const LIBRE=tasas(0,100);
+const dib=canvasWidget($('rf21d-c'),w=>w<520?1.45:0.8,(ctx,w,h)=>{const meta=+$('rf21d-v').value,t=+$('rf21d-t').value,c=cartera(meta,t),h1=h*0.48;
+  const F=marco(ctx,w,h1,{x0:0,x1:4,y0:8,y1:26,titulo:'tasa óptima (%)',sinx:true,b:20});
+  c.rs.forEach((r,i)=>{const bar=(x0,x1,v,col)=>{ctx.fillStyle=col;ctx.fillRect(F.X(x0),F.Y(v),F.X(x1)-F.X(x0),F.Y(8)-F.Y(v));};
+    bar(i+0.15,i+0.48,LIBRE[i],tok('--c-tra'));bar(i+0.52,i+0.85,r,tok('--accent'));
+    texto(ctx,coma(r,2),F.X(i+0.68),F.Y(r)-13,tok('--ink'),'center');texto(ctx,'PD '+coma(100*PDS[i],0)+' %',F.X(i+0.5),F.t+F.ph+4,tok('--muted'),'center');});
+  if(t<25)linea(ctx,F,[0,4],[t,t],tok('--warm'),1.8,[6,4]);
+  ctx.save();ctx.translate(0,h1);
+  const G=marcoSin(ctx,w,h-h1,{x0:1700,x1:2600,y0:780,y1:1060,titulo:'margen (miles de dólares)',xl:'meta de aceptados',fx:v=>coma(v,0)});
+  const xs=[];for(let v=1700;v<=2600;v+=20)xs.push(v);
+  if($('rf21d-ap').value){linea(ctx,G,xs,xs.map(v=>cartera(v,t).m/1000),tok('--accent'),2.4);punto(ctx,G,meta,c.m/1000,tok('--warm'),5);}else texto(ctx,'la curva aparece al apostar',G.X(2150),G.Y(960),tok('--muted'),'center');
+  ctx.restore();});
+function marcoSin(ctx,w,h,o){const f=ctx.clearRect;ctx.clearRect=()=>{};const F=marco(ctx,w,h,o);ctx.clearRect=f;return F;}
+function act(){const ap=$('rf21d-ap').value,meta=+$('rf21d-v').value,t=+$('rf21d-t').value,c=cartera(meta,t),base=cartera(0,t);
+  $('rf21d-v').disabled=!ap;$('rf21d-v-o').textContent=coma(meta,0);$('rf21d-t-o').textContent=coma(t,1)+' %';
+  let s='<span class="big">Margen '+coma(c.m,0)+' dólares con '+coma(c.v,0)+' aceptados.</span>'+
+   '<span>multiplicador de la meta: '+coma(100*c.l,1)+' dólares de margen por cada aceptado adicional</span>'+
+   '<span>margen que cuesta la meta: '+coma(base.m-c.m,0)+' dólares</span>';
+  if(!ap)s+='<span>Elige tu apuesta para mover la meta.</span>';
+  else{const d=cartera(2000,100).rs.map((r,i)=>r-LIBRE[i]);s+='<span>Tu apuesta: '+(ap==='10'?'acertaste':'fallaste')+': para llegar a 2 000 sin tope, la tasa del de PD 1 % baja '+coma(-d[0],2)+' puntos y la del de PD 10 %, '+coma(-d[3],2)+'.</span>';}
+  $('rf21d-out').innerHTML=s;dib();}
+['rf21d-ap','rf21d-v','rf21d-t'].forEach(i=>$(i).addEventListener('input',act));act();
+})();
+</script>
+<script>
+(function(){
+const {tok,canvasWidget}=window.Lab;
+const $=id=>document.getElementById(id);
+const agrupa=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const coma=(v,d)=>{if(!isFinite(v))return '—';let r=v.toFixed(d||0);if(/^-0([.]0*)?$/.test(r))r=r.slice(1);const neg=r[0]==='-';if(neg)r=r.slice(1);const q=r.split('.');return (neg?'−':'')+agrupa(q[0])+(q[1]?','+q[1]:'');};
+const signo=(v,d)=>(v>=Math.pow(10,-(d||0))/2?'+':'')+coma(v,d);
+function ticks(a,b,n){const raw=(b-a)/n,m=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/m,s=(f<1.5?1:f<3.5?2:f<7.5?5:10)*m,out=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)out.push(Math.abs(v)<1e-12?0:v);return out;}
+function texto(ctx,t,x,y,col,al,base,font){ctx.font=font||('600 11px '+tok('--f-body'));ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline=base||'top';ctx.fillText(t,x,y);}
+// o={x0,x1,y0,y1,titulo,fx,fy,l,nx,ny,xl,sinx,b}
+function marco(ctx,w,h,o){const l=o.l||44,r=14,t=24,b=o.b||(o.xl?34:22),pw=w-l-r,ph=h-t-b;
+  const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  ctx.clearRect(0,0,w,h);ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+  for(const v of ticks(o.y0,o.y1,o.ny||5)){ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();ctx.fillText(o.fy?o.fy(v):coma(v,0),l-4,Y(v));}
+  if(!o.sinx){ctx.textAlign='center';ctx.textBaseline='top';for(const v of ticks(o.x0,o.x1,Math.max(3,Math.min(o.nx||7,Math.floor(pw/55))))){ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();ctx.fillText((o.fx||(q=>coma(q,0)))(v),X(v),t+ph+4);}}
+  ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(l,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.lineTo(l+pw,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.stroke();
+  if(o.titulo)texto(ctx,o.titulo,4,4,tok('--ink'),'left','top','700 12px '+tok('--f-body'));
+  if(o.xl)texto(ctx,o.xl,l+pw/2,h-13,tok('--muted'),'center');
+  return {X,Y,l,t,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(l,t,pw,ph);ctx.clip();}};}
+function linea(ctx,F,xs,ys,col,lw,dash){F.clip();ctx.strokeStyle=col;ctx.lineWidth=lw||1.8;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<ys.length;i++){const a=F.X(xs[i]),b=F.Y(ys[i]);i?ctx.lineTo(a,b):ctx.moveTo(a,b);}ctx.stroke();ctx.setLineDash([]);ctx.restore();}
+function punto(ctx,F,x,y,col,r){F.clip();ctx.fillStyle=col;ctx.beginPath();ctx.arc(F.X(x),F.Y(y),r||4,0,6.2832);ctx.fill();ctx.restore();}
+function barra(ctx,F,x0,x1,v,col,alfa){const a=F.X(x0),b=F.X(x1),y0=F.Y(0),y=F.Y(v);ctx.globalAlpha=alfa===undefined?0.85:alfa;ctx.fillStyle=col;ctx.fillRect(a,Math.min(y,y0),b-a,Math.abs(y-y0));ctx.globalAlpha=1;}
+const LG=x=>1/(1+Math.exp(-x));
+const AA=4.2,BB=0.3,LGD=0.5,FON=6.0,COSTO=360.0;
+const r0=pd=>(100*pd*LGD+FON)/(1-pd);
+function optimo(c,a,b){let lo=c,hi=c+1/b+1;const f=p=>b*(p-c)-1-Math.exp(a-b*p);while(f(hi)<0)hi*=2;for(let i=0;i<70;i++){const m=(lo+hi)/2;f(m)<0?lo=m:hi=m;}return (lo+hi)/2;}
+
+const BA=0.36,BBG=0.24,C=r0(0.03),memo={};
+function mezcla(w){const k=w.toFixed(4);if(memo[k]!==undefined)return memo[k];const f=r=>(r-C)*((1-w)*LG(AA-BA*r)+w*LG(AA-BBG*r));
+  let x=C,best=-1;for(let r=C;r<40;r+=0.05){const v=f(r);if(v>best){best=v;x=r;}}
+  let lo=x-0.05,hi=x+0.05;for(let i=0;i<50;i++){const m1=lo+(hi-lo)/3,m2=hi-(hi-lo)/3;f(m1)<f(m2)?lo=m1:hi=m2;}return memo[k]=(lo+hi)/2;}
+function medias(modo,rho){if(modo==='g')return [mezcla(0),mezcla(1)];if(modo==='n'){const p=mezcla(0.5);return [p,p];}
+  const h=(1+rho)/2,p1=mezcla(h),p0=mezcla(1-h);return [h*p0+(1-h)*p1,(1-h)*p0+h*p1];}
+const TOTAL=mezcla(1)-mezcla(0);
+const dib=canvasWidget($('rf21e-c'),w=>w<520?1.3:0.7,(ctx,w,h)=>{const m=$('rf21e-m').value,rho=+$('rf21e-r').value,p=medias(m,rho),h1=h*0.5;
+  const F=marco(ctx,w,h1,{x0:0,x1:3,y0:0,y1:20,titulo:'tasa media (%) y brecha (puntos)',sinx:true,b:20});
+  [[p[0],'--c-tra','grupo A'],[p[1],'--accent','grupo B'],[p[1]-p[0],'--warm','brecha']].forEach(([v,c,n],i)=>{barra(ctx,F,i+0.2,i+0.8,v,tok(c),0.85);texto(ctx,coma(v,2),F.X(i+0.5),F.Y(v)-13,tok('--ink'),'center');texto(ctx,n,F.X(i+0.5),F.t+F.ph+4,tok('--muted'),'center');});
+  if(!$('rf21e-ap').value){texto(ctx,'la curva de la brecha aparece al apostar',w/2,h*0.72,tok('--muted'),'center');return;}
+  ctx.save();ctx.translate(0,h1);const f=ctx.clearRect;ctx.clearRect=()=>{};
+  const G=marco(ctx,w,h-h1,{x0:0,x1:1,y0:0,y1:5,titulo:'brecha con solo la sustituta (puntos)',xl:'ρ',fx:v=>coma(v,1)});ctx.clearRect=f;
+  const xs=[];for(let x=0;x<=1.0001;x+=0.04)xs.push(x);
+  linea(ctx,G,xs,xs.map(x=>{const q=medias('z',x);return q[1]-q[0];}),tok('--warm'),2.4);
+  linea(ctx,G,xs,xs.map(x=>x*x*TOTAL),tok('--good'),1.6,[6,4]);
+  const q=medias('z',rho);punto(ctx,G,rho,q[1]-q[0],tok('--warm'),5);ctx.restore();});
+function act(){const ap=$('rf21e-ap').value,m=$('rf21e-m').value,rho=+$('rf21e-r').value,p=medias(m,rho),g=p[1]-p[0];
+  $('rf21e-m').disabled=!ap;$('rf21e-r').disabled=!ap;$('rf21e-r-o').textContent=coma(rho,2);
+  let t='<span class="big">Brecha B − A: '+coma(g,2)+' puntos de tasa ('+coma(100*g/TOTAL,0)+' % de la brecha con el grupo).</span>'+
+    '<span>grupo A: '+coma(p[0],2)+' % · grupo B: '+coma(p[1],2)+' %</span>';
+  if(!ap)t+='<span>Elige tu apuesta para cambiar las variables del modelo.</span>';
+  else{const q=medias('z',0.5);t+='<span>Tu apuesta: '+(ap==='cuarto'?'acertaste':'fallaste')+': con ρ = 0,5 sobrevive el '+coma(100*(q[1]-q[0])/TOTAL,1)+' %. La línea verde discontinua es ρ².</span>';}
+  $('rf21e-out').innerHTML=t;dib();}
+['rf21e-ap','rf21e-m','rf21e-r'].forEach(i=>$(i).addEventListener('input',act));act();
+})();
+</script>
+<script>
+(function(){
+const {tok,canvasWidget}=window.Lab;
+const $=id=>document.getElementById(id);
+const agrupa=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const coma=(v,d)=>{if(!isFinite(v))return '—';let r=v.toFixed(d||0);if(/^-0([.]0*)?$/.test(r))r=r.slice(1);const neg=r[0]==='-';if(neg)r=r.slice(1);const q=r.split('.');return (neg?'−':'')+agrupa(q[0])+(q[1]?','+q[1]:'');};
+const signo=(v,d)=>(v>=Math.pow(10,-(d||0))/2?'+':'')+coma(v,d);
+function ticks(a,b,n){const raw=(b-a)/n,m=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/m,s=(f<1.5?1:f<3.5?2:f<7.5?5:10)*m,out=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)out.push(Math.abs(v)<1e-12?0:v);return out;}
+function texto(ctx,t,x,y,col,al,base,font){ctx.font=font||('600 11px '+tok('--f-body'));ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline=base||'top';ctx.fillText(t,x,y);}
+// o={x0,x1,y0,y1,titulo,fx,fy,l,nx,ny,xl,sinx,b}
+function marco(ctx,w,h,o){const l=o.l||44,r=14,t=24,b=o.b||(o.xl?34:22),pw=w-l-r,ph=h-t-b;
+  const X=x=>l+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>t+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  ctx.clearRect(0,0,w,h);ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+  for(const v of ticks(o.y0,o.y1,o.ny||5)){ctx.beginPath();ctx.moveTo(l,Y(v));ctx.lineTo(l+pw,Y(v));ctx.stroke();ctx.fillText(o.fy?o.fy(v):coma(v,0),l-4,Y(v));}
+  if(!o.sinx){ctx.textAlign='center';ctx.textBaseline='top';for(const v of ticks(o.x0,o.x1,Math.max(3,Math.min(o.nx||7,Math.floor(pw/55))))){ctx.beginPath();ctx.moveTo(X(v),t);ctx.lineTo(X(v),t+ph);ctx.stroke();ctx.fillText((o.fx||(q=>coma(q,0)))(v),X(v),t+ph+4);}}
+  ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(l,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.lineTo(l+pw,Y(Math.max(o.y0,Math.min(0,o.y1))));ctx.stroke();
+  if(o.titulo)texto(ctx,o.titulo,4,4,tok('--ink'),'left','top','700 12px '+tok('--f-body'));
+  if(o.xl)texto(ctx,o.xl,l+pw/2,h-13,tok('--muted'),'center');
+  return {X,Y,l,t,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(l,t,pw,ph);ctx.clip();}};}
+function linea(ctx,F,xs,ys,col,lw,dash){F.clip();ctx.strokeStyle=col;ctx.lineWidth=lw||1.8;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<ys.length;i++){const a=F.X(xs[i]),b=F.Y(ys[i]);i?ctx.lineTo(a,b):ctx.moveTo(a,b);}ctx.stroke();ctx.setLineDash([]);ctx.restore();}
+function punto(ctx,F,x,y,col,r){F.clip();ctx.fillStyle=col;ctx.beginPath();ctx.arc(F.X(x),F.Y(y),r||4,0,6.2832);ctx.fill();ctx.restore();}
+function barra(ctx,F,x0,x1,v,col,alfa){const a=F.X(x0),b=F.X(x1),y0=F.Y(0),y=F.Y(v);ctx.globalAlpha=alfa===undefined?0.85:alfa;ctx.fillStyle=col;ctx.fillRect(a,Math.min(y,y0),b-a,Math.abs(y-y0));ctx.globalAlpha=1;}
+const LG=x=>1/(1+Math.exp(-x));
+const AA=4.2,BB=0.3,LGD=0.5,FON=6.0,COSTO=360.0;
+const r0=pd=>(100*pd*LGD+FON)/(1-pd);
+function optimo(c,a,b){let lo=c,hi=c+1/b+1;const f=p=>b*(p-c)-1-Math.exp(a-b*p);while(f(hi)<0)hi*=2;for(let i=0;i<70;i++){const m=(lo+hi)/2;f(m)<0?lo=m:hi=m;}return (lo+hi)/2;}
+
+const mR=p=>(p-COSTO)*LG(6.5-0.010*p);
+const mN=(p,b)=>(p-COSTO)*LG(8-b*p);
+function calc(w,b){const pR=optimo(COSTO,6.5,0.010),pN=optimo(COSTO,8,b);const f=p=>mR(p)+w*mN(p,b);
+  let x=COSTO,best=-1;for(let p=COSTO;p<1500;p+=1){const v=f(p);if(v>best){best=v;x=p;}}
+  let lo=x-1,hi=x+1;for(let i=0;i<60;i++){const m1=lo+(hi-lo)/3,m2=hi-(hi-lo)/3;f(m1)<f(m2)?lo=m1:hi=m2;}
+  const pc=(lo+hi)/2;return {pR,pN,pc,libre:mR(pR)+w*mN(pN,b),comun:f(pc),libreC:pR<=pN};}
+const dib=canvasWidget($('rf21f-c'),w=>w<520?0.85:0.5,(ctx,w,h)=>{const n=+$('rf21f-w').value,b=+$('rf21f-b').value,c=calc(n,b),regla=$('rf21f-t').value==='si'&&!c.libreC;
+  const ps=[];for(let p=360;p<=900;p+=5)ps.push(p);const tot=ps.map(p=>(mR(p)+n*mN(p,b))/(1+n));
+  const F=marco(ctx,w,h,{x0:360,x1:900,y0:0,y1:200,titulo:'dólares por cliente',xl:'prima (dólares)'});
+  linea(ctx,F,ps,ps.map(p=>mN(p,b)),tok('--c-tra'),2);linea(ctx,F,ps,ps.map(mR),tok('--accent'),2);
+  if($('rf21f-ap').value)linea(ctx,F,ps,tot,tok('--ink'),2.4);
+  if(regla){linea(ctx,F,[c.pc,c.pc],[0,200],tok('--warm'),1.6,[6,4]);punto(ctx,F,c.pc,mR(c.pc),tok('--accent'),6);punto(ctx,F,c.pc,mN(c.pc,b),tok('--c-tra'),6);punto(ctx,F,c.pc,(mR(c.pc)+n*mN(c.pc,b))/(1+n),tok('--ink'),5);}
+  else{punto(ctx,F,c.pR,mR(c.pR),tok('--accent'),6);punto(ctx,F,c.pN,mN(c.pN,b),tok('--c-tra'),6);}});
+function act(){const ap=$('rf21f-ap').value,n=+$('rf21f-w').value,b=+$('rf21f-b').value,c=calc(n,b),si=$('rf21f-t').value==='si';
+  $('rf21f-t').disabled=!ap;$('rf21f-w-o').textContent=coma(n,2);$('rf21f-b-o').textContent=coma(b,3);
+  const regla=si&&!c.libreC,pR=regla?c.pc:c.pR,pN=regla?c.pc:c.pN,m=regla?c.comun:c.libre;
+  let t='<span class="big">Renovación '+coma(pR,2)+' · nuevo '+coma(pN,2)+' dólares.</span>'+
+   '<span>retención '+coma(100*LG(6.5-0.01*pR),1)+' % · captación '+coma(100*LG(8-b*pN),1)+' %</span>'+
+   '<span>margen esperado por una renovación más '+coma(n,2)+' nuevos: '+coma(m,2)+' dólares</span>'+
+   '<span>pérdida frente a dos primas: '+coma(c.libre-m,2)+' dólares ('+coma(100*(1-m/c.libre),1)+' %)</span>';
+  if(si&&c.libreC)t+='<span>La regla no aprieta: la prima de renovación ya no supera a la de nuevo.</span>';
+  if(!ap)t+='<span>Elige tu apuesta para activar la regla.</span>';
+  else{const q=calc(1,0.02);t+='<span>Tu apuesta: '+(ap==='mucho'?'acertaste':'fallaste')+': en el caso (1 nuevo por renovación) la prima del nuevo pasa de '+coma(q.pN,0)+' a '+coma(q.pc,0)+'.</span>';}
+  $('rf21f-out').innerHTML=t;dib();}
+['rf21f-ap','rf21f-t','rf21f-w','rf21f-b'].forEach(i=>$(i).addEventListener('input',act));act();
+})();
+</script>
+</body>
+</html>

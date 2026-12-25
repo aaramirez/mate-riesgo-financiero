@@ -4,7 +4,7 @@ La matemática de los modelos de riesgo de un banco: factores de riesgo, volatil
 
 **Ver en línea:** https://aaramirez.github.io/mate-riesgo-financiero/
 
-Este repositorio solo tiene el sitio generado. El curso está en preparación: la tabla de contenido ya está publicada para revisión.
+Este repositorio solo tiene el sitio generado. Curso completo: 21 capítulos con laboratorios interactivos, diagramas y prácticas. Los datos de las prácticas están en [`datos/`](datos/).
 
 | # | Capítulo |
 |---|---|
