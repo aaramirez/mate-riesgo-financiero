@@ -40,7 +40,7 @@ P(M=m,\,A)=\sum_{n\ge m}e^{-\lambda}\frac{\lambda^n}{n!}\binom{n}{m}p^m(1-p)^{n-
 =e^{-\lambda}\frac{(\lambda p)^m}{m!}P^\ast(A)\sum_{k\ge0}\frac{(\lambda(1-p))^k}{k!},
 $$
 
-donde $P^\ast(A)$ es la probabilidad de $A$ con montos independientes de ley $X\mid X\ge u$. La suma vale $e^{\lambda(1-p)}$, así que $P(M=m,A)=e^{-\lambda p}\frac{(\lambda p)^m}{m!}P^\ast(A)$. $\blacksquare$
+donde $P^\ast(A)$ es la probabilidad de $A$ con montos independientes de ley $X\mid X\ge u$. La suma vale $e^{\lambda(1-p)}$, así que $P(M=m,A)=e^{-\lambda p}\frac{(\lambda p)^m}{m!}P^\ast(A)$.
 
 ∎
 
@@ -104,7 +104,7 @@ $$
 \ell(\mu,\sigma)=-\sum_{i=1}^n\frac{(y_i-\mu)^2}{2\sigma^2}-n\ln\sigma-n\ln\Phi\Bigl(\frac{\mu-\ln u}{\sigma}\Bigr)+\text{constante}.\tag{15.5}
 $$
 
-**Demostración · [Teorema 15.4](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-verosimilitud).** Para $x\ge u$, $P(X\le x\mid X\ge u)=\frac{F_\theta(x)-F_\theta(u)}{1-F_\theta(u)}$; derivando, la densidad condicionada es $f_\theta(x)/[1-F_\theta(u)]$. La log-verosimilitud de la muestra es la suma de sus logaritmos. Para la lognormal, $f(x)=\frac{1}{x\sigma\sqrt{2\pi}}e^{-(\ln x-\mu)^2/2\sigma^2}$ y $1-F(u)=1-\Phi\bigl(\frac{\ln u-\mu}{\sigma}\bigr)=\Phi\bigl(\frac{\mu-\ln u}{\sigma}\bigr)$. Los términos $-\ln x_i$ y $-\frac12\ln2\pi$ no dependen de $(\mu,\sigma)$. $\blacksquare$
+**Demostración · [Teorema 15.4](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-verosimilitud).** Para $x\ge u$, $P(X\le x\mid X\ge u)=\frac{F_\theta(x)-F_\theta(u)}{1-F_\theta(u)}$; derivando, la densidad condicionada es $f_\theta(x)/[1-F_\theta(u)]$. La log-verosimilitud de la muestra es la suma de sus logaritmos. Para la lognormal, $f(x)=\frac{1}{x\sigma\sqrt{2\pi}}e^{-(\ln x-\mu)^2/2\sigma^2}$ y $1-F(u)=1-\Phi\bigl(\frac{\ln u-\mu}{\sigma}\bigr)=\Phi\bigl(\frac{\mu-\ln u}{\sigma}\bigr)$. Los términos $-\ln x_i$ y $-\frac12\ln2\pi$ no dependen de $(\mu,\sigma)$.
 
 ∎
 
@@ -244,7 +244,7 @@ Cada término tiende a $n$ por (i). Por (ii) está dominado por $e^{-\lambda}\fr
 
 **Cuantil.** Sea $t=1-\alpha$ y $x_t=\operatorname{VaR}_\alpha(S)$. Como $X$ es continua, $S$ lo es en $(0,\infty)$, y para $t<1-e^{-\lambda}$ se tiene $P(S>x_t)=t$; además $x_t\to\infty$ cuando $t\to0$. Por la primera parte, $t=\bar F(x_t)\,r_t$ con $r_t\to\lambda$. Entonces $x_t=y(t/r_t)=y\bigl(\tfrac t\lambda\cdot\tfrac{\lambda}{r_t}\bigr)$ con $\lambda/r_t\to1$, y la condición, con $s=t/\lambda$, da $x_t/y(t/\lambda)\to1$.
 
-**Las dos leyes.** Para la lognormal, $y(s)=e^{\mu+\sigma z(s)}$ con $z(s)=\Phi^{-1}(1-s)$, y $z'(s)=-1/\phi(z(s))$. La desigualdad de Mills, $1-\Phi(z)\le\phi(z)/z$, da $\phi(z(v))\ge v\,z(v)$. Entonces $|z(sc)-z(s)|\le\bigl|\int_s^{sc}\frac{dv}{v\,z(v)}\bigr|\le\frac{|\ln c|}{\min z}$, con el mínimo tomado entre $s$ y $sc$. Si $c\to1$ y $s\to0$, el mínimo crece sin cota y $\ln c\to0$: el cociente $y(sc)/y(s)\to1$. Para la GPD, $y(s)=t_0+\frac{\beta}{\xi}\bigl[(s/s_0)^{-\xi}-1\bigr]$, y $y(sc)/y(s)\to c^{-\xi}\to1$ cuando $c\to1$. $\blacksquare$
+**Las dos leyes.** Para la lognormal, $y(s)=e^{\mu+\sigma z(s)}$ con $z(s)=\Phi^{-1}(1-s)$, y $z'(s)=-1/\phi(z(s))$. La desigualdad de Mills, $1-\Phi(z)\le\phi(z)/z$, da $\phi(z(v))\ge v\,z(v)$. Entonces $|z(sc)-z(s)|\le\bigl|\int_s^{sc}\frac{dv}{v\,z(v)}\bigr|\le\frac{|\ln c|}{\min z}$, con el mínimo tomado entre $s$ y $sc$. Si $c\to1$ y $s\to0$, el mínimo crece sin cota y $\ln c\to0$: el cociente $y(sc)/y(s)\to1$. Para la GPD, $y(s)=t_0+\frac{\beta}{\xi}\bigl[(s/s_0)^{-\xi}-1\bigr]$, y $y(sc)/y(s)\to c^{-\xi}\to1$ cuando $c\to1$.
 
 ∎
 
@@ -272,7 +272,7 @@ $$
 
 **Proposición 15.8** (escenario en una lognormal). Con $\lambda d>1$ y $z=\Phi^{-1}\bigl(1-\tfrac{1}{\lambda d}\bigr)$, la ecuación [(15.8)](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#eq:rf15-escenario) se resuelve con $\mu=\ln x-\sigma z$ si se fija $\sigma$, y con $\sigma=(\ln x-\mu)/z$ si se fija $\mu<\ln x$ y $z>0$.
 
-**Demostración · [Proposición 15.8](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-escenario-ln).** $\bar F(x)=1-\Phi\bigl(\frac{\ln x-\mu}{\sigma}\bigr)=\frac{1}{\lambda d}$ equivale a $\frac{\ln x-\mu}{\sigma}=z$ porque $\Phi$ es estrictamente creciente. Se despeja $\mu$ o $\sigma$; la segunda es positiva si $\ln x>\mu$ y $z>0$. $\blacksquare$
+**Demostración · [Proposición 15.8](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-escenario-ln).** $\bar F(x)=1-\Phi\bigl(\frac{\ln x-\mu}{\sigma}\bigr)=\frac{1}{\lambda d}$ equivale a $\frac{\ln x-\mu}{\sigma}=z$ porque $\Phi$ es estrictamente creciente. Se despeja $\mu$ o $\sigma$; la segunda es positiva si $\ln x>\mu$ y $z>0$.
 
 ∎
 
@@ -284,7 +284,7 @@ $$
 Z\,\bar y+(1-Z)\,m_0,\qquad Z=\frac{n}{n+\sigma^2/\tau^2}.\tag{15.9}
 $$
 
-**Demostración · [Teorema 15.9](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-conjugadas).** (a) La posterior es proporcional a $\lambda^{a-1}e^{-b\lambda}\cdot\frac{(\lambda T)^n}{n!}e^{-\lambda T}\propto\lambda^{a+n-1}e^{-(b+T)\lambda}$. (b) El exponente de la posterior es $-\frac{(\mu-m_0)^2}{2\tau^2}-\sum_i\frac{(y_i-\mu)^2}{2\sigma^2}$. Como función de $\mu$ es una parábola: el coeficiente de $\mu^2$ es $-\frac12\bigl(\tau^{-2}+n\sigma^{-2}\bigr)$ y el de $\mu$, $m_0\tau^{-2}+n\bar y\sigma^{-2}$. Completando el cuadrado, es normal con precisión $P=\tau^{-2}+n\sigma^{-2}$ y media $(m_0\tau^{-2}+n\bar y\sigma^{-2})/P$. Multiplicando numerador y denominador por $\sigma^2$ sale [(15.9)](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#eq:rf15-credibilidad). $\blacksquare$
+**Demostración · [Teorema 15.9](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-conjugadas).** (a) La posterior es proporcional a $\lambda^{a-1}e^{-b\lambda}\cdot\frac{(\lambda T)^n}{n!}e^{-\lambda T}\propto\lambda^{a+n-1}e^{-(b+T)\lambda}$. (b) El exponente de la posterior es $-\frac{(\mu-m_0)^2}{2\tau^2}-\sum_i\frac{(y_i-\mu)^2}{2\sigma^2}$. Como función de $\mu$ es una parábola: el coeficiente de $\mu^2$ es $-\frac12\bigl(\tau^{-2}+n\sigma^{-2}\bigr)$ y el de $\mu$, $m_0\tau^{-2}+n\bar y\sigma^{-2}$. Completando el cuadrado, es normal con precisión $P=\tau^{-2}+n\sigma^{-2}$ y media $(m_0\tau^{-2}+n\bar y\sigma^{-2})/P$. Multiplicando numerador y denominador por $\sigma^2$ sale [(15.9)](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#eq:rf15-credibilidad).
 
 ∎
 
@@ -308,13 +308,13 @@ Cada celda tiene su $S_c$, y el banco necesita el total $S=\sum_c S_c$. La respu
 
 **Teorema 15.11** (el VaR de una suma comonótona). Si $S_1,\dots,S_C$ son comonótonas, $\operatorname{VaR}_\alpha(S)=\sum_c\operatorname{VaR}_\alpha(S_c)$.
 
-**Demostración · [Teorema 15.11](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-suma-com).** $S=g(U)$ con $g=\sum_c q_c$, no decreciente y continua por la izquierda (lo son los cuantiles). Para $g$ así, $\{u:g(u)\le x\}$ es un intervalo $(0,u_x]$ (con extremos según corresponda), y $g(u)\le x$ equivale a $u\le u_x$, luego $P(g(U)\le x)=u_x$. El menor $x$ con $u_x\ge\alpha$ es $g(\alpha)$: si $x\ge g(\alpha)$, entonces $u_x\ge\alpha$; si $u_x\ge\alpha$, entonces $g(\alpha)\le g(u_x)\le x$. $\blacksquare$
+**Demostración · [Teorema 15.11](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-suma-com).** $S=g(U)$ con $g=\sum_c q_c$, no decreciente y continua por la izquierda (lo son los cuantiles). Para $g$ así, $\{u:g(u)\le x\}$ es un intervalo $(0,u_x]$ (con extremos según corresponda), y $g(u)\le x$ equivale a $u\le u_x$, luego $P(g(U)\le x)=u_x$. El menor $x$ con $u_x\ge\alpha$ es $g(\alpha)$: si $x\ge g(\alpha)$, entonces $u_x\ge\alpha$; si $u_x\ge\alpha$, entonces $g(\alpha)\le g(u_x)\le x$.
 
 ∎
 
 **Teorema 15.12** (suma de Poisson compuestas independientes). Si las $S_c$ son independientes, Poisson $\lambda_c$ con severidad $F_c$, entonces $S$ es Poisson compuesta con $\lambda=\sum_c\lambda_c$ y severidad $F=\sum_c(\lambda_c/\lambda)F_c$.
 
-**Demostración · [Teorema 15.12](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-suma-ind).** La función característica de $S_c$ es $\exp\{\lambda_c(\varphi_c(t)-1)\}$, con $\varphi_c$ la de la severidad. Por independencia, la de $S$ es $\exp\bigl\{\sum_c\lambda_c(\varphi_c(t)-1)\bigr\}=\exp\{\lambda(\varphi(t)-1)\}$ con $\varphi=\sum_c(\lambda_c/\lambda)\varphi_c$, que es la característica de la mezcla $F$. $\blacksquare$
+**Demostración · [Teorema 15.12](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-suma-ind).** La función característica de $S_c$ es $\exp\{\lambda_c(\varphi_c(t)-1)\}$, con $\varphi_c$ la de la severidad. Por independencia, la de $S$ es $\exp\bigl\{\sum_c\lambda_c(\varphi_c(t)-1)\bigr\}=\exp\{\lambda(\varphi(t)-1)\}$ con $\varphi=\sum_c(\lambda_c/\lambda)\varphi_c$, que es la característica de la mezcla $F$.
 
 ∎
 
@@ -352,7 +352,7 @@ $$
 
 La PERT de parámetros $(a,m,c)$ tiene media $(a+4m+c)/6$.
 
-**Demostración · [Teorema 15.13](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-fair).** Los eventos son los intentos que prosperan: por [Proposición 15.2](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-adelgazamiento) (marca «éxito» con probabilidad $v$ en lugar de «supera $u$») su número es $\mathrm{Poisson}(\tau v)$ y sus costos son independientes de ese número, que es justo [(15.1)](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#eq:rf15-compuesta). Con [(15.2)](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#eq:rf15-momentos), $E[S]=\tau v\,E[X]$ y, por independencia, $E[X]=E[P]+E[B]E[Q]=E[P]+\pi E[Q]$. Para la PERT: la media de una beta $(\alpha,\beta)$ es $\alpha/(\alpha+\beta)$ y $\alpha+\beta=2+4=6$. La media en $[a,c]$ es $a+(c-a)\alpha/6=a+\frac{(c-a)+4(m-a)}{6}=\frac{a+4m+c}{6}$. $\blacksquare$
+**Demostración · [Teorema 15.13](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-fair).** Los eventos son los intentos que prosperan: por [Proposición 15.2](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-adelgazamiento) (marca «éxito» con probabilidad $v$ en lugar de «supera $u$») su número es $\mathrm{Poisson}(\tau v)$ y sus costos son independientes de ese número, que es justo [(15.1)](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#eq:rf15-compuesta). Con [(15.2)](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#eq:rf15-momentos), $E[S]=\tau v\,E[X]$ y, por independencia, $E[X]=E[P]+E[B]E[Q]=E[P]+\pi E[Q]$. Para la PERT: la media de una beta $(\alpha,\beta)$ es $\alpha/(\alpha+\beta)$ y $\alpha+\beta=2+4=6$. La media en $[a,c]$ es $a+(c-a)\alpha/6=a+\frac{(c-a)+4(m-a)}{6}=\frac{a+4m+c}{6}$.
 
 ∎
 

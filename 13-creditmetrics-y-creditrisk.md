@@ -39,7 +39,7 @@ El destino de la empresa es el impago si $A\le z_D$, el grado $k$ si $z_{k+1}<A\
 
 **Proposición 13.3** (los cortes reproducen la fila). Si $A\sim N(0,1)$, el destino definido en [Definición 13.2](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-cortes) tiene exactamente las probabilidades de la fila.
 
-**Demostración · [Proposición 13.3](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-fila).** $P(A\le z_D)=\Phi(\Phi^{-1}(m_D))=m_D$. Para el grado $k$, $P(z_{k+1}<A\le z_k)=\Phi(z_k)-\Phi(z_{k+1})$, que por construcción es la suma de $m_D,m_5,\dots,m_k$ menos la de $m_D,m_5,\dots,m_{k+1}$, es decir $m_k$. Si una suma acumulada es 0 o 1 el corte es $-\infty$ o $+\infty$ y la igualdad se mantiene. $\blacksquare$
+**Demostración · [Proposición 13.3](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-fila).** $P(A\le z_D)=\Phi(\Phi^{-1}(m_D))=m_D$. Para el grado $k$, $P(z_{k+1}<A\le z_k)=\Phi(z_k)-\Phi(z_{k+1})$, que por construcción es la suma de $m_D,m_5,\dots,m_k$ menos la de $m_D,m_5,\dots,m_{k+1}$, es decir $m_k$. Si una suma acumulada es 0 o 1 el corte es $-\infty$ o $+\infty$ y la igualdad se mantiene.
 
 ∎
 
@@ -113,7 +113,7 @@ $$
 p_i(y,w)=\Phi\!\left(\frac{t_\nu^{-1}(p_i)\sqrt{w/\nu}-\sqrt\rho\,y}{\sqrt{1-\rho}}\right).\tag{13.5}
 $$
 
-**Demostración · [Proposición 13.6](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-tcond).** El numerador $Z_i=\sqrt\rho\,Y+\sqrt{1-\rho}\,\varepsilon_i$ es $N(0,1)$ e independiente de $W$; luego $Z_i/\sqrt{W/\nu}$ es t con $\nu$ grados de libertad, que es la definición. Por eso $P(A_i\le t_\nu^{-1}(p_i))=p_i$. El suceso $A_i\le t_\nu^{-1}(p_i)$ equivale, con $W=w>0$, a $\varepsilon_i\le\bigl(t_\nu^{-1}(p_i)\sqrt{w/\nu}-\sqrt\rho\,y\bigr)/\sqrt{1-\rho}$. Con $(Y,W)$ fijos solo quedan los $\varepsilon_i$, que son independientes. $\blacksquare$
+**Demostración · [Proposición 13.6](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-tcond).** El numerador $Z_i=\sqrt\rho\,Y+\sqrt{1-\rho}\,\varepsilon_i$ es $N(0,1)$ e independiente de $W$; luego $Z_i/\sqrt{W/\nu}$ es t con $\nu$ grados de libertad, que es la definición. Por eso $P(A_i\le t_\nu^{-1}(p_i))=p_i$. El suceso $A_i\le t_\nu^{-1}(p_i)$ equivale, con $W=w>0$, a $\varepsilon_i\le\bigl(t_\nu^{-1}(p_i)\sqrt{w/\nu}-\sqrt\rho\,y\bigr)/\sqrt{1-\rho}$. Con $(Y,W)$ fijos solo quedan los $\varepsilon_i$, que son independientes.
 
 ∎
 
@@ -169,7 +169,7 @@ P(N=n)=\int_0^\infty e^{-\mu x}\frac{(\mu x)^n}{n!}\,\frac{\alpha^\alpha x^{\alp
 =\frac{\mu^n\alpha^\alpha}{n!\,\Gamma(\alpha)}\int_0^\infty x^{\alpha+n-1}e^{-(\alpha+\mu)x}\,dx .
 $$
 
-La integral vale $\Gamma(\alpha+n)/(\alpha+\mu)^{\alpha+n}$. Separando $\alpha^\alpha/(\alpha+\mu)^\alpha=(1-\delta)^\alpha$ y $\mu^n/(\alpha+\mu)^n=\delta^n$ queda [(13.6)](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#eq:rf13-bn). $\blacksquare$
+La integral vale $\Gamma(\alpha+n)/(\alpha+\mu)^{\alpha+n}$. Separando $\alpha^\alpha/(\alpha+\mu)^\alpha=(1-\delta)^\alpha$ y $\mu^n/(\alpha+\mu)^n=\delta^n$ queda [(13.6)](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#eq:rf13-bn).
 
 ∎
 
@@ -179,7 +179,7 @@ $$
 \operatorname{Var}(L)=u^2\sum_i\lambda_i\nu_i^2+\sigma^2\,E[L]^2 .\tag{13.7}
 $$
 
-**Demostración · [Proposición 13.9](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-momentos).** $E[L\mid S]=uS\sum_i\lambda_i\nu_i$ y $\operatorname{Var}(L\mid S)=u^2S\sum_i\nu_i^2\lambda_i$, porque dado $S$ los $N_i$ son Poisson independientes. Como $E[S]=1$, la primera igualdad sale al tomar esperanza, y la varianza total es $E[\operatorname{Var}(L\mid S)]+\operatorname{Var}(E[L\mid S])$. Para $i\ne j$, $\operatorname{Cov}(N_i,N_j)=\operatorname{Cov}(\lambda_iS,\lambda_jS)=\lambda_i\lambda_j\sigma^2$, pues la covarianza condicional es cero. $\blacksquare$
+**Demostración · [Proposición 13.9](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-momentos).** $E[L\mid S]=uS\sum_i\lambda_i\nu_i$ y $\operatorname{Var}(L\mid S)=u^2S\sum_i\nu_i^2\lambda_i$, porque dado $S$ los $N_i$ son Poisson independientes. Como $E[S]=1$, la primera igualdad sale al tomar esperanza, y la varianza total es $E[\operatorname{Var}(L\mid S)]+\operatorname{Var}(E[L\mid S])$. Para $i\ne j$, $\operatorname{Cov}(N_i,N_j)=\operatorname{Cov}(\lambda_iS,\lambda_jS)=\lambda_i\lambda_j\sigma^2$, pues la covarianza condicional es cero.
 
 ∎
 
@@ -219,7 +219,7 @@ $$
 \Bigl(1+\frac{\mu_k(1-Q_k)}{\alpha_k}\Bigr)^{-\alpha_k}=\Bigl(\frac{\alpha_k+\mu_k-\mu_kQ_k}{\alpha_k}\Bigr)^{-\alpha_k}=\Bigl(\frac{1-\delta_kQ_k}{1-\delta_k}\Bigr)^{-\alpha_k}.
 $$
 
-Los sectores son independientes, así que la FGP total es el producto. $\blacksquare$
+Los sectores son independientes, así que la FGP total es el producto.
 
 ∎
 
@@ -243,7 +243,7 @@ $$
 ng_n=\delta\sum_j\pi_j\bigl(n-j+\alpha j\bigr)g_{n-j},
 $$
 
-que dividido entre $n$ es [(13.9)](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#eq:rf13-rec). $\blacksquare$
+que dividido entre $n$ es [(13.9)](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#eq:rf13-rec).
 
 ∎
 
@@ -343,7 +343,7 @@ La recursión necesita pérdidas **enteras**. Las **bandas de exposición** (*ex
 
 **Proposición 13.12** (qué conserva el bandeado). Con $\lambda_i=p_ie_i/(\nu_iu)$, la pérdida esperada no cambia para ningún $u$. Si además cada $e_i\ge u/2$, el riesgo propio $u^2\sum_i\lambda_i\nu_i^2$ difiere de $\sum_ip_ie_i^2$ en a lo sumo $\mathrm{EL}\cdot u/2$.
 
-**Demostración · [Proposición 13.12](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-banda).** $u\sum_i\lambda_i\nu_i=\sum_ip_ie_i$, que es la pérdida esperada: la primera parte. Para la segunda, $u^2\sum_i\lambda_i\nu_i^2=\sum_ip_ie_i(\nu_iu)$. Restando $\sum_ip_ie_i^2$ queda $\sum_ip_ie_i(\nu_iu-e_i)$. Si $e_i\ge u/2$, el redondeo cumple $|\nu_iu-e_i|\le u/2$, y la suma está acotada por $(u/2)\sum_ip_ie_i$. $\blacksquare$
+**Demostración · [Proposición 13.12](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-banda).** $u\sum_i\lambda_i\nu_i=\sum_ip_ie_i$, que es la pérdida esperada: la primera parte. Para la segunda, $u^2\sum_i\lambda_i\nu_i^2=\sum_ip_ie_i(\nu_iu)$. Restando $\sum_ip_ie_i^2$ queda $\sum_ip_ie_i(\nu_iu-e_i)$. Si $e_i\ge u/2$, el redondeo cumple $|\nu_iu-e_i|\le u/2$, y la suma está acotada por $(u/2)\sum_ip_ie_i$.
 
 ∎
 
@@ -369,7 +369,7 @@ $$
 g_0=e^{h_0},\qquad n\,g_n=\sum_{j=1}^njh_j\,g_{n-j}.\tag{13.10}
 $$
 
-**Demostración · [Teorema 13.13](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-estable).** $h(z)=\sum_k\alpha_k\bigl[\ln(1-\delta_k)-\ln(1-\delta_kQ_k(z))\bigr]$. Para $|\delta_kQ_k(z)|<1$, $-\ln(1-x)=\sum_{m\ge1}x^m/m$. Cada $Q_k$ tiene coeficientes no negativos, así que sus potencias también, y la suma $\sum_{m}(\delta_kQ_k)^m/m$ aporta solo coeficientes $\ge0$ a $h_n$ con $n\ge1$; multiplicados por $\alpha_k>0$ siguen siéndolo. Por último, $G=e^h$ implica $G'=h'G$; comparando los coeficientes de $z^{n-1}$ se obtiene [(13.10)](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#eq:rf13-estable). $\blacksquare$
+**Demostración · [Teorema 13.13](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-estable).** $h(z)=\sum_k\alpha_k\bigl[\ln(1-\delta_k)-\ln(1-\delta_kQ_k(z))\bigr]$. Para $|\delta_kQ_k(z)|<1$, $-\ln(1-x)=\sum_{m\ge1}x^m/m$. Cada $Q_k$ tiene coeficientes no negativos, así que sus potencias también, y la suma $\sum_{m}(\delta_kQ_k)^m/m$ aporta solo coeficientes $\ge0$ a $h_n$ con $n\ge1$; multiplicados por $\alpha_k>0$ siguen siéndolo. Por último, $G=e^h$ implica $G'=h'G$; comparando los coeficientes de $z^{n-1}$ se obtiene [(13.10)](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#eq:rf13-estable).
 
 ∎
 
@@ -389,7 +389,7 @@ Vasicek supone que cada crédito es una parte ínfima del total, y entonces la p
 
 **Proposición 13.14** (límite granular de CreditRisk+). Sea la cartera en la que cada crédito se parte en $k$ piezas iguales (misma PD, exposición $e_i/k$), con la misma $S$, y $L_k$ su pérdida. Entonces $L_k/\mathrm{EL}\to S$ en probabilidad cuando $k\to\infty$.
 
-**Demostración · [Proposición 13.14](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-granular).** Cada pieza tiene intensidad $p_i$ y exposición $e_i/k$. Dado $S$, $E[L_k\mid S]=S\sum_ie_ip_i=S\cdot\mathrm{EL}$ y $\operatorname{Var}(L_k\mid S)=S\sum_ik\,p_i(e_i/k)^2=(S/k)\sum_ip_ie_i^2$. Tomando esperanza, $E\bigl[(L_k-S\cdot\mathrm{EL})^2\bigr]=\sum_ip_ie_i^2/k\to0$. Convergencia en media cuadrática implica convergencia en probabilidad, y basta dividir por $\mathrm{EL}$. $\blacksquare$
+**Demostración · [Proposición 13.14](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-granular).** Cada pieza tiene intensidad $p_i$ y exposición $e_i/k$. Dado $S$, $E[L_k\mid S]=S\sum_ie_ip_i=S\cdot\mathrm{EL}$ y $\operatorname{Var}(L_k\mid S)=S\sum_ik\,p_i(e_i/k)^2=(S/k)\sum_ip_ie_i^2$. Tomando esperanza, $E\bigl[(L_k-S\cdot\mathrm{EL})^2\bigr]=\sum_ip_ie_i^2/k\to0$. Convergencia en media cuadrática implica convergencia en probabilidad, y basta dividir por $\mathrm{EL}$.
 
 ∎
 

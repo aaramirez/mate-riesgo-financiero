@@ -35,7 +35,7 @@ El numerador promedia el producto de las desviaciones: es positivo cuando las do
 
 **Proposición 7.2** (propiedades de la correlación). (a) $-1\le\rho\le1$. (b) $|\rho|=1$ si y solo si $Y=a+bX$ con $b\ne0$, con probabilidad 1. (c) Para constantes $a,c$ y $b,d\ne0$, $\rho(a+bX,c+dY)=\operatorname{signo}(bd)\,\rho(X,Y)$. (d) Si $X$ e $Y$ son independientes, $\rho=0$.
 
-**Demostración · [Proposición 7.2](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-basicas).** Sean $U=(X-EX)/\sigma_X$ y $V=(Y-EY)/\sigma_Y$, de media 0, varianza 1 y $E[UV]=\rho$. Entonces $0\le E[(U\mp V)^2]=2\mp2\rho$, lo que da (a). Si $\rho=\pm1$, $E[(U\mp V)^2]=0$, así que $V=\pm U$ con probabilidad 1: $Y$ es afín en $X$; el recíproco es un cálculo directo, y eso es (b). Para (c), $a+bX$ tiene desviación $|b|\sigma_X$ y $\operatorname{Cov}(a+bX,c+dY)=bd\operatorname{Cov}(X,Y)$: el cociente es $\rho\,bd/|bd|$. Para (d), la independencia da $E[UV]=E[U]E[V]=0$. $\blacksquare$
+**Demostración · [Proposición 7.2](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-basicas).** Sean $U=(X-EX)/\sigma_X$ y $V=(Y-EY)/\sigma_Y$, de media 0, varianza 1 y $E[UV]=\rho$. Entonces $0\le E[(U\mp V)^2]=2\mp2\rho$, lo que da (a). Si $\rho=\pm1$, $E[(U\mp V)^2]=0$, así que $V=\pm U$ con probabilidad 1: $Y$ es afín en $X$; el recíproco es un cálculo directo, y eso es (b). Para (c), $a+bX$ tiene desviación $|b|\sigma_X$ y $\operatorname{Cov}(a+bX,c+dY)=bd\operatorname{Cov}(X,Y)$: el cociente es $\rho\,bd/|bd|$. Para (d), la independencia da $E[UV]=E[U]E[V]=0$.
 
 ∎
 
@@ -63,13 +63,13 @@ La [normal](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariant
 
 **Proposición 7.5** (combinaciones lineales de un vector elíptico). Para todo $\mathbf a\in\mathbb R^d$, $\mathbf a^\top\mathbf X\overset{d}{=}\mathbf a^\top\boldsymbol\mu+\sqrt{\mathbf a^\top\Sigma\mathbf a}\;Y_1$, donde $Y_1=R\,S_1$ tiene una ley que no depende de $\mathbf a$.
 
-**Demostración · [Proposición 7.5](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-lineales).** $\mathbf a^\top\mathbf X-\mathbf a^\top\boldsymbol\mu=R\,(A^\top\mathbf a)^\top\mathbf S$. La uniforme en la esfera no cambia con las rotaciones, así que para cualquier vector $\mathbf b$, $\mathbf b^\top\mathbf S$ tiene la ley de $\|\mathbf b\|\,S_1$. Con $\mathbf b=A^\top\mathbf a$, $\|\mathbf b\|^2=\mathbf a^\top\Sigma\mathbf a$. $\blacksquare$
+**Demostración · [Proposición 7.5](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-lineales).** $\mathbf a^\top\mathbf X-\mathbf a^\top\boldsymbol\mu=R\,(A^\top\mathbf a)^\top\mathbf S$. La uniforme en la esfera no cambia con las rotaciones, así que para cualquier vector $\mathbf b$, $\mathbf b^\top\mathbf S$ tiene la ley de $\|\mathbf b\|\,S_1$. Con $\mathbf b=A^\top\mathbf a$, $\|\mathbf b\|^2=\mathbf a^\top\Sigma\mathbf a$.
 
 ∎
 
 **Corolario 7.6** (VaR en el mundo elíptico). Si $L=\mathbf a^\top\mathbf X$ y $q_\alpha$ es el cuantil $\alpha$ de $Y_1$, entonces $\operatorname{VaR}_\alpha(L)=\mathbf a^\top\boldsymbol\mu+q_\alpha\sqrt{\mathbf a^\top\Sigma\mathbf a}$. Para $\alpha\ge1/2$, $\operatorname{VaR}_\alpha$ es subaditivo sobre las combinaciones de $\mathbf X$.
 
-**Demostración · [Corolario 7.6](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-var-eliptico).** La fórmula sale de [Proposición 7.5](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-lineales) porque el cuantil respeta traslaciones y escalas positivas. Como $\mathbf a\mapsto\|A^\top\mathbf a\|$ es una norma (o seminorma), $\sqrt{(\mathbf a+\mathbf b)^\top\Sigma(\mathbf a+\mathbf b)}\le\sqrt{\mathbf a^\top\Sigma\mathbf a}+\sqrt{\mathbf b^\top\Sigma\mathbf b}$. Por simetría $q_\alpha\ge0$ para $\alpha\ge1/2$, y los términos de la media son lineales. $\blacksquare$
+**Demostración · [Corolario 7.6](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-var-eliptico).** La fórmula sale de [Proposición 7.5](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-lineales) porque el cuantil respeta traslaciones y escalas positivas. Como $\mathbf a\mapsto\|A^\top\mathbf a\|$ es una norma (o seminorma), $\sqrt{(\mathbf a+\mathbf b)^\top\Sigma(\mathbf a+\mathbf b)}\le\sqrt{\mathbf a^\top\Sigma\mathbf a}+\sqrt{\mathbf b^\top\Sigma\mathbf b}$. Por simetría $q_\alpha\ge0$ para $\alpha\ge1/2$, y los términos de la media son lineales.
 
 ∎
 
@@ -95,7 +95,7 @@ Que existan cuatro nubes distintas ya refuta la primera falacia. Además, hay un
 
 **Proposición 7.7** (marginales normales y ρ arbitrario sin normal conjunta). Sea $X\sim N(0,1)$, $c>0$, $Y=X$ si $|X|\le c$ e $Y=-X$ si $|X|>c$. Entonces $Y\sim N(0,1)$, $\rho(c)=1-4\,[c\,\phi(c)+1-\Phi(c)]$ toma todos los valores de $(-1,1)$ y $(X,Y)$ no es normal bivariada.
 
-**Demostración · [Proposición 7.7](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-interruptor).** Como $X$ es simétrica y el cambio de signo actúa sobre el conjunto simétrico $\{|X|>c\}$, $P(Y\le y)=P(X\le y)$. Además $\rho=E[XY]=E[X^2;|X|\le c]-E[X^2;|X|>c]=1-2E[X^2;|X|>c]$. Integrando por partes, $\int_c^\infty x^2\phi=c\,\phi(c)+1-\Phi(c)$, y hay dos colas iguales: $E[X^2;|X|>c]=2[c\phi(c)+1-\Phi(c)]$. La función $\rho(c)$ es continua, vale $-1$ en $c=0$ y tiende a 1. Por último, $X+Y=0$ exactamente cuando $|X|>c$ (o $X=0$): $P(X+Y=0)=P(|X|>c)\in(0,1)$, y una combinación lineal de una normal bivariada es normal, que no tiene átomos sin ser constante. $\blacksquare$
+**Demostración · [Proposición 7.7](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-interruptor).** Como $X$ es simétrica y el cambio de signo actúa sobre el conjunto simétrico $\{|X|>c\}$, $P(Y\le y)=P(X\le y)$. Además $\rho=E[XY]=E[X^2;|X|\le c]-E[X^2;|X|>c]=1-2E[X^2;|X|>c]$. Integrando por partes, $\int_c^\infty x^2\phi=c\,\phi(c)+1-\Phi(c)$, y hay dos colas iguales: $E[X^2;|X|>c]=2[c\phi(c)+1-\Phi(c)]$. La función $\rho(c)$ es continua, vale $-1$ en $c=0$ y tiende a 1. Por último, $X+Y=0$ exactamente cuando $|X|>c$ (o $X=0$): $P(X+Y=0)=P(|X|>c)\in(0,1)$, y una combinación lineal de una normal bivariada es normal, que no tiene átomos sin ser constante.
 
 ∎
 
@@ -137,7 +137,7 @@ $$
 
 y las dos cotas son distribuciones: la de $(F^{-1}(U),G^{-1}(U))$, **comonótona** (*comonotone*), y la de $(F^{-1}(U),G^{-1}(1-U))$, **contramonótona** (*countermonotone*), con $U$ uniforme.
 
-**Demostración · [Teorema 7.9](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-frechet).** La cota superior: $\{X\le x,Y\le y\}$ está contenido en cada uno de los dos sucesos. La inferior: $P(A\cap B)=P(A)+P(B)-P(A\cup B)\ge P(A)+P(B)-1$, y no es negativa. Para alcanzarlas, recuerda que $F^{-1}(u)\le x\iff u\le F(x)$. Entonces $P(F^{-1}(U)\le x,G^{-1}(U)\le y)=P(U\le\min\{F(x),G(y)\})$, que es la cota superior. Y $P(F^{-1}(U)\le x,G^{-1}(1-U)\le y)=P(1-G(y)\le U\le F(x))=\max\{F(x)+G(y)-1,0\}$. $\blacksquare$
+**Demostración · [Teorema 7.9](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-frechet).** La cota superior: $\{X\le x,Y\le y\}$ está contenido en cada uno de los dos sucesos. La inferior: $P(A\cap B)=P(A)+P(B)-P(A\cup B)\ge P(A)+P(B)-1$, y no es negativa. Para alcanzarlas, recuerda que $F^{-1}(u)\le x\iff u\le F(x)$. Entonces $P(F^{-1}(U)\le x,G^{-1}(U)\le y)=P(U\le\min\{F(x),G(y)\})$, que es la cota superior. Y $P(F^{-1}(U)\le x,G^{-1}(1-U)\le y)=P(1-G(y)\le U\le F(x))=\max\{F(x)+G(y)-1,0\}$.
 
 ∎
 
@@ -149,13 +149,13 @@ $$
 \operatorname{Cov}(X,Y)=\int_{-\infty}^\infty\!\!\int_{-\infty}^\infty\big[H(x,y)-F(x)G(y)\big]\,dx\,dy .\tag{7.3}
 $$
 
-**Demostración · [Lema 7.10](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-hoeffding).** Sea $(X',Y')$ una copia independiente de $(X,Y)$. Entonces $E[(X-X')(Y-Y')]=2\operatorname{Cov}(X,Y)$. Para reales $a,a'$, $a-a'=\int_{-\infty}^\infty(\mathbf 1\{a'\le x\}-\mathbf 1\{a\le x\})\,dx$. Multiplicando las dos representaciones y tomando esperanza (Fubini vale por las integrabilidades), el integrando es $E[(\mathbf 1\{X'\le x\}-\mathbf 1\{X\le x\})(\mathbf 1\{Y'\le y\}-\mathbf 1\{Y\le y\})]=2H(x,y)-2F(x)G(y)$. Dividir por 2 termina. $\blacksquare$
+**Demostración · [Lema 7.10](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-hoeffding).** Sea $(X',Y')$ una copia independiente de $(X,Y)$. Entonces $E[(X-X')(Y-Y')]=2\operatorname{Cov}(X,Y)$. Para reales $a,a'$, $a-a'=\int_{-\infty}^\infty(\mathbf 1\{a'\le x\}-\mathbf 1\{a\le x\})\,dx$. Multiplicando las dos representaciones y tomando esperanza (Fubini vale por las integrabilidades), el integrando es $E[(\mathbf 1\{X'\le x\}-\mathbf 1\{X\le x\})(\mathbf 1\{Y'\le y\}-\mathbf 1\{Y\le y\})]=2H(x,y)-2F(x)G(y)$. Dividir por 2 termina.
 
 ∎
 
 **Teorema 7.11** (correlaciones extremas). Con marginales dadas y varianzas finitas, el conjunto de correlaciones posibles es un intervalo $[\rho_{\min},\rho_{\max}]$ con $\rho_{\min}<0<\rho_{\max}$ (si las marginales no son degeneradas). El máximo se alcanza en la conjunta comonótona y el mínimo en la contramonótona.
 
-**Demostración · [Teorema 7.11](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-extremos).** Las varianzas están fijas, así que $\rho$ crece con la covarianza, que por [Lema 7.10](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-hoeffding) crece con $H$ punto a punto: [Teorema 7.9](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-frechet) da los extremos. La mezcla de las dos conjuntas extremas con pesos $\lambda$ y $1-\lambda$ tiene las mismas marginales y covarianza lineal en $\lambda$, así que todo valor intermedio se alcanza. Con $H=FG$ (independencia) la covarianza es 0 y ambas cotas la encierran estrictamente. $\blacksquare$
+**Demostración · [Teorema 7.11](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-extremos).** Las varianzas están fijas, así que $\rho$ crece con la covarianza, que por [Lema 7.10](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-hoeffding) crece con $H$ punto a punto: [Teorema 7.9](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-frechet) da los extremos. La mezcla de las dos conjuntas extremas con pesos $\lambda$ y $1-\lambda$ tiene las mismas marginales y covarianza lineal en $\lambda$, así que todo valor intermedio se alcanza. Con $H=FG$ (independencia) la covarianza es 0 y ambas cotas la encierran estrictamente.
 
 ∎
 
@@ -168,7 +168,7 @@ $$
 \rho_{\max}=\frac{e^{\sigma_1\sigma_2}-1}{\sqrt{(e^{\sigma_1^2}-1)(e^{\sigma_2^2}-1)}} .\tag{7.4}
 $$
 
-**Demostración · [Teorema 7.12](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-lognormal).** Con $Z$ normal estándar, la pareja comonótona es $(e^{\sigma_1Z},e^{\sigma_2Z})$ y la contramonótona $(e^{\sigma_1Z},e^{-\sigma_2Z})$, porque $\Phi^{-1}(1-U)=-\Phi^{-1}(U)$. Con $E[e^{tZ}]=e^{t^2/2}$: $E[X_1X_2]=e^{(\sigma_1\pm\sigma_2)^2/2}$, $E[X_i]=e^{\sigma_i^2/2}$, así que la covarianza es $e^{(\sigma_1^2+\sigma_2^2)/2}(e^{\pm\sigma_1\sigma_2}-1)$. La varianza de $X_i$ es $e^{\sigma_i^2}(e^{\sigma_i^2}-1)$. Al dividir, la exponencial común se cancela. $\blacksquare$
+**Demostración · [Teorema 7.12](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-lognormal).** Con $Z$ normal estándar, la pareja comonótona es $(e^{\sigma_1Z},e^{\sigma_2Z})$ y la contramonótona $(e^{\sigma_1Z},e^{-\sigma_2Z})$, porque $\Phi^{-1}(1-U)=-\Phi^{-1}(U)$. Con $E[e^{tZ}]=e^{t^2/2}$: $E[X_1X_2]=e^{(\sigma_1\pm\sigma_2)^2/2}$, $E[X_i]=e^{\sigma_i^2/2}$, así que la covarianza es $e^{(\sigma_1^2+\sigma_2^2)/2}(e^{\pm\sigma_1\sigma_2}-1)$. La varianza de $X_i$ es $e^{\sigma_i^2}(e^{\sigma_i^2}-1)$. Al dividir, la exponencial común se cancela.
 
 ∎
 
@@ -204,7 +204,7 @@ En una muestra, $\rho_S$ es la correlación de Pearson de los rangos y $\tau$ cu
 
 **Teorema 7.14** (invariancia de los rangos). Si $g$ y $h$ son estrictamente crecientes, $\rho_S(g(X),h(Y))=\rho_S(X,Y)$ y $\tau(g(X),h(Y))=\tau(X,Y)$. Si $g$ es estrictamente decreciente y $h$ creciente, ambas cambian de signo.
 
-**Demostración · [Teorema 7.14](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-invariancia).** Sea $g$ creciente. $P(g(X)\le g(x))=P(X\le x)$, así que la distribución de $g(X)$ evaluada en $g(X)$ es $F(X)$: las variables uniformes de Spearman no cambian. Para Kendall, $g(x)-g(x')$ tiene el signo de $x-x'$, así que los sucesos concordante y discordante son los mismos. Si $g$ decrece, la uniforme pasa de $F(X)$ a $1-F(X)$, lo que cambia el signo de la correlación, y los sucesos concordante y discordante se intercambian. $\blacksquare$
+**Demostración · [Teorema 7.14](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-invariancia).** Sea $g$ creciente. $P(g(X)\le g(x))=P(X\le x)$, así que la distribución de $g(X)$ evaluada en $g(X)$ es $F(X)$: las variables uniformes de Spearman no cambian. Para Kendall, $g(x)-g(x')$ tiene el signo de $x-x'$, así que los sucesos concordante y discordante son los mismos. Si $g$ decrece, la uniforme pasa de $F(X)$ a $1-F(X)$, lo que cambia el signo de la correlación, y los sucesos concordante y discordante se intercambian.
 
 ∎
 
@@ -214,7 +214,7 @@ Como consecuencia, las dos valen 1 en la conjunta comonótona y $-1$ en la contr
 
 **Lema 7.15** (probabilidad del cuadrante). Si $(Z_1,Z_2)$ es normal estándar bivariada con correlación $\rho$, $P(Z_1>0,Z_2>0)=\tfrac14+\dfrac{\arcsin\rho}{2\pi}$.
 
-**Demostración · [Lema 7.15](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-ortante).** Escribe $Z_1=U$ y $Z_2=\rho U+\sqrt{1-\rho^2}\,V$ con $U,V$ normales independientes, y $(U,V)=r(\cos\theta,\sin\theta)$ con $\theta$ uniforme. Sea $\beta=\arcsin\rho$: entonces $Z_2=r\sin(\theta+\beta)$. Se necesita $\theta\in(-\pi/2,\pi/2)$ y $\theta\in(-\beta,\pi-\beta)$; la intersección es $(-\beta,\pi/2)$, de longitud $\pi/2+\beta$. Dividiendo por $2\pi$ sale el resultado. $\blacksquare$
+**Demostración · [Lema 7.15](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-ortante).** Escribe $Z_1=U$ y $Z_2=\rho U+\sqrt{1-\rho^2}\,V$ con $U,V$ normales independientes, y $(U,V)=r(\cos\theta,\sin\theta)$ con $\theta$ uniforme. Sea $\beta=\arcsin\rho$: entonces $Z_2=r\sin(\theta+\beta)$. Se necesita $\theta\in(-\pi/2,\pi/2)$ y $\theta\in(-\beta,\pi-\beta)$; la intersección es $(-\beta,\pi/2)$, de longitud $\pi/2+\beta$. Dividiendo por $2\pi$ sale el resultado.
 
 ∎
 
@@ -224,7 +224,7 @@ $$
 \tau=\frac2\pi\arcsin\rho,\qquad\rho_S=\frac6\pi\arcsin\frac\rho2 .\tag{7.5}
 $$
 
-**Demostración · [Teorema 7.16](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-normal).** Sin perder generalidad, las marginales son estándar. Para $\tau$: $\big((X-X')/\sqrt2,(Y-Y')/\sqrt2\big)$ es normal estándar con correlación $\rho$, y la probabilidad de concordancia es el doble de la de ambas positivas: $\tfrac12+\arcsin\rho/\pi$. Entonces $\tau=2P(\text{conc.})-1=2\arcsin\rho/\pi$. Para Spearman: como $F(X)$ es uniforme de media $1/2$ y varianza $1/12$, $\rho_S=12\,E[F(X)G(Y)]-3$. Con $(X_2,Y_2)$, $(X_3,Y_3)$ copias independientes, $E[F(X)G(Y)]=P(X_2\le X,\;Y_3\le Y)$. El par $(X-X_2,\,Y-Y_3)/\sqrt2$ es normal estándar con correlación $\rho/2$, porque solo $X$ e $Y$ están correlacionadas. Por [Lema 7.15](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-ortante) la probabilidad es $\tfrac14+\arcsin(\rho/2)/2\pi$, y al sustituir sale $\rho_S$. $\blacksquare$
+**Demostración · [Teorema 7.16](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-normal).** Sin perder generalidad, las marginales son estándar. Para $\tau$: $\big((X-X')/\sqrt2,(Y-Y')/\sqrt2\big)$ es normal estándar con correlación $\rho$, y la probabilidad de concordancia es el doble de la de ambas positivas: $\tfrac12+\arcsin\rho/\pi$. Entonces $\tau=2P(\text{conc.})-1=2\arcsin\rho/\pi$. Para Spearman: como $F(X)$ es uniforme de media $1/2$ y varianza $1/12$, $\rho_S=12\,E[F(X)G(Y)]-3$. Con $(X_2,Y_2)$, $(X_3,Y_3)$ copias independientes, $E[F(X)G(Y)]=P(X_2\le X,\;Y_3\le Y)$. El par $(X-X_2,\,Y-Y_3)/\sqrt2$ es normal estándar con correlación $\rho/2$, porque solo $X$ e $Y$ están correlacionadas. Por [Lema 7.15](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-ortante) la probabilidad es $\tfrac14+\arcsin(\rho/2)/2\pi$, y al sustituir sale $\rho_S$.
 
 ∎
 
@@ -258,7 +258,7 @@ $$
 \frac{P(X>x,Y>x)}{P(X>x)}\le\frac{\bar\Phi\big(x\sqrt{2/(1+\rho)}\big)}{\bar\Phi(x)},\qquad\bar\Phi=1-\Phi .
 $$
 
-Si $\rho>-1$, el factor $k=\sqrt{2/(1+\rho)}$ es mayor que 1. Como $\bar\Phi(x)\sim\phi(x)/x$, el cociente se comporta como $\frac1k e^{-(k^2-1)x^2/2}\to0$. (Si $\rho=-1$ el numerador es 0.) Por simetría $\lambda_L=\lambda_U$. $\blacksquare$
+Si $\rho>-1$, el factor $k=\sqrt{2/(1+\rho)}$ es mayor que 1. Como $\bar\Phi(x)\sim\phi(x)/x$, el cociente se comporta como $\frac1k e^{-(k^2-1)x^2/2}\to0$. (Si $\rho=-1$ el numerador es 0.) Por simetría $\lambda_L=\lambda_U$.
 
 ∎
 
@@ -295,7 +295,7 @@ $$
 \rho_A=\frac{\rho}{\sqrt{\rho^2+(1-\rho^2)/v}} .\tag{7.7}
 $$
 
-**Demostración · [Proposición 7.19](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-sesgo).** Escribe $Y=\rho X+\sqrt{1-\rho^2}\,\varepsilon$ con $\varepsilon$ independiente de $X$. Condicionar en $X\in A$ no toca a $\varepsilon$: $\operatorname{Cov}_A(X,Y)=\rho v$ y $\operatorname{Var}_A(Y)=\rho^2v+1-\rho^2$. Luego $\rho_A=\rho v/\sqrt{v(\rho^2v+1-\rho^2)}$, que es [(7.7)](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#eq:rf07-sesgo). $\blacksquare$
+**Demostración · [Proposición 7.19](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-sesgo).** Escribe $Y=\rho X+\sqrt{1-\rho^2}\,\varepsilon$ con $\varepsilon$ independiente de $X$. Condicionar en $X\in A$ no toca a $\varepsilon$: $\operatorname{Cov}_A(X,Y)=\rho v$ y $\operatorname{Var}_A(Y)=\rho^2v+1-\rho^2$. Luego $\rho_A=\rho v/\sqrt{v(\rho^2v+1-\rho^2)}$, que es [(7.7)](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#eq:rf07-sesgo).
 
 ∎
 
@@ -396,7 +396,7 @@ Una tabla de correlaciones no es una lista de números sueltos.
 
 **Proposición 7.20** (qué matrices son de correlación). Una matriz simétrica $R$ con unos en la diagonal es de correlación si y solo si es **semidefinida positiva** (*positive semidefinite*): $\mathbf a^\top R\,\mathbf a\ge0$ para todo $\mathbf a$.
 
-**Demostración · [Proposición 7.20](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-psd).** Si $R$ es la correlación de variables estandarizadas $\mathbf Z$, $\mathbf a^\top R\mathbf a=\operatorname{Var}(\mathbf a^\top\mathbf Z)\ge0$. Al revés, si $R$ es semidefinida positiva, existe $A$ con $AA^\top=R$ y $A\mathbf W$, con $\mathbf W$ normal estándar, tiene covarianza $R$. $\blacksquare$
+**Demostración · [Proposición 7.20](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-psd).** Si $R$ es la correlación de variables estandarizadas $\mathbf Z$, $\mathbf a^\top R\mathbf a=\operatorname{Var}(\mathbf a^\top\mathbf Z)\ge0$. Al revés, si $R$ es semidefinida positiva, existe $A$ con $AA^\top=R$ y $A\mathbf W$, con $\mathbf W$ normal estándar, tiene covarianza $R$.
 
 ∎
 

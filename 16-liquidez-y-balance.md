@@ -68,7 +68,7 @@ Con las cifras del banco, y sin renovar ningún crédito que vence, las tres vis
 
 **Proposición 16.4** (supuestos más severos no alargan el horizonte). Sean dos juegos de flujos con brechas $g_j$ y $g'_j$ tales que $G'_j\le G_j$ en todas las bandas. Entonces el horizonte de supervivencia $\tau'$ no es posterior a $\tau$.
 
-**Demostración · [Proposición 16.4](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-horizonte).** Si $\tau$ existe, $G_\tau<0$, luego $G'_\tau\le G_\tau<0$: la primera banda con $G'<0$ es, a lo sumo, $\tau$. Si $\tau$ no existe, no hay nada que probar. $\blacksquare$
+**Demostración · [Proposición 16.4](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-horizonte).** Si $\tau$ existe, $G_\tau<0$, luego $G'_\tau\le G_\tau<0$: la primera banda con $G'<0$ es, a lo sumo, $\tau$. Si $\tau$ no existe, no hay nada que probar.
 
 ∎
 
@@ -110,7 +110,7 @@ $$
 \frac{\partial\ln D}{\partial k}=\frac1k-\frac1{k+y}-\frac1{k+y-cy}\le\frac1k-\frac{2}{k+y}=\frac{y-k}{k(k+y)},
 $$
 
-porque $k+y-cy\le k+y$. El lado derecho es $\le0$ si $k\ge y$. $\blacksquare$
+porque $k+y-cy\le k+y$. El lado derecho es $\le0$ si $k\ge y$.
 
 ∎
 
@@ -145,7 +145,7 @@ La brecha del banco, en M, es:
 
 **Proposición 16.8** (de dónde salen las dos fórmulas). Con balance constante y la convención de [Definición 16.7](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-reprecio), las expresiones [(16.2)](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#eq:rf16-nii-eve) son el cambio de los intereses de los próximos 12 meses y el cambio del valor presente.
 
-**Demostración · [Proposición 16.8](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-formulas).** Para el margen, con balance constante, el saldo $g_j$ gana la tasa vieja hasta $t_j$ y la tasa nueva durante lo que queda del año, $1-t_j$ si $t_j<1$, y nada si $t_j\ge1$. Su interés cambia en $g_j\,\delta(t_j)(1-t_j)^+$; los pasivos restan con el mismo argumento, y sumar da el cambio total. La segunda: el saldo $g_j$ es $CF_je^{-y_jt_j}$, con $CF_j$ su flujo en $t_j$ e $y_j$ la tasa base. Con la tasa $y_j+\delta(t_j)$ pasa a valer $g_je^{-\delta(t_j)t_j}$. $\blacksquare$
+**Demostración · [Proposición 16.8](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-formulas).** Para el margen, con balance constante, el saldo $g_j$ gana la tasa vieja hasta $t_j$ y la tasa nueva durante lo que queda del año, $1-t_j$ si $t_j<1$, y nada si $t_j\ge1$. Su interés cambia en $g_j\,\delta(t_j)(1-t_j)^+$; los pasivos restan con el mismo argumento, y sumar da el cambio total. La segunda: el saldo $g_j$ es $CF_je^{-y_jt_j}$, con $CF_j$ su flujo en $t_j$ e $y_j$ la tasa base. Con la tasa $y_j+\delta(t_j)$ pasa a valer $g_je^{-\delta(t_j)t_j}$.
 
 ∎
 
@@ -155,7 +155,7 @@ Con $+200$ pb paralelos, $\Delta\mathrm{NII}=+2{,}13$ M y $\Delta\mathrm{EVE}=-4
 
 **Proposición 16.9** (cuándo se mueven en sentidos opuestos). Para un choque paralelo pequeño $\delta$, $\Delta\mathrm{NII}$ y $\Delta\mathrm{EVE}$ tienen signos opuestos si y solo si $AB>0$, donde $A=\sum_jg_j(1-t_j)^+$ y $B=\sum_jg_jt_j$ se suponen los dos distintos de cero.
 
-**Demostración · [Proposición 16.9](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-signos).** Por [(16.2)](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#eq:rf16-nii-eve), $\Delta\mathrm{NII}=\delta A$ exactamente. Además $\Delta\mathrm{EVE}(0)=0$ y su derivada en $\delta=0$ es $-\sum_jg_jt_j=-B$, de modo que $\Delta\mathrm{EVE}=-\delta B+o(\delta)$. El producto es $-\delta^2AB+o(\delta^2)$, negativo para $\delta$ pequeño si $AB>0$ y positivo si $AB<0$. $\blacksquare$
+**Demostración · [Proposición 16.9](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-signos).** Por [(16.2)](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#eq:rf16-nii-eve), $\Delta\mathrm{NII}=\delta A$ exactamente. Además $\Delta\mathrm{EVE}(0)=0$ y su derivada en $\delta=0$ es $-\sum_jg_jt_j=-B$, de modo que $\Delta\mathrm{EVE}=-\delta B+o(\delta)$. El producto es $-\delta^2AB+o(\delta^2)$, negativo para $\delta$ pequeño si $AB>0$ y positivo si $AB<0$.
 
 ∎
 
@@ -181,13 +181,13 @@ $$
 \begin{gathered}\Delta\mathrm{EVE}=-K_1\,\delta+\tfrac12K_2\,\delta^2+R_3,\\ |R_3|\le\frac{|\delta|^3}{6}\sum_j|g_j|\,t_j^3e^{|\delta|t_j}.\end{gathered}\tag{16.3}
 $$
 
-**Demostración · [Teorema 16.11](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-duracion).** $f(\delta)=\Delta\mathrm{EVE}=\sum_jg_j(e^{-\delta t_j}-1)$ es infinitamente derivable, con $f(0)=0$, $f'(0)=-\sum_jg_jt_j$ y $f''(0)=\sum_jg_jt_j^2$. Como $g_j$ es activos menos pasivos de la banda, la primera suma es $D_AA-D_LL=K_1$ y la segunda, $K_2$. El teorema de Taylor con resto de Lagrange da [(16.3)](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#eq:rf16-taylor) con $R_3=\tfrac{\delta^3}{6}f'''(\xi)$ para un $\xi$ entre 0 y $\delta$, y $f'''(\xi)=-\sum_jg_jt_j^3e^{-\xi t_j}$, cuyo valor absoluto no pasa de $\sum|g_j|t_j^3e^{|\delta|t_j}$. $\blacksquare$
+**Demostración · [Teorema 16.11](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-duracion).** $f(\delta)=\Delta\mathrm{EVE}=\sum_jg_j(e^{-\delta t_j}-1)$ es infinitamente derivable, con $f(0)=0$, $f'(0)=-\sum_jg_jt_j$ y $f''(0)=\sum_jg_jt_j^2$. Como $g_j$ es activos menos pasivos de la banda, la primera suma es $D_AA-D_LL=K_1$ y la segunda, $K_2$. El teorema de Taylor con resto de Lagrange da [(16.3)](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#eq:rf16-taylor) con $R_3=\tfrac{\delta^3}{6}f'''(\xi)$ para un $\xi$ entre 0 y $\delta$, y $f'''(\xi)=-\sum_jg_jt_j^3e^{-\xi t_j}$, cuyo valor absoluto no pasa de $\sum|g_j|t_j^3e^{|\delta|t_j}$.
 
 ∎
 
 **Corolario 16.12** (inmunizar no es igualar duraciones). El patrimonio es insensible en primer orden si $K_1=0$, es decir, si $D_L=D_A\,A/L$. La **duración del patrimonio** es $D_E=K_1/E$.
 
-**Demostración · [Corolario 16.12](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-inmunizacion).** $K_1=D_AA-D_LL=0$ equivale a $D_L=D_AA/L$. Como $\Delta E/E\approx-K_1\delta/E$, la duración de $E$ es $K_1/E$. $\blacksquare$
+**Demostración · [Corolario 16.12](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-inmunizacion).** $K_1=D_AA-D_LL=0$ equivale a $D_L=D_AA/L$. Como $\Delta E/E\approx-K_1\delta/E$, la duración de $E$ es $K_1/E$.
 
 ∎
 
@@ -232,7 +232,7 @@ El peor para el valor es el **empinamiento**: −51,20 M, el 28,4 % del CET1. Pa
 
 **Proposición 16.14** (los escenarios se combinan en primer orden). Para choques pequeños, $\Delta\mathrm{EVE}\approx-\sum_jg_jt_j\,\delta(t_j)$, lineal en $\delta$. En particular, el efecto del empinamiento es $-0{,}65$ veces el del corto al alza más $0{,}9$ veces el del largo al alza, hasta términos de segundo orden.
 
-**Demostración · [Proposición 16.14](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-linealidad).** $\Delta\mathrm{EVE}(\delta)=\sum_jg_j(e^{-\delta_jt_j}-1)$, con $\delta_j=\delta(t_j)$. Cada término es $-\delta_jt_j+O(\delta_j^2t_j^2)$, de modo que la suma es lineal salvo un resto cuadrático. El empinamiento es la combinación $-0{,}65\,\delta_{\text{corto}}+0{,}9\,\delta_{\text{largo}}$, y la parte lineal respeta la combinación. $\blacksquare$
+**Demostración · [Proposición 16.14](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-linealidad).** $\Delta\mathrm{EVE}(\delta)=\sum_jg_j(e^{-\delta_jt_j}-1)$, con $\delta_j=\delta(t_j)$. Cada término es $-\delta_jt_j+O(\delta_j^2t_j^2)$, de modo que la suma es lineal salvo un resto cuadrático. El empinamiento es la combinación $-0{,}65\,\delta_{\text{corto}}+0{,}9\,\delta_{\text{largo}}$, y la parte lineal respeta la combinación.
 
 ∎
 
@@ -359,7 +359,7 @@ $$
 
 La convexidad es negativa si y solo si $\lambda'(c)<-1$.
 
-**Demostración · [Teorema 16.16](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-convexidad-negativa).** Escribe $V=1+(c-y)\,q(y)$ con $q=1/(y+\lambda(y))$, porque $(c+\lambda)/(y+\lambda)=1+(c-y)/(y+\lambda)$. Entonces $V'=-q+(c-y)q'$ y $V''=-2q'+(c-y)q''$. En $y=c$ se anulan los términos con $(c-y)$: $V'(c)=-q(c)$ y $V''(c)=-2q'(c)$. Como $q'=-(1+\lambda')/(y+\lambda)^2$, resulta [(16.5)](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#eq:rf16-convex). El signo de $V''(c)$ es el de $1+\lambda'(c)$. $\blacksquare$
+**Demostración · [Teorema 16.16](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-convexidad-negativa).** Escribe $V=1+(c-y)\,q(y)$ con $q=1/(y+\lambda(y))$, porque $(c+\lambda)/(y+\lambda)=1+(c-y)/(y+\lambda)$. Entonces $V'=-q+(c-y)q'$ y $V''=-2q'+(c-y)q''$. En $y=c$ se anulan los términos con $(c-y)$: $V'(c)=-q(c)$ y $V''(c)=-2q'(c)$. Como $q'=-(1+\lambda')/(y+\lambda)^2$, resulta [(16.5)](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#eq:rf16-convex). El signo de $V''(c)$ es el de $1+\lambda'(c)$.
 
 ∎
 
@@ -401,7 +401,7 @@ Resulta: salidas 181, entradas 60, $\mathrm{LCR}=260/121=214{,}9\,\%$, y $\mathr
 
 **Proposición 16.18** (cuánto pesa cada supuesto). Con $N=O-\min(I,0{,}75O)$ las salidas netas, si el tope de las entradas no actúa ($I<0{,}75\,O$), $\partial\,\mathrm{LCR}/\partial w_i=-\mathrm{LCR}\cdot B_i/N$; si actúa, $N=0{,}25\,O$ y la derivada es $-\mathrm{LCR}\cdot 0{,}25B_i/N$. En el NSFR, $\partial\,\mathrm{NSFR}/\partial a_i=F_i/\sum_kr_kA_k$.
 
-**Demostración · [Proposición 16.18](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-sensibilidad).** $\mathrm{LCR}=\mathrm{HQLA}/N$, luego $\partial\mathrm{LCR}/\partial w_i=-(\mathrm{HQLA}/N^2)\,\partial N/\partial w_i$. Sin tope, $\partial N/\partial w_i=B_i$; con tope, $0{,}25B_i$. En el NSFR el denominador no depende de $a_i$ y el numerador es lineal en él. $\blacksquare$
+**Demostración · [Proposición 16.18](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-sensibilidad).** $\mathrm{LCR}=\mathrm{HQLA}/N$, luego $\partial\mathrm{LCR}/\partial w_i=-(\mathrm{HQLA}/N^2)\,\partial N/\partial w_i$. Sin tope, $\partial N/\partial w_i=B_i$; con tope, $0{,}25B_i$. En el NSFR el denominador no depende de $a_i$ y el numerador es lineal en él.
 
 ∎
 

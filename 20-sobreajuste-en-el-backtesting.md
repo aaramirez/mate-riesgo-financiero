@@ -73,13 +73,13 @@ $$
 \nabla g^\top V\nabla g=1-\frac{\mu\,\mu_3}{\sigma^4}+\frac{\mu^2(\mu_4-\sigma^4)}{4\sigma^6}=1-\mathrm{SR}\,\gamma_3+\frac{\mathrm{SR}^2}{4}(\gamma_4-1).
 $$
 
-Usar $s$ (con $T-1$) en lugar de $\sqrt{\hat v}$ no cambia el límite. $\blacksquare$
+Usar $s$ (con $T-1$) en lugar de $\sqrt{\hat v}$ no cambia el límite.
 
 ∎
 
 **Corolario 20.6** (Lo, rendimientos normales). Si además $r_t$ es normal ($\gamma_3=0$, $\gamma_4=3$), la varianza asintótica es $1+\mathrm{SR}^2/2$.
 
-**Demostración · [Corolario 20.6](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-lo).** Sustituye en [(20.1)](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#eq:rf20-mertens): $1-0+\tfrac{3-1}{4}\mathrm{SR}^2=1+\mathrm{SR}^2/2$. $\blacksquare$
+**Demostración · [Corolario 20.6](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-lo).** Sustituye en [(20.1)](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#eq:rf20-mertens): $1-0+\tfrac{3-1}{4}\mathrm{SR}^2=1+\mathrm{SR}^2/2$.
 
 ∎
 
@@ -103,7 +103,7 @@ $$
 \mathrm{SR}_q=\frac{q}{\sqrt{q+2\sum_{k=1}^{q-1}(q-k)\rho_k}}\,\mathrm{SR}.\tag{20.3}
 $$
 
-**Demostración · [Proposición 20.8](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-anual).** La suma $S_q=\sum_{t=1}^q r_t$ tiene media $q\mu$ y varianza $\sum_{t,u}\sigma^2\rho_{|t-u|}$, con $\rho_0=1$. Hay $q$ pares con $t=u$ y $2(q-k)$ pares a distancia $k$, así que $\operatorname{Var}S_q=\sigma^2\bigl[q+2\sum(q-k)\rho_k\bigr]$. Divide la media entre la desviación. $\blacksquare$
+**Demostración · [Proposición 20.8](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-anual).** La suma $S_q=\sum_{t=1}^q r_t$ tiene media $q\mu$ y varianza $\sum_{t,u}\sigma^2\rho_{|t-u|}$, con $\rho_0=1$. Hay $q$ pares con $t=u$ y $2(q-k)$ pares a distancia $k$, así que $\operatorname{Var}S_q=\sigma^2\bigl[q+2\sum(q-k)\rho_k\bigr]$. Divide la media entre la desviación.
 
 ∎
 
@@ -140,7 +140,7 @@ En particular $E[M_2]=1/\sqrt\pi$.
 **Demostración · [Proposición 20.10](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-maximo).** $M_N\le z$ equivale a que las $N$ sean $\le z$, y por independencia $P(M_N\le z)=\Phi(z)^N$. Derivando sale la densidad, y la esperanza es su integral (existe porque $|M_N|\le\sum|Z_n|$). Para $N=2$, integra por partes con $\phi'(z)=-z\phi(z)$:
 
 $$
-E[M_2]=2\int z\phi(z)\Phi(z)\,dz=2\int\phi(z)^2\,dz=\frac{1}{\pi}\int e^{-z^2}dz=\frac1{\sqrt\pi}.\ \blacksquare
+E[M_2]=2\int z\phi(z)\Phi(z)\,dz=2\int\phi(z)^2\,dz=\frac{1}{\pi}\int e^{-z^2}dz=\frac1{\sqrt\pi}.
 $$
 
 ∎
@@ -162,7 +162,7 @@ $$
 Toma $u=b_N$, con $N\bar\Phi(b_N)=1$. Como $\bar\Phi(b_N+a_N)=e^{-1}\bar\Phi(b_N)$ y la razón anterior es decreciente en $x$ y tiende a $e^{-x}$, necesariamente $a_Nb_N\to1$. Luego $N\bar\Phi(b_N+a_Nx)\to e^{-x}$ y
 
 $$
-P(M_N\le b_N+a_Nx)=\Bigl(1-\frac{N\bar\Phi(b_N+a_Nx)}{N}\Bigr)^N\to\exp(-e^{-x}).\ \blacksquare
+P(M_N\le b_N+a_Nx)=\Bigl(1-\frac{N\bar\Phi(b_N+a_Nx)}{N}\Bigr)^N\to\exp(-e^{-x}).
 $$
 
 ∎
@@ -193,7 +193,7 @@ $$
 E\bigl[\max_nZ_n\bigr]=\sqrt{1-\rho}\;E[M_N].\tag{20.8}
 $$
 
-**Demostración · [Proposición 20.12](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-equi).** La varianza es $\rho+1-\rho=1$ y $\operatorname{Cov}(Z_i,Z_j)=\rho$. Como $\sqrt\rho\,W$ es común, $\max Z_n=\sqrt\rho\,W+\sqrt{1-\rho}\max\varepsilon_n$. Se toma la esperanza y $E[W]=0$. $\blacksquare$
+**Demostración · [Proposición 20.12](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-equi).** La varianza es $\rho+1-\rho=1$ y $\operatorname{Cov}(Z_i,Z_j)=\rho$. Como $\sqrt\rho\,W$ es común, $\max Z_n=\sqrt\rho\,W+\sqrt{1-\rho}\max\varepsilon_n$. Se toma la esperanza y $E[W]=0$.
 
 ∎
 
@@ -243,7 +243,7 @@ $$
 \begin{gathered}E[\mathrm{PBO}]=P\Bigl(r\le\tfrac{N+1}{2}\Bigr)\\=\tfrac12\quad(N \text{ par}).\end{gathered}\tag{20.10}
 $$
 
-**Demostración · [Teorema 20.16](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-pbo).** Fija $J$. Las filas de fuera son independientes de las de dentro, de modo que, condicionando en los datos de dentro (que fijan $n^*$), las columnas de fuera siguen siendo intercambiables: cada una ocupa cada puesto con probabilidad $1/N$. En particular lo hace $n^*$. Como $\omega\le\tfrac12$ equivale a $r\le(N+1)/2$, esa probabilidad es $\lfloor(N+1)/2\rfloor/N$. La PBO es el promedio de estos indicadores sobre las particiones, y la linealidad de la esperanza da el resultado, aunque las particiones estén correlacionadas. $\blacksquare$
+**Demostración · [Teorema 20.16](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-pbo).** Fija $J$. Las filas de fuera son independientes de las de dentro, de modo que, condicionando en los datos de dentro (que fijan $n^*$), las columnas de fuera siguen siendo intercambiables: cada una ocupa cada puesto con probabilidad $1/N$. En particular lo hace $n^*$. Como $\omega\le\tfrac12$ equivale a $r\le(N+1)/2$, esa probabilidad es $\lfloor(N+1)/2\rfloor/N$. La PBO es el promedio de estos indicadores sobre las particiones, y la linealidad de la esperanza da el resultado, aunque las particiones estén correlacionadas.
 
 ∎
 
@@ -271,7 +271,7 @@ $$
 \begin{gathered}P\bigl(\operatorname{signo}S_t=\operatorname{signo}S_{t+k}\bigr)\\=\frac12+\frac{\arcsin\rho}{\pi}.\end{gathered}\tag{20.11}
 $$
 
-**Demostración · [Proposición 20.17](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-arcsin).** Las sumas comparten $h-k$ sumandos, así que $\operatorname{Cov}=(h-k)\sigma^2$ y cada varianza es $h\sigma^2$: sale $\rho$. El par estandarizado tiene la ley de $(X,\rho X+\sqrt{1-\rho^2}\,Y)$ con $X,Y$ independientes $N(0,1)$. El vector $(X,Y)$ tiene ángulo uniforme en $[0,2\pi)$. La condición «ambos positivos» es $\cos\theta>0$ y $\cos(\theta-\arccos\rho)>0$: un arco de longitud $\pi-\arccos\rho$. Por simetría, «ambos negativos» mide lo mismo, y la probabilidad de signos iguales es $(\pi-\arccos\rho)/\pi=\tfrac12+\arcsin\rho/\pi$. $\blacksquare$
+**Demostración · [Proposición 20.17](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-arcsin).** Las sumas comparten $h-k$ sumandos, así que $\operatorname{Cov}=(h-k)\sigma^2$ y cada varianza es $h\sigma^2$: sale $\rho$. El par estandarizado tiene la ley de $(X,\rho X+\sqrt{1-\rho^2}\,Y)$ con $X,Y$ independientes $N(0,1)$. El vector $(X,Y)$ tiene ángulo uniforme en $[0,2\pi)$. La condición «ambos positivos» es $\cos\theta>0$ y $\cos(\theta-\arccos\rho)>0$: un arco de longitud $\pi-\arccos\rho$. Por simetría, «ambos negativos» mide lo mismo, y la probabilidad de signos iguales es $(\pi-\arccos\rho)/\pi=\tfrac12+\arcsin\rho/\pi$.
 
 ∎
 
@@ -289,7 +289,7 @@ La cura de López de Prado es quitar del entrenamiento lo que toca la prueba. La
 
 **Proposición 20.18** (purga de un bloque contiguo). Sea el bloque de prueba $\{a,\dots,b\}$. Una observación de entrenamiento $i$ comparte algún rendimiento con alguna etiqueta de prueba si, y solo si, $a-h+1\le i\le b+h-1$. Al quitar además las $e$ siguientes a $b+h-1$, se eliminan como mucho $2(h-1)+e$ observaciones fuera del bloque.
 
-**Demostración · [Proposición 20.18](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-purga).** Las etiquetas de prueba usan los rendimientos $a+1,\dots,b+h$. La de $i$ usa $i+1,\dots,i+h$. Dos intervalos de enteros se cortan si cada inicio es menor o igual que el otro final: $i+1\le b+h$ y $a+1\le i+h$, o sea, $i\le b+h-1$ e $i\ge a-h+1$. Fuera del bloque quedan las $h-1$ de antes, las $h-1$ de después y las $e$ del embargo; en los extremos de la muestra pueden ser menos. $\blacksquare$
+**Demostración · [Proposición 20.18](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-purga).** Las etiquetas de prueba usan los rendimientos $a+1,\dots,b+h$. La de $i$ usa $i+1,\dots,i+h$. Dos intervalos de enteros se cortan si cada inicio es menor o igual que el otro final: $i+1\le b+h$ y $a+1\le i+h$, o sea, $i\le b+h-1$ e $i\ge a-h+1$. Fuera del bloque quedan las $h-1$ de antes, las $h-1$ de después y las $e$ del embargo; en los extremos de la muestra pueden ser menos.
 
 ∎
 
@@ -301,7 +301,7 @@ La validación con purga sigue dando **un** resultado por observación. La **val
 
 **Proposición 20.20** (particiones y caminos). Hay $\binom Nk$ particiones, cada grupo está en prueba en $\binom{N-1}{k-1}=\frac kN\binom Nk$ de ellas, y con esas apariciones se forman $\frac kN\binom Nk$ caminos, cada uno con una predicción por grupo.
 
-**Demostración · [Proposición 20.20](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-cpcv).** Elegir las pruebas es elegir $k$ grupos de $N$. Si el grupo $g$ está, faltan $k-1$ de los otros $N-1$; la identidad $\binom{N-1}{k-1}=\frac kN\binom Nk$ sale de escribir los factoriales. Numera las apariciones de cada grupo de 1 a ese número $\varphi$. El camino $j$ toma, de cada grupo, su $j$-ésima aparición: todos los grupos tienen exactamente $\varphi$, así que hay $\varphi$ caminos y cada aparición se usa una vez. $\blacksquare$
+**Demostración · [Proposición 20.20](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-cpcv).** Elegir las pruebas es elegir $k$ grupos de $N$. Si el grupo $g$ está, faltan $k-1$ de los otros $N-1$; la identidad $\binom{N-1}{k-1}=\frac kN\binom Nk$ sale de escribir los factoriales. Numera las apariciones de cada grupo de 1 a ese número $\varphi$. El camino $j$ toma, de cada grupo, su $j$-ésima aparición: todos los grupos tienen exactamente $\varphi$, así que hay $\varphi$ caminos y cada aparición se usa una vez.
 
 ∎
 
@@ -443,13 +443,13 @@ Con $m$ hipótesis y pruebas al 5 %, aunque todas las nulas sean ciertas, la pro
 
 **Teorema 20.21** (Bonferroni). Rechazar $H_i$ cuando $p_i\le\alpha/m$ controla $\mathrm{FWER}\le\alpha$, con cualquier dependencia.
 
-**Demostración · [Teorema 20.21](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-bonferroni).** Sea $I_0$ el conjunto de las nulas ciertas, con $|I_0|=m_0$, y $P(p_i\le u)\le u$ para ellas. Por la desigualdad de la unión, $P(\exists i\in I_0:p_i\le\alpha/m)\le m_0\alpha/m\le\alpha$. $\blacksquare$
+**Demostración · [Teorema 20.21](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-bonferroni).** Sea $I_0$ el conjunto de las nulas ciertas, con $|I_0|=m_0$, y $P(p_i\le u)\le u$ para ellas. Por la desigualdad de la unión, $P(\exists i\in I_0:p_i\le\alpha/m)\le m_0\alpha/m\le\alpha$.
 
 ∎
 
 **Teorema 20.22** (Holm). Ordena $p_{(1)}\le\dots\le p_{(m)}$ y rechaza en orden mientras $p_{(k)}\le\alpha/(m-k+1)$; al primer fallo, para. Controla $\mathrm{FWER}\le\alpha$ con cualquier dependencia.
 
-**Demostración · [Teorema 20.22](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-holm).** Sea $k_0$ el puesto de la primera nula cierta que se ordena. Antes de ella hay solo falsas, así que $k_0\le m-m_0+1$. Si se rechaza alguna nula cierta, se rechaza la de puesto $k_0$, y entonces $p_{(k_0)}\le\alpha/(m-k_0+1)\le\alpha/m_0$. Por tanto el suceso implica que alguna nula cierta tiene $p_i\le\alpha/m_0$, de probabilidad $\le\alpha$ por la unión. $\blacksquare$
+**Demostración · [Teorema 20.22](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-holm).** Sea $k_0$ el puesto de la primera nula cierta que se ordena. Antes de ella hay solo falsas, así que $k_0\le m-m_0+1$. Si se rechaza alguna nula cierta, se rechaza la de puesto $k_0$, y entonces $p_{(k_0)}\le\alpha/(m-k_0+1)\le\alpha/m_0$. Por tanto el suceso implica que alguna nula cierta tiene $p_i\le\alpha/m_0$, de probabilidad $\le\alpha$ por la unión.
 
 ∎
 
@@ -465,7 +465,7 @@ $$
 E\Bigl[\frac{\mathbf 1\{H_i \text{ rechazada}\}}{\max(R,1)}\Bigr]=\sum_{k=1}^m\frac1kP\Bigl(p_i\le\frac{\alpha k}m\Bigr)P(R_i=k)\le\frac\alpha m\sum_kP(R_i=k)\le\frac\alpha m.
 $$
 
-Sumando sobre las $m_0$ nulas ciertas sale $\mathrm{FDR}\le\alpha m_0/m$. $\blacksquare$
+Sumando sobre las $m_0$ nulas ciertas sale $\mathrm{FDR}\le\alpha m_0/m$.
 
 ∎
 

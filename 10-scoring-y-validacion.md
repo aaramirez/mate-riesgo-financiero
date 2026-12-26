@@ -45,7 +45,7 @@ Un WoE positivo dice que el tramo tiene menos malos que el promedio; uno negativ
 
 **Proposición 10.3** (el IV no es negativo y no baja al partir un tramo). Con $g_j,b_j>0$ se tiene $\mathrm{IV}\ge0$, con igualdad solo si $g_j/G=b_j/B$ en todos los tramos. Además, si un tramo se parte en dos, el IV no disminuye.
 
-**Demostración · [Proposición 10.3](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-iv).** Sean $p_j=g_j/G$ y $q_j=b_j/B$, dos distribuciones sobre los tramos. Cada sumando es $(p_j-q_j)\ln(p_j/q_j)$, y $(x-y)\ln(x/y)\ge0$ para $x,y>0$ porque $x-y$ y $\ln(x/y)$ tienen el mismo signo; vale 0 solo si $x=y$. Para la segunda parte, escribe $\mathrm{IV}=\sum p_j\ln(p_j/q_j)+\sum q_j\ln(q_j/p_j)$. La **desigualdad de la suma logarítmica** (*log sum inequality*) dice que, para $a_1,a_2,c_1,c_2>0$, $a_1\ln\frac{a_1}{c_1}+a_2\ln\frac{a_2}{c_2}\ge(a_1+a_2)\ln\frac{a_1+a_2}{c_1+c_2}$: es la convexidad de $x\ln x$ aplicada a los puntos $a_i/c_i$ con pesos $c_i/(c_1+c_2)$. Aplicada con $(a,c)=(p,q)$ y con $(q,p)$, el tramo partido aporta al menos lo que aportaba junto. $\blacksquare$
+**Demostración · [Proposición 10.3](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-iv).** Sean $p_j=g_j/G$ y $q_j=b_j/B$, dos distribuciones sobre los tramos. Cada sumando es $(p_j-q_j)\ln(p_j/q_j)$, y $(x-y)\ln(x/y)\ge0$ para $x,y>0$ porque $x-y$ y $\ln(x/y)$ tienen el mismo signo; vale 0 solo si $x=y$. Para la segunda parte, escribe $\mathrm{IV}=\sum p_j\ln(p_j/q_j)+\sum q_j\ln(q_j/p_j)$. La **desigualdad de la suma logarítmica** (*log sum inequality*) dice que, para $a_1,a_2,c_1,c_2>0$, $a_1\ln\frac{a_1}{c_1}+a_2\ln\frac{a_2}{c_2}\ge(a_1+a_2)\ln\frac{a_1+a_2}{c_1+c_2}$: es la convexidad de $x\ln x$ aplicada a los puntos $a_i/c_i$ con pesos $c_i/(c_1+c_2)$. Aplicada con $(a,c)=(p,q)$ y con $(q,p)$, el tramo partido aporta al menos lo que aportaba junto.
 
 ∎
 
@@ -53,7 +53,7 @@ Por eso un IV alto con muchos tramos en la muestra de ajuste no prueba nada: par
 
 **Proposición 10.4** (una regresión sobre el WoE). Si la única variable del modelo logístico es el WoE del tramo, $\operatorname{logit}P(\text{malo})=\beta_0+\beta_1w$, y hay al menos dos WoE distintos, la estimación de máxima verosimilitud es $\hat\beta_0=\ln(B/G)$ y $\hat\beta_1=-1$.
 
-**Demostración · [Proposición 10.4](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-woe-logit).** La verosimilitud depende de $\beta$ a través de la probabilidad $\pi_j$ de cada tramo. Sin restricciones, cada $\pi_j$ que maximiza $b_j\ln\pi_j+g_j\ln(1-\pi_j)$ es la tasa observada $b_j/(g_j+b_j)$, es decir, $\operatorname{logit}\pi_j=\ln(b_j/g_j)=\ln(B/G)-w_j$. Esos valores los alcanza la recta con $\beta_0=\ln(B/G)$ y $\beta_1=-1$. Alcanza el máximo sin restricciones, así que es el máximo, y es único porque con dos WoE distintos la recta está determinada. $\blacksquare$
+**Demostración · [Proposición 10.4](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-woe-logit).** La verosimilitud depende de $\beta$ a través de la probabilidad $\pi_j$ de cada tramo. Sin restricciones, cada $\pi_j$ que maximiza $b_j\ln\pi_j+g_j\ln(1-\pi_j)$ es la tasa observada $b_j/(g_j+b_j)$, es decir, $\operatorname{logit}\pi_j=\ln(b_j/g_j)=\ln(B/G)-w_j$. Esos valores los alcanza la recta con $\beta_0=\ln(B/G)$ y $\beta_1=-1$. Alcanza el máximo sin restricciones, así que es el máximo, y es único porque con dos WoE distintos la recta está determinada.
 
 ∎
 
@@ -82,7 +82,7 @@ Cada mora multiplica las **odds** de ser malo (razón $\mathrm{PD}/(1-\mathrm{PD
 
 **Proposición 10.5** (el modelo acierta la media de entrenamiento). Con constante en el modelo, la PD media de los datos de ajuste es igual a la tasa de malos observada en ellos.
 
-**Demostración · [Proposición 10.5](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-media).** La derivada de la log-verosimilitud respecto de $\beta_0$ es $\sum_i(y_i-\mathrm{PD}_i)$, y se anula en el máximo. $\blacksquare$
+**Demostración · [Proposición 10.5](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-media).** La derivada de la log-verosimilitud respecto de $\beta_0$ es $\sum_i(y_i-\mathrm{PD}_i)$, y se anula en el máximo.
 
 ∎
 
@@ -94,7 +94,7 @@ Un analista no quiere leer un 1,84 %. La **tarjeta de puntos** (*scorecard*) ree
 
 **Proposición 10.6** (la escala de puntos). Sean $\text{odds}_b=(1-\mathrm{PD})/\mathrm{PD}=e^{-\eta}$ y $S=O+F\ln\text{odds}_b$, con $F=\mathrm{PDO}/\ln2$ y $O=S_0-F\ln o_0$, donde $S_0$ puntos corresponden a las odds $o_0$. Entonces (a) $S=S_0$ si $\text{odds}_b=o_0$; (b) duplicar las odds suma exactamente PDO puntos; (c) $S=(O-F\beta_0)-\sum_kF\beta_kx_k$: cada variable aporta sus puntos por separado.
 
-**Demostración · [Proposición 10.6](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-puntos).** (a) $S=S_0-F\ln o_0+F\ln o_0=S_0$. (b) $S(2\,\text{odds}_b)-S(\text{odds}_b)=F\ln2=\mathrm{PDO}$. (c) $\ln\text{odds}_b=-\eta=-\beta_0-\sum_k\beta_kx_k$; se multiplica por $F$ y se suma $O$. $\blacksquare$
+**Demostración · [Proposición 10.6](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-puntos).** (a) $S=S_0-F\ln o_0+F\ln o_0=S_0$. (b) $S(2\,\text{odds}_b)-S(\text{odds}_b)=F\ln2=\mathrm{PDO}$. (c) $\ln\text{odds}_b=-\eta=-\beta_0-\sum_k\beta_kx_k$; se multiplica por $F$ y se suma $O$.
 
 ∎
 
@@ -132,13 +132,13 @@ $$
 \mathrm{AUC}=\sum_iP(S_0=s_i)P(S_1>s_i)+\tfrac12\sum_iP(S_0=s_i)P(S_1=s_i),
 $$
 
-y por independencia son $P(S_1>S_0)+\tfrac12P(S_1=S_0)$. Si $S_0$ tiene densidad $f_0$ y $S_1$ también es continua, $\mathrm{AUC}=\int\mathrm{TPR}(u)\,f_0(u)\,du=\int P(S_1>u)f_0(u)\,du=P(S_1>S_0)$. $\blacksquare$
+y por independencia son $P(S_1>S_0)+\tfrac12P(S_1=S_0)$. Si $S_0$ tiene densidad $f_0$ y $S_1$ también es continua, $\mathrm{AUC}=\int\mathrm{TPR}(u)\,f_0(u)\,du=\int P(S_1>u)f_0(u)\,du=P(S_1>S_0)$.
 
 ∎
 
 **Corolario 10.10** (el AUC solo ve el orden). Si $h$ es estrictamente creciente, $h(S)$ tiene la misma curva ROC, el mismo AUC, Gini y KS que $S$.
 
-**Demostración · [Corolario 10.10](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-invariante).** $h(S_1)>h(S_0)$ si y solo si $S_1>S_0$, y el conjunto de pares $(\mathrm{FPR},\mathrm{TPR})$ es el mismo con los umbrales $h(u)$. $\blacksquare$
+**Demostración · [Corolario 10.10](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-invariante).** $h(S_1)>h(S_0)$ si y solo si $S_1>S_0$, y el conjunto de pares $(\mathrm{FPR},\mathrm{TPR})$ es el mismo con los umbrales $h(u)$.
 
 ∎
 
@@ -158,7 +158,7 @@ $$
 \widehat{\mathrm{AUC}}=\frac{R_1-n_1(n_1+1)/2}{n_1n_0}.\tag{10.4}
 $$
 
-**Demostración · [Proposición 10.11](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-rangos).** Cada malo de rango $r$ tiene por debajo $r-1$ observaciones (con empates, medias). De ellas, las que son malos suman, entre todos los malos, $n_1(n_1-1)/2$ pares. Entonces $\sum(r-1)-n_1(n_1-1)/2=R_1-n_1(n_1+1)/2$ cuenta los pares malo-bueno bien ordenados, con medio por empate, y se divide por $n_1n_0$. $\blacksquare$
+**Demostración · [Proposición 10.11](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-rangos).** Cada malo de rango $r$ tiene por debajo $r-1$ observaciones (con empates, medias). De ellas, las que son malos suman, entre todos los malos, $n_1(n_1-1)/2$ pares. Entonces $\sum(r-1)-n_1(n_1-1)/2=R_1-n_1(n_1+1)/2$ cuenta los pares malo-bueno bien ordenados, con medio por empate, y se divide por $n_1n_0$.
 
 ∎
 
@@ -191,7 +191,7 @@ La **curva CAP** (*cumulative accuracy profile*) ordena a los solicitantes del p
 **Demostración · [Teorema 10.12](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-ar).** A umbral $u$, la fracción rechazada es $x=\pi\,\mathrm{TPR}+(1-\pi)\,\mathrm{FPR}$ y la de malos capturados $y=\mathrm{TPR}$. El área bajo la CAP es $\int y\,dx=\pi\int\mathrm{TPR}\,d\mathrm{TPR}+(1-\pi)\int\mathrm{TPR}\,d\mathrm{FPR}=\frac\pi2+(1-\pi)\,\mathrm{AUC}$, porque la regla del trapecio es exacta en segmentos. El modelo perfecto captura todos los malos en la primera fracción $\pi$: su área es $1-\pi/2$. Entonces
 
 $$
-\mathrm{AR}=\frac{\pi/2+(1-\pi)\mathrm{AUC}-1/2}{(1-\pi/2)-1/2}=\frac{(1-\pi)(\mathrm{AUC}-1/2)}{(1-\pi)/2}=2\,\mathrm{AUC}-1.\qquad\blacksquare
+\mathrm{AR}=\frac{\pi/2+(1-\pi)\mathrm{AUC}-1/2}{(1-\pi/2)-1/2}=\frac{(1-\pi)(\mathrm{AUC}-1/2)}{(1-\pi)/2}=2\,\mathrm{AUC}-1.
 $$
 
 ∎
@@ -200,7 +200,7 @@ $$
 
 **Proposición 10.13** (KS y AUC se acotan). Siempre $\mathrm{AUC}\le1-\frac12(1-\mathrm{KS})^2$. Si además la curva ROC es cóncava, $\mathrm{AUC}\ge\frac{1+\mathrm{KS}}2$, es decir, $\mathrm{Gini}\ge\mathrm{KS}$.
 
-**Demostración · [Proposición 10.13](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-cotas).** Por [(10.5)](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#eq:rf10-ks), la curva está bajo $y=\min(1,x+\mathrm{KS})$; el área bajo esa poligonal es 1 menos el triángulo de lado $1-\mathrm{KS}$. Si es cóncava y pasa por $(f,f+\mathrm{KS})$, queda sobre los segmentos de $(0,0)$ a ese punto y de él a $(1,1)$, cuya área es $\frac12f(f+\mathrm{KS})+\frac12(1-f)(f+\mathrm{KS}+1)=\frac{1+\mathrm{KS}}2$. $\blacksquare$
+**Demostración · [Proposición 10.13](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-cotas).** Por [(10.5)](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#eq:rf10-ks), la curva está bajo $y=\min(1,x+\mathrm{KS})$; el área bajo esa poligonal es 1 menos el triángulo de lado $1-\mathrm{KS}$. Si es cóncava y pasa por $(f,f+\mathrm{KS})$, queda sobre los segmentos de $(0,0)$ a ese punto y de él a $(1,1)$, cuya área es $\frac12f(f+\mathrm{KS})+\frac12(1-f)(f+\mathrm{KS}+1)=\frac{1+\mathrm{KS}}2$.
 
 ∎
 
@@ -332,7 +332,7 @@ $$
 
 **Proposición 10.15** (la referencia de Hosmer-Lemeshow en datos nuevos). Si las PD se fijaron sin ver los datos, los créditos son independientes y $n_g\bar p_g$ es grande, $H$ es aproximadamente $\chi^2_G$.
 
-**Demostración · [Proposición 10.15](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-hl-chi).** Con PD distintas dentro del grado, $O_g$ es suma de Bernoulli independientes; con los $p_i$ cercanos entre sí su varianza es cercana a $n_g\bar p_g(1-\bar p_g)$. Por el teorema central del límite, cada $Z_g=(O_g-n_g\bar p_g)/\sqrt{n_g\bar p_g(1-\bar p_g)}$ es aproximadamente $N(0,1)$, y los grupos son independientes. $H=\sum Z_g^2$ es aproximadamente $\chi^2_G$. $\blacksquare$
+**Demostración · [Proposición 10.15](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-hl-chi).** Con PD distintas dentro del grado, $O_g$ es suma de Bernoulli independientes; con los $p_i$ cercanos entre sí su varianza es cercana a $n_g\bar p_g(1-\bar p_g)$. Por el teorema central del límite, cada $Z_g=(O_g-n_g\bar p_g)/\sqrt{n_g\bar p_g(1-\bar p_g)}$ es aproximadamente $N(0,1)$, y los grupos son independientes. $H=\sum Z_g^2$ es aproximadamente $\chi^2_G$.
 
 ∎
 
@@ -362,7 +362,7 @@ Las clases son, casi siempre, los deciles de puntuación de la muestra de ajuste
 
 **Teorema 10.17** (el PSI es una divergencia simétrica). Sea $\mathrm{KL}(q\|p)=\sum_jq_j\ln(q_j/p_j)$ la divergencia **KL** (*Kullback-Leibler divergence*, divergencia de Kullback-Leibler). Entonces $\mathrm{PSI}=\mathrm{KL}(q\|p)+\mathrm{KL}(p\|q)$. En particular, $\mathrm{PSI}\ge0$, vale 0 solo si $p=q$, es simétrico en $p$ y $q$, y no sube al juntar clases.
 
-**Demostración · [Teorema 10.17](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-psi-kl).** $\mathrm{KL}(q\|p)+\mathrm{KL}(p\|q)=\sum q_j\ln\frac{q_j}{p_j}+\sum p_j\ln\frac{p_j}{q_j}=\sum(q_j-p_j)\ln\frac{q_j}{p_j}$, porque $\ln(p_j/q_j)=-\ln(q_j/p_j)$. Cada KL es no negativa: por Jensen con la función convexa $-\ln$, $\mathrm{KL}(q\|p)=E_q[-\ln(p/q)]\ge-\ln E_q[p/q]=-\ln\sum p_j=0$, con igualdad solo si $p/q$ es constante, es decir, $p=q$. La simetría es evidente en la suma, y al juntar clases se aplica a cada KL la desigualdad de la suma logarítmica de [Proposición 10.3](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-iv). $\blacksquare$
+**Demostración · [Teorema 10.17](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-psi-kl).** $\mathrm{KL}(q\|p)+\mathrm{KL}(p\|q)=\sum q_j\ln\frac{q_j}{p_j}+\sum p_j\ln\frac{p_j}{q_j}=\sum(q_j-p_j)\ln\frac{q_j}{p_j}$, porque $\ln(p_j/q_j)=-\ln(q_j/p_j)$. Cada KL es no negativa: por Jensen con la función convexa $-\ln$, $\mathrm{KL}(q\|p)=E_q[-\ln(p/q)]\ge-\ln E_q[p/q]=-\ln\sum p_j=0$, con igualdad solo si $p/q$ es constante, es decir, $p=q$. La simetría es evidente en la suma, y al juntar clases se aplica a cada KL la desigualdad de la suma logarítmica de [Proposición 10.3](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-iv).
 
 ∎
 
@@ -398,7 +398,7 @@ $$
 t^*=\frac{c_{FP}}{c_{FP}+c_{FN}} .\tag{10.8}
 $$
 
-**Demostración · [Teorema 10.18](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-corte).** Una regla decide, para cada $x$, rechazar o aprobar, y la pérdida esperada es la esperanza de la pérdida condicional a $x$. Aprobar cuesta en promedio $c_{FN}\,p(x)$; rechazar, $c_{FP}(1-p(x))$. Se minimiza punto a punto: rechazar es mejor si $c_{FP}(1-p)<c_{FN}\,p$, es decir, $p>c_{FP}/(c_{FP}+c_{FN})$. $\blacksquare$
+**Demostración · [Teorema 10.18](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-corte).** Una regla decide, para cada $x$, rechazar o aprobar, y la pérdida esperada es la esperanza de la pérdida condicional a $x$. Aprobar cuesta en promedio $c_{FN}\,p(x)$; rechazar, $c_{FP}(1-p(x))$. Se minimiza punto a punto: rechazar es mejor si $c_{FP}(1-p)<c_{FN}\,p$, es decir, $p>c_{FP}/(c_{FP}+c_{FN})$.
 
 ∎
 
@@ -416,7 +416,7 @@ A veces se conservan todos los malos y solo una fracción $\gamma$ de los buenos
 
 **Teorema 10.19** (la corrección de la constante al submuestrear). Si cada bueno se conserva con probabilidad $\gamma$, sin mirar $x$, y todos los malos, entonces en la muestra resultante $\operatorname{logit}P'(\text{malo}\mid x)=\operatorname{logit}P(\text{malo}\mid x)-\ln\gamma$.
 
-**Demostración · [Teorema 10.19](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-prior).** Sea $C$ el indicador de conservado. Por Bayes, $P(D=1\mid x,C=1)/P(D=0\mid x,C=1)=\dfrac{P(C=1\mid D=1)\,P(D=1\mid x)}{P(C=1\mid D=0)\,P(D=0\mid x)}$, porque la selección no depende de $x$ dado $D$. La razón de las $C$ es $1/\gamma$, y el logaritmo da el resultado. $\blacksquare$
+**Demostración · [Teorema 10.19](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-prior).** Sea $C$ el indicador de conservado. Por Bayes, $P(D=1\mid x,C=1)/P(D=0\mid x,C=1)=\dfrac{P(C=1\mid D=1)\,P(D=1\mid x)}{P(C=1\mid D=0)\,P(D=0\mid x)}$, porque la selección no depende de $x$ dado $D$. La razón de las $C$ es $1/\gamma$, y el logaritmo da el resultado.
 
 ∎
 
@@ -430,7 +430,7 @@ El banco solo sabe si pagaron los que **aprobó**, pero el modelo se usará sobr
 
 **Proposición 10.20** (cuándo la selección no sesga). Sea $A$ el indicador de aprobado. Si $A$ es independiente de $D$ dado $x$ (la regla solo usó variables que el modelo ve), entonces $P(D=1\mid x,A=1)=P(D=1\mid x)$.
 
-**Demostración · [Proposición 10.20](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-seleccion).** Es la definición de independencia condicional: $P(D=1,A=1\mid x)=P(D=1\mid x)P(A=1\mid x)$, y se divide por $P(A=1\mid x)>0$. $\blacksquare$
+**Demostración · [Proposición 10.20](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-seleccion).** Es la definición de independencia condicional: $P(D=1,A=1\mid x)=P(D=1\mid x)P(A=1\mid x)$, y se divide por $P(A=1\mid x)>0$.
 
 ∎
 

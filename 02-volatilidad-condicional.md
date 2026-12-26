@@ -45,7 +45,7 @@ $$
 \hat\sigma^2_{t+2}-\hat\sigma^2_{t+1}=\frac{r_{t+1}^2-r_{t+1-m}^2}{m}.\tag{2.2}
 $$
 
-**Demostración · [Proposición 2.2](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-fantasma).** Las dos sumas de [(2.1)](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#eq:rf02-ventana) comparten los $m-1$ términos $r_t^2,\dots,r_{t-m+2}^2$. Al restarlas solo quedan el que entra, $r_{t+1}^2$, y el que sale, $r_{t+1-m}^2$, ambos divididos entre $m$. $\blacksquare$
+**Demostración · [Proposición 2.2](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-fantasma).** Las dos sumas de [(2.1)](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#eq:rf02-ventana) comparten los $m-1$ términos $r_t^2,\dots,r_{t-m+2}^2$. Al restarlas solo quedan el que entra, $r_{t+1}^2$, y el que sale, $r_{t+1-m}^2$, ambos divididos entre $m$.
 
 ∎
 
@@ -75,7 +75,7 @@ $$
 
 los pesos (incluido el del valor inicial) suman 1, y en una historia infinita la **edad media** del dato es $\lambda/(1-\lambda)$ días.
 
-**Demostración · [Proposición 2.4](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-pesos).** La fórmula se prueba por inducción: para $t=1$ es la definición; si vale en $t-1$, al multiplicarla por $\lambda$ y sumar $(1-\lambda)r_t^2$ se obtiene la de $t$. La suma de pesos es $(1-\lambda)\sum_{k=0}^{t-1}\lambda^k+\lambda^t=(1-\lambda^t)+\lambda^t=1$. Con $t\to\infty$ el dato de antigüedad $k$ pesa $(1-\lambda)\lambda^k$ y la edad media es $(1-\lambda)\sum_k k\lambda^k=(1-\lambda)\dfrac{\lambda}{(1-\lambda)^2}=\dfrac{\lambda}{1-\lambda}$. $\blacksquare$
+**Demostración · [Proposición 2.4](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-pesos).** La fórmula se prueba por inducción: para $t=1$ es la definición; si vale en $t-1$, al multiplicarla por $\lambda$ y sumar $(1-\lambda)r_t^2$ se obtiene la de $t$. La suma de pesos es $(1-\lambda)\sum_{k=0}^{t-1}\lambda^k+\lambda^t=(1-\lambda^t)+\lambda^t=1$. Con $t\to\infty$ el dato de antigüedad $k$ pesa $(1-\lambda)\lambda^k$ y la edad media es $(1-\lambda)\sum_k k\lambda^k=(1-\lambda)\dfrac{\lambda}{(1-\lambda)^2}=\dfrac{\lambda}{1-\lambda}$.
 
 ∎
 
@@ -97,7 +97,7 @@ Si se escribe $r_t=\sigma_tz_t$ con $z_t$ independientes, de media 0 y varianza 
 
 **Proposición 2.5** (el EWMA como modelo se apaga). Sean $z_t$ independientes, con la misma distribución, de media 0 y varianza 1, con $P(z^2\neq1)>0$, y $\sigma^2_{t+1}=\sigma^2_t\,(\lambda+(1-\lambda)z_t^2)$ con $\sigma^2_1>0$. Entonces $\mathbb E[\sigma^2_t]=\sigma^2_1$ para todo $t$, pero $\sigma^2_t\to0$ casi seguramente.
 
-**Demostración · [Proposición 2.5](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-igarch0).** Sea $A_t=\lambda+(1-\lambda)z_t^2>0$. Como $\sigma^2_t=\sigma^2_1\prod_{s<t}A_s$ y los $A_s$ son independientes con $\mathbb E[A_s]=1$, la esperanza es $\sigma^2_1$. Además $\ln\sigma^2_t=\ln\sigma^2_1+\sum_{s<t}\ln A_s$, un paseo al azar. $A_s$ no es constante, así que por la desigualdad de Jensen (estricta) $\mathbb E[\ln A_s]<\ln\mathbb E[A_s]=0$. Por la ley fuerte de los grandes números, $\frac1t\ln\sigma^2_t\to\mathbb E[\ln A]<0$, de modo que $\ln\sigma^2_t\to-\infty$. $\blacksquare$
+**Demostración · [Proposición 2.5](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-igarch0).** Sea $A_t=\lambda+(1-\lambda)z_t^2>0$. Como $\sigma^2_t=\sigma^2_1\prod_{s<t}A_s$ y los $A_s$ son independientes con $\mathbb E[A_s]=1$, la esperanza es $\sigma^2_1$. Además $\ln\sigma^2_t=\ln\sigma^2_1+\sum_{s<t}\ln A_s$, un paseo al azar. $A_s$ no es constante, así que por la desigualdad de Jensen (estricta) $\mathbb E[\ln A_s]<\ln\mathbb E[A_s]=0$. Por la ley fuerte de los grandes números, $\frac1t\ln\sigma^2_t\to\mathbb E[\ln A]<0$, de modo que $\ln\sigma^2_t\to-\infty$.
 
 ∎
 
@@ -131,7 +131,7 @@ $$
 \sigma^2_t=\omega\Bigl(1+\sum_{k\ge1}\prod_{i=1}^{k}(\alpha_1z_{t-i}^2+\beta_1)\Bigr).
 $$
 
-Todos los términos son no negativos y, por independencia, la esperanza del producto $k$-ésimo es $(\alpha_1+\beta_1)^k$. Por convergencia monótona, $\mathbb E[\sigma^2_t]=\omega\sum_{k\ge0}\phi^k=V<\infty$, así que la serie es finita casi seguramente y cumple la recursión. Por ser la misma función de los $z$ anteriores para cada $t$, $\sigma_t$ y $\varepsilon_t=\sigma_tz_t$ son estacionarios, con media 0 y varianza $V$, y además $\mathbb E[\varepsilon_t\varepsilon_{t+k}]=\mathbb E[\varepsilon_t\sigma_{t+k}]\,\mathbb E[z_{t+k}]=0$ para $k\ge1$. $\blacksquare$
+Todos los términos son no negativos y, por independencia, la esperanza del producto $k$-ésimo es $(\alpha_1+\beta_1)^k$. Por convergencia monótona, $\mathbb E[\sigma^2_t]=\omega\sum_{k\ge0}\phi^k=V<\infty$, así que la serie es finita casi seguramente y cumple la recursión. Por ser la misma función de los $z$ anteriores para cada $t$, $\sigma_t$ y $\varepsilon_t=\sigma_tz_t$ son estacionarios, con media 0 y varianza $V$, y además $\mathbb E[\varepsilon_t\varepsilon_{t+k}]=\mathbb E[\varepsilon_t\sigma_{t+k}]\,\mathbb E[z_{t+k}]=0$ para $k\ge1$.
 
 ∎
 
@@ -139,7 +139,7 @@ Los rendimientos no se correlacionan, pero **no son independientes**: sus cuadra
 
 **Proposición 2.8** (los cuadrados siguen un ARMA(1,1)). Con $v_t=\varepsilon_t^2-\sigma_t^2$, que tiene media condicional cero, $\varepsilon^2_{t+1}=\omega+(\alpha_1+\beta_1)\varepsilon^2_t+v_{t+1}-\beta_1v_t$.
 
-**Demostración · [Proposición 2.8](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-arma).** Sustituye $\sigma_t^2=\varepsilon_t^2-v_t$ y $\sigma_{t+1}^2=\varepsilon_{t+1}^2-v_{t+1}$ en [(2.4)](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#eq:rf02-garch) y despeja. Además $\mathbb E[v_{t+1}\mid\mathcal F_t]=\sigma_{t+1}^2\,\mathbb E[z^2-1]=0$. $\blacksquare$
+**Demostración · [Proposición 2.8](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-arma).** Sustituye $\sigma_t^2=\varepsilon_t^2-v_t$ y $\sigma_{t+1}^2=\varepsilon_{t+1}^2-v_{t+1}$ en [(2.4)](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#eq:rf02-garch) y despeja. Además $\mathbb E[v_{t+1}\mid\mathcal F_t]=\sigma_{t+1}^2\,\mathbb E[z^2-1]=0$.
 
 ∎
 
@@ -151,7 +151,7 @@ $$
 \kappa=3\,\frac{1-(\alpha_1+\beta_1)^2}{1-(\alpha_1+\beta_1)^2-2\alpha_1^2}\ge3 .\tag{2.6}
 $$
 
-**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-curtosis).** Sean $v=V$, $s=\mathbb E[\sigma_t^4]$ y $A_t=\alpha_1z_t^2+\beta_1$, con $\mathbb E[A_t]=\phi$ y $\mathbb E[A_t^2]=3\alpha_1^2+2\alpha_1\beta_1+\beta_1^2=\phi^2+2\alpha_1^2$. Primero, $s<\infty$: en la serie $\sigma^2_t=\omega\bigl(1+\sum_{k\ge1}\prod_{i=1}^kA_{t-i}\bigr)$ los factores son independientes, así que la norma $\|Y\|_2=\sqrt{\mathbb E[Y^2]}$ del producto $k$-ésimo es $(\mathbb E[A^2])^{k/2}$. Por la desigualdad de Minkowski y la convergencia monótona, $\|\sigma^2_t\|_2\le\omega\sum_{k\ge0}(\mathbb E[A^2])^{k/2}$, que es finita porque $\mathbb E[A^2]<1$. Ahora, elevando $\sigma^2_{t+1}=\omega+A_t\sigma^2_t$ al cuadrado y tomando esperanzas, $s=\omega^2+2\omega\phi v+(\phi^2+2\alpha_1^2)s$. Como $\omega=(1-\phi)v$, queda $s\,(1-\phi^2-2\alpha_1^2)=\omega^2+2\omega\phi v=v^2(1-\phi^2)$. Por último, $\mathbb E[\varepsilon^4]=\mathbb E[z^4]\,s=3s$ y $\kappa=3s/v^2$. $\blacksquare$
+**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-curtosis).** Sean $v=V$, $s=\mathbb E[\sigma_t^4]$ y $A_t=\alpha_1z_t^2+\beta_1$, con $\mathbb E[A_t]=\phi$ y $\mathbb E[A_t^2]=3\alpha_1^2+2\alpha_1\beta_1+\beta_1^2=\phi^2+2\alpha_1^2$. Primero, $s<\infty$: en la serie $\sigma^2_t=\omega\bigl(1+\sum_{k\ge1}\prod_{i=1}^kA_{t-i}\bigr)$ los factores son independientes, así que la norma $\|Y\|_2=\sqrt{\mathbb E[Y^2]}$ del producto $k$-ésimo es $(\mathbb E[A^2])^{k/2}$. Por la desigualdad de Minkowski y la convergencia monótona, $\|\sigma^2_t\|_2\le\omega\sum_{k\ge0}(\mathbb E[A^2])^{k/2}$, que es finita porque $\mathbb E[A^2]<1$. Ahora, elevando $\sigma^2_{t+1}=\omega+A_t\sigma^2_t$ al cuadrado y tomando esperanzas, $s=\omega^2+2\omega\phi v+(\phi^2+2\alpha_1^2)s$. Como $\omega=(1-\phi)v$, queda $s\,(1-\phi^2-2\alpha_1^2)=\omega^2+2\omega\phi v=v^2(1-\phi^2)$. Por último, $\mathbb E[\varepsilon^4]=\mathbb E[z^4]\,s=3s$ y $\kappa=3s/v^2$.
 
 ∎
 
@@ -177,7 +177,7 @@ Si los choques no son normales y aun así se maximiza [(2.7)](https://aaramirez.
 
 **Proposición 2.10** (la cuasi verosimilitud normal apunta a la varianza correcta). Si $\mathbb E[\varepsilon\mid\mathcal F]=0$ y $\mathbb E[\varepsilon^2\mid\mathcal F]=\sigma^2>0$, la función $g(h)=\mathbb E\bigl[-\ln h-\varepsilon^2/h\mid\mathcal F\bigr]$, con $h>0$ conocido con la información de $\mathcal F$, se maximiza en $h=\sigma^2$, sea cual sea la distribución de $\varepsilon$.
 
-**Demostración · [Proposición 2.10](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-qmle).** $g(h)=-\ln h-\sigma^2/h$ y $g'(h)=(\sigma^2-h)/h^2$, positiva si $h<\sigma^2$ y negativa si $h>\sigma^2$. El máximo está en $h=\sigma^2$. $\blacksquare$
+**Demostración · [Proposición 2.10](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-qmle).** $g(h)=-\ln h-\sigma^2/h$ y $g'(h)=(\sigma^2-h)/h^2$, positiva si $h<\sigma^2$ y negativa si $h>\sigma^2$. El máximo está en $h=\sigma^2$.
 
 ∎
 
@@ -234,7 +234,7 @@ $$
 \mathbb E[\sigma^2_{t+h}\mid\mathcal F_t]=\omega+\phi\,\mathbb E[\sigma^2_{t+h-1}\mid\mathcal F_t].
 $$
 
-Como $\omega=(1-\phi)V$, restando $V$ queda $\mathbb E[\sigma^2_{t+h}\mid\mathcal F_t]-V=\phi\,\bigl(\mathbb E[\sigma^2_{t+h-1}\mid\mathcal F_t]-V\bigr)$, y la hipótesis de inducción completa la prueba. $\blacksquare$
+Como $\omega=(1-\phi)V$, restando $V$ queda $\mathbb E[\sigma^2_{t+h}\mid\mathcal F_t]-V=\phi\,\bigl(\mathbb E[\sigma^2_{t+h-1}\mid\mathcal F_t]-V\bigr)$, y la hipótesis de inducción completa la prueba.
 
 ∎
 
@@ -244,7 +244,7 @@ $$
 \sum_{k=1}^{h}\mathbb E[\sigma^2_{t+k}\mid\mathcal F_t]=hV+(\sigma^2_{t+1}-V)\,\frac{1-\phi^h}{1-\phi}.\tag{2.9}
 $$
 
-**Demostración · [Corolario 2.12](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-acumulada).** Para $i<j$, $\mathbb E[\varepsilon_{t+i}\varepsilon_{t+j}\mid\mathcal F_t]=\mathbb E[\varepsilon_{t+i}\sigma_{t+j}\mid\mathcal F_t]\,\mathbb E[z_{t+j}]=0$, de modo que la varianza de la suma es la suma de las varianzas. Sumando [(2.8)](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#eq:rf02-pron) desde $h=1$ queda la serie geométrica. $\blacksquare$
+**Demostración · [Corolario 2.12](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-acumulada).** Para $i<j$, $\mathbb E[\varepsilon_{t+i}\varepsilon_{t+j}\mid\mathcal F_t]=\mathbb E[\varepsilon_{t+i}\sigma_{t+j}\mid\mathcal F_t]\,\mathbb E[z_{t+j}]=0$, de modo que la varianza de la suma es la suma de las varianzas. Sumando [(2.8)](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#eq:rf02-pron) desde $h=1$ queda la serie geométrica.
 
 ∎
 
@@ -379,7 +379,7 @@ La curva de $\sigma_{t+1}$ en función del rendimiento de hoy es la **curva de i
 
 **Proposición 2.14** (estacionariedad del GJR). Si $z_t$ es simétrico, hay varianza incondicional finita si y solo si $\alpha_1+\gamma/2+\beta_1<1$, y vale $\omega/(1-\alpha_1-\gamma/2-\beta_1)$.
 
-**Demostración · [Proposición 2.14](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-gjrest).** La recursión es $\sigma^2_{t+1}=\omega+A_t\sigma^2_t$ con $A_t=\alpha_1z_t^2+\gamma z_t^2\mathbf 1\{z_t<0\}+\beta_1$. Por simetría, $\mathbb E[z^2\mathbf 1\{z<0\}]=\mathbb E[z^2\mathbf 1\{z>0\}]$, y los dos suman $\mathbb E[z^2]=1$ (el punto $z=0$ no aporta), así que cada uno vale $1/2$ y $\mathbb E[A_t]=\alpha_1+\gamma/2+\beta_1$. El resto es la prueba de [Teorema 2.7](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-estacionario) con ese valor en lugar de $\phi$. $\blacksquare$
+**Demostración · [Proposición 2.14](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-gjrest).** La recursión es $\sigma^2_{t+1}=\omega+A_t\sigma^2_t$ con $A_t=\alpha_1z_t^2+\gamma z_t^2\mathbf 1\{z_t<0\}+\beta_1$. Por simetría, $\mathbb E[z^2\mathbf 1\{z<0\}]=\mathbb E[z^2\mathbf 1\{z>0\}]$, y los dos suman $\mathbb E[z^2]=1$ (el punto $z=0$ no aporta), así que cada uno vale $1/2$ y $\mathbb E[A_t]=\alpha_1+\gamma/2+\beta_1$. El resto es la prueba de [Teorema 2.7](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-estacionario) con ese valor en lugar de $\phi$.
 
 ∎
 
@@ -410,7 +410,7 @@ Toda matriz de covarianzas debe ser **definida positiva** (*positive definite*):
 
 **Proposición 2.15** (el EWMA multivariante conserva la definida positividad). Si $\Sigma_1$ es definida positiva y $\lambda\in(0,1)$, todas las $\Sigma_t$ de [(2.11)](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#eq:rf02-mewma) lo son.
 
-**Demostración · [Proposición 2.15](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-pd).** Por inducción: para $w\ne0$, $w^\top\Sigma_{t+1}w=\lambda\,w^\top\Sigma_tw+(1-\lambda)(w^\top\mathbf r_t)^2\ge\lambda\,w^\top\Sigma_tw>0$. $\blacksquare$
+**Demostración · [Proposición 2.15](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-pd).** Por inducción: para $w\ne0$, $w^\top\Sigma_{t+1}w=\lambda\,w^\top\Sigma_tw+(1-\lambda)(w^\top\mathbf r_t)^2\ge\lambda\,w^\top\Sigma_tw>0$.
 
 ∎
 
@@ -430,7 +430,7 @@ $$
 
 **Proposición 2.17** (el DCC es definido positivo). Si $\bar Q$ es definida positiva y las volatilidades son positivas, $\Sigma_t$ es definida positiva y $R_t$ tiene unos en la diagonal.
 
-**Demostración · [Proposición 2.17](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-dccpd).** $Q_1=\bar Q$ es definida positiva. Si $Q_t$ lo es, $w^\top Q_{t+1}w=(1-a-b)\,w^\top\bar Qw+a(w^\top\mathbf z_t)^2+b\,w^\top Q_tw>0$, porque el primer término es positivo y los otros dos no son negativos. Por tanto $\operatorname{diag}(Q_t)$ es positiva, y con $E=\operatorname{diag}(Q_t)^{-1/2}$ invertible, $w^\top R_tw=(Ew)^\top Q_t(Ew)>0$; su entrada $ii$ es $Q_{ii}/Q_{ii}=1$. Lo mismo con $D_t$ da $\Sigma_t$. $\blacksquare$
+**Demostración · [Proposición 2.17](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-dccpd).** $Q_1=\bar Q$ es definida positiva. Si $Q_t$ lo es, $w^\top Q_{t+1}w=(1-a-b)\,w^\top\bar Qw+a(w^\top\mathbf z_t)^2+b\,w^\top Q_tw>0$, porque el primer término es positivo y los otros dos no son negativos. Por tanto $\operatorname{diag}(Q_t)$ es positiva, y con $E=\operatorname{diag}(Q_t)^{-1/2}$ invertible, $w^\top R_tw=(Ew)^\top Q_t(Ew)>0$; su entrada $ii$ es $Q_{ii}/Q_{ii}=1$. Lo mismo con $D_t$ da $\Sigma_t$.
 
 ∎
 

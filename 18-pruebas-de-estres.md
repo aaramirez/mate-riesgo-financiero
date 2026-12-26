@@ -87,7 +87,7 @@ $$
 \frac{p'}{p}=\frac{mo}{1+mo}\cdot\frac{1+o}{o}=\frac{m(1+o)}{1+mo}.
 $$
 
-El numerador menos el denominador es $m-1>0$, así que $p'/p>1$; y como $1+o<1+mo$, el cociente es menor que $m$. $\blacksquare$
+El numerador menos el denominador es $m-1>0$, así que $p'/p>1$; y como $1+o<1+mo$, el cociente es menor que $m$.
 
 ∎
 
@@ -118,7 +118,7 @@ $$
 \Phi(z)=\int_{-\infty}^{z}\phi(t)\,dt<\int_{-\infty}^{z}\frac{t}{z}\,\phi(t)\,dt=\frac{\phi(z)}{-z},
 $$
 
-es decir $h(z)>-z$. En los dos casos $h'<0$, así que $h(z-k)>h(z)$. Elasticidad mayor que 1 significa que $\ell(p)=p\,\ell(p)/p$ crece. $\blacksquare$
+es decir $h(z)>-z$. En los dos casos $h'<0$, así que $h(z-k)>h(z)$. Elasticidad mayor que 1 significa que $\ell(p)=p\,\ell(p)/p$ crece.
 
 ∎
 
@@ -148,7 +148,7 @@ $$
 \mathbf a^\top R_\lambda\mathbf a=(1-\lambda)\,\mathbf a^\top R\,\mathbf a+\lambda\,\mathbf a^\top R_c\,\mathbf a\ge0,
 $$
 
-suma de dos términos no negativos. Si $R$ es definida positiva, $\lambda<1$ y $\mathbf a\ne0$, el primero es estrictamente positivo. $\blacksquare$
+suma de dos términos no negativos. Si $R$ es definida positiva, $\lambda<1$ y $\mathbf a\ne0$, el primero es estrictamente positivo.
 
 ∎
 
@@ -164,7 +164,7 @@ $$
 \|A-B\|_F^2=\|\Lambda-C\|_F^2=\sum_i(\lambda_i-c_{ii})^2+\sum_{i\ne j}c_{ij}^2\ge\sum_i(\lambda_i-c_{ii})^2 .
 $$
 
-Como $c_{ii}=\mathbf e_i^\top C\,\mathbf e_i\ge0$, cada término es al menos $\min(\lambda_i,0)^2$. La cota se alcanza con $C=\operatorname{diag}(\max(\lambda_i,0))$, y solo con ella. $\blacksquare$
+Como $c_{ii}=\mathbf e_i^\top C\,\mathbf e_i\ge0$, cada término es al menos $\min(\lambda_i,0)^2$. La cota se alcanza con $C=\operatorname{diag}(\max(\lambda_i,0))$, y solo con ella.
 
 ∎
 
@@ -193,7 +193,7 @@ Con un solo factor es el número de desviaciones estándar. Para los movimientos
 **Demostración · [Teorema 18.10](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-ji).** Sea $\Sigma=AA^\top$ y $\mathbf Z=A^{-1}(\mathbf X-\boldsymbol\mu)$, que es [normal estándar](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html) en $\mathbb R^n$. Entonces $d(\mathbf X)^2=\mathbf Z^\top A^\top(AA^\top)^{-1}A\mathbf Z=\mathbf Z^\top\mathbf Z$, suma de $n$ cuadrados de normales estándar independientes. Para la invariancia, $\mathbf Y$ tiene media $M\boldsymbol\mu+\mathbf c$ y covarianza $M\Sigma M^\top$, y con $\mathbf v=\mathbf x-\boldsymbol\mu$
 
 $$
-(M\mathbf v)^\top(M\Sigma M^\top)^{-1}(M\mathbf v)=\mathbf v^\top M^\top M^{-\top}\Sigma^{-1}M^{-1}M\mathbf v=\mathbf v^\top\Sigma^{-1}\mathbf v.\qquad\blacksquare
+(M\mathbf v)^\top(M\Sigma M^\top)^{-1}(M\mathbf v)=\mathbf v^\top M^\top M^{-\top}\Sigma^{-1}M^{-1}M\mathbf v=\mathbf v^\top\Sigma^{-1}\mathbf v.
 $$
 
 ∎
@@ -210,7 +210,7 @@ $$
 d(\mathbf x)^2=\mathbf x_1^\top\Sigma_{11}^{-1}\mathbf x_1+(\mathbf x_2-B\mathbf x_1)^\top S^{-1}(\mathbf x_2-B\mathbf x_1).
 $$
 
-$S$ es definida positiva, así que el segundo término es no negativo y se anula solo en $\mathbf x_2=B\mathbf x_1$. Como $\mathbf U$ es independiente de $\mathbf X_1$ (normales no correlacionadas), $E[\mathbf X_2\mid\mathbf X_1=\mathbf x_1]=B\mathbf x_1$. $\blacksquare$
+$S$ es definida positiva, así que el segundo término es no negativo y se anula solo en $\mathbf x_2=B\mathbf x_1$. Como $\mathbf U$ es independiente de $\mathbf X_1$ (normales no correlacionadas), $E[\mathbf X_2\mid\mathbf X_1=\mathbf x_1]=B\mathbf x_1$.
 
 ∎
 
@@ -260,7 +260,7 @@ $$
 \ell\le\mathbf w^\top\mathbf x=(A^\top\mathbf w)^\top(A^{-1}\mathbf x)\le\sqrt{\mathbf w^\top\Sigma\mathbf w}\;d(\mathbf x),
 $$
 
-con las dos igualdades solo si $\mathbf w^\top\mathbf x=\ell$ y $A^{-1}\mathbf x$ es múltiplo de $A^\top\mathbf w$: el punto hallado. Para la media condicional, $(\mathbf X,L)$ es normal con $\operatorname{Cov}(\mathbf X,L)=\Sigma\mathbf w$ y $\operatorname{Var}L=\mathbf w^\top\Sigma\mathbf w$, así que $E[\mathbf X\mid L=\ell]=\Sigma\mathbf w\,\ell/\mathbf w^\top\Sigma\mathbf w$. Por último, $L/\sqrt{\mathbf w^\top\Sigma\mathbf w}$ es normal estándar. $\blacksquare$
+con las dos igualdades solo si $\mathbf w^\top\mathbf x=\ell$ y $A^{-1}\mathbf x$ es múltiplo de $A^\top\mathbf w$: el punto hallado. Para la media condicional, $(\mathbf X,L)$ es normal con $\operatorname{Cov}(\mathbf X,L)=\Sigma\mathbf w$ y $\operatorname{Var}L=\mathbf w^\top\Sigma\mathbf w$, así que $E[\mathbf X\mid L=\ell]=\Sigma\mathbf w\,\ell/\mathbf w^\top\Sigma\mathbf w$. Por último, $L/\sqrt{\mathbf w^\top\Sigma\mathbf w}$ es normal estándar.
 
 ∎
 
@@ -272,7 +272,7 @@ Observa las dos probabilidades. La de perder 1 M o más es $1-\Phi(3{,}52)=0{,}0
 
 **Proposición 18.14** (el punto no depende de la cola). Si la densidad de $\mathbf X$ es $g(d(\mathbf x)^2)$ con $g$ estrictamente decreciente, el escenario de **máxima densidad** con $L(\mathbf x)\ge\ell$ es el mismo que minimiza $d$, sea cual sea $g$.
 
-**Demostración · [Proposición 18.14](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-eliptico).** Como $g$ es estrictamente decreciente, $g(d(\mathbf x)^2)\ge g(d(\mathbf y)^2)$ equivale a $d(\mathbf x)\le d(\mathbf y)$. Maximizar la densidad sobre un conjunto es minimizar $d$ sobre él. $\blacksquare$
+**Demostración · [Proposición 18.14](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-eliptico).** Como $g$ es estrictamente decreciente, $g(d(\mathbf x)^2)\ge g(d(\mathbf y)^2)$ equivale a $d(\mathbf x)\le d(\mathbf y)$. Maximizar la densidad sobre un conjunto es minimizar $d$ sobre él.
 
 ∎
 
@@ -284,7 +284,7 @@ Con las opciones vendidas, $L$ ya no es lineal. No hay fórmula, pero sí una co
 
 **Proposición 18.15** (condición de primer orden). Sea $L$ continuamente derivable, $\ell>L(0)$ y $\mathbf x^*$ un mínimo local de $d^2$ (con $\boldsymbol\mu=0$) sobre $\{L\ge\ell\}$ con $\nabla L(\mathbf x^*)\ne0$. Entonces $L(\mathbf x^*)=\ell$ y existe $\kappa\ge0$ con $\mathbf x^*=\kappa\,\Sigma\,\nabla L(\mathbf x^*)$.
 
-**Demostración · [Proposición 18.15](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-kkt).** $\mathbf x^*\ne0$ porque $L(0)<\ell$. Si fuera $L(\mathbf x^*)>\ell$, por continuidad los puntos $(1-t)\mathbf x^*$ con $t>0$ pequeño seguirían en el conjunto y tendrían $d$ menor: contradicción. Luego la restricción está activa y el teorema de los multiplicadores da $2\Sigma^{-1}\mathbf x^*=\lambda\nabla L(\mathbf x^*)$. Si $\lambda<0$, moverse en la dirección $-\mathbf x^*$ cambia $L$ en $-\nabla L^\top\mathbf x^*\,t=-(2/\lambda)\,d^2t>0$ a primer orden, así que se seguiría en el conjunto con $d$ menor: contradicción. Basta tomar $\kappa=\lambda/2$. $\blacksquare$
+**Demostración · [Proposición 18.15](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-kkt).** $\mathbf x^*\ne0$ porque $L(0)<\ell$. Si fuera $L(\mathbf x^*)>\ell$, por continuidad los puntos $(1-t)\mathbf x^*$ con $t>0$ pequeño seguirían en el conjunto y tendrían $d$ menor: contradicción. Luego la restricción está activa y el teorema de los multiplicadores da $2\Sigma^{-1}\mathbf x^*=\lambda\nabla L(\mathbf x^*)$. Si $\lambda<0$, moverse en la dirección $-\mathbf x^*$ cambia $L$ en $-\nabla L^\top\mathbf x^*\,t=-(2/\lambda)\,d^2t>0$ a primer orden, así que se seguiría en el conjunto con $d$ menor: contradicción. Basta tomar $\kappa=\lambda/2$.
 
 ∎
 
@@ -431,7 +431,7 @@ En la severa la PD pasa de 2,25 % a 5,50 % en el año 1 y las pérdidas de créd
 
 **Proposición 18.17** (más PD, menos ratio). Sean $\ell(p)$ como en [(18.2)](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#eq:rf18-frye) y $K$ no decreciente en el intervalo de las PD consideradas. Si $C_t>0$ y $W_t>0$, el ratio del año $t$ es estrictamente decreciente en cada $p_s$, $s\le t$.
 
-**Demostración · [Proposición 18.17](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-monotonia).** De [(18.6)](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#eq:rf18-capital), $C_t=C_0+\sum_{s\le t}\bigl(P-E\,p_s\ell(p_s)-M_s\bigr)$, y por [Proposición 18.6](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-amplifica) $p\,\ell(p)$ es estrictamente creciente: al subir $p_s$, $C_t$ baja. $W_t$ depende solo de $p_t$ y no decrece con ella. Un numerador positivo que baja, dividido por un denominador positivo que no baja, baja. $\blacksquare$
+**Demostración · [Proposición 18.17](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-monotonia).** De [(18.6)](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#eq:rf18-capital), $C_t=C_0+\sum_{s\le t}\bigl(P-E\,p_s\ell(p_s)-M_s\bigr)$, y por [Proposición 18.6](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-amplifica) $p\,\ell(p)$ es estrictamente creciente: al subir $p_s$, $C_t$ baja. $W_t$ depende solo de $p_t$ y no decrece con ella. Un numerador positivo que baja, dividido por un denominador positivo que no baja, baja.
 
 ∎
 
@@ -454,7 +454,7 @@ El VaR ignora el escenario y el escenario ignora la probabilidad. Se pueden unir
 
 **Teorema 18.18** (VaR de la mezcla). Sea $F(x)=(1-\pi)F_0(x)+\pi\,\mathbf 1\{x\ge L_s\}$, con $F_0$ continua, estrictamente creciente y menor que 1, y $L_s\ge q_0(\alpha)$, donde $q_0=F_0^{-1}$. Entonces $\operatorname{VaR}_\alpha=L_s$ si $\pi\ge1-\alpha$, y $\operatorname{VaR}_\alpha=\min\{q_0\bigl(\alpha/(1-\pi)\bigr),L_s\}$ si $\pi<1-\alpha$.
 
-**Demostración · [Teorema 18.18](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-mezcla-var).** $\operatorname{VaR}_\alpha$ es el menor $x$ con $F(x)\ge\alpha$. Para $x<L_s$, $F(x)\ge\alpha$ equivale a $F_0(x)\ge\alpha/(1-\pi)$. En $x=L_s$, como $F_0(L_s)\ge\alpha$, es $F(L_s)\ge(1-\pi)\alpha+\pi\ge\alpha$, así que el VaR no pasa de $L_s$. Si $\pi\ge1-\alpha$, $\alpha/(1-\pi)\ge1$ y ningún $x<L_s$ cumple. Si $\pi<1-\alpha$, el primer $x$ que cumple es $q_0(\alpha/(1-\pi))$ cuando es menor que $L_s$; si no, $L_s$. $\blacksquare$
+**Demostración · [Teorema 18.18](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-mezcla-var).** $\operatorname{VaR}_\alpha$ es el menor $x$ con $F(x)\ge\alpha$. Para $x<L_s$, $F(x)\ge\alpha$ equivale a $F_0(x)\ge\alpha/(1-\pi)$. En $x=L_s$, como $F_0(L_s)\ge\alpha$, es $F(L_s)\ge(1-\pi)\alpha+\pi\ge\alpha$, así que el VaR no pasa de $L_s$. Si $\pi\ge1-\alpha$, $\alpha/(1-\pi)\ge1$ y ningún $x<L_s$ cumple. Si $\pi<1-\alpha$, el primer $x$ que cumple es $q_0(\alpha/(1-\pi))$ cuando es menor que $L_s$; si no, $L_s$.
 
 ∎
 

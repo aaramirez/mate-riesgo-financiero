@@ -53,7 +53,7 @@ $$
 P\bigl(L_{[b]}<q_\alpha\le L_{[a]}\bigr)=P(a\le N<b).\tag{4.1}
 $$
 
-**Demostración · [Proposición 4.3](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-intervalo).** Como la distribución es continua, $P(L_i\ge q_\alpha)=1-F(q_\alpha)=1-\alpha$, e independiente entre observaciones; por eso $N$ es binomial. La $a$-ésima mayor pérdida cumple $L_{[a]}\ge q_\alpha$ exactamente cuando hay al menos $a$ pérdidas $\ge q_\alpha$, es decir, $N\ge a$. Y $L_{[b]}<q_\alpha$ exactamente cuando hay menos de $b$ pérdidas $\ge q_\alpha$, es decir, $N<b$. La intersección de ambos sucesos es $\{a\le N<b\}$. $\blacksquare$
+**Demostración · [Proposición 4.3](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-intervalo).** Como la distribución es continua, $P(L_i\ge q_\alpha)=1-F(q_\alpha)=1-\alpha$, e independiente entre observaciones; por eso $N$ es binomial. La $a$-ésima mayor pérdida cumple $L_{[a]}\ge q_\alpha$ exactamente cuando hay al menos $a$ pérdidas $\ge q_\alpha$, es decir, $N\ge a$. Y $L_{[b]}<q_\alpha$ exactamente cuando hay menos de $b$ pérdidas $\ge q_\alpha$, es decir, $N<b$. La intersección de ambos sucesos es $\{a\le N<b\}$.
 
 ∎
 
@@ -79,7 +79,7 @@ El resultado sorprende la primera vez: el VaR no sabe **cuánto** perdió un dí
 
 **Proposición 4.4** (un día mueve el cuantil a lo sumo un puesto). Sea $y$ la muestra que se obtiene al añadir un valor $z$, de cualquier tamaño, a la muestra $x$ de $n$ valores. Para $2\le k\le n$, $x_{[k]}\le y_{[k]}\le x_{[k-1]}$.
 
-**Demostración · [Proposición 4.4](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-un-dia).** Como $y$ contiene a $x$, la $k$-ésima mayor de $y$ no puede ser menor que la de $x$: hay al menos $k$ valores de $y$ no menores que $x_{[k]}$. Por el otro lado, en $x$ hay a lo sumo $k-2$ valores mayores estrictamente que $x_{[k-1]}$; añadir $z$ agrega a lo sumo uno, así que en $y$ hay a lo sumo $k-1$ y por tanto $y_{[k]}\le x_{[k-1]}$. $\blacksquare$
+**Demostración · [Proposición 4.4](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-un-dia).** Como $y$ contiene a $x$, la $k$-ésima mayor de $y$ no puede ser menor que la de $x$: hay al menos $k$ valores de $y$ no menores que $x_{[k]}$. Por el otro lado, en $x$ hay a lo sumo $k-2$ valores mayores estrictamente que $x_{[k-1]}$; añadir $z$ agrega a lo sumo uno, así que en $y$ hay a lo sumo $k-1$ y por tanto $y_{[k]}\le x_{[k-1]}$.
 
 ∎
 
@@ -123,7 +123,7 @@ $$
 n_{\text{ef}}=\frac{(1+\lambda)(1-\lambda^n)}{(1-\lambda)(1+\lambda^n)}\xrightarrow[n\to\infty]{}\frac{1+\lambda}{1-\lambda}.
 $$
 
-**Demostración · [Proposición 4.6](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-nef).** (a) $w_i=\lambda^i\big/\sum_{j=0}^{n-1}\lambda^j$; cuando $\lambda\to1$ el numerador tiende a 1 y el denominador a $n$. (b) $\sum_i w_i^2=\frac{(1-\lambda)^2}{(1-\lambda^n)^2}\sum_{i=0}^{n-1}\lambda^{2i}=\frac{(1-\lambda)^2}{(1-\lambda^n)^2}\cdot\frac{1-\lambda^{2n}}{1-\lambda^2}$. Como $1-\lambda^{2n}=(1-\lambda^n)(1+\lambda^n)$ y $1-\lambda^2=(1-\lambda)(1+\lambda)$, queda $\sum w_i^2=\frac{(1-\lambda)(1+\lambda^n)}{(1+\lambda)(1-\lambda^n)}$, cuyo inverso es la fórmula; como $\lambda^n\to0$, el límite es $(1+\lambda)/(1-\lambda)$. $\blacksquare$
+**Demostración · [Proposición 4.6](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-nef).** (a) $w_i=\lambda^i\big/\sum_{j=0}^{n-1}\lambda^j$; cuando $\lambda\to1$ el numerador tiende a 1 y el denominador a $n$. (b) $\sum_i w_i^2=\frac{(1-\lambda)^2}{(1-\lambda^n)^2}\sum_{i=0}^{n-1}\lambda^{2i}=\frac{(1-\lambda)^2}{(1-\lambda^n)^2}\cdot\frac{1-\lambda^{2n}}{1-\lambda^2}$. Como $1-\lambda^{2n}=(1-\lambda^n)(1+\lambda^n)$ y $1-\lambda^2=(1-\lambda)(1+\lambda)$, queda $\sum w_i^2=\frac{(1-\lambda)(1+\lambda^n)}{(1+\lambda)(1-\lambda^n)}$, cuyo inverso es la fórmula; como $\lambda^n\to0$, el límite es $(1+\lambda)/(1-\lambda)$.
 
 ∎
 
@@ -148,7 +148,7 @@ Aquí $\sigma_{j,s}$ es la volatilidad del factor $j$ prevista para el día $s$ 
 
 **Proposición 4.7** (qué estima el reescalado). Sea $\mathbf X_s=D_s\mathbf Z_s$, con $D_s$ diagonal de volatilidades positivas conocidas un día antes y $\mathbf Z_s$ vectores independientes, con la misma distribución $F_Z$, cada uno independiente del pasado. Sean $\tilde{\mathbf X}_s=D_{t+1}D_s^{-1}\mathbf X_s$ los cambios reescalados de los últimos $n$ días. Entonces la distribución empírica de los $\tilde{\mathbf X}_s$ converge uniformemente, en probabilidad cuando $n\to\infty$, a la distribución de $\mathbf X_{t+1}$ condicionada a la información hasta $t$.
 
-**Demostración · [Proposición 4.7](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-hw-valido).** Por álgebra, $\tilde{\mathbf X}_s=D_{t+1}D_s^{-1}D_s\mathbf Z_s=D_{t+1}\mathbf Z_s$. Dada la información hasta $t$, $D_{t+1}$ es una constante conocida y $\mathbf Z_{t+1}$ es independiente del pasado, así que $P(\mathbf X_{t+1}\le\mathbf x\mid\mathcal F_t)=F_Z(D_{t+1}^{-1}\mathbf x)$, con las desigualdades componente a componente. Como $D_{t+1}$ es diagonal y positiva, $\tilde{\mathbf X}_s\le\mathbf x$ equivale a $\mathbf Z_s\le D_{t+1}^{-1}\mathbf x$: la fracción de escenarios reescalados bajo $\mathbf x$ es $F_{Z,n}(D_{t+1}^{-1}\mathbf x)$, donde $F_{Z,n}$ es la distribución empírica de los $n$ residuos. La distancia entre las dos no supera $\sup_{\mathbf z}|F_{Z,n}(\mathbf z)-F_Z(\mathbf z)|$, que tiende a 0 por el teorema de Glivenko-Cantelli. $\blacksquare$
+**Demostración · [Proposición 4.7](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-hw-valido).** Por álgebra, $\tilde{\mathbf X}_s=D_{t+1}D_s^{-1}D_s\mathbf Z_s=D_{t+1}\mathbf Z_s$. Dada la información hasta $t$, $D_{t+1}$ es una constante conocida y $\mathbf Z_{t+1}$ es independiente del pasado, así que $P(\mathbf X_{t+1}\le\mathbf x\mid\mathcal F_t)=F_Z(D_{t+1}^{-1}\mathbf x)$, con las desigualdades componente a componente. Como $D_{t+1}$ es diagonal y positiva, $\tilde{\mathbf X}_s\le\mathbf x$ equivale a $\mathbf Z_s\le D_{t+1}^{-1}\mathbf x$: la fracción de escenarios reescalados bajo $\mathbf x$ es $F_{Z,n}(D_{t+1}^{-1}\mathbf x)$, donde $F_{Z,n}$ es la distribución empírica de los $n$ residuos. La distancia entre las dos no supera $\sup_{\mathbf z}|F_{Z,n}(\mathbf z)-F_Z(\mathbf z)|$, que tiende a 0 por el teorema de Glivenko-Cantelli.
 
 ∎
 
@@ -297,7 +297,7 @@ Para factores normales correlacionados se usa la **descomposición de Cholesky**
 
 **Proposición 4.9** (correlacionar normales). Si $\mathbf Z$ tiene componentes $N(0,1)$ independientes y $\Sigma=AA^\top$, entonces $\mathbf X=A\mathbf Z$ es normal de media cero y covarianza $\Sigma$.
 
-**Demostración · [Proposición 4.9](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-cholesky).** Una transformación lineal de un vector normal es normal. $E[A\mathbf Z]=AE[\mathbf Z]=0$ y $\operatorname{Cov}(A\mathbf Z)=A\,I\,A^\top=\Sigma$. $\blacksquare$
+**Demostración · [Proposición 4.9](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-cholesky).** Una transformación lineal de un vector normal es normal. $E[A\mathbf Z]=AE[\mathbf Z]=0$ y $\operatorname{Cov}(A\mathbf Z)=A\,I\,A^\top=\Sigma$.
 
 ∎
 
@@ -331,7 +331,7 @@ $$
 P\bigl(\sqrt n(\hat q_n-q)\le x\bigr)=P\!\left(\frac{M_n-np_n}{\sqrt{np_n(1-p_n)}}\ge\frac{k_n-np_n}{\sqrt{np_n(1-p_n)}}\right).
 $$
 
-El lado izquierdo de la desigualdad converge en distribución a $N(0,1)$ aunque $p_n$ cambie con $n$: es el teorema de Berry-Esseen, cuya cota depende de $p_n(1-p_n)$, que tiende a $\alpha(1-\alpha)>0$. El lado derecho converge a $-f(q)x/\sqrt{\alpha(1-\alpha)}$, porque $k_n-np_n=(k_n-n\alpha)-f(q)x\sqrt n+o(\sqrt n)$ y el primer término está acotado. La probabilidad tiende entonces a $1-\Phi\bigl(-f(q)x/\sqrt{\alpha(1-\alpha)}\bigr)=\Phi\bigl(xf(q)/\sqrt{\alpha(1-\alpha)}\bigr)$, la función de distribución de la normal del enunciado. $\blacksquare$
+El lado izquierdo de la desigualdad converge en distribución a $N(0,1)$ aunque $p_n$ cambie con $n$: es el teorema de Berry-Esseen, cuya cota depende de $p_n(1-p_n)$, que tiende a $\alpha(1-\alpha)>0$. El lado derecho converge a $-f(q)x/\sqrt{\alpha(1-\alpha)}$, porque $k_n-np_n=(k_n-n\alpha)-f(q)x\sqrt n+o(\sqrt n)$ y el primer término está acotado. La probabilidad tiende entonces a $1-\Phi\bigl(-f(q)x/\sqrt{\alpha(1-\alpha)}\bigr)=\Phi\bigl(xf(q)/\sqrt{\alpha(1-\alpha)}\bigr)$, la función de distribución de la normal del enunciado.
 
 ∎
 
@@ -371,7 +371,7 @@ $$
 E\bigl[g(\mathbf Y)w(\mathbf Y)^2\bigr]=e^{m^2}\,\Phi(-c-m).\tag{4.6}
 $$
 
-**Demostración · [Proposición 4.11](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-is).** La densidad de $\mathbf Y$ es $\varphi_\theta(\mathbf y)=(2\pi)^{-d/2}e^{-|\mathbf y-\theta|^2/2}$ y $\varphi_0(\mathbf y)/\varphi_\theta(\mathbf y)=\exp(-\theta^\top\mathbf y+|\theta|^2/2)=w(\mathbf y)$; entonces $E[g(\mathbf Y)w(\mathbf Y)]=\int g\,w\,\varphi_\theta=\int g\,\varphi_0=E[g(\mathbf Z)]$. Para el segundo momento, $\int g\,w^2\varphi_\theta=\int g\,w\,\varphi_0$, y $w(\mathbf y)\varphi_0(\mathbf y)=(2\pi)^{-d/2}e^{|\theta|^2}e^{-|\mathbf y+\theta|^2/2}$, es decir, $e^{|\theta|^2}$ veces la densidad de $N(-\theta,I_d)$. Su probabilidad de $\{u^\top\mathbf y>c\}$ es la de $N(-m,1)>c$, o sea $\Phi(-c-m)$. $\blacksquare$
+**Demostración · [Proposición 4.11](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-is).** La densidad de $\mathbf Y$ es $\varphi_\theta(\mathbf y)=(2\pi)^{-d/2}e^{-|\mathbf y-\theta|^2/2}$ y $\varphi_0(\mathbf y)/\varphi_\theta(\mathbf y)=\exp(-\theta^\top\mathbf y+|\theta|^2/2)=w(\mathbf y)$; entonces $E[g(\mathbf Y)w(\mathbf Y)]=\int g\,w\,\varphi_\theta=\int g\,\varphi_0=E[g(\mathbf Z)]$. Para el segundo momento, $\int g\,w^2\varphi_\theta=\int g\,w\,\varphi_0$, y $w(\mathbf y)\varphi_0(\mathbf y)=(2\pi)^{-d/2}e^{|\theta|^2}e^{-|\mathbf y+\theta|^2/2}$, es decir, $e^{|\theta|^2}$ veces la densidad de $N(-\theta,I_d)$. Su probabilidad de $\{u^\top\mathbf y>c\}$ es la de $N(-m,1)>c$, o sea $\Phi(-c-m)$.
 
 ∎
 
@@ -385,7 +385,7 @@ Una **variable de control** (*control variate*) es otra cantidad, correlacionada
 
 **Proposición 4.12** (coeficiente óptimo de control). Sean $G$ el estimando y $C$ con $E[C]=\mu_C$ conocida. Para $\hat p_\beta=\overline G-\beta(\overline C-\mu_C)$, $E[\hat p_\beta]=E[G]$ y la varianza es mínima con $\beta^*=\operatorname{Cov}(G,C)/\operatorname{Var}(C)$, donde vale $\operatorname{Var}(G)(1-\rho^2)/n$.
 
-**Demostración · [Proposición 4.12](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-control).** Como $E[\overline C]=\mu_C$, el término añadido tiene media cero. $n\operatorname{Var}(\hat p_\beta)=\operatorname{Var}(G)-2\beta\operatorname{Cov}(G,C)+\beta^2\operatorname{Var}(C)$, una parábola convexa en $\beta$ con mínimo en $\beta^*$. Al sustituirlo queda $\operatorname{Var}(G)-\operatorname{Cov}^2/\operatorname{Var}(C)=\operatorname{Var}(G)(1-\rho^2)$. $\blacksquare$
+**Demostración · [Proposición 4.12](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-control).** Como $E[\overline C]=\mu_C$, el término añadido tiene media cero. $n\operatorname{Var}(\hat p_\beta)=\operatorname{Var}(G)-2\beta\operatorname{Cov}(G,C)+\beta^2\operatorname{Var}(C)$, una parábola convexa en $\beta$ con mínimo en $\beta^*$. Al sustituirlo queda $\operatorname{Var}(G)-\operatorname{Cov}^2/\operatorname{Var}(C)=\operatorname{Var}(G)(1-\rho^2)$.
 
 ∎
 

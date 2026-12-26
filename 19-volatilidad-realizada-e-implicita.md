@@ -45,7 +45,7 @@ $$
 \operatorname{Var}(RV_n)=\sum_i(2v_i^2+4\mu^2\Delta^2v_i)\le 2M^2\Delta\,IV+4\mu^2\Delta^2IV\to0 .
 $$
 
-El sesgo $\mu^2T\Delta$ también tiende a 0, así que $\mathbb E[(RV_n-IV)^2]\to0$. Si $\sigma$ es constante y $\mu=0$, $v_i=\sigma^2T/n$ y $\sum_i 2v_i^2=2\sigma^4T^2/n$. $\blacksquare$
+El sesgo $\mu^2T\Delta$ también tiende a 0, así que $\mathbb E[(RV_n-IV)^2]\to0$. Si $\sigma$ es constante y $\mu=0$, $v_i=\sigma^2T/n$ y $\sum_i 2v_i^2=2\sigma^4T^2/n$.
 
 ∎
 
@@ -75,7 +75,7 @@ Este gráfico, la RV media frente al intervalo de muestreo, se llama **gráfico 
 
 **Proposición 19.4** (el sesgo del ruido). Con [(19.2)](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#eq:rf19-ruido), $\mu=0$ y $\sigma$ constante, $\mathbb E[RV_n]=IV+2n\omega^2$.
 
-**Demostración · [Proposición 19.4](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-sesgo).** El rendimiento observado es $r_i=r_i^*+\varepsilon_i-\varepsilon_{i-1}$, con $r_i^*$ el verdadero. Las tres partes son independientes, así que $\mathbb E[r_i^2]=\mathbb E[r_i^{*2}]+2\omega^2$. Al sumar las $n$ queda $IV+2n\omega^2$. $\blacksquare$
+**Demostración · [Proposición 19.4](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-sesgo).** El rendimiento observado es $r_i=r_i^*+\varepsilon_i-\varepsilon_{i-1}$, con $r_i^*$ el verdadero. Las tres partes son independientes, así que $\mathbb E[r_i^2]=\mathbb E[r_i^{*2}]+2\omega^2$. Al sumar las $n$ queda $IV+2n\omega^2$.
 
 ∎
 
@@ -91,7 +91,7 @@ Hay un equilibrio. Ignorando términos menores, el error cuadrático medio es $(
 
 **Proposición 19.5** (sumar la primera autocovarianza quita casi todo el sesgo). En las condiciones de [Proposición 19.4](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-sesgo), $\mathbb E[\gamma_0+2\gamma_1]=IV+2\omega^2$.
 
-**Demostración · [Proposición 19.5](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-zhou).** Como $r_i=r_i^*+\varepsilon_i-\varepsilon_{i-1}$, en $r_ir_{i-1}$ solo sobrevive en esperanza el producto que comparte un mismo error: $\mathbb E[-\varepsilon_{i-1}^2]=-\omega^2$. La suma $\gamma_1$ tiene $n-1$ términos, así que $\mathbb E[2\gamma_1]=-2(n-1)\omega^2$. Sumado a $\mathbb E[\gamma_0]=IV+2n\omega^2$ queda $IV+2\omega^2$. $\blacksquare$
+**Demostración · [Proposición 19.5](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-zhou).** Como $r_i=r_i^*+\varepsilon_i-\varepsilon_{i-1}$, en $r_ir_{i-1}$ solo sobrevive en esperanza el producto que comparte un mismo error: $\mathbb E[-\varepsilon_{i-1}^2]=-\omega^2$. La suma $\gamma_1$ tiene $n-1$ términos, así que $\mathbb E[2\gamma_1]=-2(n-1)\omega^2$. Sumado a $\mathbb E[\gamma_0]=IV+2n\omega^2$ queda $IV+2\omega^2$.
 
 ∎
 
@@ -121,7 +121,7 @@ $$
 
 La idea: el salto entra en solo dos productos, y en cada uno multiplicado por un rendimiento diminuto.
 
-**Demostración · [Teorema 19.7](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-bvteo).** Sin saltos, $r_i=\sigma\sqrt\Delta\,Z_i$ y $\mathbb E|Z|=\sqrt{2/\pi}$, así que $\mathbb E|r_ir_{i-1}|=\sigma^2\Delta\cdot 2/\pi$. La suma tiene $n-1$ términos: $\mathbb E[BV_n]=\frac\pi2\frac n{n-1}(n-1)\sigma^2\Delta\frac2\pi=\sigma^2T$. Con el salto en el intervalo $j$, cambian a lo sumo los dos productos que contienen $r_j$. En cada uno, $\bigl||r_j+J|-|r_j|\bigr|\le|J|$, y el vecino es independiente, con $\mathbb E|r|=\sigma\sqrt{2\Delta/\pi}$. El cambio en $\mathbb E[BV_n]$ es como mucho $\frac\pi2\frac n{n-1}\cdot2|J|\sigma\sqrt{2\Delta/\pi}$, que tiende a 0 como $\sqrt\Delta$. $\blacksquare$
+**Demostración · [Teorema 19.7](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-bvteo).** Sin saltos, $r_i=\sigma\sqrt\Delta\,Z_i$ y $\mathbb E|Z|=\sqrt{2/\pi}$, así que $\mathbb E|r_ir_{i-1}|=\sigma^2\Delta\cdot 2/\pi$. La suma tiene $n-1$ términos: $\mathbb E[BV_n]=\frac\pi2\frac n{n-1}(n-1)\sigma^2\Delta\frac2\pi=\sigma^2T$. Con el salto en el intervalo $j$, cambian a lo sumo los dos productos que contienen $r_j$. En cada uno, $\bigl||r_j+J|-|r_j|\bigr|\le|J|$, y el vecino es independiente, con $\mathbb E|r|=\sigma\sqrt{2\Delta/\pi}$. El cambio en $\mathbb E[BV_n]$ es como mucho $\frac\pi2\frac n{n-1}\cdot2|J|\sigma\sqrt{2\Delta/\pi}$, que tiende a 0 como $\sqrt\Delta$.
 
 ∎
 
@@ -145,7 +145,7 @@ Se estima por [mínimos cuadrados](https://aaramirez.github.io/mate-modelos-line
 
 **Proposición 19.9** (un AR(22) con pocas cifras). [(19.4)](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#eq:rf19-har) es un autorregresivo de orden 22 con $\phi_1=\beta_d+\beta_s/5+\beta_m/22$, $\phi_k=\beta_s/5+\beta_m/22$ para $2\le k\le5$ y $\phi_k=\beta_m/22$ para $6\le k\le22$.
 
-**Demostración · [Proposición 19.9](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-ar22).** $RV_t^{(5)}=\frac15\sum_{k=1}^5RV_{t+1-k}$ y $RV_t^{(22)}=\frac1{22}\sum_{k=1}^{22}RV_{t+1-k}$. Sustituyendo y agrupando por retardo salen los $\phi_k$. $\blacksquare$
+**Demostración · [Proposición 19.9](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-ar22).** $RV_t^{(5)}=\frac15\sum_{k=1}^5RV_{t+1-k}$ y $RV_t^{(22)}=\frac1{22}\sum_{k=1}^{22}RV_{t+1-k}$. Sustituyendo y agrupando por retardo salen los $\phi_k$.
 
 ∎
 
@@ -184,7 +184,7 @@ Todo se observa menos $\sigma$. La **volatilidad implícita** (IV en inglés, *i
 
 La idea: $C$ crece estrictamente de la cota inferior a $S$.
 
-**Demostración · [Teorema 19.10](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-existe).** Como $\nu>0$, $C$ es continua y estrictamente creciente en $\sigma>0$, lo que da la unicidad. Sea $m=\ln(S/K)+rT$. Cuando $\sigma\to0$, $d_1,d_2\to\pm\infty$ según el signo de $m$: si $m>0$, $C\to S-Ke^{-rT}$; si $m<0$, $C\to0$. Si $m=0$, $d_1,d_2\to0$ y $C\to\tfrac12(S-Ke^{-rT})=0$, porque $S=Ke^{-rT}$. Así, $C\to\max(S-Ke^{-rT},0)$. Cuando $\sigma\to\infty$, $d_1\to\infty$ y $d_2\to-\infty$, y $C\to S$. Por el teorema del valor intermedio, $C$ toma cada valor de ese intervalo abierto exactamente una vez, y ninguno fuera. $\blacksquare$
+**Demostración · [Teorema 19.10](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-existe).** Como $\nu>0$, $C$ es continua y estrictamente creciente en $\sigma>0$, lo que da la unicidad. Sea $m=\ln(S/K)+rT$. Cuando $\sigma\to0$, $d_1,d_2\to\pm\infty$ según el signo de $m$: si $m>0$, $C\to S-Ke^{-rT}$; si $m<0$, $C\to0$. Si $m=0$, $d_1,d_2\to0$ y $C\to\tfrac12(S-Ke^{-rT})=0$, porque $S=Ke^{-rT}$. Así, $C\to\max(S-Ke^{-rT},0)$. Cuando $\sigma\to\infty$, $d_1\to\infty$ y $d_2\to-\infty$, y $C\to S$. Por el teorema del valor intermedio, $C$ toma cada valor de ese intervalo abierto exactamente una vez, y ninguno fuera.
 
 ∎
 
@@ -204,7 +204,7 @@ Con $K=100$ Newton llega a 20,11 % en tres pasos (la cadena se generó con 20,09
 
 **Proposición 19.11** (el arranque de Manaster y Koehler). Sea $m=\ln(S/K)+rT$, con $m\ne0$, y $\sigma_c=\sqrt{2|m|/T}$. Si $P$ cumple la condición de [Teorema 19.10](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-existe), Newton desde $\sigma_c$ converge de forma monótona a la solución $\sigma^*$.
 
-**Demostración · [Proposición 19.11](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-arranque).** Derivando la vega, $\partial^2C/\partial\sigma^2=\nu\,d_1d_2/\sigma$, con $d_1d_2=m^2/(\sigma^2T)-\sigma^2T/4$. Es positiva si $\sigma<\sigma_c$ y negativa si $\sigma>\sigma_c$: $C$ es convexa antes de $\sigma_c$ y cóncava después. Sea $f=C-P$ y supón $\sigma^*>\sigma_c$, de modo que $f(\sigma_c)<0$. En la zona cóncava la tangente queda por encima de $f$: $f(\sigma_1)\le f(\sigma_c)+f'(\sigma_c)(\sigma_1-\sigma_c)=0$, así que $\sigma_1\le\sigma^*$, y $\sigma_1>\sigma_c$ porque $f(\sigma_c)<0$. Por inducción, la sucesión crece y no pasa de $\sigma^*$, luego tiene un límite $L$. Como $f'$ está acotada en $[\sigma_c,\sigma^*]$, el paso $-f(\sigma_k)/f'(\sigma_k)\to0$ obliga a $f(L)=0$, y $L=\sigma^*$. Si $\sigma^*<\sigma_c$, el argumento es el mismo en la zona convexa, con la sucesión decreciente. $\blacksquare$
+**Demostración · [Proposición 19.11](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-arranque).** Derivando la vega, $\partial^2C/\partial\sigma^2=\nu\,d_1d_2/\sigma$, con $d_1d_2=m^2/(\sigma^2T)-\sigma^2T/4$. Es positiva si $\sigma<\sigma_c$ y negativa si $\sigma>\sigma_c$: $C$ es convexa antes de $\sigma_c$ y cóncava después. Sea $f=C-P$ y supón $\sigma^*>\sigma_c$, de modo que $f(\sigma_c)<0$. En la zona cóncava la tangente queda por encima de $f$: $f(\sigma_1)\le f(\sigma_c)+f'(\sigma_c)(\sigma_1-\sigma_c)=0$, así que $\sigma_1\le\sigma^*$, y $\sigma_1>\sigma_c$ porque $f(\sigma_c)<0$. Por inducción, la sucesión crece y no pasa de $\sigma^*$, luego tiene un límite $L$. Como $f'$ está acotada en $[\sigma_c,\sigma^*]$, el paso $-f(\sigma_k)/f'(\sigma_k)\to0$ obliga a $f(L)=0$, y $L=\sigma^*$. Si $\sigma^*<\sigma_c$, el argumento es el mismo en la zona convexa, con la sucesión decreciente.
 
 ∎
 
@@ -228,7 +228,7 @@ La variación con el plazo es la **estructura temporal** (*term structure*), y e
 
 **Teorema 19.12** (Breeden y Litzenberger: la mariposa). Si bajo la probabilidad neutral al riesgo $S_T$ tiene densidad $q$ continua, $\dfrac{\partial^2C}{\partial K^2}=e^{-rT}q(K)\ge0$. En particular, para $h>0$, $C(K-h)-2C(K)+C(K+h)\ge0$.
 
-**Demostración · [Teorema 19.12](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-mariposa).** $C(K)=e^{-rT}\int_K^\infty(s-K)\,q(s)\,ds$. Al derivar respecto de $K$, el término del extremo se anula y queda $-e^{-rT}\int_K^\infty q$; al derivar otra vez, $e^{-rT}q(K)$. La diferencia segunda es no negativa porque el pago $(s-K+h)^+-2(s-K)^++(s-K-h)^+$ es un triángulo que nunca es negativo, incluso sin densidad. $\blacksquare$
+**Demostración · [Teorema 19.12](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-mariposa).** $C(K)=e^{-rT}\int_K^\infty(s-K)\,q(s)\,ds$. Al derivar respecto de $K$, el término del extremo se anula y queda $-e^{-rT}\int_K^\infty q$; al derivar otra vez, $e^{-rT}q(K)$. La diferencia segunda es no negativa porque el pago $(s-K+h)^+-2(s-K)^++(s-K-h)^+$ es un triángulo que nunca es negativo, incluso sin densidad.
 
 ∎
 
@@ -240,7 +240,7 @@ La otra condición compara plazos.
 
 **Teorema 19.13** (el calendario). Sin dividendos y con tasa constante, la ausencia de arbitraje implica que $w(k,T)$ es no decreciente en $T$ para cada $k$ fijo.
 
-**Demostración · [Teorema 19.13](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-calendario).** Sea $M_T=S_T/F_T$, que bajo la probabilidad neutral al riesgo es una martingala con $\mathbb E[M_T]=1$. El precio normalizado sin descontar es $c(k,T)=\mathbb E[(M_T-e^k)^+]$. Como $x\mapsto(x-e^k)^+$ es convexa, para $T_1<T_2$ la desigualdad de Jensen condicional da $\mathbb E[(M_{T_2}-e^k)^+\mid\mathcal F_{T_1}]\ge(M_{T_1}-e^k)^+$, luego $c(k,T_2)\ge c(k,T_1)$. Por otro lado, $c=\Phi(d_1)-e^k\Phi(d_2)$, con $d_{1,2}=-k/\sqrt w\pm\sqrt w/2$, y su derivada respecto de $\sqrt w$ es $\varphi(d_1)>0$. Si $c$ no decrece en $T$, $w$ tampoco. $\blacksquare$
+**Demostración · [Teorema 19.13](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-calendario).** Sea $M_T=S_T/F_T$, que bajo la probabilidad neutral al riesgo es una martingala con $\mathbb E[M_T]=1$. El precio normalizado sin descontar es $c(k,T)=\mathbb E[(M_T-e^k)^+]$. Como $x\mapsto(x-e^k)^+$ es convexa, para $T_1<T_2$ la desigualdad de Jensen condicional da $\mathbb E[(M_{T_2}-e^k)^+\mid\mathcal F_{T_1}]\ge(M_{T_1}-e^k)^+$, luego $c(k,T_2)\ge c(k,T_1)$. Por otro lado, $c=\Phi(d_1)-e^k\Phi(d_2)$, con $d_{1,2}=-k/\sqrt w\pm\sqrt w/2$, y su derivada respecto de $\sqrt w$ es $\varphi(d_1)>0$. Si $c$ no decrece en $T$, $w$ tampoco.
 
 ∎
 
@@ -256,7 +256,7 @@ $$
 \begin{aligned}f(S)={}&f(F)+f'(F)(S-F)\\&+\int_0^F f''(K)(K-S)^+dK+\int_F^\infty f''(K)(S-K)^+dK .\end{aligned}\tag{19.6}
 $$
 
-**Demostración · [Lema 19.14](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-descomposicion).** Por Taylor con resto integral, $f(S)-f(F)-f'(F)(S-F)=\int_F^S f''(K)(S-K)\,dK$. Si $S>F$, el integrando es $f''(K)(S-K)^+$ en $(F,\infty)$, que se anula pasado $S$; las opciones de venta con $K<F$ valen 0. Si $S<F$, al invertir los límites queda $\int_S^F f''(K)(K-S)\,dK=\int_0^Ff''(K)(K-S)^+dK$, y las compras valen 0. $\blacksquare$
+**Demostración · [Lema 19.14](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-descomposicion).** Por Taylor con resto integral, $f(S)-f(F)-f'(F)(S-F)=\int_F^S f''(K)(S-K)\,dK$. Si $S>F$, el integrando es $f''(K)(S-K)^+$ en $(F,\infty)$, que se anula pasado $S$; las opciones de venta con $K<F$ valen 0. Si $S<F$, al invertir los límites queda $\int_S^F f''(K)(K-S)\,dK=\int_0^Ff''(K)(K-S)^+dK$, y las compras valen 0.
 
 ∎
 
@@ -270,7 +270,7 @@ $$
 
 La idea: el logaritmo del precio guarda la varianza acumulada, y $-\ln$ tiene $f''=1/K^2$.
 
-**Demostración · [Teorema 19.15](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-carrmadan).** Por Itô, $d\ln S=(r-\sigma_t^2/2)\,dt+\sigma_t\,dW_t$. Como $F=S_0e^{rT}$, $\ln(S_T/F)=-\tfrac12\int_0^T\sigma^2dt+\int_0^T\sigma\,dW$, y la integral estocástica tiene esperanza 0. Así, $\mathbb E\int_0^T\sigma^2dt=-2\,\mathbb E\ln(S_T/F)$. Ahora aplica [Lema 19.14](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-descomposicion) con $f(S)=-\ln(S/F)$: $f(F)=0$, $f'(F)=-1/F$ y $f''(K)=1/K^2$. Al tomar esperanza, $\mathbb E[S_T]=F$ anula el término lineal, y $\mathbb E(K-S_T)^+=e^{rT}P(K)$, $\mathbb E(S_T-K)^+=e^{rT}C(K)$. Los intercambios de integral y esperanza valen porque los integrandos son no negativos. $\blacksquare$
+**Demostración · [Teorema 19.15](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-carrmadan).** Por Itô, $d\ln S=(r-\sigma_t^2/2)\,dt+\sigma_t\,dW_t$. Como $F=S_0e^{rT}$, $\ln(S_T/F)=-\tfrac12\int_0^T\sigma^2dt+\int_0^T\sigma\,dW$, y la integral estocástica tiene esperanza 0. Así, $\mathbb E\int_0^T\sigma^2dt=-2\,\mathbb E\ln(S_T/F)$. Ahora aplica [Lema 19.14](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-descomposicion) con $f(S)=-\ln(S/F)$: $f(F)=0$, $f'(F)=-1/F$ y $f''(K)=1/K^2$. Al tomar esperanza, $\mathbb E[S_T]=F$ anula el término lineal, y $\mathbb E(K-S_T)^+=e^{rT}P(K)$, $\mathbb E(S_T-K)^+=e^{rT}C(K)$. Los intercambios de integral y esperanza valen porque los integrandos son no negativos.
 
 ∎
 
@@ -403,7 +403,7 @@ $$
 
 es decir, $d(e^{-rt}\Pi_t)=e^{-rt}\,\tfrac12\,\Gamma_tS_t^2\,(\sigma^2_{\text{imp}}-\sigma_t^2)\,dt$.
 
-**Demostración · [Proposición 19.16](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-gamma).** La cartera tiene la opción vendida, $\Delta_t=\partial_SC$ unidades del activo y una caja $B_t$ a la tasa $r$: $\Pi=-C+\Delta S+B$, de donde $B=\Pi+C-\Delta S$. Por Itô, $d\Pi=-(\partial_tC\,dt+\Delta\,dS+\tfrac12\Gamma\sigma_t^2S^2dt)+\Delta\,dS+r(\Pi+C-\Delta S)\,dt$. El precio cumple la ecuación de Black-Scholes con $\sigma_{\text{imp}}$: $\partial_tC=rC-rS\Delta-\tfrac12\sigma^2_{\text{imp}}S^2\Gamma$. Al sustituir se cancelan los términos con $dS$, $rC$ y $rS\Delta$ y queda [(19.10)](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#eq:rf19-gamma); la segunda forma sale de derivar $e^{-rt}\Pi_t$. $\blacksquare$
+**Demostración · [Proposición 19.16](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-gamma).** La cartera tiene la opción vendida, $\Delta_t=\partial_SC$ unidades del activo y una caja $B_t$ a la tasa $r$: $\Pi=-C+\Delta S+B$, de donde $B=\Pi+C-\Delta S$. Por Itô, $d\Pi=-(\partial_tC\,dt+\Delta\,dS+\tfrac12\Gamma\sigma_t^2S^2dt)+\Delta\,dS+r(\Pi+C-\Delta S)\,dt$. El precio cumple la ecuación de Black-Scholes con $\sigma_{\text{imp}}$: $\partial_tC=rC-rS\Delta-\tfrac12\sigma^2_{\text{imp}}S^2\Gamma$. Al sustituir se cancelan los términos con $dS$, $rC$ y $rS\Delta$ y queda [(19.10)](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#eq:rf19-gamma); la segunda forma sale de derivar $e^{-rt}\Pi_t$.
 
 ∎
 

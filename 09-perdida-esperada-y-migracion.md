@@ -41,7 +41,7 @@ $$
 \mathrm{EL}=E[L]=\mathrm{PD}\cdot E[\mathrm{LGD}]\cdot \mathrm{EAD}.\tag{9.2}
 $$
 
-**Demostración · [Teorema 9.3](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-el).** Como $\mathrm{EAD}$ es constante, $E[L]=\mathrm{EAD}\cdot E[D\cdot\mathrm{LGD}]$. Por la independencia, la esperanza del producto es el producto de las esperanzas: $E[D\cdot\mathrm{LGD}]=E[D]\,E[\mathrm{LGD}]$. Como $D$ es un indicador, $E[D]=P(D=1)=\mathrm{PD}$. $\blacksquare$
+**Demostración · [Teorema 9.3](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-el).** Como $\mathrm{EAD}$ es constante, $E[L]=\mathrm{EAD}\cdot E[D\cdot\mathrm{LGD}]$. Por la independencia, la esperanza del producto es el producto de las esperanzas: $E[D\cdot\mathrm{LGD}]=E[D]\,E[\mathrm{LGD}]$. Como $D$ es un indicador, $E[D]=P(D=1)=\mathrm{PD}$.
 
 ∎
 
@@ -61,7 +61,7 @@ $$
 
 Si además los créditos son independientes entre sí, la varianza de la cartera es la suma de las varianzas.
 
-**Demostración · [Proposición 9.4](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-varianza).** $D^2=D$, así que $E[D^2\mathrm{LGD}^2]=p\,E[\mathrm{LGD}^2]=p\bigl(\operatorname{Var}(\mathrm{LGD})+E[\mathrm{LGD}]^2\bigr)$. Se resta $\bigl(p\,E[\mathrm{LGD}]\bigr)^2$ y se multiplica por $\mathrm{EAD}^2$. Para la cartera, las covarianzas entre créditos independientes son cero. $\blacksquare$
+**Demostración · [Proposición 9.4](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-varianza).** $D^2=D$, así que $E[D^2\mathrm{LGD}^2]=p\,E[\mathrm{LGD}^2]=p\bigl(\operatorname{Var}(\mathrm{LGD})+E[\mathrm{LGD}]^2\bigr)$. Se resta $\bigl(p\,E[\mathrm{LGD}]\bigr)^2$ y se multiplica por $\mathrm{EAD}^2$. Para la cartera, las covarianzas entre créditos independientes son cero.
 
 ∎
 
@@ -75,7 +75,7 @@ El banco usa $45\,\%$ de LGD para todos los créditos. Ese número es una media:
 
 **Lema 9.6** (parámetros por momentos). Con media $\mu\in(0,1)$ y desviación $s$ tales que $s^2<\mu(1-\mu)$, sea $\nu=\mu(1-\mu)/s^2-1$. La beta con $a=\mu\nu$ y $b=(1-\mu)\nu$ tiene esa media y esa desviación.
 
-**Demostración · [Lema 9.6](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-momentos).** $a+b=\nu$, así que la media es $\mu\nu/\nu=\mu$. La varianza es $\dfrac{\mu(1-\mu)\,\nu^2}{\nu^2(\nu+1)}=\dfrac{\mu(1-\mu)}{\nu+1}=s^2$. $\blacksquare$
+**Demostración · [Lema 9.6](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-momentos).** $a+b=\nu$, así que la media es $\mu\nu/\nu=\mu$. La varianza es $\dfrac{\mu(1-\mu)\,\nu^2}{\nu^2(\nu+1)}=\dfrac{\mu(1-\mu)}{\nu+1}=s^2$.
 
 ∎
 
@@ -97,7 +97,7 @@ $$
 \mathrm{EL}=\mathrm{EAD}\bigl(\mathrm{PD}\,E[\mathrm{LGD}]+\operatorname{Cov}(D,\mathrm{LGD})\bigr)=\mathrm{PD}\cdot E[\mathrm{LGD}\mid D=1]\cdot\mathrm{EAD}.\tag{9.4}
 $$
 
-**Demostración · [Teorema 9.8](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-cov).** Por definición, $\operatorname{Cov}(D,\mathrm{LGD})=E[D\cdot\mathrm{LGD}]-E[D]\,E[\mathrm{LGD}]$, y despejando $E[D\cdot\mathrm{LGD}]$ sale la primera igualdad. Para la segunda, $D\cdot\mathrm{LGD}$ vale $\mathrm{LGD}$ si $D=1$ y cero si no: $E[D\cdot\mathrm{LGD}]=P(D=1)\,E[\mathrm{LGD}\mid D=1]$. $\blacksquare$
+**Demostración · [Teorema 9.8](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-cov).** Por definición, $\operatorname{Cov}(D,\mathrm{LGD})=E[D\cdot\mathrm{LGD}]-E[D]\,E[\mathrm{LGD}]$, y despejando $E[D\cdot\mathrm{LGD}]$ sale la primera igualdad. Para la segunda, $D\cdot\mathrm{LGD}$ vale $\mathrm{LGD}$ si $D=1$ y cero si no: $E[D\cdot\mathrm{LGD}]=P(D=1)\,E[\mathrm{LGD}\mid D=1]$.
 
 ∎
 
@@ -111,7 +111,7 @@ $$
 
 con $\mathrm{PD}=qp_r+(1-q)p_e$ y $\overline{\mathrm{LGD}}=ql_r+(1-q)l_e$.
 
-**Demostración · [Corolario 9.9](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-estados).** $E[D\cdot\mathrm{LGD}]=qp_rl_r+(1-q)p_el_e$. Al restar $(qp_r+(1-q)p_e)(ql_r+(1-q)l_e)$ y reagrupar, los términos con $p_rl_r$ quedan con $q-q^2=q(1-q)$, los de $p_el_e$ con $(1-q)q$ y los cruzados con $-q(1-q)$. $\blacksquare$
+**Demostración · [Corolario 9.9](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-estados).** $E[D\cdot\mathrm{LGD}]=qp_rl_r+(1-q)p_el_e$. Al restar $(qp_r+(1-q)p_e)(ql_r+(1-q)l_e)$ y reagrupar, los términos con $p_rl_r$ quedan con $q-q^2=q(1-q)$, los de $p_el_e$ con $(1-q)q$ y los cruzados con $-q(1-q)$.
 
 ∎
 
@@ -149,7 +149,7 @@ Hay tres maneras de resumirlas y no coinciden: el promedio de los cinco cociente
 
 **Proposición 9.12** (el CCF de mínimos cuadrados). Con $u_i=M_i-B_i$ y $y_i=\mathrm{EAD}_i-B_i$, el número que minimiza $\sum(y_i-c\,u_i)^2$ es $c^*=\sum u_iy_i/\sum u_i^2$, un promedio de los cocientes $y_i/u_i$ con pesos $u_i^2$.
 
-**Demostración · [Proposición 9.12](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-mc).** La derivada es $-2\sum u_i(y_i-cu_i)$, nula en $c^*$, y la segunda derivada $2\sum u_i^2>0$. Además $c^*=\sum u_i^2\,(y_i/u_i)/\sum u_i^2$. $\blacksquare$
+**Demostración · [Proposición 9.12](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-mc).** La derivada es $-2\sum u_i(y_i-cu_i)$, nula en $c^*$, y la segunda derivada $2\sum u_i^2>0$. Además $c^*=\sum u_i^2\,(y_i/u_i)/\sum u_i^2$.
 
 ∎
 
@@ -173,7 +173,7 @@ $$
 S_t=\prod_{k=1}^{t}(1-h_k),\qquad m_t=S_{t-1}\,h_t=F_t-F_{t-1}.\tag{9.7}
 $$
 
-**Demostración · [Teorema 9.14](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-relaciones).** El suceso $\{\tau=t\}$ es la diferencia $\{\tau\le t\}\setminus\{\tau\le t-1\}$, así que $m_t=F_t-F_{t-1}$. Como $\{\tau=t\}\subset\{\tau>t-1\}$, $m_t=P(\tau>t-1)\,P(\tau=t\mid\tau>t-1)=S_{t-1}h_t$. Entonces $S_t=S_{t-1}-m_t=S_{t-1}(1-h_t)$, y aplicando la igualdad desde $S_0=1$ queda el producto. $\blacksquare$
+**Demostración · [Teorema 9.14](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-relaciones).** El suceso $\{\tau=t\}$ es la diferencia $\{\tau\le t\}\setminus\{\tau\le t-1\}$, así que $m_t=F_t-F_{t-1}$. Como $\{\tau=t\}\subset\{\tau>t-1\}$, $m_t=P(\tau>t-1)\,P(\tau=t\mid\tau>t-1)=S_{t-1}h_t$. Entonces $S_t=S_{t-1}-m_t=S_{t-1}(1-h_t)$, y aplicando la igualdad desde $S_0=1$ queda el producto.
 
 ∎
 
@@ -219,7 +219,7 @@ Por las ecuaciones de Chapman-Kolmogorov, la matriz a $n$ años es la potencia $
 
 **Teorema 9.18** (la acumulada crece y todo acaba en impago). Para una matriz anual con impago absorbente: (a) $F_n(i)$ no decrece en $n$; (b) si desde cada grado hay probabilidad positiva de llegar a impago en algún número de pasos, entonces $F_n(i)\to1$.
 
-**Demostración · [Teorema 9.18](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-absorbe).** (a) Como el impago es absorbente, $\{X_n=I\}\subset\{X_{n+1}=I\}$, así que $F_n\le F_{n+1}$. (b) Para cada grado $i$ hay un $k_i$ con $F_{k_i}(i)>0$; con $k=\max k_i$ y $\varepsilon=\min_iF_k(i)$, la parte (a) da $\varepsilon>0$. Por la propiedad de Markov, quien no ha incumplido tras $mk$ años tiene probabilidad de al menos $\varepsilon$ de incumplir en los $k$ siguientes, de modo que $1-F_{mk}(i)\le(1-\varepsilon)^m\to0$. Entre dos múltiplos de $k$, la monotonía cierra el hueco. $\blacksquare$
+**Demostración · [Teorema 9.18](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-absorbe).** (a) Como el impago es absorbente, $\{X_n=I\}\subset\{X_{n+1}=I\}$, así que $F_n\le F_{n+1}$. (b) Para cada grado $i$ hay un $k_i$ con $F_{k_i}(i)>0$; con $k=\max k_i$ y $\varepsilon=\min_iF_k(i)$, la parte (a) da $\varepsilon>0$. Por la propiedad de Markov, quien no ha incumplido tras $mk$ años tiene probabilidad de al menos $\varepsilon$ de incumplir en los $k$ siguientes, de modo que $1-F_{mk}(i)\le(1-\varepsilon)^m\to0$. Entre dos múltiplos de $k$, la monotonía cierra el hueco.
 
 ∎
 
@@ -335,7 +335,7 @@ $$
 \ell(Q)=\sum_{i}\sum_{j\ne i}\bigl(N_{ij}\ln q_{ij}-q_{ij}R_i\bigr).
 $$
 
-Cada $q_{ij}$ aparece en un solo término, con derivada $N_{ij}/q_{ij}-R_i$, nula en $N_{ij}/R_i$, y el término es cóncavo. Si $N_{ij}=0$ el máximo está en $q_{ij}=0$. $\blacksquare$
+Cada $q_{ij}$ aparece en un solo término, con derivada $N_{ij}/q_{ij}-R_i$, nula en $N_{ij}/R_i$, y el término es cóncavo. Si $N_{ij}=0$ el máximo está en $q_{ij}=0$.
 
 ∎
 
@@ -345,7 +345,7 @@ El grado 1 salió con **cero** en cohortes: ninguno de sus 1 776 pares empresa-a
 
 **Proposición 9.23** (la regla del tres). Si en $n$ ensayos independientes no ocurre ningún impago, la cota superior de confianza del 95 % para la probabilidad $p$ es $1-0{,}05^{1/n}\approx 3/n$.
 
-**Demostración · [Proposición 9.23](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-tres).** La cota es el mayor $p$ compatible con ver cero casos al 5 %: $(1-p)^n=0{,}05$. Luego $p=1-e^{\ln0{,}05/n}$, y como $\ln 0{,}05=-3{,}00$ y $1-e^{-x}\approx x$ para $x$ pequeño, $p\approx3/n$. $\blacksquare$
+**Demostración · [Proposición 9.23](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-tres).** La cota es el mayor $p$ compatible con ver cero casos al 5 %: $(1-p)^n=0{,}05$. Luego $p=1-e^{\ln0{,}05/n}$, y como $\ln 0{,}05=-3{,}00$ y $1-e^{-x}\approx x$ para $x$ pequeño, $p\approx3/n$.
 
 ∎
 
@@ -353,7 +353,7 @@ Para el grado 1 la cota es $0{,}17\,\%$, más de tres veces la PD de la matriz d
 
 **Teorema 9.24** (si hay un camino, la probabilidad es positiva). Sea $Q$ un generador y $i\ne j$. Si hay un camino $i=k_0,k_1,\dots,k_r=j$ con $q_{k_{s-1}k_s}>0$ en cada paso, entonces $\bigl(e^{tQ}\bigr)_{ij}>0$ para todo $t>0$.
 
-**Demostración · [Teorema 9.24](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-positiva).** Con $c\ge\max_i q_i$, la matriz $A=Q+cI$ no tiene elementos negativos, y $e^{tQ}=e^{-ct}e^{tA}=e^{-ct}\sum_n t^nA^n/n!$. Todos los sumandos son no negativos y $(A^r)_{ij}\ge A_{k_0k_1}\cdots A_{k_{r-1}k_r}>0$. $\blacksquare$
+**Demostración · [Teorema 9.24](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-positiva).** Con $c\ge\max_i q_i$, la matriz $A=Q+cI$ no tiene elementos negativos, y $e^{tQ}=e^{-ct}e^{tA}=e^{-ct}\sum_n t^nA^n/n!$. Todos los sumandos son no negativos y $(A^r)_{ij}\ge A_{k_0k_1}\cdots A_{k_{r-1}k_r}>0$.
 
 ∎
 
@@ -371,7 +371,7 @@ $$
 
 converge, $e^{\ln P}=P$, y las filas de $\ln P$ suman cero.
 
-**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-log).** La norma de máximo por filas de $P-I$ es $\max_i 2(1-p_{ii})<1$, así que la serie converge de forma absoluta y $e^{\ln P}=I+(P-I)=P$, por la identidad escalar de series de potencias, válida para una sola matriz. Como las filas de $P$ suman 1, $(P-I)\mathbf1=0$, y por tanto $(P-I)^k\mathbf1=0$ para todo $k\ge1$. $\blacksquare$
+**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-log).** La norma de máximo por filas de $P-I$ es $\max_i 2(1-p_{ii})<1$, así que la serie converge de forma absoluta y $e^{\ln P}=I+(P-I)=P$, por la identidad escalar de series de potencias, válida para una sola matriz. Como las filas de $P$ suman 1, $(P-I)\mathbf1=0$, y por tanto $(P-I)^k\mathbf1=0$ para todo $k\ge1$.
 
 ∎
 
@@ -385,7 +385,7 @@ Que las filas sumen cero no basta: hace falta que los elementos fuera de la diag
 
 **Corolario 9.26** (cuándo no hay generador). Si $p_{ij}=0$ pero se llega de $i$ a $j$ en varios pasos, ningún generador cumple $e^{Q}=P$.
 
-**Demostración · [Corolario 9.26](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-imposible).** Si $e^Q=P$ con $Q$ generador, un camino de pasos de $P$ da un camino de intensidades positivas de $Q$ (una probabilidad positiva de ir de $a$ a $b$ implica un camino en $Q$). Entonces [Teorema 9.24](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-positiva) da $p_{ij}=(e^Q)_{ij}>0$, contra la hipótesis. $\blacksquare$
+**Demostración · [Corolario 9.26](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-imposible).** Si $e^Q=P$ con $Q$ generador, un camino de pasos de $P$ da un camino de intensidades positivas de $Q$ (una probabilidad positiva de ir de $a$ a $b$ implica un camino en $Q$). Entonces [Teorema 9.24](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-positiva) da $p_{ij}=(e^Q)_{ij}>0$, contra la hipótesis.
 
 ∎
 
@@ -403,7 +403,7 @@ La cadena supone dos cosas: que **la historia no importa**, solo el grado de hoy
 
 **Teorema 9.27** (promediar matrices no es elevar el promedio). Sean $P_S$ la matriz del año en el estado $S$ y $\bar P=E[P_S]$. (a) Si los estados de años distintos son independientes, la matriz a $n$ años es $\bar P^{\,n}$. (b) Si el estado persiste (el mismo durante los $n$ años), es $E[P_S^{\,n}]$, que en general difiere de $\bar P^{\,n}$.
 
-**Demostración · [Teorema 9.27](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-ciclo).** (a) La matriz a dos años es $E[P_{S_1}P_{S_2}]$, y por independencia $E[P_{S_1}]\,E[P_{S_2}]=\bar P^{\,2}$; por inducción, igual para $n$. (b) $E[P_S^2]-\bar P^{\,2}=E\bigl[(P_S-\bar P)^2\bigr]$, porque los términos cruzados se cancelan al tomar esperanza. Es una «varianza matricial» que no tiene por qué ser cero. $\blacksquare$
+**Demostración · [Teorema 9.27](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-ciclo).** (a) La matriz a dos años es $E[P_{S_1}P_{S_2}]$, y por independencia $E[P_{S_1}]\,E[P_{S_2}]=\bar P^{\,2}$; por inducción, igual para $n$. (b) $E[P_S^2]-\bar P^{\,2}=E\bigl[(P_S-\bar P)^2\bigr]$, porque los términos cruzados se cancelan al tomar esperanza. Es una «varianza matricial» que no tiene por qué ser cero.
 
 ∎
 

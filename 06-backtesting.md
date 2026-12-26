@@ -43,7 +43,7 @@ $$
 P(I_1=i_1,\dots,I_n=i_n)=E\bigl[\mathbf 1\{I_1=i_1,\dots,I_{n-1}=i_{n-1}\}\,P(I_n=i_n\mid\mathcal F_{n-1})\bigr]=q(i_n)\,P(I_1=i_1,\dots,I_{n-1}=i_{n-1}).
 $$
 
-Repitiendo $n$ veces, $P(I_1=i_1,\dots,I_n=i_n)=\prod_t q(i_t)$: independencia y la misma ley. La suma de $n$ Bernoulli $(p)$ independientes es binomial. $\blacksquare$
+Repitiendo $n$ veces, $P(I_1=i_1,\dots,I_n=i_n)=\prod_t q(i_t)$: independencia y la misma ley. La suma de $n$ Bernoulli $(p)$ independientes es binomial.
 
 ∎
 
@@ -84,7 +84,7 @@ $$
 \mathrm{LR}_{uc}=\Bigl(\frac{\sqrt n(\hat\pi-p)}{\sqrt{p(1-p)}}\Bigr)^2\frac{p(1-p)}{\xi(1-\xi)}.
 $$
 
-Por la ley de los grandes números, $\hat\pi\to p$ en probabilidad, así que $\xi\to p$ y el segundo factor tiende a 1; la probabilidad de $X\in\{0,n\}$ tiende a 0. Por el teorema central del límite, $\sqrt n(\hat\pi-p)/\sqrt{p(1-p)}\to Z\sim N(0,1)$. Por Slutsky y la continuidad del cuadrado, $\mathrm{LR}_{uc}\to Z^2\sim\chi^2_1$. $\blacksquare$
+Por la ley de los grandes números, $\hat\pi\to p$ en probabilidad, así que $\xi\to p$ y el segundo factor tiende a 1; la probabilidad de $X\in\{0,n\}$ tiende a 0. Por el teorema central del límite, $\sqrt n(\hat\pi-p)/\sqrt{p(1-p)}\to Z\sim N(0,1)$. Por Slutsky y la continuidad del cuadrado, $\mathrm{LR}_{uc}\to Z^2\sim\chi^2_1$.
 
 ∎
 
@@ -130,7 +130,7 @@ $$
 \mathrm{LR}_{cc}=2(\ell_1-\ell_p)=2(\ell_1-\ell_0)+2(\ell_0-\ell_p)=\mathrm{LR}_{ind}+\mathrm{LR}_{uc}.
 $$
 
-Las distribuciones asintóticas son las del teorema de Wilks para cadenas de Markov con probabilidades interiores (se cita): $\mathrm{LR}_{ind}$ impone una restricción y $\mathrm{LR}_{cc}$ dos. $\blacksquare$
+Las distribuciones asintóticas son las del teorema de Wilks para cadenas de Markov con probabilidades interiores (se cita): $\mathrm{LR}_{ind}$ impone una restricción y $\mathrm{LR}_{cc}$ dos.
 
 ∎
 
@@ -267,7 +267,7 @@ Para ver racimos sin días consecutivos, se miden las **duraciones** (*durations
 
 **Proposición 6.7** (las duraciones de un modelo correcto). Bajo las hipótesis de [Teorema 6.3](https://aaramirez.github.io/mate-riesgo-financiero/06-backtesting.html#rf06-bernoulli), $D$ es geométrica, $P(D=d)=p(1-p)^{d-1}$, y no tiene memoria: $P(D>s+d\mid D>s)=P(D>d)$. La **tasa de riesgo** $P(D=d\mid D\ge d)$ es constante e igual a $p$.
 
-**Demostración · [Proposición 6.7](https://aaramirez.github.io/mate-riesgo-financiero/06-backtesting.html#rf06-geometrica).** Tras una excepción, $D=d$ significa $d-1$ ceros seguidos de un uno, de probabilidad $(1-p)^{d-1}p$ por independencia. Entonces $P(D>d)=(1-p)^d$, y $P(D>s+d\mid D>s)=(1-p)^{s+d}/(1-p)^s=(1-p)^d$. Por último, $P(D=d\mid D\ge d)=p(1-p)^{d-1}/(1-p)^{d-1}=p$. $\blacksquare$
+**Demostración · [Proposición 6.7](https://aaramirez.github.io/mate-riesgo-financiero/06-backtesting.html#rf06-geometrica).** Tras una excepción, $D=d$ significa $d-1$ ceros seguidos de un uno, de probabilidad $(1-p)^{d-1}p$ por independencia. Entonces $P(D>d)=(1-p)^d$, y $P(D>s+d\mid D>s)=(1-p)^{s+d}/(1-p)^s=(1-p)^d$. Por último, $P(D=d\mid D\ge d)=p(1-p)^{d-1}/(1-p)^{d-1}=p$.
 
 ∎
 
@@ -287,7 +287,7 @@ El Comité de Basilea no usa una prueba de hipótesis con un solo umbral, sino t
 
 **Proposición 6.9** (las fronteras son cuantiles). La zona amarilla empieza en el menor $x$ con $F(x)\ge0{,}95$, el cuantil $0{,}95$ de la binomial, y la roja en el cuantil $0{,}9999$. Para un modelo correcto, la probabilidad de caer fuera del verde no supera el 5 % más la masa del punto de corte.
 
-**Demostración · [Proposición 6.9](https://aaramirez.github.io/mate-riesgo-financiero/06-backtesting.html#rf06-zonas).** $F$ es creciente en $x$, así que $\{x:F(x)\ge c\}$ es una semirrecta cuyo primer entero es el cuantil $c$ por definición. Sea $a$ el cuantil $0{,}95$. Entonces $P(X\ge a)=1-F(a-1)$ y $F(a-1)<0{,}95$, por lo que $P(X\ge a)>0{,}05$; y $P(X>a)=1-F(a)\le0{,}05$. De ahí, $P(X\ge a)=P(X>a)+P(X=a)\le 0{,}05+P(X=a)$. $\blacksquare$
+**Demostración · [Proposición 6.9](https://aaramirez.github.io/mate-riesgo-financiero/06-backtesting.html#rf06-zonas).** $F$ es creciente en $x$, así que $\{x:F(x)\ge c\}$ es una semirrecta cuyo primer entero es el cuantil $c$ por definición. Sea $a$ el cuantil $0{,}95$. Entonces $P(X\ge a)=1-F(a-1)$ y $F(a-1)<0{,}95$, por lo que $P(X\ge a)>0{,}05$; y $P(X>a)=1-F(a)\le0{,}05$. De ahí, $P(X\ge a)=P(X>a)+P(X=a)\le 0{,}05+P(X=a)$.
 
 ∎
 
@@ -343,7 +343,7 @@ $Z_1$ mira solo los días con excepción (¿se perdió en ellos lo que se anunci
 
 **Proposición 6.10** (media cero bajo el modelo correcto). Si la distribución condicional de $L_t$ es la que se declaró, continua, entonces $E[Z_2]=0$, y $E[Z_1\mid X>0]=0$ si las pérdidas son independientes entre días. Además $Z_2=\frac{X}{n(1-\alpha)}(1+Z_1)-1$.
 
-**Demostración · [Proposición 6.10](https://aaramirez.github.io/mate-riesgo-financiero/06-backtesting.html#rf06-z2).** Para una distribución continua, $\operatorname{ES}_t=E[L_t\mid L_t>\operatorname{VaR}_t]$ y $P(L_t>\operatorname{VaR}_t)=1-\alpha$ (condicionando en $\mathcal F_{t-1}$), así que $E[L_tI_t\mid\mathcal F_{t-1}]=(1-\alpha)\operatorname{ES}_t$. Al dividir por $\operatorname{ES}_t$ y sumar los $n$ días, $E\sum L_tI_t/\operatorname{ES}_t=n(1-\alpha)$, y $E[Z_2]=0$. Para $Z_1$: dado el conjunto de días con $I_t=1$ (no vacío), cada pérdida de esos días tiene media condicional $\operatorname{ES}_t$ por independencia, de modo que el promedio de $L_t/\operatorname{ES}_t$ vale 1 en media; $Z_1$ tiene media 0 en cada conjunto y, promediando, dado $X>0$. La identidad sale de $\sum L_tI_t/\operatorname{ES}_t=X(1+Z_1)$. $\blacksquare$
+**Demostración · [Proposición 6.10](https://aaramirez.github.io/mate-riesgo-financiero/06-backtesting.html#rf06-z2).** Para una distribución continua, $\operatorname{ES}_t=E[L_t\mid L_t>\operatorname{VaR}_t]$ y $P(L_t>\operatorname{VaR}_t)=1-\alpha$ (condicionando en $\mathcal F_{t-1}$), así que $E[L_tI_t\mid\mathcal F_{t-1}]=(1-\alpha)\operatorname{ES}_t$. Al dividir por $\operatorname{ES}_t$ y sumar los $n$ días, $E\sum L_tI_t/\operatorname{ES}_t=n(1-\alpha)$, y $E[Z_2]=0$. Para $Z_1$: dado el conjunto de días con $I_t=1$ (no vacío), cada pérdida de esos días tiene media condicional $\operatorname{ES}_t$ por independencia, de modo que el promedio de $L_t/\operatorname{ES}_t$ vale 1 en media; $Z_1$ tiene media 0 en cada conjunto y, promediando, dado $X>0$. La identidad sale de $\sum L_tI_t/\operatorname{ES}_t=X(1+Z_1)$.
 
 ∎
 
@@ -355,7 +355,7 @@ La prueba de **McNeil y Frey** (2000) usa los **residuos de excedencia**: en cad
 
 **Proposición 6.11** (residuos de excedencia). Bajo el modelo correcto, $E\Bigl[\dfrac{L_t-\operatorname{ES}_t}{\sigma_t}\Bigm|L_t>\operatorname{VaR}_t,\ \mathcal F_{t-1}\Bigr]=0$ para cualquier escala $\sigma_t>0$ conocida en $\mathcal F_{t-1}$.
 
-**Demostración · [Proposición 6.11](https://aaramirez.github.io/mate-riesgo-financiero/06-backtesting.html#rf06-mf).** $\sigma_t$ y $\operatorname{ES}_t$ salen de la esperanza por ser conocidas en $\mathcal F_{t-1}$, y $E[L_t\mid L_t>\operatorname{VaR}_t,\mathcal F_{t-1}]=\operatorname{ES}_t$. $\blacksquare$
+**Demostración · [Proposición 6.11](https://aaramirez.github.io/mate-riesgo-financiero/06-backtesting.html#rf06-mf).** $\sigma_t$ y $\operatorname{ES}_t$ salen de la esperanza por ser conocidas en $\mathcal F_{t-1}$, y $E[L_t\mid L_t>\operatorname{VaR}_t,\mathcal F_{t-1}]=\operatorname{ES}_t$.
 
 ∎
 

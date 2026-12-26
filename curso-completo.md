@@ -695,7 +695,7 @@ $$
 \ln\Bigl(\sum_i w_i(1+R_i)\Bigr)\ge\sum_i w_i\ln(1+R_i),
 $$
 
-y la igualdad solo ocurre si $1+R_i$ es constante entre los activos con peso positivo. $\blacksquare$
+y la igualdad solo ocurre si $1+R_i$ es constante entre los activos con peso positivo.
 
 ∎
 
@@ -775,7 +775,7 @@ La primera condición conserva el valor y la segunda, la duración de Macaulay.
 
 **Proposición 1.11** (existe y es único). El sistema [(1.4)](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#eq:rf01-mapeo) tiene una sola solución, $P_1=P\,\dfrac{t_2-t}{t_2-t_1}$ y $P_2=P\,\dfrac{t-t_1}{t_2-t_1}$, y los dos valores son positivos.
 
-**Demostración · [Proposición 1.11](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-mapeo-unico).** De la primera ecuación, $P_1=P-P_2$. Sustituyendo en la segunda, $t_1P-t_1P_2+t_2P_2=tP$, es decir, $(t_2-t_1)P_2=(t-t_1)P$. Como $t_2>t_1$ se despeja $P_2$ y de ahí $P_1$. Si $t_1<t<t_2$ y $P>0$, los dos numeradores son positivos. $\blacksquare$
+**Demostración · [Proposición 1.11](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-mapeo-unico).** De la primera ecuación, $P_1=P-P_2$. Sustituyendo en la segunda, $t_1P-t_1P_2+t_2P_2=tP$, es decir, $(t_2-t_1)P_2=(t-t_1)P$. Como $t_2>t_1$ se despeja $P_2$ y de ahí $P_1$. Si $t_1<t<t_2$ y $P>0$, los dos numeradores son positivos.
 
 ∎
 
@@ -799,7 +799,7 @@ $$
 
 Si el choque es paralelo ($\Delta y_s=a$), este término es cero y el error es de segundo orden, por convexidad. Si el choque tiene pendiente ($\Delta y_s=a+bs$), en general no es cero.
 
-**Demostración · [Proposición 1.12](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-error-mapeo).** La pérdida de un flujo de valor $P$ a plazo $s$ al subir la tasa en $\Delta y_s$ es $P\bigl[1-\bigl((1+y)/(1+y+\Delta y_s)\bigr)^s\bigr]$, cuya derivada en $\Delta y_s=0$ es $sP/(1+y)$. El error es la pérdida del mapeo menos la del flujo, lo que da la fórmula. Con $\Delta y_s=a+bs$, el paréntesis vale $a(t_1P_1+t_2P_2-tP)+b(t_1^2P_1+t_2^2P_2-t^2P)$. El primer término es cero por [(1.4)](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#eq:rf01-mapeo). Con $\lambda=(t-t_1)/(t_2-t_1)$, el segundo es $bP\bigl[(1-\lambda)t_1^2+\lambda t_2^2-t^2\bigr]$; como $t=(1-\lambda)t_1+\lambda t_2$ y $s\mapsto s^2$ es estrictamente convexa, el corchete es positivo. $\blacksquare$
+**Demostración · [Proposición 1.12](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-error-mapeo).** La pérdida de un flujo de valor $P$ a plazo $s$ al subir la tasa en $\Delta y_s$ es $P\bigl[1-\bigl((1+y)/(1+y+\Delta y_s)\bigr)^s\bigr]$, cuya derivada en $\Delta y_s=0$ es $sP/(1+y)$. El error es la pérdida del mapeo menos la del flujo, lo que da la fórmula. Con $\Delta y_s=a+bs$, el paréntesis vale $a(t_1P_1+t_2P_2-tP)+b(t_1^2P_1+t_2^2P_2-t^2P)$. El primer término es cero por [(1.4)](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#eq:rf01-mapeo). Con $\lambda=(t-t_1)/(t_2-t_1)$, el segundo es $bP\bigl[(1-\lambda)t_1^2+\lambda t_2^2-t^2\bigr]$; como $t=(1-\lambda)t_1+\lambda t_2$ y $s\mapsto s^2$ es estrictamente convexa, el corchete es positivo.
 
 ∎
 
@@ -859,13 +859,13 @@ $$
 I_{n-1}=\frac{h^{(n)}(0)}{n!}+\int_0^1\frac{(1-s)^n}{n!}h^{(n+1)}(s)\,ds,
 $$
 
-que da la fórmula para $n$. Para la segunda parte, sean $m$ y $M$ el mínimo y el máximo de $h^{(n+1)}$ en $[0,1]$. Como el peso $(1-s)^n/n!$ es no negativo y suma $1/(n+1)!$, el resto está entre $m/(n+1)!$ y $M/(n+1)!$; por el teorema del valor intermedio existe $\theta$. $\blacksquare$
+que da la fórmula para $n$. Para la segunda parte, sean $m$ y $M$ el mínimo y el máximo de $h^{(n+1)}$ en $[0,1]$. Como el peso $(1-s)^n/n!$ es no negativo y suma $1/(n+1)!$, el resto está entre $m/(n+1)!$ y $M/(n+1)!$; por el teorema del valor intermedio existe $\theta$.
 
 ∎
 
 **Corolario 1.16** (errores de las dos aproximaciones). Con $h(s)=l(sx)$: el error de la pérdida delta es $\tfrac12x^\top\nabla^2l(\theta x)\,x$ y el de la delta-gamma es $\tfrac16\sum_{ijk}\partial_{ijk}l(\theta' x)\,x_ix_jx_k$ (con las derivadas completas, incluidas las cruzadas), para ciertos $\theta,\theta'\in(0,1)$. En particular, el primero es de orden $\|x\|^2$ y el segundo, de orden $\|x\|^3$.
 
-**Demostración · [Corolario 1.16](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-error-delta).** $h'(s)=\nabla l(sx)^\top x$, $h''(s)=x^\top\nabla^2l(sx)\,x$ y $h'''(s)$ es la suma de las terceras derivadas por $x_ix_jx_k$. Como $l(0)=0$ y $\nabla l(0)=-b$, [Teorema 1.15](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-taylor) con $n=1$ y $n=2$ da las dos afirmaciones. Las derivadas continuas son acotadas cerca de 0, de ahí los órdenes. $\blacksquare$
+**Demostración · [Corolario 1.16](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-error-delta).** $h'(s)=\nabla l(sx)^\top x$, $h''(s)=x^\top\nabla^2l(sx)\,x$ y $h'''(s)$ es la suma de las terceras derivadas por $x_ix_jx_k$. Como $l(0)=0$ y $\nabla l(0)=-b$, [Teorema 1.15](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-taylor) con $n=1$ y $n=2$ da las dos afirmaciones. Las derivadas continuas son acotadas cerca de 0, de ahí los órdenes.
 
 ∎
 
@@ -920,7 +920,7 @@ En el fondo, la autocorrelación de rezago 1 es 0,011 en los rendimientos y 0,20
 
 **Proposición 1.19** (una volatilidad que cambia engorda las colas). Sea $X=\sigma Z$ con $Z$ normal estándar y $\sigma>0$ aleatoria, independiente de $Z$, con $E[\sigma^4]<\infty$. Entonces la curtosis de $X$ es $3\,E[\sigma^4]/(E[\sigma^2])^2\ge3$, con igualdad solo si $\sigma$ es constante.
 
-**Demostración · [Proposición 1.19](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-mezcla).** $E[X]=E[\sigma]\,E[Z]=0$. Por independencia, $E[X^2]=E[\sigma^2]\,E[Z^2]=E[\sigma^2]$ y $E[X^4]=E[\sigma^4]\,E[Z^4]=3E[\sigma^4]$. El cociente es el de la proposición. Por Jensen con la función cuadrado, $E[\sigma^4]=E[(\sigma^2)^2]\ge(E[\sigma^2])^2$, con igualdad solo si $\sigma^2$ es constante. $\blacksquare$
+**Demostración · [Proposición 1.19](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-mezcla).** $E[X]=E[\sigma]\,E[Z]=0$. Por independencia, $E[X^2]=E[\sigma^2]\,E[Z^2]=E[\sigma^2]$ y $E[X^4]=E[\sigma^4]\,E[Z^4]=3E[\sigma^4]$. El cociente es el de la proposición. Por Jensen con la función cuadrado, $E[\sigma^4]=E[(\sigma^2)^2]\ge(E[\sigma^2])^2$, con igualdad solo si $\sigma^2$ es constante.
 
 ∎
 
@@ -1032,7 +1032,7 @@ Las dos comparten la misma función $l_{[t]}$; cambia la distribución de $X$. L
 
 **Proposición 1.21** (varianza total). Si $E[L^2]<\infty$, $\operatorname{Var}(L)=E\bigl[\operatorname{Var}(L\mid\mathcal F)\bigr]+\operatorname{Var}\bigl(E[L\mid\mathcal F]\bigr)$.
 
-**Demostración · [Proposición 1.21](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-varianza-total).** Sea $m=E[L\mid\mathcal F]$. Entonces $E\bigl[(L-E L)^2\bigr]=E\bigl[(L-m)^2\bigr]+E\bigl[(m-EL)^2\bigr]+2E\bigl[(L-m)(m-EL)\bigr]$. El último término es cero: $m-EL$ depende solo de $\mathcal F$ y $E[L-m\mid\mathcal F]=0$. El primer término es $E[\operatorname{Var}(L\mid\mathcal F)]$ por la propiedad de la torre y el segundo es $\operatorname{Var}(m)$, porque $E[m]=EL$. $\blacksquare$
+**Demostración · [Proposición 1.21](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-varianza-total).** Sea $m=E[L\mid\mathcal F]$. Entonces $E\bigl[(L-E L)^2\bigr]=E\bigl[(L-m)^2\bigr]+E\bigl[(m-EL)^2\bigr]+2E\bigl[(L-m)(m-EL)\bigr]$. El último término es cero: $m-EL$ depende solo de $\mathcal F$ y $E[L-m\mid\mathcal F]=0$. El primer término es $E[\operatorname{Var}(L\mid\mathcal F)]$ por la propiedad de la torre y el segundo es $\operatorname{Var}(m)$, porque $E[m]=EL$.
 
 ∎
 
@@ -1201,7 +1201,7 @@ $$
 \hat\sigma^2_{t+2}-\hat\sigma^2_{t+1}=\frac{r_{t+1}^2-r_{t+1-m}^2}{m}.\tag{2.2}
 $$
 
-**Demostración · [Proposición 2.2](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-fantasma).** Las dos sumas de [(2.1)](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#eq:rf02-ventana) comparten los $m-1$ términos $r_t^2,\dots,r_{t-m+2}^2$. Al restarlas solo quedan el que entra, $r_{t+1}^2$, y el que sale, $r_{t+1-m}^2$, ambos divididos entre $m$. $\blacksquare$
+**Demostración · [Proposición 2.2](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-fantasma).** Las dos sumas de [(2.1)](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#eq:rf02-ventana) comparten los $m-1$ términos $r_t^2,\dots,r_{t-m+2}^2$. Al restarlas solo quedan el que entra, $r_{t+1}^2$, y el que sale, $r_{t+1-m}^2$, ambos divididos entre $m$.
 
 ∎
 
@@ -1231,7 +1231,7 @@ $$
 
 los pesos (incluido el del valor inicial) suman 1, y en una historia infinita la **edad media** del dato es $\lambda/(1-\lambda)$ días.
 
-**Demostración · [Proposición 2.4](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-pesos).** La fórmula se prueba por inducción: para $t=1$ es la definición; si vale en $t-1$, al multiplicarla por $\lambda$ y sumar $(1-\lambda)r_t^2$ se obtiene la de $t$. La suma de pesos es $(1-\lambda)\sum_{k=0}^{t-1}\lambda^k+\lambda^t=(1-\lambda^t)+\lambda^t=1$. Con $t\to\infty$ el dato de antigüedad $k$ pesa $(1-\lambda)\lambda^k$ y la edad media es $(1-\lambda)\sum_k k\lambda^k=(1-\lambda)\dfrac{\lambda}{(1-\lambda)^2}=\dfrac{\lambda}{1-\lambda}$. $\blacksquare$
+**Demostración · [Proposición 2.4](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-pesos).** La fórmula se prueba por inducción: para $t=1$ es la definición; si vale en $t-1$, al multiplicarla por $\lambda$ y sumar $(1-\lambda)r_t^2$ se obtiene la de $t$. La suma de pesos es $(1-\lambda)\sum_{k=0}^{t-1}\lambda^k+\lambda^t=(1-\lambda^t)+\lambda^t=1$. Con $t\to\infty$ el dato de antigüedad $k$ pesa $(1-\lambda)\lambda^k$ y la edad media es $(1-\lambda)\sum_k k\lambda^k=(1-\lambda)\dfrac{\lambda}{(1-\lambda)^2}=\dfrac{\lambda}{1-\lambda}$.
 
 ∎
 
@@ -1253,7 +1253,7 @@ Si se escribe $r_t=\sigma_tz_t$ con $z_t$ independientes, de media 0 y varianza 
 
 **Proposición 2.5** (el EWMA como modelo se apaga). Sean $z_t$ independientes, con la misma distribución, de media 0 y varianza 1, con $P(z^2\neq1)>0$, y $\sigma^2_{t+1}=\sigma^2_t\,(\lambda+(1-\lambda)z_t^2)$ con $\sigma^2_1>0$. Entonces $\mathbb E[\sigma^2_t]=\sigma^2_1$ para todo $t$, pero $\sigma^2_t\to0$ casi seguramente.
 
-**Demostración · [Proposición 2.5](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-igarch0).** Sea $A_t=\lambda+(1-\lambda)z_t^2>0$. Como $\sigma^2_t=\sigma^2_1\prod_{s<t}A_s$ y los $A_s$ son independientes con $\mathbb E[A_s]=1$, la esperanza es $\sigma^2_1$. Además $\ln\sigma^2_t=\ln\sigma^2_1+\sum_{s<t}\ln A_s$, un paseo al azar. $A_s$ no es constante, así que por la desigualdad de Jensen (estricta) $\mathbb E[\ln A_s]<\ln\mathbb E[A_s]=0$. Por la ley fuerte de los grandes números, $\frac1t\ln\sigma^2_t\to\mathbb E[\ln A]<0$, de modo que $\ln\sigma^2_t\to-\infty$. $\blacksquare$
+**Demostración · [Proposición 2.5](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-igarch0).** Sea $A_t=\lambda+(1-\lambda)z_t^2>0$. Como $\sigma^2_t=\sigma^2_1\prod_{s<t}A_s$ y los $A_s$ son independientes con $\mathbb E[A_s]=1$, la esperanza es $\sigma^2_1$. Además $\ln\sigma^2_t=\ln\sigma^2_1+\sum_{s<t}\ln A_s$, un paseo al azar. $A_s$ no es constante, así que por la desigualdad de Jensen (estricta) $\mathbb E[\ln A_s]<\ln\mathbb E[A_s]=0$. Por la ley fuerte de los grandes números, $\frac1t\ln\sigma^2_t\to\mathbb E[\ln A]<0$, de modo que $\ln\sigma^2_t\to-\infty$.
 
 ∎
 
@@ -1287,7 +1287,7 @@ $$
 \sigma^2_t=\omega\Bigl(1+\sum_{k\ge1}\prod_{i=1}^{k}(\alpha_1z_{t-i}^2+\beta_1)\Bigr).
 $$
 
-Todos los términos son no negativos y, por independencia, la esperanza del producto $k$-ésimo es $(\alpha_1+\beta_1)^k$. Por convergencia monótona, $\mathbb E[\sigma^2_t]=\omega\sum_{k\ge0}\phi^k=V<\infty$, así que la serie es finita casi seguramente y cumple la recursión. Por ser la misma función de los $z$ anteriores para cada $t$, $\sigma_t$ y $\varepsilon_t=\sigma_tz_t$ son estacionarios, con media 0 y varianza $V$, y además $\mathbb E[\varepsilon_t\varepsilon_{t+k}]=\mathbb E[\varepsilon_t\sigma_{t+k}]\,\mathbb E[z_{t+k}]=0$ para $k\ge1$. $\blacksquare$
+Todos los términos son no negativos y, por independencia, la esperanza del producto $k$-ésimo es $(\alpha_1+\beta_1)^k$. Por convergencia monótona, $\mathbb E[\sigma^2_t]=\omega\sum_{k\ge0}\phi^k=V<\infty$, así que la serie es finita casi seguramente y cumple la recursión. Por ser la misma función de los $z$ anteriores para cada $t$, $\sigma_t$ y $\varepsilon_t=\sigma_tz_t$ son estacionarios, con media 0 y varianza $V$, y además $\mathbb E[\varepsilon_t\varepsilon_{t+k}]=\mathbb E[\varepsilon_t\sigma_{t+k}]\,\mathbb E[z_{t+k}]=0$ para $k\ge1$.
 
 ∎
 
@@ -1295,7 +1295,7 @@ Los rendimientos no se correlacionan, pero **no son independientes**: sus cuadra
 
 **Proposición 2.8** (los cuadrados siguen un ARMA(1,1)). Con $v_t=\varepsilon_t^2-\sigma_t^2$, que tiene media condicional cero, $\varepsilon^2_{t+1}=\omega+(\alpha_1+\beta_1)\varepsilon^2_t+v_{t+1}-\beta_1v_t$.
 
-**Demostración · [Proposición 2.8](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-arma).** Sustituye $\sigma_t^2=\varepsilon_t^2-v_t$ y $\sigma_{t+1}^2=\varepsilon_{t+1}^2-v_{t+1}$ en [(2.4)](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#eq:rf02-garch) y despeja. Además $\mathbb E[v_{t+1}\mid\mathcal F_t]=\sigma_{t+1}^2\,\mathbb E[z^2-1]=0$. $\blacksquare$
+**Demostración · [Proposición 2.8](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-arma).** Sustituye $\sigma_t^2=\varepsilon_t^2-v_t$ y $\sigma_{t+1}^2=\varepsilon_{t+1}^2-v_{t+1}$ en [(2.4)](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#eq:rf02-garch) y despeja. Además $\mathbb E[v_{t+1}\mid\mathcal F_t]=\sigma_{t+1}^2\,\mathbb E[z^2-1]=0$.
 
 ∎
 
@@ -1307,7 +1307,7 @@ $$
 \kappa=3\,\frac{1-(\alpha_1+\beta_1)^2}{1-(\alpha_1+\beta_1)^2-2\alpha_1^2}\ge3 .\tag{2.6}
 $$
 
-**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-curtosis).** Sean $v=V$, $s=\mathbb E[\sigma_t^4]$ y $A_t=\alpha_1z_t^2+\beta_1$, con $\mathbb E[A_t]=\phi$ y $\mathbb E[A_t^2]=3\alpha_1^2+2\alpha_1\beta_1+\beta_1^2=\phi^2+2\alpha_1^2$. Primero, $s<\infty$: en la serie $\sigma^2_t=\omega\bigl(1+\sum_{k\ge1}\prod_{i=1}^kA_{t-i}\bigr)$ los factores son independientes, así que la norma $\|Y\|_2=\sqrt{\mathbb E[Y^2]}$ del producto $k$-ésimo es $(\mathbb E[A^2])^{k/2}$. Por la desigualdad de Minkowski y la convergencia monótona, $\|\sigma^2_t\|_2\le\omega\sum_{k\ge0}(\mathbb E[A^2])^{k/2}$, que es finita porque $\mathbb E[A^2]<1$. Ahora, elevando $\sigma^2_{t+1}=\omega+A_t\sigma^2_t$ al cuadrado y tomando esperanzas, $s=\omega^2+2\omega\phi v+(\phi^2+2\alpha_1^2)s$. Como $\omega=(1-\phi)v$, queda $s\,(1-\phi^2-2\alpha_1^2)=\omega^2+2\omega\phi v=v^2(1-\phi^2)$. Por último, $\mathbb E[\varepsilon^4]=\mathbb E[z^4]\,s=3s$ y $\kappa=3s/v^2$. $\blacksquare$
+**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-curtosis).** Sean $v=V$, $s=\mathbb E[\sigma_t^4]$ y $A_t=\alpha_1z_t^2+\beta_1$, con $\mathbb E[A_t]=\phi$ y $\mathbb E[A_t^2]=3\alpha_1^2+2\alpha_1\beta_1+\beta_1^2=\phi^2+2\alpha_1^2$. Primero, $s<\infty$: en la serie $\sigma^2_t=\omega\bigl(1+\sum_{k\ge1}\prod_{i=1}^kA_{t-i}\bigr)$ los factores son independientes, así que la norma $\|Y\|_2=\sqrt{\mathbb E[Y^2]}$ del producto $k$-ésimo es $(\mathbb E[A^2])^{k/2}$. Por la desigualdad de Minkowski y la convergencia monótona, $\|\sigma^2_t\|_2\le\omega\sum_{k\ge0}(\mathbb E[A^2])^{k/2}$, que es finita porque $\mathbb E[A^2]<1$. Ahora, elevando $\sigma^2_{t+1}=\omega+A_t\sigma^2_t$ al cuadrado y tomando esperanzas, $s=\omega^2+2\omega\phi v+(\phi^2+2\alpha_1^2)s$. Como $\omega=(1-\phi)v$, queda $s\,(1-\phi^2-2\alpha_1^2)=\omega^2+2\omega\phi v=v^2(1-\phi^2)$. Por último, $\mathbb E[\varepsilon^4]=\mathbb E[z^4]\,s=3s$ y $\kappa=3s/v^2$.
 
 ∎
 
@@ -1333,7 +1333,7 @@ Si los choques no son normales y aun así se maximiza [(2.7)](https://aaramirez.
 
 **Proposición 2.10** (la cuasi verosimilitud normal apunta a la varianza correcta). Si $\mathbb E[\varepsilon\mid\mathcal F]=0$ y $\mathbb E[\varepsilon^2\mid\mathcal F]=\sigma^2>0$, la función $g(h)=\mathbb E\bigl[-\ln h-\varepsilon^2/h\mid\mathcal F\bigr]$, con $h>0$ conocido con la información de $\mathcal F$, se maximiza en $h=\sigma^2$, sea cual sea la distribución de $\varepsilon$.
 
-**Demostración · [Proposición 2.10](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-qmle).** $g(h)=-\ln h-\sigma^2/h$ y $g'(h)=(\sigma^2-h)/h^2$, positiva si $h<\sigma^2$ y negativa si $h>\sigma^2$. El máximo está en $h=\sigma^2$. $\blacksquare$
+**Demostración · [Proposición 2.10](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-qmle).** $g(h)=-\ln h-\sigma^2/h$ y $g'(h)=(\sigma^2-h)/h^2$, positiva si $h<\sigma^2$ y negativa si $h>\sigma^2$. El máximo está en $h=\sigma^2$.
 
 ∎
 
@@ -1390,7 +1390,7 @@ $$
 \mathbb E[\sigma^2_{t+h}\mid\mathcal F_t]=\omega+\phi\,\mathbb E[\sigma^2_{t+h-1}\mid\mathcal F_t].
 $$
 
-Como $\omega=(1-\phi)V$, restando $V$ queda $\mathbb E[\sigma^2_{t+h}\mid\mathcal F_t]-V=\phi\,\bigl(\mathbb E[\sigma^2_{t+h-1}\mid\mathcal F_t]-V\bigr)$, y la hipótesis de inducción completa la prueba. $\blacksquare$
+Como $\omega=(1-\phi)V$, restando $V$ queda $\mathbb E[\sigma^2_{t+h}\mid\mathcal F_t]-V=\phi\,\bigl(\mathbb E[\sigma^2_{t+h-1}\mid\mathcal F_t]-V\bigr)$, y la hipótesis de inducción completa la prueba.
 
 ∎
 
@@ -1400,7 +1400,7 @@ $$
 \sum_{k=1}^{h}\mathbb E[\sigma^2_{t+k}\mid\mathcal F_t]=hV+(\sigma^2_{t+1}-V)\,\frac{1-\phi^h}{1-\phi}.\tag{2.9}
 $$
 
-**Demostración · [Corolario 2.12](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-acumulada).** Para $i<j$, $\mathbb E[\varepsilon_{t+i}\varepsilon_{t+j}\mid\mathcal F_t]=\mathbb E[\varepsilon_{t+i}\sigma_{t+j}\mid\mathcal F_t]\,\mathbb E[z_{t+j}]=0$, de modo que la varianza de la suma es la suma de las varianzas. Sumando [(2.8)](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#eq:rf02-pron) desde $h=1$ queda la serie geométrica. $\blacksquare$
+**Demostración · [Corolario 2.12](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-acumulada).** Para $i<j$, $\mathbb E[\varepsilon_{t+i}\varepsilon_{t+j}\mid\mathcal F_t]=\mathbb E[\varepsilon_{t+i}\sigma_{t+j}\mid\mathcal F_t]\,\mathbb E[z_{t+j}]=0$, de modo que la varianza de la suma es la suma de las varianzas. Sumando [(2.8)](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#eq:rf02-pron) desde $h=1$ queda la serie geométrica.
 
 ∎
 
@@ -1535,7 +1535,7 @@ La curva de $\sigma_{t+1}$ en función del rendimiento de hoy es la **curva de i
 
 **Proposición 2.14** (estacionariedad del GJR). Si $z_t$ es simétrico, hay varianza incondicional finita si y solo si $\alpha_1+\gamma/2+\beta_1<1$, y vale $\omega/(1-\alpha_1-\gamma/2-\beta_1)$.
 
-**Demostración · [Proposición 2.14](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-gjrest).** La recursión es $\sigma^2_{t+1}=\omega+A_t\sigma^2_t$ con $A_t=\alpha_1z_t^2+\gamma z_t^2\mathbf 1\{z_t<0\}+\beta_1$. Por simetría, $\mathbb E[z^2\mathbf 1\{z<0\}]=\mathbb E[z^2\mathbf 1\{z>0\}]$, y los dos suman $\mathbb E[z^2]=1$ (el punto $z=0$ no aporta), así que cada uno vale $1/2$ y $\mathbb E[A_t]=\alpha_1+\gamma/2+\beta_1$. El resto es la prueba de [Teorema 2.7](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-estacionario) con ese valor en lugar de $\phi$. $\blacksquare$
+**Demostración · [Proposición 2.14](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-gjrest).** La recursión es $\sigma^2_{t+1}=\omega+A_t\sigma^2_t$ con $A_t=\alpha_1z_t^2+\gamma z_t^2\mathbf 1\{z_t<0\}+\beta_1$. Por simetría, $\mathbb E[z^2\mathbf 1\{z<0\}]=\mathbb E[z^2\mathbf 1\{z>0\}]$, y los dos suman $\mathbb E[z^2]=1$ (el punto $z=0$ no aporta), así que cada uno vale $1/2$ y $\mathbb E[A_t]=\alpha_1+\gamma/2+\beta_1$. El resto es la prueba de [Teorema 2.7](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-estacionario) con ese valor en lugar de $\phi$.
 
 ∎
 
@@ -1566,7 +1566,7 @@ Toda matriz de covarianzas debe ser **definida positiva** (*positive definite*):
 
 **Proposición 2.15** (el EWMA multivariante conserva la definida positividad). Si $\Sigma_1$ es definida positiva y $\lambda\in(0,1)$, todas las $\Sigma_t$ de [(2.11)](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#eq:rf02-mewma) lo son.
 
-**Demostración · [Proposición 2.15](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-pd).** Por inducción: para $w\ne0$, $w^\top\Sigma_{t+1}w=\lambda\,w^\top\Sigma_tw+(1-\lambda)(w^\top\mathbf r_t)^2\ge\lambda\,w^\top\Sigma_tw>0$. $\blacksquare$
+**Demostración · [Proposición 2.15](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-pd).** Por inducción: para $w\ne0$, $w^\top\Sigma_{t+1}w=\lambda\,w^\top\Sigma_tw+(1-\lambda)(w^\top\mathbf r_t)^2\ge\lambda\,w^\top\Sigma_tw>0$.
 
 ∎
 
@@ -1586,7 +1586,7 @@ $$
 
 **Proposición 2.17** (el DCC es definido positivo). Si $\bar Q$ es definida positiva y las volatilidades son positivas, $\Sigma_t$ es definida positiva y $R_t$ tiene unos en la diagonal.
 
-**Demostración · [Proposición 2.17](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-dccpd).** $Q_1=\bar Q$ es definida positiva. Si $Q_t$ lo es, $w^\top Q_{t+1}w=(1-a-b)\,w^\top\bar Qw+a(w^\top\mathbf z_t)^2+b\,w^\top Q_tw>0$, porque el primer término es positivo y los otros dos no son negativos. Por tanto $\operatorname{diag}(Q_t)$ es positiva, y con $E=\operatorname{diag}(Q_t)^{-1/2}$ invertible, $w^\top R_tw=(Ew)^\top Q_t(Ew)>0$; su entrada $ii$ es $Q_{ii}/Q_{ii}=1$. Lo mismo con $D_t$ da $\Sigma_t$. $\blacksquare$
+**Demostración · [Proposición 2.17](https://aaramirez.github.io/mate-riesgo-financiero/02-volatilidad-condicional.html#rf02-dccpd).** $Q_1=\bar Q$ es definida positiva. Si $Q_t$ lo es, $w^\top Q_{t+1}w=(1-a-b)\,w^\top\bar Qw+a(w^\top\mathbf z_t)^2+b\,w^\top Q_tw>0$, porque el primer término es positivo y los otros dos no son negativos. Por tanto $\operatorname{diag}(Q_t)$ es positiva, y con $E=\operatorname{diag}(Q_t)^{-1/2}$ invertible, $w^\top R_tw=(Ew)^\top Q_t(Ew)>0$; su entrada $ii$ es $Q_{ii}/Q_{ii}=1$. Lo mismo con $D_t$ da $\Sigma_t$.
 
 ∎
 
@@ -1755,7 +1755,7 @@ $$
 \int_{z_\alpha}^\infty z\,\phi(z)\,dz=\bigl[-\phi(z)\bigr]_{z_\alpha}^\infty=\phi(z_\alpha),
 $$
 
-y $P(Z>z_\alpha)=1-\alpha$. $\blacksquare$
+y $P(Z>z_\alpha)=1-\alpha$.
 
 ∎
 
@@ -1778,7 +1778,7 @@ $$
 \frac{d}{dx}\bigl[(\nu+x^2)f_\nu(x)\bigr]=2x f_\nu(x)-(\nu+1)x f_\nu(x)=-(\nu-1)\,x f_\nu(x).
 $$
 
-Como $\nu>1$, $(\nu+x^2)f_\nu(x)\to0$ cuando $x\to\infty$, así que $\int_t^\infty x f_\nu=\frac{\nu+t^2}{\nu-1}f_\nu(t)$. Dividiendo por $1-\alpha$ y sumando la escala y la media queda el resultado. $\blacksquare$
+Como $\nu>1$, $(\nu+x^2)f_\nu(x)\to0$ cuando $x\to\infty$, así que $\int_t^\infty x f_\nu=\frac{\nu+t^2}{\nu-1}f_\nu(t)$. Dividiendo por $1-\alpha$ y sumando la escala y la media queda el resultado.
 
 ∎
 
@@ -1820,7 +1820,7 @@ $$
 \operatorname{VaR}_\alpha=z_\alpha\sqrt{\mathbf b^\top\Sigma\,\mathbf b},\qquad\operatorname{ES}_\alpha=\frac{\phi(z_\alpha)}{1-\alpha}\sqrt{\mathbf b^\top\Sigma\,\mathbf b}.\tag{3.3}
 $$
 
-**Demostración · [Teorema 3.5](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-delta).** Una combinación lineal de un vector normal es normal (ver [normal multivariante](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html)), con media $-\mathbf b^\top E[\mathbf X]=0$ y varianza $\mathbf b^\top\operatorname{Cov}(\mathbf X)\,\mathbf b$. El resto es [Teorema 3.2](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-normal) con $\mu=0$. $\blacksquare$
+**Demostración · [Teorema 3.5](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-delta).** Una combinación lineal de un vector normal es normal (ver [normal multivariante](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html)), con media $-\mathbf b^\top E[\mathbf X]=0$ y varianza $\mathbf b^\top\operatorname{Cov}(\mathbf X)\,\mathbf b$. El resto es [Teorema 3.2](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-normal) con $\mu=0$.
 
 ∎
 
@@ -1860,7 +1860,7 @@ Para que $\mathbf w^\top\Sigma\mathbf w$ sea una varianza, $\Sigma$ no puede dar
 
 **Proposición 3.8** (cuándo la covarianza muestral es definida positiva). $\hat\Sigma$ es **semidefinida positiva** (*positive semidefinite*) siempre. Es **definida positiva** (*positive definite*), es decir, $\mathbf a^\top\hat\Sigma\mathbf a>0$ para todo $\mathbf a\ne\mathbf 0$, si y solo si ninguna combinación $\mathbf a^\top\mathbf x_t$ no nula es constante en la muestra. Si $n\le d$, no lo es.
 
-**Demostración · [Proposición 3.8](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-definida).** Para todo $\mathbf a$, $\mathbf a^\top\hat\Sigma\mathbf a=\frac1{n-1}\sum_t\bigl(\mathbf a^\top(\mathbf x_t-\bar{\mathbf x})\bigr)^2\ge0$. La suma es cero exactamente cuando $\mathbf a^\top\mathbf x_t=\mathbf a^\top\bar{\mathbf x}$ para todo $t$. Las $n$ desviaciones $\mathbf x_t-\bar{\mathbf x}$ suman cero, así que generan un espacio de dimensión a lo sumo $n-1$. Si $n\le d$, esa dimensión es menor que $d$ y hay un $\mathbf a\neq\mathbf 0$ ortogonal a todas. $\blacksquare$
+**Demostración · [Proposición 3.8](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-definida).** Para todo $\mathbf a$, $\mathbf a^\top\hat\Sigma\mathbf a=\frac1{n-1}\sum_t\bigl(\mathbf a^\top(\mathbf x_t-\bar{\mathbf x})\bigr)^2\ge0$. La suma es cero exactamente cuando $\mathbf a^\top\mathbf x_t=\mathbf a^\top\bar{\mathbf x}$ para todo $t$. Las $n$ desviaciones $\mathbf x_t-\bar{\mathbf x}$ suman cero, así que generan un espacio de dimensión a lo sumo $n-1$. Si $n\le d$, esa dimensión es menor que $d$ y hay un $\mathbf a\neq\mathbf 0$ ortogonal a todas.
 
 ∎
 
@@ -1870,7 +1870,7 @@ Cuando los factores son muchos y se mueven juntos, se resumen con **componentes 
 
 **Proposición 3.9** (varianza de la cartera por componentes). Para toda $\mathbf w$, $\mathbf w^\top\Sigma\mathbf w=\sum_{j=1}^d\lambda_j(\mathbf e_j^\top\mathbf w)^2$. Conservar las $k$ primeras da $\sum_{j\le k}\lambda_j(\mathbf e_j^\top\mathbf w)^2\le\mathbf w^\top\Sigma\mathbf w$.
 
-**Demostración · [Proposición 3.9](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-pca).** Como $\Sigma$ es simétrica, $\Sigma=\sum_j\lambda_j\mathbf e_j\mathbf e_j^\top$ con $\mathbf e_j$ ortonormales. Multiplicando por $\mathbf w$ a ambos lados se obtiene la igualdad. Los sumandos omitidos son no negativos porque $\lambda_j\ge0$. $\blacksquare$
+**Demostración · [Proposición 3.9](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-pca).** Como $\Sigma$ es simétrica, $\Sigma=\sum_j\lambda_j\mathbf e_j\mathbf e_j^\top$ con $\mathbf e_j$ ortonormales. Multiplicando por $\mathbf w$ a ambos lados se obtiene la igualdad. Los sumandos omitidos son no negativos porque $\lambda_j\ge0$.
 
 ∎
 
@@ -1926,7 +1926,7 @@ $$
 E[L]=-\tfrac12\sum_j\lambda_j,\qquad\operatorname{Var}(L)=\sum_j\Bigl(d_j^2+\tfrac14\lambda_j^2\cdot2\Bigr)=\sum_jd_j^2+\tfrac12\sum_j\lambda_j^2.
 $$
 
-Ahora $\sum_j\lambda_j=\operatorname{tr}(C^\top GC)=\operatorname{tr}(GCC^\top)=\operatorname{tr}(G\Sigma)$; $\sum_j\lambda_j^2=\operatorname{tr}\bigl((C^\top GC)^2\bigr)=\operatorname{tr}\bigl((G\Sigma)^2\bigr)$, y $\sum_jd_j^2=\mathbf d^\top\mathbf d=\mathbf b^\top CC^\top\mathbf b=\mathbf b^\top\Sigma\mathbf b$. $\blacksquare$
+Ahora $\sum_j\lambda_j=\operatorname{tr}(C^\top GC)=\operatorname{tr}(GCC^\top)=\operatorname{tr}(G\Sigma)$; $\sum_j\lambda_j^2=\operatorname{tr}\bigl((C^\top GC)^2\bigr)=\operatorname{tr}\bigl((G\Sigma)^2\bigr)$, y $\sum_jd_j^2=\mathbf d^\top\mathbf d=\mathbf b^\top CC^\top\mathbf b=\mathbf b^\top\Sigma\mathbf b$.
 
 ∎
 
@@ -1936,7 +1936,7 @@ $$
 E\bigl[e^{sL}\bigr]=\prod_{j}(1+s\lambda_j)^{-1/2}\exp\!\Bigl(\frac{s^2d_j^2}{2(1+s\lambda_j)}\Bigr).\tag{3.7}
 $$
 
-**Demostración · [Proposición 3.11](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-generatriz).** Por independencia basta un sumando: $E[e^{-s(dY+\lambda Y^2/2)}]=\int\frac1{\sqrt{2\pi}}\exp\!\bigl(-\tfrac12(1+s\lambda)y^2-sdy\bigr)dy$. Con $a=1+s\lambda>0$ se completa el cuadrado: $-\tfrac a2y^2-sdy=-\tfrac a2\bigl(y+\tfrac{sd}a\bigr)^2+\tfrac{s^2d^2}{2a}$. La integral gaussiana vale $a^{-1/2}$ y queda el producto. $\blacksquare$
+**Demostración · [Proposición 3.11](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-generatriz).** Por independencia basta un sumando: $E[e^{-s(dY+\lambda Y^2/2)}]=\int\frac1{\sqrt{2\pi}}\exp\!\bigl(-\tfrac12(1+s\lambda)y^2-sdy\bigr)dy$. Con $a=1+s\lambda>0$ se completa el cuadrado: $-\tfrac a2y^2-sdy=-\tfrac a2\bigl(y+\tfrac{sd}a\bigr)^2+\tfrac{s^2d^2}{2a}$. La integral gaussiana vale $a^{-1/2}$ y queda el producto.
 
 ∎
 
@@ -1960,7 +1960,7 @@ $$
 \kappa_r=(-1)^r\sum_j\Bigl[\tfrac{(r-1)!}{2}\lambda_j^r+\tfrac{r!}{2}d_j^2\lambda_j^{r-2}\Bigr].
 $$
 
-Por último, $\sum_j\lambda_j^r=\operatorname{tr}(A^r)$ y $\sum_jd_j^2\lambda_j^{r-2}=\mathbf b^\top C(C^\top GC)^{r-2}C^\top\mathbf b=\mathbf b^\top\Sigma A^{r-2}\mathbf b$. $\blacksquare$
+Por último, $\sum_j\lambda_j^r=\operatorname{tr}(A^r)$ y $\sum_jd_j^2\lambda_j^{r-2}=\mathbf b^\top C(C^\top GC)^{r-2}C^\top\mathbf b=\mathbf b^\top\Sigma A^{r-2}\mathbf b$.
 
 ∎
 
@@ -2070,7 +2070,7 @@ Los límites se fijan a un día, pero vender la mesa puede tardar diez. La salid
 
 **Proposición 3.14** (regla de la raíz). Si las pérdidas diarias $L_1,\dots,L_h$ son independientes, normales, de media cero y la misma varianza $\sigma^2$, entonces $\operatorname{VaR}_\alpha(L_1+\dots+L_h)=\sqrt h\,\operatorname{VaR}_\alpha(L_1)$.
 
-**Demostración · [Proposición 3.14](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-raiz).** Una suma de normales independientes es normal, con media 0 y varianza $h\sigma^2$. Su cuantil es $z_\alpha\sqrt h\,\sigma$ y $z_\alpha\sigma$ es el VaR de un día. $\blacksquare$
+**Demostración · [Proposición 3.14](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-raiz).** Una suma de normales independientes es normal, con media 0 y varianza $h\sigma^2$. Su cuantil es $z_\alpha\sqrt h\,\sigma$ y $z_\alpha\sigma$ es el VaR de un día.
 
 ∎
 
@@ -2105,7 +2105,7 @@ $$
 \frac{\partial\operatorname{VaR}}{\partial w_i}=z_\alpha\frac{(\Sigma\mathbf w)_i}{\sigma},\qquad\sum_iC_i=\operatorname{VaR}(\mathbf w).\tag{3.10}
 $$
 
-**Demostración · [Teorema 3.16](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-euler).** Como $\Sigma$ es simétrica, $\partial(\mathbf w^\top\Sigma\mathbf w)/\partial w_i=2(\Sigma\mathbf w)_i$, y por la regla de la cadena $\partial\sigma/\partial w_i=(\Sigma\mathbf w)_i/\sigma$. Entonces $\sum_iC_i=\frac{z_\alpha}{\sigma}\sum_iw_i(\Sigma\mathbf w)_i=\frac{z_\alpha}{\sigma}\,\mathbf w^\top\Sigma\mathbf w=z_\alpha\sigma$. $\blacksquare$
+**Demostración · [Teorema 3.16](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-euler).** Como $\Sigma$ es simétrica, $\partial(\mathbf w^\top\Sigma\mathbf w)/\partial w_i=2(\Sigma\mathbf w)_i$, y por la regla de la cadena $\partial\sigma/\partial w_i=(\Sigma\mathbf w)_i/\sigma$. Entonces $\sum_iC_i=\frac{z_\alpha}{\sigma}\sum_iw_i(\Sigma\mathbf w)_i=\frac{z_\alpha}{\sigma}\,\mathbf w^\top\Sigma\mathbf w=z_\alpha\sigma$.
 
 ∎
 
@@ -2133,7 +2133,7 @@ Las opciones tienen componente negativo: compensan parte del fondo. El bono tien
 
 **Corolario 3.17** (la cobertura que minimiza el riesgo). Si $\Sigma$ es definida positiva, la exposición $w_i$ que minimiza $\operatorname{VaR}(\mathbf w)$ con las demás fijas es $w_i^\star=-\sum_{j\ne i}\Sigma_{ij}w_j/\Sigma_{ii}$, y ahí su componente es cero.
 
-**Demostración · [Corolario 3.17](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-cobertura).** $\mathbf w^\top\Sigma\mathbf w$ como función de $w_i$ es una parábola con coeficiente $\Sigma_{ii}>0$. Su mínimo anula la derivada $2(\Sigma\mathbf w)_i=0$, que da $w_i^\star$. Ahí $\partial\operatorname{VaR}/\partial w_i=0$, así que $C_i=0$. $\blacksquare$
+**Demostración · [Corolario 3.17](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-cobertura).** $\mathbf w^\top\Sigma\mathbf w$ como función de $w_i$ es una parábola con coeficiente $\Sigma_{ii}>0$. Su mínimo anula la derivada $2(\Sigma\mathbf w)_i=0$, que da $w_i^\star$. Ahí $\partial\operatorname{VaR}/\partial w_i=0$, así que $C_i=0$.
 
 ∎
 
@@ -2306,7 +2306,7 @@ $$
 P\bigl(L_{[b]}<q_\alpha\le L_{[a]}\bigr)=P(a\le N<b).\tag{4.1}
 $$
 
-**Demostración · [Proposición 4.3](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-intervalo).** Como la distribución es continua, $P(L_i\ge q_\alpha)=1-F(q_\alpha)=1-\alpha$, e independiente entre observaciones; por eso $N$ es binomial. La $a$-ésima mayor pérdida cumple $L_{[a]}\ge q_\alpha$ exactamente cuando hay al menos $a$ pérdidas $\ge q_\alpha$, es decir, $N\ge a$. Y $L_{[b]}<q_\alpha$ exactamente cuando hay menos de $b$ pérdidas $\ge q_\alpha$, es decir, $N<b$. La intersección de ambos sucesos es $\{a\le N<b\}$. $\blacksquare$
+**Demostración · [Proposición 4.3](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-intervalo).** Como la distribución es continua, $P(L_i\ge q_\alpha)=1-F(q_\alpha)=1-\alpha$, e independiente entre observaciones; por eso $N$ es binomial. La $a$-ésima mayor pérdida cumple $L_{[a]}\ge q_\alpha$ exactamente cuando hay al menos $a$ pérdidas $\ge q_\alpha$, es decir, $N\ge a$. Y $L_{[b]}<q_\alpha$ exactamente cuando hay menos de $b$ pérdidas $\ge q_\alpha$, es decir, $N<b$. La intersección de ambos sucesos es $\{a\le N<b\}$.
 
 ∎
 
@@ -2332,7 +2332,7 @@ El resultado sorprende la primera vez: el VaR no sabe **cuánto** perdió un dí
 
 **Proposición 4.4** (un día mueve el cuantil a lo sumo un puesto). Sea $y$ la muestra que se obtiene al añadir un valor $z$, de cualquier tamaño, a la muestra $x$ de $n$ valores. Para $2\le k\le n$, $x_{[k]}\le y_{[k]}\le x_{[k-1]}$.
 
-**Demostración · [Proposición 4.4](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-un-dia).** Como $y$ contiene a $x$, la $k$-ésima mayor de $y$ no puede ser menor que la de $x$: hay al menos $k$ valores de $y$ no menores que $x_{[k]}$. Por el otro lado, en $x$ hay a lo sumo $k-2$ valores mayores estrictamente que $x_{[k-1]}$; añadir $z$ agrega a lo sumo uno, así que en $y$ hay a lo sumo $k-1$ y por tanto $y_{[k]}\le x_{[k-1]}$. $\blacksquare$
+**Demostración · [Proposición 4.4](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-un-dia).** Como $y$ contiene a $x$, la $k$-ésima mayor de $y$ no puede ser menor que la de $x$: hay al menos $k$ valores de $y$ no menores que $x_{[k]}$. Por el otro lado, en $x$ hay a lo sumo $k-2$ valores mayores estrictamente que $x_{[k-1]}$; añadir $z$ agrega a lo sumo uno, así que en $y$ hay a lo sumo $k-1$ y por tanto $y_{[k]}\le x_{[k-1]}$.
 
 ∎
 
@@ -2376,7 +2376,7 @@ $$
 n_{\text{ef}}=\frac{(1+\lambda)(1-\lambda^n)}{(1-\lambda)(1+\lambda^n)}\xrightarrow[n\to\infty]{}\frac{1+\lambda}{1-\lambda}.
 $$
 
-**Demostración · [Proposición 4.6](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-nef).** (a) $w_i=\lambda^i\big/\sum_{j=0}^{n-1}\lambda^j$; cuando $\lambda\to1$ el numerador tiende a 1 y el denominador a $n$. (b) $\sum_i w_i^2=\frac{(1-\lambda)^2}{(1-\lambda^n)^2}\sum_{i=0}^{n-1}\lambda^{2i}=\frac{(1-\lambda)^2}{(1-\lambda^n)^2}\cdot\frac{1-\lambda^{2n}}{1-\lambda^2}$. Como $1-\lambda^{2n}=(1-\lambda^n)(1+\lambda^n)$ y $1-\lambda^2=(1-\lambda)(1+\lambda)$, queda $\sum w_i^2=\frac{(1-\lambda)(1+\lambda^n)}{(1+\lambda)(1-\lambda^n)}$, cuyo inverso es la fórmula; como $\lambda^n\to0$, el límite es $(1+\lambda)/(1-\lambda)$. $\blacksquare$
+**Demostración · [Proposición 4.6](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-nef).** (a) $w_i=\lambda^i\big/\sum_{j=0}^{n-1}\lambda^j$; cuando $\lambda\to1$ el numerador tiende a 1 y el denominador a $n$. (b) $\sum_i w_i^2=\frac{(1-\lambda)^2}{(1-\lambda^n)^2}\sum_{i=0}^{n-1}\lambda^{2i}=\frac{(1-\lambda)^2}{(1-\lambda^n)^2}\cdot\frac{1-\lambda^{2n}}{1-\lambda^2}$. Como $1-\lambda^{2n}=(1-\lambda^n)(1+\lambda^n)$ y $1-\lambda^2=(1-\lambda)(1+\lambda)$, queda $\sum w_i^2=\frac{(1-\lambda)(1+\lambda^n)}{(1+\lambda)(1-\lambda^n)}$, cuyo inverso es la fórmula; como $\lambda^n\to0$, el límite es $(1+\lambda)/(1-\lambda)$.
 
 ∎
 
@@ -2401,7 +2401,7 @@ Aquí $\sigma_{j,s}$ es la volatilidad del factor $j$ prevista para el día $s$ 
 
 **Proposición 4.7** (qué estima el reescalado). Sea $\mathbf X_s=D_s\mathbf Z_s$, con $D_s$ diagonal de volatilidades positivas conocidas un día antes y $\mathbf Z_s$ vectores independientes, con la misma distribución $F_Z$, cada uno independiente del pasado. Sean $\tilde{\mathbf X}_s=D_{t+1}D_s^{-1}\mathbf X_s$ los cambios reescalados de los últimos $n$ días. Entonces la distribución empírica de los $\tilde{\mathbf X}_s$ converge uniformemente, en probabilidad cuando $n\to\infty$, a la distribución de $\mathbf X_{t+1}$ condicionada a la información hasta $t$.
 
-**Demostración · [Proposición 4.7](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-hw-valido).** Por álgebra, $\tilde{\mathbf X}_s=D_{t+1}D_s^{-1}D_s\mathbf Z_s=D_{t+1}\mathbf Z_s$. Dada la información hasta $t$, $D_{t+1}$ es una constante conocida y $\mathbf Z_{t+1}$ es independiente del pasado, así que $P(\mathbf X_{t+1}\le\mathbf x\mid\mathcal F_t)=F_Z(D_{t+1}^{-1}\mathbf x)$, con las desigualdades componente a componente. Como $D_{t+1}$ es diagonal y positiva, $\tilde{\mathbf X}_s\le\mathbf x$ equivale a $\mathbf Z_s\le D_{t+1}^{-1}\mathbf x$: la fracción de escenarios reescalados bajo $\mathbf x$ es $F_{Z,n}(D_{t+1}^{-1}\mathbf x)$, donde $F_{Z,n}$ es la distribución empírica de los $n$ residuos. La distancia entre las dos no supera $\sup_{\mathbf z}|F_{Z,n}(\mathbf z)-F_Z(\mathbf z)|$, que tiende a 0 por el teorema de Glivenko-Cantelli. $\blacksquare$
+**Demostración · [Proposición 4.7](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-hw-valido).** Por álgebra, $\tilde{\mathbf X}_s=D_{t+1}D_s^{-1}D_s\mathbf Z_s=D_{t+1}\mathbf Z_s$. Dada la información hasta $t$, $D_{t+1}$ es una constante conocida y $\mathbf Z_{t+1}$ es independiente del pasado, así que $P(\mathbf X_{t+1}\le\mathbf x\mid\mathcal F_t)=F_Z(D_{t+1}^{-1}\mathbf x)$, con las desigualdades componente a componente. Como $D_{t+1}$ es diagonal y positiva, $\tilde{\mathbf X}_s\le\mathbf x$ equivale a $\mathbf Z_s\le D_{t+1}^{-1}\mathbf x$: la fracción de escenarios reescalados bajo $\mathbf x$ es $F_{Z,n}(D_{t+1}^{-1}\mathbf x)$, donde $F_{Z,n}$ es la distribución empírica de los $n$ residuos. La distancia entre las dos no supera $\sup_{\mathbf z}|F_{Z,n}(\mathbf z)-F_Z(\mathbf z)|$, que tiende a 0 por el teorema de Glivenko-Cantelli.
 
 ∎
 
@@ -2550,7 +2550,7 @@ Para factores normales correlacionados se usa la **descomposición de Cholesky**
 
 **Proposición 4.9** (correlacionar normales). Si $\mathbf Z$ tiene componentes $N(0,1)$ independientes y $\Sigma=AA^\top$, entonces $\mathbf X=A\mathbf Z$ es normal de media cero y covarianza $\Sigma$.
 
-**Demostración · [Proposición 4.9](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-cholesky).** Una transformación lineal de un vector normal es normal. $E[A\mathbf Z]=AE[\mathbf Z]=0$ y $\operatorname{Cov}(A\mathbf Z)=A\,I\,A^\top=\Sigma$. $\blacksquare$
+**Demostración · [Proposición 4.9](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-cholesky).** Una transformación lineal de un vector normal es normal. $E[A\mathbf Z]=AE[\mathbf Z]=0$ y $\operatorname{Cov}(A\mathbf Z)=A\,I\,A^\top=\Sigma$.
 
 ∎
 
@@ -2584,7 +2584,7 @@ $$
 P\bigl(\sqrt n(\hat q_n-q)\le x\bigr)=P\!\left(\frac{M_n-np_n}{\sqrt{np_n(1-p_n)}}\ge\frac{k_n-np_n}{\sqrt{np_n(1-p_n)}}\right).
 $$
 
-El lado izquierdo de la desigualdad converge en distribución a $N(0,1)$ aunque $p_n$ cambie con $n$: es el teorema de Berry-Esseen, cuya cota depende de $p_n(1-p_n)$, que tiende a $\alpha(1-\alpha)>0$. El lado derecho converge a $-f(q)x/\sqrt{\alpha(1-\alpha)}$, porque $k_n-np_n=(k_n-n\alpha)-f(q)x\sqrt n+o(\sqrt n)$ y el primer término está acotado. La probabilidad tiende entonces a $1-\Phi\bigl(-f(q)x/\sqrt{\alpha(1-\alpha)}\bigr)=\Phi\bigl(xf(q)/\sqrt{\alpha(1-\alpha)}\bigr)$, la función de distribución de la normal del enunciado. $\blacksquare$
+El lado izquierdo de la desigualdad converge en distribución a $N(0,1)$ aunque $p_n$ cambie con $n$: es el teorema de Berry-Esseen, cuya cota depende de $p_n(1-p_n)$, que tiende a $\alpha(1-\alpha)>0$. El lado derecho converge a $-f(q)x/\sqrt{\alpha(1-\alpha)}$, porque $k_n-np_n=(k_n-n\alpha)-f(q)x\sqrt n+o(\sqrt n)$ y el primer término está acotado. La probabilidad tiende entonces a $1-\Phi\bigl(-f(q)x/\sqrt{\alpha(1-\alpha)}\bigr)=\Phi\bigl(xf(q)/\sqrt{\alpha(1-\alpha)}\bigr)$, la función de distribución de la normal del enunciado.
 
 ∎
 
@@ -2624,7 +2624,7 @@ $$
 E\bigl[g(\mathbf Y)w(\mathbf Y)^2\bigr]=e^{m^2}\,\Phi(-c-m).\tag{4.6}
 $$
 
-**Demostración · [Proposición 4.11](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-is).** La densidad de $\mathbf Y$ es $\varphi_\theta(\mathbf y)=(2\pi)^{-d/2}e^{-|\mathbf y-\theta|^2/2}$ y $\varphi_0(\mathbf y)/\varphi_\theta(\mathbf y)=\exp(-\theta^\top\mathbf y+|\theta|^2/2)=w(\mathbf y)$; entonces $E[g(\mathbf Y)w(\mathbf Y)]=\int g\,w\,\varphi_\theta=\int g\,\varphi_0=E[g(\mathbf Z)]$. Para el segundo momento, $\int g\,w^2\varphi_\theta=\int g\,w\,\varphi_0$, y $w(\mathbf y)\varphi_0(\mathbf y)=(2\pi)^{-d/2}e^{|\theta|^2}e^{-|\mathbf y+\theta|^2/2}$, es decir, $e^{|\theta|^2}$ veces la densidad de $N(-\theta,I_d)$. Su probabilidad de $\{u^\top\mathbf y>c\}$ es la de $N(-m,1)>c$, o sea $\Phi(-c-m)$. $\blacksquare$
+**Demostración · [Proposición 4.11](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-is).** La densidad de $\mathbf Y$ es $\varphi_\theta(\mathbf y)=(2\pi)^{-d/2}e^{-|\mathbf y-\theta|^2/2}$ y $\varphi_0(\mathbf y)/\varphi_\theta(\mathbf y)=\exp(-\theta^\top\mathbf y+|\theta|^2/2)=w(\mathbf y)$; entonces $E[g(\mathbf Y)w(\mathbf Y)]=\int g\,w\,\varphi_\theta=\int g\,\varphi_0=E[g(\mathbf Z)]$. Para el segundo momento, $\int g\,w^2\varphi_\theta=\int g\,w\,\varphi_0$, y $w(\mathbf y)\varphi_0(\mathbf y)=(2\pi)^{-d/2}e^{|\theta|^2}e^{-|\mathbf y+\theta|^2/2}$, es decir, $e^{|\theta|^2}$ veces la densidad de $N(-\theta,I_d)$. Su probabilidad de $\{u^\top\mathbf y>c\}$ es la de $N(-m,1)>c$, o sea $\Phi(-c-m)$.
 
 ∎
 
@@ -2638,7 +2638,7 @@ Una **variable de control** (*control variate*) es otra cantidad, correlacionada
 
 **Proposición 4.12** (coeficiente óptimo de control). Sean $G$ el estimando y $C$ con $E[C]=\mu_C$ conocida. Para $\hat p_\beta=\overline G-\beta(\overline C-\mu_C)$, $E[\hat p_\beta]=E[G]$ y la varianza es mínima con $\beta^*=\operatorname{Cov}(G,C)/\operatorname{Var}(C)$, donde vale $\operatorname{Var}(G)(1-\rho^2)/n$.
 
-**Demostración · [Proposición 4.12](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-control).** Como $E[\overline C]=\mu_C$, el término añadido tiene media cero. $n\operatorname{Var}(\hat p_\beta)=\operatorname{Var}(G)-2\beta\operatorname{Cov}(G,C)+\beta^2\operatorname{Var}(C)$, una parábola convexa en $\beta$ con mínimo en $\beta^*$. Al sustituirlo queda $\operatorname{Var}(G)-\operatorname{Cov}^2/\operatorname{Var}(C)=\operatorname{Var}(G)(1-\rho^2)$. $\blacksquare$
+**Demostración · [Proposición 4.12](https://aaramirez.github.io/mate-riesgo-financiero/04-var-historico-y-monte-carlo.html#rf04-control).** Como $E[\overline C]=\mu_C$, el término añadido tiene media cero. $n\operatorname{Var}(\hat p_\beta)=\operatorname{Var}(G)-2\beta\operatorname{Cov}(G,C)+\beta^2\operatorname{Var}(C)$, una parábola convexa en $\beta$ con mínimo en $\beta^*$. Al sustituirlo queda $\operatorname{Var}(G)-\operatorname{Cov}^2/\operatorname{Var}(C)=\operatorname{Var}(G)(1-\rho^2)$.
 
 ∎
 
@@ -2799,7 +2799,7 @@ $$
 \frac{d\,\operatorname{ES}_\alpha}{d\alpha}=\frac{\operatorname{ES}_\alpha-q_\alpha}{1-\alpha}\ge0 .\tag{5.3}
 $$
 
-**Demostración · [Teorema 5.3](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-integral).** Sea $U$ uniforme en $(0,1)$: la variable $q_U$ tiene la distribución de $L$, así que $E[(L-q)^+]=\int_0^1(q_u-q)^+du$. Como $q_u$ es no decreciente, $(q_u-q)^+=0$ para $u\le\alpha$ y $(q_u-q)^+=q_u-q$ para $u>\alpha$. Luego $E[(L-q)^+]=\int_\alpha^1 q_u\,du-(1-\alpha)q$; al dividir por $1-\alpha$ y sumar $q$ sale [(5.2)](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#eq:rf05-exceso). Si la distribución es continua, $P(L>q)=1-\alpha$ y $E[(L-q)^+]=(1-\alpha)\,(E[L\mid L>q]-q)$, que da la segunda fórmula. La desigualdad $\operatorname{ES}_\alpha\ge q_\alpha$ es inmediata porque $E[(L-q)^+]\ge0$. Para la derivada, se escribe $(1-\alpha)\operatorname{ES}_\alpha=\int_\alpha^1q_u\,du$ y se deriva: $-\operatorname{ES}_\alpha+(1-\alpha)\operatorname{ES}'_\alpha=-q_\alpha$. $\blacksquare$
+**Demostración · [Teorema 5.3](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-integral).** Sea $U$ uniforme en $(0,1)$: la variable $q_U$ tiene la distribución de $L$, así que $E[(L-q)^+]=\int_0^1(q_u-q)^+du$. Como $q_u$ es no decreciente, $(q_u-q)^+=0$ para $u\le\alpha$ y $(q_u-q)^+=q_u-q$ para $u>\alpha$. Luego $E[(L-q)^+]=\int_\alpha^1 q_u\,du-(1-\alpha)q$; al dividir por $1-\alpha$ y sumar $q$ sale [(5.2)](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#eq:rf05-exceso). Si la distribución es continua, $P(L>q)=1-\alpha$ y $E[(L-q)^+]=(1-\alpha)\,(E[L\mid L>q]-q)$, que da la segunda fórmula. La desigualdad $\operatorname{ES}_\alpha\ge q_\alpha$ es inmediata porque $E[(L-q)^+]\ge0$. Para la derivada, se escribe $(1-\alpha)\operatorname{ES}_\alpha=\int_\alpha^1q_u\,du$ y se deriva: $-\operatorname{ES}_\alpha+(1-\alpha)\operatorname{ES}'_\alpha=-q_\alpha$.
 
 ∎
 
@@ -2829,7 +2829,7 @@ Para algunas distribuciones la integral [(5.1)](https://aaramirez.github.io/mate
 
 (2) Sea $g(x)=-\frac{\nu+x^2}{\nu-1}f_\nu(x)$. Como $f_\nu(x)=c\,(1+x^2/\nu)^{-(\nu+1)/2}$, se tiene $f'_\nu(x)=-\frac{(\nu+1)x}{\nu+x^2}f_\nu(x)$, y entonces $g'(x)=-\frac{2x-(\nu+1)x}{\nu-1}f_\nu(x)=x f_\nu(x)$. Además $g(x)\to0$ cuando $x\to\infty$ porque $(\nu+x^2)f_\nu(x)$ decae como $x^{1-\nu}$ y $\nu>1$. Por tanto $\int_{t_\alpha}^\infty x f_\nu(x)\,dx=-g(t_\alpha)$, que es la fórmula. La $t$ con varianza uno es $T\sqrt{(\nu-2)/\nu}$, de donde sale el factor.
 
-(3) $-b^\top\mathbf X$ es normal de media cero y varianza $b^\top\Sigma b$: se aplica (1). $\blacksquare$
+(3) $-b^\top\mathbf X$ es normal de media cero y varianza $b^\top\Sigma b$: se aplica (1).
 
 ∎
 
@@ -2856,7 +2856,7 @@ La segunda fila es la que importa para el capital: con colas de $t_4$, el ES 97,
 
 **Proposición 5.5** (a qué tiende la razón). Cuando $\alpha\to1$, $\operatorname{ES}_\alpha/\operatorname{VaR}_\alpha\to1$ para la normal y $\to\nu/(\nu-1)$ para la $t_\nu$ con $\nu>1$.
 
-**Demostración · [Proposición 5.5](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-limite).** Para la normal, por [Teorema 5.4](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-cerradas) la razón es $\phi(z)/((1-\Phi(z))\,z)$ con $z=z_\alpha\to\infty$; la regla de L'Hôpital aplicada a $1-\Phi(z)$ entre $\phi(z)/z$ da $(1-\Phi(z))\sim\phi(z)/z$, así que la razón tiende a 1. Para la $t$, con $t=t_\alpha\to\infty$, se compara $1-F_\nu(t)$ con $t f_\nu(t)/\nu$. La derivada del primero es $-f_\nu$; la del segundo, $(f_\nu+tf'_\nu)/\nu=f_\nu\,(1+tf'_\nu/f_\nu)/\nu$, y $tf'_\nu/f_\nu=-\frac{(\nu+1)t^2}{\nu+t^2}\to-(\nu+1)$. El cociente de derivadas, $-f_\nu\big/\bigl[f_\nu(1+tf'_\nu/f_\nu)/\nu\bigr]$, tiende a $-\nu/(-\nu)=1$, de modo que $1-\alpha=1-F_\nu(t)\sim tf_\nu(t)/\nu$. Sustituyendo en la razón, $\frac{f_\nu(t)(\nu+t^2)}{(1-\alpha)(\nu-1)t}\sim\frac{\nu(\nu+t^2)}{(\nu-1)t^2}\to\frac{\nu}{\nu-1}$. $\blacksquare$
+**Demostración · [Proposición 5.5](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-limite).** Para la normal, por [Teorema 5.4](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-cerradas) la razón es $\phi(z)/((1-\Phi(z))\,z)$ con $z=z_\alpha\to\infty$; la regla de L'Hôpital aplicada a $1-\Phi(z)$ entre $\phi(z)/z$ da $(1-\Phi(z))\sim\phi(z)/z$, así que la razón tiende a 1. Para la $t$, con $t=t_\alpha\to\infty$, se compara $1-F_\nu(t)$ con $t f_\nu(t)/\nu$. La derivada del primero es $-f_\nu$; la del segundo, $(f_\nu+tf'_\nu)/\nu=f_\nu\,(1+tf'_\nu/f_\nu)/\nu$, y $tf'_\nu/f_\nu=-\frac{(\nu+1)t^2}{\nu+t^2}\to-(\nu+1)$. El cociente de derivadas, $-f_\nu\big/\bigl[f_\nu(1+tf'_\nu/f_\nu)/\nu\bigr]$, tiende a $-\nu/(-\nu)=1$, de modo que $1-\alpha=1-F_\nu(t)\sim tf_\nu(t)/\nu$. Sustituyendo en la razón, $\frac{f_\nu(t)(\nu+t^2)}{(1-\alpha)(\nu-1)t}\sim\frac{\nu(\nu+t^2)}{(\nu-1)t^2}\to\frac{\nu}{\nu-1}$.
 
 ∎
 
@@ -2894,7 +2894,7 @@ $$
 \widehat{\operatorname{ES}}=q+\frac{1}{n(1-\alpha)}\sum(L_i-q)^++o_p(n^{-1/2}).
 $$
 
-El promedio es de variables independientes, idénticamente distribuidas, de media $E[(L-q)^+]=(1-\alpha)m$ por [Teorema 5.3](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-integral) y varianza finita: el teorema central del límite da la primera fórmula. Para la segunda, $E[((L-q)^+)^2]=(1-\alpha)(v+m^2)$, y restando $(1-\alpha)^2m^2$ queda $(1-\alpha)(v+\alpha m^2)$. $\blacksquare$
+El promedio es de variables independientes, idénticamente distribuidas, de media $E[(L-q)^+]=(1-\alpha)m$ por [Teorema 5.3](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-integral) y varianza finita: el teorema central del límite da la primera fórmula. Para la segunda, $E[((L-q)^+)^2]=(1-\alpha)(v+m^2)$, y restando $(1-\alpha)^2m^2$ queda $(1-\alpha)(v+\alpha m^2)$.
 
 ∎
 
@@ -2930,7 +2930,7 @@ $$
 q_\alpha=u+\frac{\beta}{\xi}\left[\left(\frac{p_u}{1-\alpha}\right)^{\xi}-1\right],\qquad\operatorname{ES}_\alpha=\frac{q_\alpha+\beta-\xi u}{1-\xi}.\tag{5.7}
 $$
 
-**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-gpd).** Para $x>u$, $P(L>x)=p_u\,(1+\xi(x-u)/\beta)^{-1/\xi}$. Igualar a $1-\alpha$ y despejar da $q_\alpha$. Sea $\beta_q=\beta+\xi(q_\alpha-u)$. Por la estabilidad del umbral, $P(L>q_\alpha+y)/P(L>q_\alpha)=\bigl(\tfrac{1+\xi(q_\alpha+y-u)/\beta}{1+\xi(q_\alpha-u)/\beta}\bigr)^{-1/\xi}=(1+\xi y/\beta_q)^{-1/\xi}$: el exceso sobre $q_\alpha$ es GPD$(\xi,\beta_q)$. Para $\xi<1$, su media es $\int_0^\infty(1+\xi y/\beta_q)^{-1/\xi}dy=\beta_q/(1-\xi)$. La distribución de $L$ es continua en la cola, así que $\operatorname{ES}_\alpha=q_\alpha+\beta_q/(1-\xi)=(q_\alpha+\beta-\xi u)/(1-\xi)$. $\blacksquare$
+**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-gpd).** Para $x>u$, $P(L>x)=p_u\,(1+\xi(x-u)/\beta)^{-1/\xi}$. Igualar a $1-\alpha$ y despejar da $q_\alpha$. Sea $\beta_q=\beta+\xi(q_\alpha-u)$. Por la estabilidad del umbral, $P(L>q_\alpha+y)/P(L>q_\alpha)=\bigl(\tfrac{1+\xi(q_\alpha+y-u)/\beta}{1+\xi(q_\alpha-u)/\beta}\bigr)^{-1/\xi}=(1+\xi y/\beta_q)^{-1/\xi}$: el exceso sobre $q_\alpha$ es GPD$(\xi,\beta_q)$. Para $\xi<1$, su media es $\int_0^\infty(1+\xi y/\beta_q)^{-1/\xi}dy=\beta_q/(1-\xi)$. La distribución de $L$ es continua en la cola, así que $\operatorname{ES}_\alpha=q_\alpha+\beta_q/(1-\xi)=(q_\alpha+\beta-\xi u)/(1-\xi)$.
 
 ∎
 
@@ -3044,7 +3044,7 @@ $$
 
 **Teorema 5.9** (las contribuciones suman, y en el caso normal son proporcionales a la covarianza). (a) $\sum_i\operatorname{ES}_\alpha^{(i)}=\operatorname{ES}_\alpha(L)$. (b) Si $(L_1,\dots,L_d)$ es normal de media cero, $\operatorname{ES}_\alpha^{(i)}=\dfrac{\operatorname{Cov}(L_i,L)}{\operatorname{Var}(L)}\operatorname{ES}_\alpha(L)$.
 
-**Demostración · [Teorema 5.9](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-contrib-normal).** (a) Linealidad de la esperanza condicionada: $\sum_iE[L_i\mid L>q]=E[L\mid L>q]=\operatorname{ES}_\alpha$. (b) Sea $\beta_i=\operatorname{Cov}(L_i,L)/\operatorname{Var}(L)$ y $e_i=L_i-\beta_iL$. Entonces $\operatorname{Cov}(e_i,L)=0$, y como $(e_i,L)$ es conjuntamente normal, $e_i$ es independiente de $L$. Por eso $E[L_i\mid L>q]=\beta_i E[L\mid L>q]+E[e_i]=\beta_i\operatorname{ES}_\alpha$. $\blacksquare$
+**Demostración · [Teorema 5.9](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-contrib-normal).** (a) Linealidad de la esperanza condicionada: $\sum_iE[L_i\mid L>q]=E[L\mid L>q]=\operatorname{ES}_\alpha$. (b) Sea $\beta_i=\operatorname{Cov}(L_i,L)/\operatorname{Var}(L)$ y $e_i=L_i-\beta_iL$. Entonces $\operatorname{Cov}(e_i,L)=0$, y como $(e_i,L)$ es conjuntamente normal, $e_i$ es independiente de $L$. Por eso $E[L_i\mid L>q]=\beta_i E[L\mid L>q]+E[e_i]=\beta_i\operatorname{ES}_\alpha$.
 
 ∎
 
@@ -3075,7 +3075,7 @@ $$
 
 **Proposición 5.10** (cuándo la cascada es exacta). Supongamos que la pérdida es lineal en los factores, que sus cambios en periodos disjuntos son normales, independientes, de media cero y misma covarianza, y que la exposición a un factor de horizonte $LH$ se cierra justo en $LH$. Entonces [(5.9)](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#eq:rf05-cascada) es el ES exacto de la pérdida total.
 
-**Demostración · [Proposición 5.10](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-cascada).** Entre $LH_{j-1}$ y $LH_j$ solo siguen abiertos los factores de $Q_j$. La pérdida de ese tramo, de duración $(LH_j-LH_{j-1})/10$ períodos de 10 días, es normal de media cero y desviación $\sigma(Q_j)\sqrt{(LH_j-LH_{j-1})/10}$, donde $\sigma(Q_j)$ es la desviación a 10 días moviendo solo $Q_j$. Los tramos son independientes, así que la varianza total es la suma de las de cada tramo. El ES de una normal de media cero es $k\sigma$, con $k=\phi(z_\alpha)/(1-\alpha)$ ([Teorema 5.4](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-cerradas)), y $\operatorname{ES}(Q_j)=k\,\sigma(Q_j)$. Multiplicar por $k$ la raíz de la suma de varianzas da [(5.9)](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#eq:rf05-cascada). $\blacksquare$
+**Demostración · [Proposición 5.10](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-cascada).** Entre $LH_{j-1}$ y $LH_j$ solo siguen abiertos los factores de $Q_j$. La pérdida de ese tramo, de duración $(LH_j-LH_{j-1})/10$ períodos de 10 días, es normal de media cero y desviación $\sigma(Q_j)\sqrt{(LH_j-LH_{j-1})/10}$, donde $\sigma(Q_j)$ es la desviación a 10 días moviendo solo $Q_j$. Los tramos son independientes, así que la varianza total es la suma de las de cada tramo. El ES de una normal de media cero es $k\sigma$, con $k=\phi(z_\alpha)/(1-\alpha)$ ([Teorema 5.4](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-cerradas)), y $\operatorname{ES}(Q_j)=k\,\sigma(Q_j)$. Multiplicar por $k$ la raíz de la suma de varianzas da [(5.9)](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#eq:rf05-cascada).
 
 ∎
 
@@ -3109,19 +3109,19 @@ Con la mesa, tomando como reducido acciones, divisa y tasa (sin volatilidad), co
 
 **Teorema 5.12** (el VaR es elicitable). Con $S(x,y)=(\mathbf 1\{y\le x\}-\alpha)(x-y)$ y $E|Y|<\infty$, todo cuantil $q_\alpha$ minimiza $E\,S(x,Y)$; si $F$ crece estrictamente en $q_\alpha$, es el único.
 
-**Demostración · [Teorema 5.12](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-var-elicitable).** Para cada $y$, $S(\cdot,y)$ es continua y lineal a tramos con derivada $\mathbf 1\{y\le x\}-\alpha$, así que $S(x,y)-S(q,y)=\int_q^x(\mathbf 1\{y\le t\}-\alpha)\,dt$. Al tomar esperanza, $E\,S(x,Y)-E\,S(q,Y)=\int_q^x(F(t)-\alpha)\,dt$. Si $x>q$, el integrando es no negativo para $t\ge q$; si $x<q$, es negativo para $t<q$ y la integral orientada vuelve a ser positiva. En ambos casos la diferencia es $\ge0$, y estrictamente si $F$ crece en $q$. $\blacksquare$
+**Demostración · [Teorema 5.12](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-var-elicitable).** Para cada $y$, $S(\cdot,y)$ es continua y lineal a tramos con derivada $\mathbf 1\{y\le x\}-\alpha$, así que $S(x,y)-S(q,y)=\int_q^x(\mathbf 1\{y\le t\}-\alpha)\,dt$. Al tomar esperanza, $E\,S(x,Y)-E\,S(q,Y)=\int_q^x(F(t)-\alpha)\,dt$. Si $x>q$, el integrando es no negativo para $t\ge q$; si $x<q$, es negativo para $t<q$ y la integral orientada vuelve a ser positiva. En ambos casos la diferencia es $\ge0$, y estrictamente si $F$ crece en $q$.
 
 ∎
 
 **Teorema 5.13** (una medida elicitable tiene conjuntos de nivel convexos). Si $T$ es elicitable y $T(F_1)=T(F_2)=t$, entonces $T(\lambda F_1+(1-\lambda)F_2)=t$ para $0<\lambda<1$.
 
-**Demostración · [Teorema 5.13](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-niveles).** Para $x\ne t$, $E_{F_k}S(x,Y)>E_{F_k}S(t,Y)$ para $k=1,2$. La esperanza bajo la mezcla es la combinación convexa de las dos, así que $E_{\lambda}S(x,Y)=\lambda E_{F_1}S(x,Y)+(1-\lambda)E_{F_2}S(x,Y)>E_\lambda S(t,Y)$. Luego $t$ es el único minimizador de la mezcla. $\blacksquare$
+**Demostración · [Teorema 5.13](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-niveles).** Para $x\ne t$, $E_{F_k}S(x,Y)>E_{F_k}S(t,Y)$ para $k=1,2$. La esperanza bajo la mezcla es la combinación convexa de las dos, así que $E_{\lambda}S(x,Y)=\lambda E_{F_1}S(x,Y)+(1-\lambda)E_{F_2}S(x,Y)>E_\lambda S(t,Y)$. Luego $t$ es el único minimizador de la mezcla.
 
 ∎
 
 **Corolario 5.14** (el ES no es elicitable). No existe ninguna función de puntuación cuyo minimizador sea $\operatorname{ES}_\alpha$ para todas las distribuciones.
 
-**Demostración · [Corolario 5.14](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-es-no).** Basta un contraejemplo a [Teorema 5.13](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-niveles), con $\alpha\ge1/3$. Sea $A$ la pérdida segura de 1, y $B$ la que vale 2 con probabilidad $(1-\alpha)/2$ y 0 en otro caso. Las dos tienen $\operatorname{ES}_\alpha=1$: la cola de $B$ tiene la mitad de su masa en 2 y la mitad en 0. La mezcla a partes iguales vale 2 con probabilidad $(1-\alpha)/4$, 1 con probabilidad $1/2$ y 0 en otro caso. La cola de masa $1-\alpha$ toma $(1-\alpha)/4$ en 2 y los $3(1-\alpha)/4$ restantes en 1, de modo que su ES es $(2\cdot\tfrac14+1\cdot\tfrac34)=1{,}25\ne1$. $\blacksquare$
+**Demostración · [Corolario 5.14](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-es-no).** Basta un contraejemplo a [Teorema 5.13](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-niveles), con $\alpha\ge1/3$. Sea $A$ la pérdida segura de 1, y $B$ la que vale 2 con probabilidad $(1-\alpha)/2$ y 0 en otro caso. Las dos tienen $\operatorname{ES}_\alpha=1$: la cola de $B$ tiene la mitad de su masa en 2 y la mitad en 0. La mezcla a partes iguales vale 2 con probabilidad $(1-\alpha)/4$, 1 con probabilidad $1/2$ y 0 en otro caso. La cola de masa $1-\alpha$ toma $(1-\alpha)/4$ en 2 y los $3(1-\alpha)/4$ restantes en 1, de modo que su ES es $(2\cdot\tfrac14+1\cdot\tfrac34)=1{,}25\ne1$.
 
 ∎
 
@@ -3141,7 +3141,7 @@ $$
 E\,S(v,e,Y)-E\,S(q,\operatorname{ES},Y)=\bigl[G(\operatorname{ES})-G(e)-\sigma(e)(\operatorname{ES}-e)\bigr]+\Delta\,\bigl(1-\sigma(e)\bigr).
 $$
 
-El corchete es no negativo porque $G$ es estrictamente convexa, y solo se anula si $e=\operatorname{ES}$. El segundo término es no negativo porque $\sigma<1$, y solo se anula si $\Delta=0$, es decir, $v=q$. $\blacksquare$
+El corchete es no negativo porque $G$ es estrictamente convexa, y solo se anula si $e=\operatorname{ES}$. El segundo término es no negativo porque $\sigma<1$, y solo se anula si $\Delta=0$, es decir, $v=q$.
 
 ∎
 
@@ -3300,7 +3300,7 @@ $$
 P(I_1=i_1,\dots,I_n=i_n)=E\bigl[\mathbf 1\{I_1=i_1,\dots,I_{n-1}=i_{n-1}\}\,P(I_n=i_n\mid\mathcal F_{n-1})\bigr]=q(i_n)\,P(I_1=i_1,\dots,I_{n-1}=i_{n-1}).
 $$
 
-Repitiendo $n$ veces, $P(I_1=i_1,\dots,I_n=i_n)=\prod_t q(i_t)$: independencia y la misma ley. La suma de $n$ Bernoulli $(p)$ independientes es binomial. $\blacksquare$
+Repitiendo $n$ veces, $P(I_1=i_1,\dots,I_n=i_n)=\prod_t q(i_t)$: independencia y la misma ley. La suma de $n$ Bernoulli $(p)$ independientes es binomial.
 
 ∎
 
@@ -3341,7 +3341,7 @@ $$
 \mathrm{LR}_{uc}=\Bigl(\frac{\sqrt n(\hat\pi-p)}{\sqrt{p(1-p)}}\Bigr)^2\frac{p(1-p)}{\xi(1-\xi)}.
 $$
 
-Por la ley de los grandes números, $\hat\pi\to p$ en probabilidad, así que $\xi\to p$ y el segundo factor tiende a 1; la probabilidad de $X\in\{0,n\}$ tiende a 0. Por el teorema central del límite, $\sqrt n(\hat\pi-p)/\sqrt{p(1-p)}\to Z\sim N(0,1)$. Por Slutsky y la continuidad del cuadrado, $\mathrm{LR}_{uc}\to Z^2\sim\chi^2_1$. $\blacksquare$
+Por la ley de los grandes números, $\hat\pi\to p$ en probabilidad, así que $\xi\to p$ y el segundo factor tiende a 1; la probabilidad de $X\in\{0,n\}$ tiende a 0. Por el teorema central del límite, $\sqrt n(\hat\pi-p)/\sqrt{p(1-p)}\to Z\sim N(0,1)$. Por Slutsky y la continuidad del cuadrado, $\mathrm{LR}_{uc}\to Z^2\sim\chi^2_1$.
 
 ∎
 
@@ -3387,7 +3387,7 @@ $$
 \mathrm{LR}_{cc}=2(\ell_1-\ell_p)=2(\ell_1-\ell_0)+2(\ell_0-\ell_p)=\mathrm{LR}_{ind}+\mathrm{LR}_{uc}.
 $$
 
-Las distribuciones asintóticas son las del teorema de Wilks para cadenas de Markov con probabilidades interiores (se cita): $\mathrm{LR}_{ind}$ impone una restricción y $\mathrm{LR}_{cc}$ dos. $\blacksquare$
+Las distribuciones asintóticas son las del teorema de Wilks para cadenas de Markov con probabilidades interiores (se cita): $\mathrm{LR}_{ind}$ impone una restricción y $\mathrm{LR}_{cc}$ dos.
 
 ∎
 
@@ -3524,7 +3524,7 @@ Para ver racimos sin días consecutivos, se miden las **duraciones** (*durations
 
 **Proposición 6.7** (las duraciones de un modelo correcto). Bajo las hipótesis de [Teorema 6.3](https://aaramirez.github.io/mate-riesgo-financiero/06-backtesting.html#rf06-bernoulli), $D$ es geométrica, $P(D=d)=p(1-p)^{d-1}$, y no tiene memoria: $P(D>s+d\mid D>s)=P(D>d)$. La **tasa de riesgo** $P(D=d\mid D\ge d)$ es constante e igual a $p$.
 
-**Demostración · [Proposición 6.7](https://aaramirez.github.io/mate-riesgo-financiero/06-backtesting.html#rf06-geometrica).** Tras una excepción, $D=d$ significa $d-1$ ceros seguidos de un uno, de probabilidad $(1-p)^{d-1}p$ por independencia. Entonces $P(D>d)=(1-p)^d$, y $P(D>s+d\mid D>s)=(1-p)^{s+d}/(1-p)^s=(1-p)^d$. Por último, $P(D=d\mid D\ge d)=p(1-p)^{d-1}/(1-p)^{d-1}=p$. $\blacksquare$
+**Demostración · [Proposición 6.7](https://aaramirez.github.io/mate-riesgo-financiero/06-backtesting.html#rf06-geometrica).** Tras una excepción, $D=d$ significa $d-1$ ceros seguidos de un uno, de probabilidad $(1-p)^{d-1}p$ por independencia. Entonces $P(D>d)=(1-p)^d$, y $P(D>s+d\mid D>s)=(1-p)^{s+d}/(1-p)^s=(1-p)^d$. Por último, $P(D=d\mid D\ge d)=p(1-p)^{d-1}/(1-p)^{d-1}=p$.
 
 ∎
 
@@ -3544,7 +3544,7 @@ El Comité de Basilea no usa una prueba de hipótesis con un solo umbral, sino t
 
 **Proposición 6.9** (las fronteras son cuantiles). La zona amarilla empieza en el menor $x$ con $F(x)\ge0{,}95$, el cuantil $0{,}95$ de la binomial, y la roja en el cuantil $0{,}9999$. Para un modelo correcto, la probabilidad de caer fuera del verde no supera el 5 % más la masa del punto de corte.
 
-**Demostración · [Proposición 6.9](https://aaramirez.github.io/mate-riesgo-financiero/06-backtesting.html#rf06-zonas).** $F$ es creciente en $x$, así que $\{x:F(x)\ge c\}$ es una semirrecta cuyo primer entero es el cuantil $c$ por definición. Sea $a$ el cuantil $0{,}95$. Entonces $P(X\ge a)=1-F(a-1)$ y $F(a-1)<0{,}95$, por lo que $P(X\ge a)>0{,}05$; y $P(X>a)=1-F(a)\le0{,}05$. De ahí, $P(X\ge a)=P(X>a)+P(X=a)\le 0{,}05+P(X=a)$. $\blacksquare$
+**Demostración · [Proposición 6.9](https://aaramirez.github.io/mate-riesgo-financiero/06-backtesting.html#rf06-zonas).** $F$ es creciente en $x$, así que $\{x:F(x)\ge c\}$ es una semirrecta cuyo primer entero es el cuantil $c$ por definición. Sea $a$ el cuantil $0{,}95$. Entonces $P(X\ge a)=1-F(a-1)$ y $F(a-1)<0{,}95$, por lo que $P(X\ge a)>0{,}05$; y $P(X>a)=1-F(a)\le0{,}05$. De ahí, $P(X\ge a)=P(X>a)+P(X=a)\le 0{,}05+P(X=a)$.
 
 ∎
 
@@ -3600,7 +3600,7 @@ $Z_1$ mira solo los días con excepción (¿se perdió en ellos lo que se anunci
 
 **Proposición 6.10** (media cero bajo el modelo correcto). Si la distribución condicional de $L_t$ es la que se declaró, continua, entonces $E[Z_2]=0$, y $E[Z_1\mid X>0]=0$ si las pérdidas son independientes entre días. Además $Z_2=\frac{X}{n(1-\alpha)}(1+Z_1)-1$.
 
-**Demostración · [Proposición 6.10](https://aaramirez.github.io/mate-riesgo-financiero/06-backtesting.html#rf06-z2).** Para una distribución continua, $\operatorname{ES}_t=E[L_t\mid L_t>\operatorname{VaR}_t]$ y $P(L_t>\operatorname{VaR}_t)=1-\alpha$ (condicionando en $\mathcal F_{t-1}$), así que $E[L_tI_t\mid\mathcal F_{t-1}]=(1-\alpha)\operatorname{ES}_t$. Al dividir por $\operatorname{ES}_t$ y sumar los $n$ días, $E\sum L_tI_t/\operatorname{ES}_t=n(1-\alpha)$, y $E[Z_2]=0$. Para $Z_1$: dado el conjunto de días con $I_t=1$ (no vacío), cada pérdida de esos días tiene media condicional $\operatorname{ES}_t$ por independencia, de modo que el promedio de $L_t/\operatorname{ES}_t$ vale 1 en media; $Z_1$ tiene media 0 en cada conjunto y, promediando, dado $X>0$. La identidad sale de $\sum L_tI_t/\operatorname{ES}_t=X(1+Z_1)$. $\blacksquare$
+**Demostración · [Proposición 6.10](https://aaramirez.github.io/mate-riesgo-financiero/06-backtesting.html#rf06-z2).** Para una distribución continua, $\operatorname{ES}_t=E[L_t\mid L_t>\operatorname{VaR}_t]$ y $P(L_t>\operatorname{VaR}_t)=1-\alpha$ (condicionando en $\mathcal F_{t-1}$), así que $E[L_tI_t\mid\mathcal F_{t-1}]=(1-\alpha)\operatorname{ES}_t$. Al dividir por $\operatorname{ES}_t$ y sumar los $n$ días, $E\sum L_tI_t/\operatorname{ES}_t=n(1-\alpha)$, y $E[Z_2]=0$. Para $Z_1$: dado el conjunto de días con $I_t=1$ (no vacío), cada pérdida de esos días tiene media condicional $\operatorname{ES}_t$ por independencia, de modo que el promedio de $L_t/\operatorname{ES}_t$ vale 1 en media; $Z_1$ tiene media 0 en cada conjunto y, promediando, dado $X>0$. La identidad sale de $\sum L_tI_t/\operatorname{ES}_t=X(1+Z_1)$.
 
 ∎
 
@@ -3612,7 +3612,7 @@ La prueba de **McNeil y Frey** (2000) usa los **residuos de excedencia**: en cad
 
 **Proposición 6.11** (residuos de excedencia). Bajo el modelo correcto, $E\Bigl[\dfrac{L_t-\operatorname{ES}_t}{\sigma_t}\Bigm|L_t>\operatorname{VaR}_t,\ \mathcal F_{t-1}\Bigr]=0$ para cualquier escala $\sigma_t>0$ conocida en $\mathcal F_{t-1}$.
 
-**Demostración · [Proposición 6.11](https://aaramirez.github.io/mate-riesgo-financiero/06-backtesting.html#rf06-mf).** $\sigma_t$ y $\operatorname{ES}_t$ salen de la esperanza por ser conocidas en $\mathcal F_{t-1}$, y $E[L_t\mid L_t>\operatorname{VaR}_t,\mathcal F_{t-1}]=\operatorname{ES}_t$. $\blacksquare$
+**Demostración · [Proposición 6.11](https://aaramirez.github.io/mate-riesgo-financiero/06-backtesting.html#rf06-mf).** $\sigma_t$ y $\operatorname{ES}_t$ salen de la esperanza por ser conocidas en $\mathcal F_{t-1}$, y $E[L_t\mid L_t>\operatorname{VaR}_t,\mathcal F_{t-1}]=\operatorname{ES}_t$.
 
 ∎
 
@@ -3788,7 +3788,7 @@ El numerador promedia el producto de las desviaciones: es positivo cuando las do
 
 **Proposición 7.2** (propiedades de la correlación). (a) $-1\le\rho\le1$. (b) $|\rho|=1$ si y solo si $Y=a+bX$ con $b\ne0$, con probabilidad 1. (c) Para constantes $a,c$ y $b,d\ne0$, $\rho(a+bX,c+dY)=\operatorname{signo}(bd)\,\rho(X,Y)$. (d) Si $X$ e $Y$ son independientes, $\rho=0$.
 
-**Demostración · [Proposición 7.2](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-basicas).** Sean $U=(X-EX)/\sigma_X$ y $V=(Y-EY)/\sigma_Y$, de media 0, varianza 1 y $E[UV]=\rho$. Entonces $0\le E[(U\mp V)^2]=2\mp2\rho$, lo que da (a). Si $\rho=\pm1$, $E[(U\mp V)^2]=0$, así que $V=\pm U$ con probabilidad 1: $Y$ es afín en $X$; el recíproco es un cálculo directo, y eso es (b). Para (c), $a+bX$ tiene desviación $|b|\sigma_X$ y $\operatorname{Cov}(a+bX,c+dY)=bd\operatorname{Cov}(X,Y)$: el cociente es $\rho\,bd/|bd|$. Para (d), la independencia da $E[UV]=E[U]E[V]=0$. $\blacksquare$
+**Demostración · [Proposición 7.2](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-basicas).** Sean $U=(X-EX)/\sigma_X$ y $V=(Y-EY)/\sigma_Y$, de media 0, varianza 1 y $E[UV]=\rho$. Entonces $0\le E[(U\mp V)^2]=2\mp2\rho$, lo que da (a). Si $\rho=\pm1$, $E[(U\mp V)^2]=0$, así que $V=\pm U$ con probabilidad 1: $Y$ es afín en $X$; el recíproco es un cálculo directo, y eso es (b). Para (c), $a+bX$ tiene desviación $|b|\sigma_X$ y $\operatorname{Cov}(a+bX,c+dY)=bd\operatorname{Cov}(X,Y)$: el cociente es $\rho\,bd/|bd|$. Para (d), la independencia da $E[UV]=E[U]E[V]=0$.
 
 ∎
 
@@ -3816,13 +3816,13 @@ La [normal](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariant
 
 **Proposición 7.5** (combinaciones lineales de un vector elíptico). Para todo $\mathbf a\in\mathbb R^d$, $\mathbf a^\top\mathbf X\overset{d}{=}\mathbf a^\top\boldsymbol\mu+\sqrt{\mathbf a^\top\Sigma\mathbf a}\;Y_1$, donde $Y_1=R\,S_1$ tiene una ley que no depende de $\mathbf a$.
 
-**Demostración · [Proposición 7.5](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-lineales).** $\mathbf a^\top\mathbf X-\mathbf a^\top\boldsymbol\mu=R\,(A^\top\mathbf a)^\top\mathbf S$. La uniforme en la esfera no cambia con las rotaciones, así que para cualquier vector $\mathbf b$, $\mathbf b^\top\mathbf S$ tiene la ley de $\|\mathbf b\|\,S_1$. Con $\mathbf b=A^\top\mathbf a$, $\|\mathbf b\|^2=\mathbf a^\top\Sigma\mathbf a$. $\blacksquare$
+**Demostración · [Proposición 7.5](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-lineales).** $\mathbf a^\top\mathbf X-\mathbf a^\top\boldsymbol\mu=R\,(A^\top\mathbf a)^\top\mathbf S$. La uniforme en la esfera no cambia con las rotaciones, así que para cualquier vector $\mathbf b$, $\mathbf b^\top\mathbf S$ tiene la ley de $\|\mathbf b\|\,S_1$. Con $\mathbf b=A^\top\mathbf a$, $\|\mathbf b\|^2=\mathbf a^\top\Sigma\mathbf a$.
 
 ∎
 
 **Corolario 7.6** (VaR en el mundo elíptico). Si $L=\mathbf a^\top\mathbf X$ y $q_\alpha$ es el cuantil $\alpha$ de $Y_1$, entonces $\operatorname{VaR}_\alpha(L)=\mathbf a^\top\boldsymbol\mu+q_\alpha\sqrt{\mathbf a^\top\Sigma\mathbf a}$. Para $\alpha\ge1/2$, $\operatorname{VaR}_\alpha$ es subaditivo sobre las combinaciones de $\mathbf X$.
 
-**Demostración · [Corolario 7.6](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-var-eliptico).** La fórmula sale de [Proposición 7.5](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-lineales) porque el cuantil respeta traslaciones y escalas positivas. Como $\mathbf a\mapsto\|A^\top\mathbf a\|$ es una norma (o seminorma), $\sqrt{(\mathbf a+\mathbf b)^\top\Sigma(\mathbf a+\mathbf b)}\le\sqrt{\mathbf a^\top\Sigma\mathbf a}+\sqrt{\mathbf b^\top\Sigma\mathbf b}$. Por simetría $q_\alpha\ge0$ para $\alpha\ge1/2$, y los términos de la media son lineales. $\blacksquare$
+**Demostración · [Corolario 7.6](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-var-eliptico).** La fórmula sale de [Proposición 7.5](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-lineales) porque el cuantil respeta traslaciones y escalas positivas. Como $\mathbf a\mapsto\|A^\top\mathbf a\|$ es una norma (o seminorma), $\sqrt{(\mathbf a+\mathbf b)^\top\Sigma(\mathbf a+\mathbf b)}\le\sqrt{\mathbf a^\top\Sigma\mathbf a}+\sqrt{\mathbf b^\top\Sigma\mathbf b}$. Por simetría $q_\alpha\ge0$ para $\alpha\ge1/2$, y los términos de la media son lineales.
 
 ∎
 
@@ -3848,7 +3848,7 @@ Que existan cuatro nubes distintas ya refuta la primera falacia. Además, hay un
 
 **Proposición 7.7** (marginales normales y ρ arbitrario sin normal conjunta). Sea $X\sim N(0,1)$, $c>0$, $Y=X$ si $|X|\le c$ e $Y=-X$ si $|X|>c$. Entonces $Y\sim N(0,1)$, $\rho(c)=1-4\,[c\,\phi(c)+1-\Phi(c)]$ toma todos los valores de $(-1,1)$ y $(X,Y)$ no es normal bivariada.
 
-**Demostración · [Proposición 7.7](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-interruptor).** Como $X$ es simétrica y el cambio de signo actúa sobre el conjunto simétrico $\{|X|>c\}$, $P(Y\le y)=P(X\le y)$. Además $\rho=E[XY]=E[X^2;|X|\le c]-E[X^2;|X|>c]=1-2E[X^2;|X|>c]$. Integrando por partes, $\int_c^\infty x^2\phi=c\,\phi(c)+1-\Phi(c)$, y hay dos colas iguales: $E[X^2;|X|>c]=2[c\phi(c)+1-\Phi(c)]$. La función $\rho(c)$ es continua, vale $-1$ en $c=0$ y tiende a 1. Por último, $X+Y=0$ exactamente cuando $|X|>c$ (o $X=0$): $P(X+Y=0)=P(|X|>c)\in(0,1)$, y una combinación lineal de una normal bivariada es normal, que no tiene átomos sin ser constante. $\blacksquare$
+**Demostración · [Proposición 7.7](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-interruptor).** Como $X$ es simétrica y el cambio de signo actúa sobre el conjunto simétrico $\{|X|>c\}$, $P(Y\le y)=P(X\le y)$. Además $\rho=E[XY]=E[X^2;|X|\le c]-E[X^2;|X|>c]=1-2E[X^2;|X|>c]$. Integrando por partes, $\int_c^\infty x^2\phi=c\,\phi(c)+1-\Phi(c)$, y hay dos colas iguales: $E[X^2;|X|>c]=2[c\phi(c)+1-\Phi(c)]$. La función $\rho(c)$ es continua, vale $-1$ en $c=0$ y tiende a 1. Por último, $X+Y=0$ exactamente cuando $|X|>c$ (o $X=0$): $P(X+Y=0)=P(|X|>c)\in(0,1)$, y una combinación lineal de una normal bivariada es normal, que no tiene átomos sin ser constante.
 
 ∎
 
@@ -3890,7 +3890,7 @@ $$
 
 y las dos cotas son distribuciones: la de $(F^{-1}(U),G^{-1}(U))$, **comonótona** (*comonotone*), y la de $(F^{-1}(U),G^{-1}(1-U))$, **contramonótona** (*countermonotone*), con $U$ uniforme.
 
-**Demostración · [Teorema 7.9](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-frechet).** La cota superior: $\{X\le x,Y\le y\}$ está contenido en cada uno de los dos sucesos. La inferior: $P(A\cap B)=P(A)+P(B)-P(A\cup B)\ge P(A)+P(B)-1$, y no es negativa. Para alcanzarlas, recuerda que $F^{-1}(u)\le x\iff u\le F(x)$. Entonces $P(F^{-1}(U)\le x,G^{-1}(U)\le y)=P(U\le\min\{F(x),G(y)\})$, que es la cota superior. Y $P(F^{-1}(U)\le x,G^{-1}(1-U)\le y)=P(1-G(y)\le U\le F(x))=\max\{F(x)+G(y)-1,0\}$. $\blacksquare$
+**Demostración · [Teorema 7.9](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-frechet).** La cota superior: $\{X\le x,Y\le y\}$ está contenido en cada uno de los dos sucesos. La inferior: $P(A\cap B)=P(A)+P(B)-P(A\cup B)\ge P(A)+P(B)-1$, y no es negativa. Para alcanzarlas, recuerda que $F^{-1}(u)\le x\iff u\le F(x)$. Entonces $P(F^{-1}(U)\le x,G^{-1}(U)\le y)=P(U\le\min\{F(x),G(y)\})$, que es la cota superior. Y $P(F^{-1}(U)\le x,G^{-1}(1-U)\le y)=P(1-G(y)\le U\le F(x))=\max\{F(x)+G(y)-1,0\}$.
 
 ∎
 
@@ -3902,13 +3902,13 @@ $$
 \operatorname{Cov}(X,Y)=\int_{-\infty}^\infty\!\!\int_{-\infty}^\infty\big[H(x,y)-F(x)G(y)\big]\,dx\,dy .\tag{7.3}
 $$
 
-**Demostración · [Lema 7.10](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-hoeffding).** Sea $(X',Y')$ una copia independiente de $(X,Y)$. Entonces $E[(X-X')(Y-Y')]=2\operatorname{Cov}(X,Y)$. Para reales $a,a'$, $a-a'=\int_{-\infty}^\infty(\mathbf 1\{a'\le x\}-\mathbf 1\{a\le x\})\,dx$. Multiplicando las dos representaciones y tomando esperanza (Fubini vale por las integrabilidades), el integrando es $E[(\mathbf 1\{X'\le x\}-\mathbf 1\{X\le x\})(\mathbf 1\{Y'\le y\}-\mathbf 1\{Y\le y\})]=2H(x,y)-2F(x)G(y)$. Dividir por 2 termina. $\blacksquare$
+**Demostración · [Lema 7.10](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-hoeffding).** Sea $(X',Y')$ una copia independiente de $(X,Y)$. Entonces $E[(X-X')(Y-Y')]=2\operatorname{Cov}(X,Y)$. Para reales $a,a'$, $a-a'=\int_{-\infty}^\infty(\mathbf 1\{a'\le x\}-\mathbf 1\{a\le x\})\,dx$. Multiplicando las dos representaciones y tomando esperanza (Fubini vale por las integrabilidades), el integrando es $E[(\mathbf 1\{X'\le x\}-\mathbf 1\{X\le x\})(\mathbf 1\{Y'\le y\}-\mathbf 1\{Y\le y\})]=2H(x,y)-2F(x)G(y)$. Dividir por 2 termina.
 
 ∎
 
 **Teorema 7.11** (correlaciones extremas). Con marginales dadas y varianzas finitas, el conjunto de correlaciones posibles es un intervalo $[\rho_{\min},\rho_{\max}]$ con $\rho_{\min}<0<\rho_{\max}$ (si las marginales no son degeneradas). El máximo se alcanza en la conjunta comonótona y el mínimo en la contramonótona.
 
-**Demostración · [Teorema 7.11](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-extremos).** Las varianzas están fijas, así que $\rho$ crece con la covarianza, que por [Lema 7.10](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-hoeffding) crece con $H$ punto a punto: [Teorema 7.9](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-frechet) da los extremos. La mezcla de las dos conjuntas extremas con pesos $\lambda$ y $1-\lambda$ tiene las mismas marginales y covarianza lineal en $\lambda$, así que todo valor intermedio se alcanza. Con $H=FG$ (independencia) la covarianza es 0 y ambas cotas la encierran estrictamente. $\blacksquare$
+**Demostración · [Teorema 7.11](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-extremos).** Las varianzas están fijas, así que $\rho$ crece con la covarianza, que por [Lema 7.10](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-hoeffding) crece con $H$ punto a punto: [Teorema 7.9](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-frechet) da los extremos. La mezcla de las dos conjuntas extremas con pesos $\lambda$ y $1-\lambda$ tiene las mismas marginales y covarianza lineal en $\lambda$, así que todo valor intermedio se alcanza. Con $H=FG$ (independencia) la covarianza es 0 y ambas cotas la encierran estrictamente.
 
 ∎
 
@@ -3921,7 +3921,7 @@ $$
 \rho_{\max}=\frac{e^{\sigma_1\sigma_2}-1}{\sqrt{(e^{\sigma_1^2}-1)(e^{\sigma_2^2}-1)}} .\tag{7.4}
 $$
 
-**Demostración · [Teorema 7.12](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-lognormal).** Con $Z$ normal estándar, la pareja comonótona es $(e^{\sigma_1Z},e^{\sigma_2Z})$ y la contramonótona $(e^{\sigma_1Z},e^{-\sigma_2Z})$, porque $\Phi^{-1}(1-U)=-\Phi^{-1}(U)$. Con $E[e^{tZ}]=e^{t^2/2}$: $E[X_1X_2]=e^{(\sigma_1\pm\sigma_2)^2/2}$, $E[X_i]=e^{\sigma_i^2/2}$, así que la covarianza es $e^{(\sigma_1^2+\sigma_2^2)/2}(e^{\pm\sigma_1\sigma_2}-1)$. La varianza de $X_i$ es $e^{\sigma_i^2}(e^{\sigma_i^2}-1)$. Al dividir, la exponencial común se cancela. $\blacksquare$
+**Demostración · [Teorema 7.12](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-lognormal).** Con $Z$ normal estándar, la pareja comonótona es $(e^{\sigma_1Z},e^{\sigma_2Z})$ y la contramonótona $(e^{\sigma_1Z},e^{-\sigma_2Z})$, porque $\Phi^{-1}(1-U)=-\Phi^{-1}(U)$. Con $E[e^{tZ}]=e^{t^2/2}$: $E[X_1X_2]=e^{(\sigma_1\pm\sigma_2)^2/2}$, $E[X_i]=e^{\sigma_i^2/2}$, así que la covarianza es $e^{(\sigma_1^2+\sigma_2^2)/2}(e^{\pm\sigma_1\sigma_2}-1)$. La varianza de $X_i$ es $e^{\sigma_i^2}(e^{\sigma_i^2}-1)$. Al dividir, la exponencial común se cancela.
 
 ∎
 
@@ -3957,7 +3957,7 @@ En una muestra, $\rho_S$ es la correlación de Pearson de los rangos y $\tau$ cu
 
 **Teorema 7.14** (invariancia de los rangos). Si $g$ y $h$ son estrictamente crecientes, $\rho_S(g(X),h(Y))=\rho_S(X,Y)$ y $\tau(g(X),h(Y))=\tau(X,Y)$. Si $g$ es estrictamente decreciente y $h$ creciente, ambas cambian de signo.
 
-**Demostración · [Teorema 7.14](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-invariancia).** Sea $g$ creciente. $P(g(X)\le g(x))=P(X\le x)$, así que la distribución de $g(X)$ evaluada en $g(X)$ es $F(X)$: las variables uniformes de Spearman no cambian. Para Kendall, $g(x)-g(x')$ tiene el signo de $x-x'$, así que los sucesos concordante y discordante son los mismos. Si $g$ decrece, la uniforme pasa de $F(X)$ a $1-F(X)$, lo que cambia el signo de la correlación, y los sucesos concordante y discordante se intercambian. $\blacksquare$
+**Demostración · [Teorema 7.14](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-invariancia).** Sea $g$ creciente. $P(g(X)\le g(x))=P(X\le x)$, así que la distribución de $g(X)$ evaluada en $g(X)$ es $F(X)$: las variables uniformes de Spearman no cambian. Para Kendall, $g(x)-g(x')$ tiene el signo de $x-x'$, así que los sucesos concordante y discordante son los mismos. Si $g$ decrece, la uniforme pasa de $F(X)$ a $1-F(X)$, lo que cambia el signo de la correlación, y los sucesos concordante y discordante se intercambian.
 
 ∎
 
@@ -3967,7 +3967,7 @@ Como consecuencia, las dos valen 1 en la conjunta comonótona y $-1$ en la contr
 
 **Lema 7.15** (probabilidad del cuadrante). Si $(Z_1,Z_2)$ es normal estándar bivariada con correlación $\rho$, $P(Z_1>0,Z_2>0)=\tfrac14+\dfrac{\arcsin\rho}{2\pi}$.
 
-**Demostración · [Lema 7.15](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-ortante).** Escribe $Z_1=U$ y $Z_2=\rho U+\sqrt{1-\rho^2}\,V$ con $U,V$ normales independientes, y $(U,V)=r(\cos\theta,\sin\theta)$ con $\theta$ uniforme. Sea $\beta=\arcsin\rho$: entonces $Z_2=r\sin(\theta+\beta)$. Se necesita $\theta\in(-\pi/2,\pi/2)$ y $\theta\in(-\beta,\pi-\beta)$; la intersección es $(-\beta,\pi/2)$, de longitud $\pi/2+\beta$. Dividiendo por $2\pi$ sale el resultado. $\blacksquare$
+**Demostración · [Lema 7.15](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-ortante).** Escribe $Z_1=U$ y $Z_2=\rho U+\sqrt{1-\rho^2}\,V$ con $U,V$ normales independientes, y $(U,V)=r(\cos\theta,\sin\theta)$ con $\theta$ uniforme. Sea $\beta=\arcsin\rho$: entonces $Z_2=r\sin(\theta+\beta)$. Se necesita $\theta\in(-\pi/2,\pi/2)$ y $\theta\in(-\beta,\pi-\beta)$; la intersección es $(-\beta,\pi/2)$, de longitud $\pi/2+\beta$. Dividiendo por $2\pi$ sale el resultado.
 
 ∎
 
@@ -3977,7 +3977,7 @@ $$
 \tau=\frac2\pi\arcsin\rho,\qquad\rho_S=\frac6\pi\arcsin\frac\rho2 .\tag{7.5}
 $$
 
-**Demostración · [Teorema 7.16](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-normal).** Sin perder generalidad, las marginales son estándar. Para $\tau$: $\big((X-X')/\sqrt2,(Y-Y')/\sqrt2\big)$ es normal estándar con correlación $\rho$, y la probabilidad de concordancia es el doble de la de ambas positivas: $\tfrac12+\arcsin\rho/\pi$. Entonces $\tau=2P(\text{conc.})-1=2\arcsin\rho/\pi$. Para Spearman: como $F(X)$ es uniforme de media $1/2$ y varianza $1/12$, $\rho_S=12\,E[F(X)G(Y)]-3$. Con $(X_2,Y_2)$, $(X_3,Y_3)$ copias independientes, $E[F(X)G(Y)]=P(X_2\le X,\;Y_3\le Y)$. El par $(X-X_2,\,Y-Y_3)/\sqrt2$ es normal estándar con correlación $\rho/2$, porque solo $X$ e $Y$ están correlacionadas. Por [Lema 7.15](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-ortante) la probabilidad es $\tfrac14+\arcsin(\rho/2)/2\pi$, y al sustituir sale $\rho_S$. $\blacksquare$
+**Demostración · [Teorema 7.16](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-normal).** Sin perder generalidad, las marginales son estándar. Para $\tau$: $\big((X-X')/\sqrt2,(Y-Y')/\sqrt2\big)$ es normal estándar con correlación $\rho$, y la probabilidad de concordancia es el doble de la de ambas positivas: $\tfrac12+\arcsin\rho/\pi$. Entonces $\tau=2P(\text{conc.})-1=2\arcsin\rho/\pi$. Para Spearman: como $F(X)$ es uniforme de media $1/2$ y varianza $1/12$, $\rho_S=12\,E[F(X)G(Y)]-3$. Con $(X_2,Y_2)$, $(X_3,Y_3)$ copias independientes, $E[F(X)G(Y)]=P(X_2\le X,\;Y_3\le Y)$. El par $(X-X_2,\,Y-Y_3)/\sqrt2$ es normal estándar con correlación $\rho/2$, porque solo $X$ e $Y$ están correlacionadas. Por [Lema 7.15](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-ortante) la probabilidad es $\tfrac14+\arcsin(\rho/2)/2\pi$, y al sustituir sale $\rho_S$.
 
 ∎
 
@@ -4011,7 +4011,7 @@ $$
 \frac{P(X>x,Y>x)}{P(X>x)}\le\frac{\bar\Phi\big(x\sqrt{2/(1+\rho)}\big)}{\bar\Phi(x)},\qquad\bar\Phi=1-\Phi .
 $$
 
-Si $\rho>-1$, el factor $k=\sqrt{2/(1+\rho)}$ es mayor que 1. Como $\bar\Phi(x)\sim\phi(x)/x$, el cociente se comporta como $\frac1k e^{-(k^2-1)x^2/2}\to0$. (Si $\rho=-1$ el numerador es 0.) Por simetría $\lambda_L=\lambda_U$. $\blacksquare$
+Si $\rho>-1$, el factor $k=\sqrt{2/(1+\rho)}$ es mayor que 1. Como $\bar\Phi(x)\sim\phi(x)/x$, el cociente se comporta como $\frac1k e^{-(k^2-1)x^2/2}\to0$. (Si $\rho=-1$ el numerador es 0.) Por simetría $\lambda_L=\lambda_U$.
 
 ∎
 
@@ -4048,7 +4048,7 @@ $$
 \rho_A=\frac{\rho}{\sqrt{\rho^2+(1-\rho^2)/v}} .\tag{7.7}
 $$
 
-**Demostración · [Proposición 7.19](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-sesgo).** Escribe $Y=\rho X+\sqrt{1-\rho^2}\,\varepsilon$ con $\varepsilon$ independiente de $X$. Condicionar en $X\in A$ no toca a $\varepsilon$: $\operatorname{Cov}_A(X,Y)=\rho v$ y $\operatorname{Var}_A(Y)=\rho^2v+1-\rho^2$. Luego $\rho_A=\rho v/\sqrt{v(\rho^2v+1-\rho^2)}$, que es [(7.7)](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#eq:rf07-sesgo). $\blacksquare$
+**Demostración · [Proposición 7.19](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-sesgo).** Escribe $Y=\rho X+\sqrt{1-\rho^2}\,\varepsilon$ con $\varepsilon$ independiente de $X$. Condicionar en $X\in A$ no toca a $\varepsilon$: $\operatorname{Cov}_A(X,Y)=\rho v$ y $\operatorname{Var}_A(Y)=\rho^2v+1-\rho^2$. Luego $\rho_A=\rho v/\sqrt{v(\rho^2v+1-\rho^2)}$, que es [(7.7)](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#eq:rf07-sesgo).
 
 ∎
 
@@ -4149,7 +4149,7 @@ Una tabla de correlaciones no es una lista de números sueltos.
 
 **Proposición 7.20** (qué matrices son de correlación). Una matriz simétrica $R$ con unos en la diagonal es de correlación si y solo si es **semidefinida positiva** (*positive semidefinite*): $\mathbf a^\top R\,\mathbf a\ge0$ para todo $\mathbf a$.
 
-**Demostración · [Proposición 7.20](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-psd).** Si $R$ es la correlación de variables estandarizadas $\mathbf Z$, $\mathbf a^\top R\mathbf a=\operatorname{Var}(\mathbf a^\top\mathbf Z)\ge0$. Al revés, si $R$ es semidefinida positiva, existe $A$ con $AA^\top=R$ y $A\mathbf W$, con $\mathbf W$ normal estándar, tiene covarianza $R$. $\blacksquare$
+**Demostración · [Proposición 7.20](https://aaramirez.github.io/mate-riesgo-financiero/07-correlacion-y-sus-limites.html#rf07-psd).** Si $R$ es la correlación de variables estandarizadas $\mathbf Z$, $\mathbf a^\top R\mathbf a=\operatorname{Var}(\mathbf a^\top\mathbf Z)\ge0$. Al revés, si $R$ es semidefinida positiva, existe $A$ con $AA^\top=R$ y $A\mathbf W$, con $\mathbf W$ normal estándar, tiene covarianza $R$.
 
 ∎
 
@@ -4318,7 +4318,7 @@ El puente entre una variable cualquiera y una uniforme es su propia función de 
 
 **Lema 8.3** (transformación integral). Si $X$ tiene función de distribución $F$ **continua**, entonces $F(X)$ es uniforme en $(0,1)$. Al revés, si $U$ es uniforme y $F^{-1}(u)=\inf\{x:F(x)\ge u\}$, entonces $F^{-1}(U)$ tiene distribución $F$, sea $F$ continua o no.
 
-**Demostración · [Lema 8.3](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-pit).** Sea $u\in(0,1)$ y $x_u=\sup\{x:F(x)\le u\}$. Como $F$ es continua y no decrece, $F(x_u)=u$ y $\{x:F(x)\le u\}=(-\infty,x_u]$. Así $\{F(X)\le u\}=\{X\le x_u\}$ y $P(F(X)\le u)=F(x_u)=u$. Para la segunda parte, por la continuidad por la derecha de $F$ el ínfimo se alcanza y $F^{-1}(u)\le x$ equivale a $u\le F(x)$. Luego $P(F^{-1}(U)\le x)=P(U\le F(x))=F(x)$. $\blacksquare$
+**Demostración · [Lema 8.3](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-pit).** Sea $u\in(0,1)$ y $x_u=\sup\{x:F(x)\le u\}$. Como $F$ es continua y no decrece, $F(x_u)=u$ y $\{x:F(x)\le u\}=(-\infty,x_u]$. Así $\{F(X)\le u\}=\{X\le x_u\}$ y $P(F(X)\le u)=F(x_u)=u$. Para la segunda parte, por la continuidad por la derecha de $F$ el ínfimo se alcanza y $F^{-1}(u)\le x$ equivale a $u\le F(x)$. Luego $P(F^{-1}(U)\le x)=P(U\le F(x))=F(x)$.
 
 ∎
 
@@ -4338,7 +4338,7 @@ $$
 H(x_1,x_2)=P\bigl(U_1\le F_1(x_1),\,U_2\le F_2(x_2)\bigr)=C\bigl(F_1(x_1),F_2(x_2)\bigr).
 $$
 
-**Unicidad.** Como $F_i$ es continua, toma todos los valores de $(0,1)$. Entonces [(8.2)](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#eq:rf08-sklar) fija $C(u_1,u_2)$ en todo $(0,1)^2$, y por continuidad de las cópulas (son Lipschitz: $|C(u_2,v)-C(u_1,v)|\le|u_2-u_1|$) también en el borde. **Recíproco.** Sean $(U_1,U_2)$ con distribución $C$ y $X_i=F_i^{-1}(U_i)$. Por [Lema 8.3](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-pit), $X_i$ tiene distribución $F_i$, y $P(X_1\le x_1,X_2\le x_2)=P\bigl(U_1\le F_1(x_1),U_2\le F_2(x_2)\bigr)=C(F_1(x_1),F_2(x_2))$. $\blacksquare$
+**Unicidad.** Como $F_i$ es continua, toma todos los valores de $(0,1)$. Entonces [(8.2)](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#eq:rf08-sklar) fija $C(u_1,u_2)$ en todo $(0,1)^2$, y por continuidad de las cópulas (son Lipschitz: $|C(u_2,v)-C(u_1,v)|\le|u_2-u_1|$) también en el borde. **Recíproco.** Sean $(U_1,U_2)$ con distribución $C$ y $X_i=F_i^{-1}(U_i)$. Por [Lema 8.3](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-pit), $X_i$ tiene distribución $F_i$, y $P(X_1\le x_1,X_2\le x_2)=P\bigl(U_1\le F_1(x_1),U_2\le F_2(x_2)\bigr)=C(F_1(x_1),F_2(x_2))$.
 
 ∎
 
@@ -4364,7 +4364,7 @@ La cópula es lo que queda cuando se quitan las escalas. Cambiar de unidades, to
 
 **Teorema 8.5** (invariancia). Sean $X_1,X_2$ con marginales continuas y cópula $C$, y $T_1,T_2$ funciones estrictamente crecientes. Entonces $(T_1(X_1),T_2(X_2))$ tiene la misma cópula $C$.
 
-**Demostración · [Teorema 8.5](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-invariancia).** Sea $Y_i=T_i(X_i)$. Como $T_i$ es estrictamente creciente, $\{Y_i\le T_i(x)\}=\{X_i\le x\}$, de modo que $G_i(T_i(x))=F_i(x)$ con $G_i$ la distribución de $Y_i$. Por tanto $G_i(Y_i)=F_i(X_i)$: los dos vectores de uniformes coinciden y su distribución, la cópula, es la misma. $\blacksquare$
+**Demostración · [Teorema 8.5](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-invariancia).** Sea $Y_i=T_i(X_i)$. Como $T_i$ es estrictamente creciente, $\{Y_i\le T_i(x)\}=\{X_i\le x\}$, de modo que $G_i(T_i(x))=F_i(x)$ con $G_i$ la distribución de $Y_i$. Por tanto $G_i(Y_i)=F_i(X_i)$: los dos vectores de uniformes coinciden y su distribución, la cópula, es la misma.
 
 ∎
 
@@ -4372,7 +4372,7 @@ Por eso la τ de Kendall y la ρ_S de Spearman tampoco cambian, mientras que la 
 
 **Proposición 8.6** (la τ es una integral de la cópula). Con marginales continuas, $\tau=4\,E\bigl[C(U,V)\bigr]-1$, con $(U,V)\sim C$.
 
-**Demostración · [Proposición 8.6](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-tau-c).** Sea $(U',V')$ una copia independiente. Con marginales continuas no hay empates, así que $\tau=P(\text{concordantes})-P(\text{discordantes})=2P(\text{concordantes})-1$. Las dos formas de concordar, $(U'<U,V'<V)$ y $(U<U',V<V')$, tienen la misma probabilidad por simetría entre las copias. Luego $\tau=4P(U'<U,V'<V)-1$, y condicionando en $(U,V)$, $P(U'<U,V'<V)=E[C(U,V)]$. $\blacksquare$
+**Demostración · [Proposición 8.6](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-tau-c).** Sea $(U',V')$ una copia independiente. Con marginales continuas no hay empates, así que $\tau=P(\text{concordantes})-P(\text{discordantes})=2P(\text{concordantes})-1$. Las dos formas de concordar, $(U'<U,V'<V)$ y $(U<U',V<V')$, tienen la misma probabilidad por simetría entre las copias. Luego $\tau=4P(U'<U,V'<V)-1$, y condicionando en $(U,V)$, $P(U'<U,V'<V)=E[C(U,V)]$.
 
 ∎
 
@@ -4442,7 +4442,7 @@ $$
 X_2\mid X_1=x\;\overset{d}{=}\;\rho x+\sqrt{\frac{(1-\rho^2)(\nu+x^2)}{\nu+1}}\;T,\qquad T=\frac{Z_\perp}{\sqrt{W'/(\nu+1)}}\sim t_{\nu+1}.
 $$
 
-La probabilidad pedida es $t_{\nu+1}\Bigl(x(1-\rho)\big/\sqrt{(1-\rho^2)(\nu+x^2)/(\nu+1)}\Bigr)$. Cuando $x\to-\infty$, $x/\sqrt{\nu+x^2}\to-1$ y el argumento tiende a $-\sqrt{(\nu+1)(1-\rho)/(1+\rho)}$. La cola superior sale por la simetría $X\to-X$. $\blacksquare$
+La probabilidad pedida es $t_{\nu+1}\Bigl(x(1-\rho)\big/\sqrt{(1-\rho^2)(\nu+x^2)/(\nu+1)}\Bigr)$. Cuando $x\to-\infty$, $x/\sqrt{\nu+x^2}\to-1$ y el argumento tiende a $-\sqrt{(\nu+1)(1-\rho)/(1+\rho)}$. La cola superior sale por la simetría $X\to-X$.
 
 ∎
 
@@ -4494,7 +4494,7 @@ Gumbel con $\theta=1$ es la independencia; Clayton la alcanza cuando $\theta\to0
 
 **Proposición 8.13** (colas de las arquimedianas). Clayton tiene $\lambda_L=2^{-1/\theta}$ y $\lambda_U=0$. Gumbel tiene $\lambda_L=0$ y $\lambda_U=2-2^{1/\theta}$. Frank tiene $\lambda_L=\lambda_U=0$.
 
-**Demostración · [Proposición 8.13](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-colas-arq).** **Clayton:** $C(q,q)=(2q^{-\theta}-1)^{-1/\theta}=q\,(2-q^\theta)^{-1/\theta}$, así que $C(q,q)/q\to2^{-1/\theta}$; en la cola de arriba, $C(q,q)$ es derivable en $q=1$ con derivada 2 y $(1-2q+C)/(1-q)\to 2-2=0$. **Gumbel:** $C(q,q)=\exp\{-2^{1/\theta}(-\ln q)\}=q^{2^{1/\theta}}$. Abajo, $C/q=q^{2^{1/\theta}-1}\to0$ si $\theta>1$. Arriba, por l'Hôpital, $\lambda_U=\lim(2-\tfrac{d}{dq}q^{2^{1/\theta}})=2-2^{1/\theta}$. **Frank:** $C(q,q)=\dfrac{\theta q^2}{1-e^{-\theta}}+O(q^3)$, de modo que $C/q\to0$; la cópula de Frank es simétrica respecto del centro, $(U,V)\overset{d}{=}(1-U,1-V)$, así que arriba es igual. $\blacksquare$
+**Demostración · [Proposición 8.13](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-colas-arq).** **Clayton:** $C(q,q)=(2q^{-\theta}-1)^{-1/\theta}=q\,(2-q^\theta)^{-1/\theta}$, así que $C(q,q)/q\to2^{-1/\theta}$; en la cola de arriba, $C(q,q)$ es derivable en $q=1$ con derivada 2 y $(1-2q+C)/(1-q)\to 2-2=0$. **Gumbel:** $C(q,q)=\exp\{-2^{1/\theta}(-\ln q)\}=q^{2^{1/\theta}}$. Abajo, $C/q=q^{2^{1/\theta}-1}\to0$ si $\theta>1$. Arriba, por l'Hôpital, $\lambda_U=\lim(2-\tfrac{d}{dq}q^{2^{1/\theta}})=2-2^{1/\theta}$. **Frank:** $C(q,q)=\dfrac{\theta q^2}{1-e^{-\theta}}+O(q^3)$, de modo que $C/q\to0$; la cópula de Frank es simétrica respecto del centro, $(U,V)\overset{d}{=}(1-U,1-V)$, así que arriba es igual.
 
 ∎
 
@@ -4514,13 +4514,13 @@ $$
 K(t)=t+\int_t^1\frac{\partial C}{\partial u}\bigl(u,v_t(u)\bigr)\,du .
 $$
 
-Derivando $\varphi(C(u,v))=\varphi(u)+\varphi(v)$ respecto de $u$: $\varphi'(C)\,\partial_uC=\varphi'(u)$. En $(u,v_t(u))$ es $C=t$, luego $\partial_uC=\varphi'(u)/\varphi'(t)$ y la integral es $(\varphi(1)-\varphi(t))/\varphi'(t)=-\varphi(t)/\varphi'(t)$. Así $K(t)=t-\varphi(t)/\varphi'(t)$. Finalmente $E[C(U,V)]=\int_0^1\bigl(1-K(t)\bigr)\,dt=\frac12+\int_0^1\varphi/\varphi'$, y $\tau=4E[C]-1=1+4\int_0^1\varphi/\varphi'$. $\blacksquare$
+Derivando $\varphi(C(u,v))=\varphi(u)+\varphi(v)$ respecto de $u$: $\varphi'(C)\,\partial_uC=\varphi'(u)$. En $(u,v_t(u))$ es $C=t$, luego $\partial_uC=\varphi'(u)/\varphi'(t)$ y la integral es $(\varphi(1)-\varphi(t))/\varphi'(t)=-\varphi(t)/\varphi'(t)$. Así $K(t)=t-\varphi(t)/\varphi'(t)$. Finalmente $E[C(U,V)]=\int_0^1\bigl(1-K(t)\bigr)\,dt=\frac12+\int_0^1\varphi/\varphi'$, y $\tau=4E[C]-1=1+4\int_0^1\varphi/\varphi'$.
 
 ∎
 
 **Corolario 8.15** (τ de Clayton y de Gumbel). Clayton: $\tau=\theta/(\theta+2)$. Gumbel: $\tau=1-1/\theta$.
 
-**Demostración · [Corolario 8.15](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-tau-arq).** **Clayton:** $\varphi'(t)=-t^{-\theta-1}$, así que $\varphi/\varphi'=-(t-t^{\theta+1})/\theta$ y $\int_0^1=-\frac1\theta\bigl(\frac12-\frac1{\theta+2}\bigr)=-\frac{1}{2(\theta+2)}$. Luego $\tau=1-2/(\theta+2)=\theta/(\theta+2)$. **Gumbel:** $\varphi'(t)=-\theta(-\ln t)^{\theta-1}/t$, así que $\varphi/\varphi'=t\ln t/\theta$ y $\int_0^1 t\ln t\,dt=-\frac14$. Luego $\tau=1-1/\theta$. $\blacksquare$
+**Demostración · [Corolario 8.15](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-tau-arq).** **Clayton:** $\varphi'(t)=-t^{-\theta-1}$, así que $\varphi/\varphi'=-(t-t^{\theta+1})/\theta$ y $\int_0^1=-\frac1\theta\bigl(\frac12-\frac1{\theta+2}\bigr)=-\frac{1}{2(\theta+2)}$. Luego $\tau=1-2/(\theta+2)=\theta/(\theta+2)$. **Gumbel:** $\varphi'(t)=-\theta(-\ln t)^{\theta-1}/t$, así que $\varphi/\varphi'=t\ln t/\theta$ y $\int_0^1 t\ln t\,dt=-\frac14$. Luego $\tau=1-1/\theta$.
 
 ∎
 
@@ -4816,7 +4816,7 @@ $$
 \mathrm{EL}=E[L]=\mathrm{PD}\cdot E[\mathrm{LGD}]\cdot \mathrm{EAD}.\tag{9.2}
 $$
 
-**Demostración · [Teorema 9.3](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-el).** Como $\mathrm{EAD}$ es constante, $E[L]=\mathrm{EAD}\cdot E[D\cdot\mathrm{LGD}]$. Por la independencia, la esperanza del producto es el producto de las esperanzas: $E[D\cdot\mathrm{LGD}]=E[D]\,E[\mathrm{LGD}]$. Como $D$ es un indicador, $E[D]=P(D=1)=\mathrm{PD}$. $\blacksquare$
+**Demostración · [Teorema 9.3](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-el).** Como $\mathrm{EAD}$ es constante, $E[L]=\mathrm{EAD}\cdot E[D\cdot\mathrm{LGD}]$. Por la independencia, la esperanza del producto es el producto de las esperanzas: $E[D\cdot\mathrm{LGD}]=E[D]\,E[\mathrm{LGD}]$. Como $D$ es un indicador, $E[D]=P(D=1)=\mathrm{PD}$.
 
 ∎
 
@@ -4836,7 +4836,7 @@ $$
 
 Si además los créditos son independientes entre sí, la varianza de la cartera es la suma de las varianzas.
 
-**Demostración · [Proposición 9.4](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-varianza).** $D^2=D$, así que $E[D^2\mathrm{LGD}^2]=p\,E[\mathrm{LGD}^2]=p\bigl(\operatorname{Var}(\mathrm{LGD})+E[\mathrm{LGD}]^2\bigr)$. Se resta $\bigl(p\,E[\mathrm{LGD}]\bigr)^2$ y se multiplica por $\mathrm{EAD}^2$. Para la cartera, las covarianzas entre créditos independientes son cero. $\blacksquare$
+**Demostración · [Proposición 9.4](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-varianza).** $D^2=D$, así que $E[D^2\mathrm{LGD}^2]=p\,E[\mathrm{LGD}^2]=p\bigl(\operatorname{Var}(\mathrm{LGD})+E[\mathrm{LGD}]^2\bigr)$. Se resta $\bigl(p\,E[\mathrm{LGD}]\bigr)^2$ y se multiplica por $\mathrm{EAD}^2$. Para la cartera, las covarianzas entre créditos independientes son cero.
 
 ∎
 
@@ -4850,7 +4850,7 @@ El banco usa $45\,\%$ de LGD para todos los créditos. Ese número es una media:
 
 **Lema 9.6** (parámetros por momentos). Con media $\mu\in(0,1)$ y desviación $s$ tales que $s^2<\mu(1-\mu)$, sea $\nu=\mu(1-\mu)/s^2-1$. La beta con $a=\mu\nu$ y $b=(1-\mu)\nu$ tiene esa media y esa desviación.
 
-**Demostración · [Lema 9.6](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-momentos).** $a+b=\nu$, así que la media es $\mu\nu/\nu=\mu$. La varianza es $\dfrac{\mu(1-\mu)\,\nu^2}{\nu^2(\nu+1)}=\dfrac{\mu(1-\mu)}{\nu+1}=s^2$. $\blacksquare$
+**Demostración · [Lema 9.6](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-momentos).** $a+b=\nu$, así que la media es $\mu\nu/\nu=\mu$. La varianza es $\dfrac{\mu(1-\mu)\,\nu^2}{\nu^2(\nu+1)}=\dfrac{\mu(1-\mu)}{\nu+1}=s^2$.
 
 ∎
 
@@ -4872,7 +4872,7 @@ $$
 \mathrm{EL}=\mathrm{EAD}\bigl(\mathrm{PD}\,E[\mathrm{LGD}]+\operatorname{Cov}(D,\mathrm{LGD})\bigr)=\mathrm{PD}\cdot E[\mathrm{LGD}\mid D=1]\cdot\mathrm{EAD}.\tag{9.4}
 $$
 
-**Demostración · [Teorema 9.8](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-cov).** Por definición, $\operatorname{Cov}(D,\mathrm{LGD})=E[D\cdot\mathrm{LGD}]-E[D]\,E[\mathrm{LGD}]$, y despejando $E[D\cdot\mathrm{LGD}]$ sale la primera igualdad. Para la segunda, $D\cdot\mathrm{LGD}$ vale $\mathrm{LGD}$ si $D=1$ y cero si no: $E[D\cdot\mathrm{LGD}]=P(D=1)\,E[\mathrm{LGD}\mid D=1]$. $\blacksquare$
+**Demostración · [Teorema 9.8](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-cov).** Por definición, $\operatorname{Cov}(D,\mathrm{LGD})=E[D\cdot\mathrm{LGD}]-E[D]\,E[\mathrm{LGD}]$, y despejando $E[D\cdot\mathrm{LGD}]$ sale la primera igualdad. Para la segunda, $D\cdot\mathrm{LGD}$ vale $\mathrm{LGD}$ si $D=1$ y cero si no: $E[D\cdot\mathrm{LGD}]=P(D=1)\,E[\mathrm{LGD}\mid D=1]$.
 
 ∎
 
@@ -4886,7 +4886,7 @@ $$
 
 con $\mathrm{PD}=qp_r+(1-q)p_e$ y $\overline{\mathrm{LGD}}=ql_r+(1-q)l_e$.
 
-**Demostración · [Corolario 9.9](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-estados).** $E[D\cdot\mathrm{LGD}]=qp_rl_r+(1-q)p_el_e$. Al restar $(qp_r+(1-q)p_e)(ql_r+(1-q)l_e)$ y reagrupar, los términos con $p_rl_r$ quedan con $q-q^2=q(1-q)$, los de $p_el_e$ con $(1-q)q$ y los cruzados con $-q(1-q)$. $\blacksquare$
+**Demostración · [Corolario 9.9](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-estados).** $E[D\cdot\mathrm{LGD}]=qp_rl_r+(1-q)p_el_e$. Al restar $(qp_r+(1-q)p_e)(ql_r+(1-q)l_e)$ y reagrupar, los términos con $p_rl_r$ quedan con $q-q^2=q(1-q)$, los de $p_el_e$ con $(1-q)q$ y los cruzados con $-q(1-q)$.
 
 ∎
 
@@ -4924,7 +4924,7 @@ Hay tres maneras de resumirlas y no coinciden: el promedio de los cinco cociente
 
 **Proposición 9.12** (el CCF de mínimos cuadrados). Con $u_i=M_i-B_i$ y $y_i=\mathrm{EAD}_i-B_i$, el número que minimiza $\sum(y_i-c\,u_i)^2$ es $c^*=\sum u_iy_i/\sum u_i^2$, un promedio de los cocientes $y_i/u_i$ con pesos $u_i^2$.
 
-**Demostración · [Proposición 9.12](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-mc).** La derivada es $-2\sum u_i(y_i-cu_i)$, nula en $c^*$, y la segunda derivada $2\sum u_i^2>0$. Además $c^*=\sum u_i^2\,(y_i/u_i)/\sum u_i^2$. $\blacksquare$
+**Demostración · [Proposición 9.12](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-mc).** La derivada es $-2\sum u_i(y_i-cu_i)$, nula en $c^*$, y la segunda derivada $2\sum u_i^2>0$. Además $c^*=\sum u_i^2\,(y_i/u_i)/\sum u_i^2$.
 
 ∎
 
@@ -4948,7 +4948,7 @@ $$
 S_t=\prod_{k=1}^{t}(1-h_k),\qquad m_t=S_{t-1}\,h_t=F_t-F_{t-1}.\tag{9.7}
 $$
 
-**Demostración · [Teorema 9.14](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-relaciones).** El suceso $\{\tau=t\}$ es la diferencia $\{\tau\le t\}\setminus\{\tau\le t-1\}$, así que $m_t=F_t-F_{t-1}$. Como $\{\tau=t\}\subset\{\tau>t-1\}$, $m_t=P(\tau>t-1)\,P(\tau=t\mid\tau>t-1)=S_{t-1}h_t$. Entonces $S_t=S_{t-1}-m_t=S_{t-1}(1-h_t)$, y aplicando la igualdad desde $S_0=1$ queda el producto. $\blacksquare$
+**Demostración · [Teorema 9.14](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-relaciones).** El suceso $\{\tau=t\}$ es la diferencia $\{\tau\le t\}\setminus\{\tau\le t-1\}$, así que $m_t=F_t-F_{t-1}$. Como $\{\tau=t\}\subset\{\tau>t-1\}$, $m_t=P(\tau>t-1)\,P(\tau=t\mid\tau>t-1)=S_{t-1}h_t$. Entonces $S_t=S_{t-1}-m_t=S_{t-1}(1-h_t)$, y aplicando la igualdad desde $S_0=1$ queda el producto.
 
 ∎
 
@@ -4994,7 +4994,7 @@ Por las ecuaciones de Chapman-Kolmogorov, la matriz a $n$ años es la potencia $
 
 **Teorema 9.18** (la acumulada crece y todo acaba en impago). Para una matriz anual con impago absorbente: (a) $F_n(i)$ no decrece en $n$; (b) si desde cada grado hay probabilidad positiva de llegar a impago en algún número de pasos, entonces $F_n(i)\to1$.
 
-**Demostración · [Teorema 9.18](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-absorbe).** (a) Como el impago es absorbente, $\{X_n=I\}\subset\{X_{n+1}=I\}$, así que $F_n\le F_{n+1}$. (b) Para cada grado $i$ hay un $k_i$ con $F_{k_i}(i)>0$; con $k=\max k_i$ y $\varepsilon=\min_iF_k(i)$, la parte (a) da $\varepsilon>0$. Por la propiedad de Markov, quien no ha incumplido tras $mk$ años tiene probabilidad de al menos $\varepsilon$ de incumplir en los $k$ siguientes, de modo que $1-F_{mk}(i)\le(1-\varepsilon)^m\to0$. Entre dos múltiplos de $k$, la monotonía cierra el hueco. $\blacksquare$
+**Demostración · [Teorema 9.18](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-absorbe).** (a) Como el impago es absorbente, $\{X_n=I\}\subset\{X_{n+1}=I\}$, así que $F_n\le F_{n+1}$. (b) Para cada grado $i$ hay un $k_i$ con $F_{k_i}(i)>0$; con $k=\max k_i$ y $\varepsilon=\min_iF_k(i)$, la parte (a) da $\varepsilon>0$. Por la propiedad de Markov, quien no ha incumplido tras $mk$ años tiene probabilidad de al menos $\varepsilon$ de incumplir en los $k$ siguientes, de modo que $1-F_{mk}(i)\le(1-\varepsilon)^m\to0$. Entre dos múltiplos de $k$, la monotonía cierra el hueco.
 
 ∎
 
@@ -5110,7 +5110,7 @@ $$
 \ell(Q)=\sum_{i}\sum_{j\ne i}\bigl(N_{ij}\ln q_{ij}-q_{ij}R_i\bigr).
 $$
 
-Cada $q_{ij}$ aparece en un solo término, con derivada $N_{ij}/q_{ij}-R_i$, nula en $N_{ij}/R_i$, y el término es cóncavo. Si $N_{ij}=0$ el máximo está en $q_{ij}=0$. $\blacksquare$
+Cada $q_{ij}$ aparece en un solo término, con derivada $N_{ij}/q_{ij}-R_i$, nula en $N_{ij}/R_i$, y el término es cóncavo. Si $N_{ij}=0$ el máximo está en $q_{ij}=0$.
 
 ∎
 
@@ -5120,7 +5120,7 @@ El grado 1 salió con **cero** en cohortes: ninguno de sus 1 776 pares empresa-a
 
 **Proposición 9.23** (la regla del tres). Si en $n$ ensayos independientes no ocurre ningún impago, la cota superior de confianza del 95 % para la probabilidad $p$ es $1-0{,}05^{1/n}\approx 3/n$.
 
-**Demostración · [Proposición 9.23](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-tres).** La cota es el mayor $p$ compatible con ver cero casos al 5 %: $(1-p)^n=0{,}05$. Luego $p=1-e^{\ln0{,}05/n}$, y como $\ln 0{,}05=-3{,}00$ y $1-e^{-x}\approx x$ para $x$ pequeño, $p\approx3/n$. $\blacksquare$
+**Demostración · [Proposición 9.23](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-tres).** La cota es el mayor $p$ compatible con ver cero casos al 5 %: $(1-p)^n=0{,}05$. Luego $p=1-e^{\ln0{,}05/n}$, y como $\ln 0{,}05=-3{,}00$ y $1-e^{-x}\approx x$ para $x$ pequeño, $p\approx3/n$.
 
 ∎
 
@@ -5128,7 +5128,7 @@ Para el grado 1 la cota es $0{,}17\,\%$, más de tres veces la PD de la matriz d
 
 **Teorema 9.24** (si hay un camino, la probabilidad es positiva). Sea $Q$ un generador y $i\ne j$. Si hay un camino $i=k_0,k_1,\dots,k_r=j$ con $q_{k_{s-1}k_s}>0$ en cada paso, entonces $\bigl(e^{tQ}\bigr)_{ij}>0$ para todo $t>0$.
 
-**Demostración · [Teorema 9.24](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-positiva).** Con $c\ge\max_i q_i$, la matriz $A=Q+cI$ no tiene elementos negativos, y $e^{tQ}=e^{-ct}e^{tA}=e^{-ct}\sum_n t^nA^n/n!$. Todos los sumandos son no negativos y $(A^r)_{ij}\ge A_{k_0k_1}\cdots A_{k_{r-1}k_r}>0$. $\blacksquare$
+**Demostración · [Teorema 9.24](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-positiva).** Con $c\ge\max_i q_i$, la matriz $A=Q+cI$ no tiene elementos negativos, y $e^{tQ}=e^{-ct}e^{tA}=e^{-ct}\sum_n t^nA^n/n!$. Todos los sumandos son no negativos y $(A^r)_{ij}\ge A_{k_0k_1}\cdots A_{k_{r-1}k_r}>0$.
 
 ∎
 
@@ -5146,7 +5146,7 @@ $$
 
 converge, $e^{\ln P}=P$, y las filas de $\ln P$ suman cero.
 
-**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-log).** La norma de máximo por filas de $P-I$ es $\max_i 2(1-p_{ii})<1$, así que la serie converge de forma absoluta y $e^{\ln P}=I+(P-I)=P$, por la identidad escalar de series de potencias, válida para una sola matriz. Como las filas de $P$ suman 1, $(P-I)\mathbf1=0$, y por tanto $(P-I)^k\mathbf1=0$ para todo $k\ge1$. $\blacksquare$
+**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-log).** La norma de máximo por filas de $P-I$ es $\max_i 2(1-p_{ii})<1$, así que la serie converge de forma absoluta y $e^{\ln P}=I+(P-I)=P$, por la identidad escalar de series de potencias, válida para una sola matriz. Como las filas de $P$ suman 1, $(P-I)\mathbf1=0$, y por tanto $(P-I)^k\mathbf1=0$ para todo $k\ge1$.
 
 ∎
 
@@ -5160,7 +5160,7 @@ Que las filas sumen cero no basta: hace falta que los elementos fuera de la diag
 
 **Corolario 9.26** (cuándo no hay generador). Si $p_{ij}=0$ pero se llega de $i$ a $j$ en varios pasos, ningún generador cumple $e^{Q}=P$.
 
-**Demostración · [Corolario 9.26](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-imposible).** Si $e^Q=P$ con $Q$ generador, un camino de pasos de $P$ da un camino de intensidades positivas de $Q$ (una probabilidad positiva de ir de $a$ a $b$ implica un camino en $Q$). Entonces [Teorema 9.24](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-positiva) da $p_{ij}=(e^Q)_{ij}>0$, contra la hipótesis. $\blacksquare$
+**Demostración · [Corolario 9.26](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-imposible).** Si $e^Q=P$ con $Q$ generador, un camino de pasos de $P$ da un camino de intensidades positivas de $Q$ (una probabilidad positiva de ir de $a$ a $b$ implica un camino en $Q$). Entonces [Teorema 9.24](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-positiva) da $p_{ij}=(e^Q)_{ij}>0$, contra la hipótesis.
 
 ∎
 
@@ -5178,7 +5178,7 @@ La cadena supone dos cosas: que **la historia no importa**, solo el grado de hoy
 
 **Teorema 9.27** (promediar matrices no es elevar el promedio). Sean $P_S$ la matriz del año en el estado $S$ y $\bar P=E[P_S]$. (a) Si los estados de años distintos son independientes, la matriz a $n$ años es $\bar P^{\,n}$. (b) Si el estado persiste (el mismo durante los $n$ años), es $E[P_S^{\,n}]$, que en general difiere de $\bar P^{\,n}$.
 
-**Demostración · [Teorema 9.27](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-ciclo).** (a) La matriz a dos años es $E[P_{S_1}P_{S_2}]$, y por independencia $E[P_{S_1}]\,E[P_{S_2}]=\bar P^{\,2}$; por inducción, igual para $n$. (b) $E[P_S^2]-\bar P^{\,2}=E\bigl[(P_S-\bar P)^2\bigr]$, porque los términos cruzados se cancelan al tomar esperanza. Es una «varianza matricial» que no tiene por qué ser cero. $\blacksquare$
+**Demostración · [Teorema 9.27](https://aaramirez.github.io/mate-riesgo-financiero/09-perdida-esperada-y-migracion.html#rf09-ciclo).** (a) La matriz a dos años es $E[P_{S_1}P_{S_2}]$, y por independencia $E[P_{S_1}]\,E[P_{S_2}]=\bar P^{\,2}$; por inducción, igual para $n$. (b) $E[P_S^2]-\bar P^{\,2}=E\bigl[(P_S-\bar P)^2\bigr]$, porque los términos cruzados se cancelan al tomar esperanza. Es una «varianza matricial» que no tiene por qué ser cero.
 
 ∎
 
@@ -5343,7 +5343,7 @@ Un WoE positivo dice que el tramo tiene menos malos que el promedio; uno negativ
 
 **Proposición 10.3** (el IV no es negativo y no baja al partir un tramo). Con $g_j,b_j>0$ se tiene $\mathrm{IV}\ge0$, con igualdad solo si $g_j/G=b_j/B$ en todos los tramos. Además, si un tramo se parte en dos, el IV no disminuye.
 
-**Demostración · [Proposición 10.3](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-iv).** Sean $p_j=g_j/G$ y $q_j=b_j/B$, dos distribuciones sobre los tramos. Cada sumando es $(p_j-q_j)\ln(p_j/q_j)$, y $(x-y)\ln(x/y)\ge0$ para $x,y>0$ porque $x-y$ y $\ln(x/y)$ tienen el mismo signo; vale 0 solo si $x=y$. Para la segunda parte, escribe $\mathrm{IV}=\sum p_j\ln(p_j/q_j)+\sum q_j\ln(q_j/p_j)$. La **desigualdad de la suma logarítmica** (*log sum inequality*) dice que, para $a_1,a_2,c_1,c_2>0$, $a_1\ln\frac{a_1}{c_1}+a_2\ln\frac{a_2}{c_2}\ge(a_1+a_2)\ln\frac{a_1+a_2}{c_1+c_2}$: es la convexidad de $x\ln x$ aplicada a los puntos $a_i/c_i$ con pesos $c_i/(c_1+c_2)$. Aplicada con $(a,c)=(p,q)$ y con $(q,p)$, el tramo partido aporta al menos lo que aportaba junto. $\blacksquare$
+**Demostración · [Proposición 10.3](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-iv).** Sean $p_j=g_j/G$ y $q_j=b_j/B$, dos distribuciones sobre los tramos. Cada sumando es $(p_j-q_j)\ln(p_j/q_j)$, y $(x-y)\ln(x/y)\ge0$ para $x,y>0$ porque $x-y$ y $\ln(x/y)$ tienen el mismo signo; vale 0 solo si $x=y$. Para la segunda parte, escribe $\mathrm{IV}=\sum p_j\ln(p_j/q_j)+\sum q_j\ln(q_j/p_j)$. La **desigualdad de la suma logarítmica** (*log sum inequality*) dice que, para $a_1,a_2,c_1,c_2>0$, $a_1\ln\frac{a_1}{c_1}+a_2\ln\frac{a_2}{c_2}\ge(a_1+a_2)\ln\frac{a_1+a_2}{c_1+c_2}$: es la convexidad de $x\ln x$ aplicada a los puntos $a_i/c_i$ con pesos $c_i/(c_1+c_2)$. Aplicada con $(a,c)=(p,q)$ y con $(q,p)$, el tramo partido aporta al menos lo que aportaba junto.
 
 ∎
 
@@ -5351,7 +5351,7 @@ Por eso un IV alto con muchos tramos en la muestra de ajuste no prueba nada: par
 
 **Proposición 10.4** (una regresión sobre el WoE). Si la única variable del modelo logístico es el WoE del tramo, $\operatorname{logit}P(\text{malo})=\beta_0+\beta_1w$, y hay al menos dos WoE distintos, la estimación de máxima verosimilitud es $\hat\beta_0=\ln(B/G)$ y $\hat\beta_1=-1$.
 
-**Demostración · [Proposición 10.4](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-woe-logit).** La verosimilitud depende de $\beta$ a través de la probabilidad $\pi_j$ de cada tramo. Sin restricciones, cada $\pi_j$ que maximiza $b_j\ln\pi_j+g_j\ln(1-\pi_j)$ es la tasa observada $b_j/(g_j+b_j)$, es decir, $\operatorname{logit}\pi_j=\ln(b_j/g_j)=\ln(B/G)-w_j$. Esos valores los alcanza la recta con $\beta_0=\ln(B/G)$ y $\beta_1=-1$. Alcanza el máximo sin restricciones, así que es el máximo, y es único porque con dos WoE distintos la recta está determinada. $\blacksquare$
+**Demostración · [Proposición 10.4](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-woe-logit).** La verosimilitud depende de $\beta$ a través de la probabilidad $\pi_j$ de cada tramo. Sin restricciones, cada $\pi_j$ que maximiza $b_j\ln\pi_j+g_j\ln(1-\pi_j)$ es la tasa observada $b_j/(g_j+b_j)$, es decir, $\operatorname{logit}\pi_j=\ln(b_j/g_j)=\ln(B/G)-w_j$. Esos valores los alcanza la recta con $\beta_0=\ln(B/G)$ y $\beta_1=-1$. Alcanza el máximo sin restricciones, así que es el máximo, y es único porque con dos WoE distintos la recta está determinada.
 
 ∎
 
@@ -5380,7 +5380,7 @@ Cada mora multiplica las **odds** de ser malo (razón $\mathrm{PD}/(1-\mathrm{PD
 
 **Proposición 10.5** (el modelo acierta la media de entrenamiento). Con constante en el modelo, la PD media de los datos de ajuste es igual a la tasa de malos observada en ellos.
 
-**Demostración · [Proposición 10.5](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-media).** La derivada de la log-verosimilitud respecto de $\beta_0$ es $\sum_i(y_i-\mathrm{PD}_i)$, y se anula en el máximo. $\blacksquare$
+**Demostración · [Proposición 10.5](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-media).** La derivada de la log-verosimilitud respecto de $\beta_0$ es $\sum_i(y_i-\mathrm{PD}_i)$, y se anula en el máximo.
 
 ∎
 
@@ -5392,7 +5392,7 @@ Un analista no quiere leer un 1,84 %. La **tarjeta de puntos** (*scorecard*) ree
 
 **Proposición 10.6** (la escala de puntos). Sean $\text{odds}_b=(1-\mathrm{PD})/\mathrm{PD}=e^{-\eta}$ y $S=O+F\ln\text{odds}_b$, con $F=\mathrm{PDO}/\ln2$ y $O=S_0-F\ln o_0$, donde $S_0$ puntos corresponden a las odds $o_0$. Entonces (a) $S=S_0$ si $\text{odds}_b=o_0$; (b) duplicar las odds suma exactamente PDO puntos; (c) $S=(O-F\beta_0)-\sum_kF\beta_kx_k$: cada variable aporta sus puntos por separado.
 
-**Demostración · [Proposición 10.6](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-puntos).** (a) $S=S_0-F\ln o_0+F\ln o_0=S_0$. (b) $S(2\,\text{odds}_b)-S(\text{odds}_b)=F\ln2=\mathrm{PDO}$. (c) $\ln\text{odds}_b=-\eta=-\beta_0-\sum_k\beta_kx_k$; se multiplica por $F$ y se suma $O$. $\blacksquare$
+**Demostración · [Proposición 10.6](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-puntos).** (a) $S=S_0-F\ln o_0+F\ln o_0=S_0$. (b) $S(2\,\text{odds}_b)-S(\text{odds}_b)=F\ln2=\mathrm{PDO}$. (c) $\ln\text{odds}_b=-\eta=-\beta_0-\sum_k\beta_kx_k$; se multiplica por $F$ y se suma $O$.
 
 ∎
 
@@ -5430,13 +5430,13 @@ $$
 \mathrm{AUC}=\sum_iP(S_0=s_i)P(S_1>s_i)+\tfrac12\sum_iP(S_0=s_i)P(S_1=s_i),
 $$
 
-y por independencia son $P(S_1>S_0)+\tfrac12P(S_1=S_0)$. Si $S_0$ tiene densidad $f_0$ y $S_1$ también es continua, $\mathrm{AUC}=\int\mathrm{TPR}(u)\,f_0(u)\,du=\int P(S_1>u)f_0(u)\,du=P(S_1>S_0)$. $\blacksquare$
+y por independencia son $P(S_1>S_0)+\tfrac12P(S_1=S_0)$. Si $S_0$ tiene densidad $f_0$ y $S_1$ también es continua, $\mathrm{AUC}=\int\mathrm{TPR}(u)\,f_0(u)\,du=\int P(S_1>u)f_0(u)\,du=P(S_1>S_0)$.
 
 ∎
 
 **Corolario 10.10** (el AUC solo ve el orden). Si $h$ es estrictamente creciente, $h(S)$ tiene la misma curva ROC, el mismo AUC, Gini y KS que $S$.
 
-**Demostración · [Corolario 10.10](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-invariante).** $h(S_1)>h(S_0)$ si y solo si $S_1>S_0$, y el conjunto de pares $(\mathrm{FPR},\mathrm{TPR})$ es el mismo con los umbrales $h(u)$. $\blacksquare$
+**Demostración · [Corolario 10.10](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-invariante).** $h(S_1)>h(S_0)$ si y solo si $S_1>S_0$, y el conjunto de pares $(\mathrm{FPR},\mathrm{TPR})$ es el mismo con los umbrales $h(u)$.
 
 ∎
 
@@ -5456,7 +5456,7 @@ $$
 \widehat{\mathrm{AUC}}=\frac{R_1-n_1(n_1+1)/2}{n_1n_0}.\tag{10.4}
 $$
 
-**Demostración · [Proposición 10.11](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-rangos).** Cada malo de rango $r$ tiene por debajo $r-1$ observaciones (con empates, medias). De ellas, las que son malos suman, entre todos los malos, $n_1(n_1-1)/2$ pares. Entonces $\sum(r-1)-n_1(n_1-1)/2=R_1-n_1(n_1+1)/2$ cuenta los pares malo-bueno bien ordenados, con medio por empate, y se divide por $n_1n_0$. $\blacksquare$
+**Demostración · [Proposición 10.11](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-rangos).** Cada malo de rango $r$ tiene por debajo $r-1$ observaciones (con empates, medias). De ellas, las que son malos suman, entre todos los malos, $n_1(n_1-1)/2$ pares. Entonces $\sum(r-1)-n_1(n_1-1)/2=R_1-n_1(n_1+1)/2$ cuenta los pares malo-bueno bien ordenados, con medio por empate, y se divide por $n_1n_0$.
 
 ∎
 
@@ -5489,7 +5489,7 @@ La **curva CAP** (*cumulative accuracy profile*) ordena a los solicitantes del p
 **Demostración · [Teorema 10.12](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-ar).** A umbral $u$, la fracción rechazada es $x=\pi\,\mathrm{TPR}+(1-\pi)\,\mathrm{FPR}$ y la de malos capturados $y=\mathrm{TPR}$. El área bajo la CAP es $\int y\,dx=\pi\int\mathrm{TPR}\,d\mathrm{TPR}+(1-\pi)\int\mathrm{TPR}\,d\mathrm{FPR}=\frac\pi2+(1-\pi)\,\mathrm{AUC}$, porque la regla del trapecio es exacta en segmentos. El modelo perfecto captura todos los malos en la primera fracción $\pi$: su área es $1-\pi/2$. Entonces
 
 $$
-\mathrm{AR}=\frac{\pi/2+(1-\pi)\mathrm{AUC}-1/2}{(1-\pi/2)-1/2}=\frac{(1-\pi)(\mathrm{AUC}-1/2)}{(1-\pi)/2}=2\,\mathrm{AUC}-1.\qquad\blacksquare
+\mathrm{AR}=\frac{\pi/2+(1-\pi)\mathrm{AUC}-1/2}{(1-\pi/2)-1/2}=\frac{(1-\pi)(\mathrm{AUC}-1/2)}{(1-\pi)/2}=2\,\mathrm{AUC}-1.
 $$
 
 ∎
@@ -5498,7 +5498,7 @@ $$
 
 **Proposición 10.13** (KS y AUC se acotan). Siempre $\mathrm{AUC}\le1-\frac12(1-\mathrm{KS})^2$. Si además la curva ROC es cóncava, $\mathrm{AUC}\ge\frac{1+\mathrm{KS}}2$, es decir, $\mathrm{Gini}\ge\mathrm{KS}$.
 
-**Demostración · [Proposición 10.13](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-cotas).** Por [(10.5)](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#eq:rf10-ks), la curva está bajo $y=\min(1,x+\mathrm{KS})$; el área bajo esa poligonal es 1 menos el triángulo de lado $1-\mathrm{KS}$. Si es cóncava y pasa por $(f,f+\mathrm{KS})$, queda sobre los segmentos de $(0,0)$ a ese punto y de él a $(1,1)$, cuya área es $\frac12f(f+\mathrm{KS})+\frac12(1-f)(f+\mathrm{KS}+1)=\frac{1+\mathrm{KS}}2$. $\blacksquare$
+**Demostración · [Proposición 10.13](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-cotas).** Por [(10.5)](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#eq:rf10-ks), la curva está bajo $y=\min(1,x+\mathrm{KS})$; el área bajo esa poligonal es 1 menos el triángulo de lado $1-\mathrm{KS}$. Si es cóncava y pasa por $(f,f+\mathrm{KS})$, queda sobre los segmentos de $(0,0)$ a ese punto y de él a $(1,1)$, cuya área es $\frac12f(f+\mathrm{KS})+\frac12(1-f)(f+\mathrm{KS}+1)=\frac{1+\mathrm{KS}}2$.
 
 ∎
 
@@ -5630,7 +5630,7 @@ $$
 
 **Proposición 10.15** (la referencia de Hosmer-Lemeshow en datos nuevos). Si las PD se fijaron sin ver los datos, los créditos son independientes y $n_g\bar p_g$ es grande, $H$ es aproximadamente $\chi^2_G$.
 
-**Demostración · [Proposición 10.15](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-hl-chi).** Con PD distintas dentro del grado, $O_g$ es suma de Bernoulli independientes; con los $p_i$ cercanos entre sí su varianza es cercana a $n_g\bar p_g(1-\bar p_g)$. Por el teorema central del límite, cada $Z_g=(O_g-n_g\bar p_g)/\sqrt{n_g\bar p_g(1-\bar p_g)}$ es aproximadamente $N(0,1)$, y los grupos son independientes. $H=\sum Z_g^2$ es aproximadamente $\chi^2_G$. $\blacksquare$
+**Demostración · [Proposición 10.15](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-hl-chi).** Con PD distintas dentro del grado, $O_g$ es suma de Bernoulli independientes; con los $p_i$ cercanos entre sí su varianza es cercana a $n_g\bar p_g(1-\bar p_g)$. Por el teorema central del límite, cada $Z_g=(O_g-n_g\bar p_g)/\sqrt{n_g\bar p_g(1-\bar p_g)}$ es aproximadamente $N(0,1)$, y los grupos son independientes. $H=\sum Z_g^2$ es aproximadamente $\chi^2_G$.
 
 ∎
 
@@ -5660,7 +5660,7 @@ Las clases son, casi siempre, los deciles de puntuación de la muestra de ajuste
 
 **Teorema 10.17** (el PSI es una divergencia simétrica). Sea $\mathrm{KL}(q\|p)=\sum_jq_j\ln(q_j/p_j)$ la divergencia **KL** (*Kullback-Leibler divergence*, divergencia de Kullback-Leibler). Entonces $\mathrm{PSI}=\mathrm{KL}(q\|p)+\mathrm{KL}(p\|q)$. En particular, $\mathrm{PSI}\ge0$, vale 0 solo si $p=q$, es simétrico en $p$ y $q$, y no sube al juntar clases.
 
-**Demostración · [Teorema 10.17](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-psi-kl).** $\mathrm{KL}(q\|p)+\mathrm{KL}(p\|q)=\sum q_j\ln\frac{q_j}{p_j}+\sum p_j\ln\frac{p_j}{q_j}=\sum(q_j-p_j)\ln\frac{q_j}{p_j}$, porque $\ln(p_j/q_j)=-\ln(q_j/p_j)$. Cada KL es no negativa: por Jensen con la función convexa $-\ln$, $\mathrm{KL}(q\|p)=E_q[-\ln(p/q)]\ge-\ln E_q[p/q]=-\ln\sum p_j=0$, con igualdad solo si $p/q$ es constante, es decir, $p=q$. La simetría es evidente en la suma, y al juntar clases se aplica a cada KL la desigualdad de la suma logarítmica de [Proposición 10.3](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-iv). $\blacksquare$
+**Demostración · [Teorema 10.17](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-psi-kl).** $\mathrm{KL}(q\|p)+\mathrm{KL}(p\|q)=\sum q_j\ln\frac{q_j}{p_j}+\sum p_j\ln\frac{p_j}{q_j}=\sum(q_j-p_j)\ln\frac{q_j}{p_j}$, porque $\ln(p_j/q_j)=-\ln(q_j/p_j)$. Cada KL es no negativa: por Jensen con la función convexa $-\ln$, $\mathrm{KL}(q\|p)=E_q[-\ln(p/q)]\ge-\ln E_q[p/q]=-\ln\sum p_j=0$, con igualdad solo si $p/q$ es constante, es decir, $p=q$. La simetría es evidente en la suma, y al juntar clases se aplica a cada KL la desigualdad de la suma logarítmica de [Proposición 10.3](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-iv).
 
 ∎
 
@@ -5696,7 +5696,7 @@ $$
 t^*=\frac{c_{FP}}{c_{FP}+c_{FN}} .\tag{10.8}
 $$
 
-**Demostración · [Teorema 10.18](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-corte).** Una regla decide, para cada $x$, rechazar o aprobar, y la pérdida esperada es la esperanza de la pérdida condicional a $x$. Aprobar cuesta en promedio $c_{FN}\,p(x)$; rechazar, $c_{FP}(1-p(x))$. Se minimiza punto a punto: rechazar es mejor si $c_{FP}(1-p)<c_{FN}\,p$, es decir, $p>c_{FP}/(c_{FP}+c_{FN})$. $\blacksquare$
+**Demostración · [Teorema 10.18](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-corte).** Una regla decide, para cada $x$, rechazar o aprobar, y la pérdida esperada es la esperanza de la pérdida condicional a $x$. Aprobar cuesta en promedio $c_{FN}\,p(x)$; rechazar, $c_{FP}(1-p(x))$. Se minimiza punto a punto: rechazar es mejor si $c_{FP}(1-p)<c_{FN}\,p$, es decir, $p>c_{FP}/(c_{FP}+c_{FN})$.
 
 ∎
 
@@ -5714,7 +5714,7 @@ A veces se conservan todos los malos y solo una fracción $\gamma$ de los buenos
 
 **Teorema 10.19** (la corrección de la constante al submuestrear). Si cada bueno se conserva con probabilidad $\gamma$, sin mirar $x$, y todos los malos, entonces en la muestra resultante $\operatorname{logit}P'(\text{malo}\mid x)=\operatorname{logit}P(\text{malo}\mid x)-\ln\gamma$.
 
-**Demostración · [Teorema 10.19](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-prior).** Sea $C$ el indicador de conservado. Por Bayes, $P(D=1\mid x,C=1)/P(D=0\mid x,C=1)=\dfrac{P(C=1\mid D=1)\,P(D=1\mid x)}{P(C=1\mid D=0)\,P(D=0\mid x)}$, porque la selección no depende de $x$ dado $D$. La razón de las $C$ es $1/\gamma$, y el logaritmo da el resultado. $\blacksquare$
+**Demostración · [Teorema 10.19](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-prior).** Sea $C$ el indicador de conservado. Por Bayes, $P(D=1\mid x,C=1)/P(D=0\mid x,C=1)=\dfrac{P(C=1\mid D=1)\,P(D=1\mid x)}{P(C=1\mid D=0)\,P(D=0\mid x)}$, porque la selección no depende de $x$ dado $D$. La razón de las $C$ es $1/\gamma$, y el logaritmo da el resultado.
 
 ∎
 
@@ -5728,7 +5728,7 @@ El banco solo sabe si pagaron los que **aprobó**, pero el modelo se usará sobr
 
 **Proposición 10.20** (cuándo la selección no sesga). Sea $A$ el indicador de aprobado. Si $A$ es independiente de $D$ dado $x$ (la regla solo usó variables que el modelo ve), entonces $P(D=1\mid x,A=1)=P(D=1\mid x)$.
 
-**Demostración · [Proposición 10.20](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-seleccion).** Es la definición de independencia condicional: $P(D=1,A=1\mid x)=P(D=1\mid x)P(A=1\mid x)$, y se divide por $P(A=1\mid x)>0$. $\blacksquare$
+**Demostración · [Proposición 10.20](https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html#rf10-seleccion).** Es la definición de independencia condicional: $P(D=1,A=1\mid x)=P(D=1\mid x)P(A=1\mid x)$, y se divide por $P(A=1\mid x)>0$.
 
 ∎
 
@@ -5886,7 +5886,7 @@ En 1974, Robert Merton propuso el modelo estructural más simple. La empresa tie
 
 **Proposición 11.2** (los pagos al vencimiento). En $T$ los accionistas reciben $E_T=\max(V_T-B,\,0)$ y los acreedores $\min(V_T,B)=B-\max(B-V_T,\,0)$.
 
-**Demostración · [Proposición 11.2](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-pagos).** Si $V_T\ge B$ se paga $B$ y sobran $V_T-B\ge0$. Si $V_T<B$, los acreedores reciben $V_T$ y los accionistas 0. Las dos ramas son las fórmulas; además, $\min(V_T,B)+\max(V_T-B,0)=V_T$, y $\min(V_T,B)=B-\max(B-V_T,0)$. $\blacksquare$
+**Demostración · [Proposición 11.2](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-pagos).** Si $V_T\ge B$ se paga $B$ y sobran $V_T-B\ge0$. Si $V_T<B$, los acreedores reciben $V_T$ y los accionistas 0. Las dos ramas son las fórmulas; además, $\min(V_T,B)+\max(V_T-B,0)=V_T$, y $\min(V_T,B)=B-\max(B-V_T,0)$.
 
 ∎
 
@@ -5926,7 +5926,7 @@ $$
 \sigma\sqrt T\,Z<\ln(B/V_0)-(\mu-\sigma^2/2)T,
 $$
 
-o sea, $Z<-\text{DD}$. Como $Z$ es normal estándar, la probabilidad es $\Phi(-\text{DD})$. $\blacksquare$
+o sea, $Z<-\text{DD}$. Como $Z$ es normal estándar, la probabilidad es $\Phi(-\text{DD})$.
 
 ∎
 
@@ -5948,7 +5948,7 @@ $$
 E[V_TD]=V_0e^{rT}\int_{-\infty}^{-d_2}e^{-\sigma^2T/2+\sigma\sqrt T z}\phi(z)\,dz=V_0e^{rT}\int_{-\infty}^{-d_2}\phi(z-\sigma\sqrt T)\,dz,
 $$
 
-porque al completar el cuadrado el integrando es $\phi(z-\sigma\sqrt T)$. El resultado es $V_0e^{rT}\Phi(-d_2-\sigma\sqrt T)=V_0e^{rT}\Phi(-d_1)$. Como $E[V_T\mid D=1]=E[V_TD]/\text{PD}$ y $\text{PD}=\Phi(-d_2)$, sale $\ell$. $\blacksquare$
+porque al completar el cuadrado el integrando es $\phi(z-\sigma\sqrt T)$. El resultado es $V_0e^{rT}\Phi(-d_2-\sigma\sqrt T)=V_0e^{rT}\Phi(-d_1)$. Como $E[V_T\mid D=1]=E[V_TD]/\text{PD}$ y $\text{PD}=\Phi(-d_2)$, sale $\ell$.
 
 ∎
 
@@ -5968,7 +5968,7 @@ El modelo pide $V_0$ y $\sigma$, que no se observan: ninguna bolsa cotiza «los 
 
 **Proposición 11.5** (volatilidad del patrimonio). En el modelo de Merton, $\sigma_E\,E_0=\Phi(d_1)\,\sigma\,V_0$.
 
-**Demostración · [Proposición 11.5](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-se).** El patrimonio es una función suave $E=C(V_t,t)$ del valor de los activos. Por la fórmula de Itô, $dE=(\dots)\,dt+\dfrac{\partial C}{\partial V}\,\sigma V_t\,dW_t$, y la delta de la opción de compra es $\partial C/\partial V=\Phi(d_1)$. Por otra parte, si el patrimonio tiene volatilidad $\sigma_E$, su término aleatorio es $\sigma_E E\,dW_t$. Igualando los coeficientes de $dW_t$ en $t=0$ sale la relación. $\blacksquare$
+**Demostración · [Proposición 11.5](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-se).** El patrimonio es una función suave $E=C(V_t,t)$ del valor de los activos. Por la fórmula de Itô, $dE=(\dots)\,dt+\dfrac{\partial C}{\partial V}\,\sigma V_t\,dW_t$, y la delta de la opción de compra es $\partial C/\partial V=\Phi(d_1)$. Por otra parte, si el patrimonio tiene volatilidad $\sigma_E$, su término aleatorio es $\sigma_E E\,dW_t$. Igualando los coeficientes de $dW_t$ en $t=0$ sale la relación.
 
 ∎
 
@@ -6129,7 +6129,7 @@ $$
 P\Bigl(\min_{t\le T}\sigma W_t\le a,\ \sigma W_T\ge y\Bigr)=P\bigl(\sigma W_T\le 2a-y\bigr).\tag{11.6}
 $$
 
-**Demostración · [Lema 11.6](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-reflexion).** Sea $\tau_a$ el primer instante con $\sigma W=a$, un tiempo de parada. En el suceso $\{\tau_a\le T\}$, el incremento $\sigma(W_T-W_{\tau_a})$ es, por la propiedad fuerte de Markov, independiente del pasado hasta $\tau_a$ y simétrico. Reemplazarlo por su opuesto no cambia las probabilidades: el valor final pasa de $\sigma W_T$ a $2a-\sigma W_T$. Así, $P(\tau_a\le T,\ \sigma W_T\ge y)=P(\tau_a\le T,\ \sigma W_T\le 2a-y)$. Como $2a-y\le a$, terminar en $\sigma W_T\le 2a-y$ obliga, por continuidad, a haber pasado por $a$, y la condición $\tau_a\le T$ sobra. $\blacksquare$
+**Demostración · [Lema 11.6](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-reflexion).** Sea $\tau_a$ el primer instante con $\sigma W=a$, un tiempo de parada. En el suceso $\{\tau_a\le T\}$, el incremento $\sigma(W_T-W_{\tau_a})$ es, por la propiedad fuerte de Markov, independiente del pasado hasta $\tau_a$ y simétrico. Reemplazarlo por su opuesto no cambia las probabilidades: el valor final pasa de $\sigma W_T$ a $2a-\sigma W_T$. Así, $P(\tau_a\le T,\ \sigma W_T\ge y)=P(\tau_a\le T,\ \sigma W_T\le 2a-y)$. Como $2a-y\le a$, terminar en $\sigma W_T\le 2a-y$ obliga, por continuidad, a haber pasado por $a$, y la condición $\tau_a\le T$ sobra.
 
 ∎
 
@@ -6147,7 +6147,7 @@ $$
 P(A)=\int_b^\infty \exp\!\Bigl(\frac{my}{\sigma^2}-\frac{m^2T}{2\sigma^2}\Bigr)\varphi(y-2a)\,dy.
 $$
 
-El exponente total se reagrupa como $-(y-2a-mT)^2/(2\sigma^2T)+2am/\sigma^2$. La integral es $e^{2am/\sigma^2}$ por la probabilidad de que una $N(2a+mT,\sigma^2T)$ supere $b$, y $e^{2am/\sigma^2}=(H/V_0)^{2m/\sigma^2}$. $\blacksquare$
+El exponente total se reagrupa como $-(y-2a-mT)^2/(2\sigma^2T)+2am/\sigma^2$. La integral es $e^{2am/\sigma^2}$ por la probabilidad de que una $N(2a+mT,\sigma^2T)$ supere $b$, y $e^{2am/\sigma^2}=(H/V_0)^{2m/\sigma^2}$.
 
 ∎
 
@@ -6179,7 +6179,7 @@ $$
 S(t)=\exp\!\Bigl(-\int_0^t\lambda(u)\,du\Bigr),\qquad \text{PD}(t)=1-S(t).\tag{11.9}
 $$
 
-**Demostración · [Teorema 11.9](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-surv).** Como $S'=-f$, se tiene $(\ln S)'=S'/S=-f/S=-\lambda$. Integrando de 0 a $t$ con $S(0)=1$, $\ln S(t)=-\int_0^t\lambda$. $\blacksquare$
+**Demostración · [Teorema 11.9](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-surv).** Como $S'=-f$, se tiene $(\ln S)'=S'/S=-f/S=-\lambda$. Integrando de 0 a $t$ con $S(0)=1$, $\ln S(t)=-\int_0^t\lambda$.
 
 ∎
 
@@ -6207,7 +6207,7 @@ $$
 s=\lambda\cdot\text{LGD}.\tag{11.10}
 $$
 
-**Demostración · [Teorema 11.10](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-triangulo).** La pata de la prima vale $s\int_0^Te^{-rt}P(\tau>t)\,dt=s\int_0^Te^{-(r+\lambda)t}dt$ por unidad de nominal. La pata de la protección paga LGD en $\tau$ si $\tau\le T$, con densidad $\lambda e^{-\lambda t}$: vale $\text{LGD}\int_0^Te^{-rt}\lambda e^{-\lambda t}dt=\lambda\,\text{LGD}\int_0^Te^{-(r+\lambda)t}dt$. Las integrales son iguales, así que igualar las patas da $s=\lambda\,\text{LGD}$. $\blacksquare$
+**Demostración · [Teorema 11.10](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-triangulo).** La pata de la prima vale $s\int_0^Te^{-rt}P(\tau>t)\,dt=s\int_0^Te^{-(r+\lambda)t}dt$ por unidad de nominal. La pata de la protección paga LGD en $\tau$ si $\tau\le T$, con densidad $\lambda e^{-\lambda t}$: vale $\text{LGD}\int_0^Te^{-rt}\lambda e^{-\lambda t}dt=\lambda\,\text{LGD}\int_0^Te^{-(r+\lambda)t}dt$. Las integrales son iguales, así que igualar las patas da $s=\lambda\,\text{LGD}$.
 
 ∎
 
@@ -6229,7 +6229,7 @@ $$
 S(t)=E\Bigl[e^{-\int_0^t\lambda_u du}\Bigr]\ \ge\ e^{-\int_0^tE[\lambda_u]\,du}.\tag{11.11}
 $$
 
-**Demostración · [Proposición 11.12](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-cox-s).** La igualdad es la regla de la probabilidad total, promediando sobre los caminos la supervivencia condicional. La desigualdad es la de Jensen: $x\mapsto e^{-x}$ es convexa, así que $E[e^{-\int\lambda}]\ge e^{-E[\int\lambda]}$, y $E\int\lambda=\int E\lambda$. $\blacksquare$
+**Demostración · [Proposición 11.12](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-cox-s).** La igualdad es la regla de la probabilidad total, promediando sobre los caminos la supervivencia condicional. La desigualdad es la de Jensen: $x\mapsto e^{-x}$ es convexa, así que $E[e^{-\int\lambda}]\ge e^{-E[\int\lambda]}$, y $E\int\lambda=\int E\lambda$.
 
 ∎
 
@@ -6251,7 +6251,7 @@ Los dos enfoques se parecen poco en el plazo corto, y ahí se ve lo que cada uno
 
 **Proposición 11.13** (el plazo corto en Merton). Si $V_0>B$, el diferencial de Merton cumple $s(T)\to0$ cuando $T\to0$.
 
-**Demostración · [Proposición 11.13](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-corto).** Por [Proposición 11.4](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-dif), $s=-\ln(1-x)/T$, con $x=\text{PD}\cdot\ell\le\text{PD}=\Phi(-d_2)$. Sea $c=\ln(V_0/B)/(2\sigma)>0$; para $T$ pequeño, $d_2\ge c/\sqrt T$. La cota de la cola normal $\Phi(-z)\le\tfrac12e^{-z^2/2}$, para $z\ge0$, da $x\le\tfrac12e^{-c^2/(2T)}$. Como $-\ln(1-x)\le2x$ si $x\le\tfrac12$, queda $s(T)\le e^{-c^2/(2T)}/T$, que tiende a 0. $\blacksquare$
+**Demostración · [Proposición 11.13](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-corto).** Por [Proposición 11.4](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-dif), $s=-\ln(1-x)/T$, con $x=\text{PD}\cdot\ell\le\text{PD}=\Phi(-d_2)$. Sea $c=\ln(V_0/B)/(2\sigma)>0$; para $T$ pequeño, $d_2\ge c/\sqrt T$. La cota de la cola normal $\Phi(-z)\le\tfrac12e^{-z^2/2}$, para $z\ge0$, da $x\le\tfrac12e^{-c^2/(2T)}$. Como $-\ln(1-x)\le2x$ si $x\le\tfrac12$, queda $s(T)\le e^{-c^2/(2T)}/T$, que tiende a 0.
 
 ∎
 
@@ -6451,7 +6451,7 @@ $$
 
 los $D_i$ son independientes dado $Y$, y $E[p_i(Y)]=p_i$. Si $0<\rho<1$, $p_i(y)$ es estrictamente decreciente en $y$.
 
-**Demostración · [Proposición 12.4](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-condicional).** Dado $Y=y$, $D_i=1$ si y solo si $\varepsilon_i\le(c_i-\sqrt\rho\,y)/\sqrt{1-\rho}$; como $\varepsilon_i$ es normal estándar e independiente de $Y$, la probabilidad es la fórmula. Los sucesos dependen de $\varepsilon_i$ distintos, así que son independientes dado $Y$. Por la ley de la probabilidad total, $E[p_i(Y)]=P(D_i=1)=p_i$. El argumento de $\Phi$ es decreciente en $y$ si $\sqrt\rho>0$. $\blacksquare$
+**Demostración · [Proposición 12.4](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-condicional).** Dado $Y=y$, $D_i=1$ si y solo si $\varepsilon_i\le(c_i-\sqrt\rho\,y)/\sqrt{1-\rho}$; como $\varepsilon_i$ es normal estándar e independiente de $Y$, la probabilidad es la fórmula. Los sucesos dependen de $\varepsilon_i$ distintos, así que son independientes dado $Y$. Por la ley de la probabilidad total, $E[p_i(Y)]=P(D_i=1)=p_i$. El argumento de $\Phi$ es decreciente en $y$ si $\sqrt\rho>0$.
 
 ∎
 
@@ -6485,7 +6485,7 @@ $$
 E\bigl[(L_n-E[L_n\mid Y])^2\bigr]=E\bigl[\operatorname{Var}(L_n\mid Y)\bigr]=\sum_iw_i^2l_i^2\,E\bigl[p_i(Y)(1-p_i(Y))\bigr]\le\tfrac14H_n\to0.
 $$
 
-En el caso homogéneo, $E[L_n\mid Y]=l\,p(Y)$ porque $\sum_iw_i=1$, y la convergencia en media cuadrática implica la de probabilidad y la de distribución. Con pesos iguales hay además convergencia casi segura: dado $Y=y$, los $D_i$ son Bernoulli independientes de parámetro $p(y)$ y la ley fuerte de los grandes números da $\frac1n\sum D_i\to p(y)$ con probabilidad condicional 1; integrando en $y$, con probabilidad 1. $\blacksquare$
+En el caso homogéneo, $E[L_n\mid Y]=l\,p(Y)$ porque $\sum_iw_i=1$, y la convergencia en media cuadrática implica la de probabilidad y la de distribución. Con pesos iguales hay además convergencia casi segura: dado $Y=y$, los $D_i$ son Bernoulli independientes de parámetro $p(y)$ y la ley fuerte de los grandes números da $\frac1n\sum D_i\to p(y)$ con probabilidad condicional 1; integrando en $y$, con probabilidad 1.
 
 ∎
 
@@ -6499,7 +6499,7 @@ $$
 
 y el cuantil de $L_n$ de una cartera homogénea tiende a $l\,q_\alpha$. El VaR (*value at risk*) es ese cuantil ([Teoría del riesgo, cap. 18](https://aaramirez.github.io/mate-teoria-del-riesgo/18-valor-en-riesgo.html), donde el nivel $\alpha$ se llama $p$).
 
-**Demostración · [Corolario 12.7](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-cuantil).** Como $p(\cdot)$ es continua y estrictamente decreciente, $P\bigl(p(Y)\le p(-z_\alpha)\bigr)=P(Y\ge-z_\alpha)=\Phi(z_\alpha)=\alpha$, y $p(Y)$ tiene densidad positiva en $(0,1)$, así que el cuantil es único. Sea $X=l\,p(Y)$, con distribución $F$ continua y estrictamente creciente en su soporte y $q$ su cuantil $\alpha$. Para $\delta>0$ pequeño, $F(q-\delta)<\alpha<F(q+\delta)$. Como $L_n\to X$ en distribución y $F$ es continua, $F_n(q\pm\delta)\to F(q\pm\delta)$; para $n$ grande, $F_n(q-\delta)<\alpha<F_n(q+\delta)$ y el cuantil de $L_n$ está en $(q-\delta,\,q+\delta]$. $\blacksquare$
+**Demostración · [Corolario 12.7](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-cuantil).** Como $p(\cdot)$ es continua y estrictamente decreciente, $P\bigl(p(Y)\le p(-z_\alpha)\bigr)=P(Y\ge-z_\alpha)=\Phi(z_\alpha)=\alpha$, y $p(Y)$ tiene densidad positiva en $(0,1)$, así que el cuantil es único. Sea $X=l\,p(Y)$, con distribución $F$ continua y estrictamente creciente en su soporte y $q$ su cuantil $\alpha$. Para $\delta>0$ pequeño, $F(q-\delta)<\alpha<F(q+\delta)$. Como $L_n\to X$ en distribución y $F$ es continua, $F_n(q\pm\delta)\to F(q\pm\delta)$; para $n$ grande, $F_n(q-\delta)<\alpha<F_n(q+\delta)$ y el cuantil de $L_n$ está en $(q-\delta,\,q+\delta]$.
 
 ∎
 
@@ -6515,13 +6515,13 @@ $$
 
 y el cuantil de nivel $\alpha$ es $q_\alpha$ de [(12.5)](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#eq:rf12-q).
 
-**Demostración · [Teorema 12.8](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-vasicek).** $X\le x$ equivale a $(c-\sqrt\rho\,Y)/\sqrt{1-\rho}\le t$, es decir, $Y\ge(c-\sqrt{1-\rho}\,t)/\sqrt\rho=-u$. Luego $F(x)=P(Y\ge-u)=\Phi(u)$. Derivando, $f(x)=\phi(u)\,u'(x)$ con $u'(x)=\sqrt{1-\rho}/(\sqrt\rho\,\phi(t))$, porque $t'(x)=1/\phi(t)$. Como $\phi(u)/\phi(t)=e^{(t^2-u^2)/2}$, sale [(12.6)](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#eq:rf12-f). Para el cuantil, $\Phi(u)=\alpha$ da $u=z_\alpha$, o sea $t=(c+\sqrt\rho\,z_\alpha)/\sqrt{1-\rho}$. $\blacksquare$
+**Demostración · [Teorema 12.8](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-vasicek).** $X\le x$ equivale a $(c-\sqrt\rho\,Y)/\sqrt{1-\rho}\le t$, es decir, $Y\ge(c-\sqrt{1-\rho}\,t)/\sqrt\rho=-u$. Luego $F(x)=P(Y\ge-u)=\Phi(u)$. Derivando, $f(x)=\phi(u)\,u'(x)$ con $u'(x)=\sqrt{1-\rho}/(\sqrt\rho\,\phi(t))$, porque $t'(x)=1/\phi(t)$. Como $\phi(u)/\phi(t)=e^{(t^2-u^2)/2}$, sale [(12.6)](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#eq:rf12-f). Para el cuantil, $\Phi(u)=\alpha$ da $u=z_\alpha$, o sea $t=(c+\sqrt\rho\,z_\alpha)/\sqrt{1-\rho}$.
 
 ∎
 
 **Proposición 12.9** (momentos). Para todo entero $k\ge1$, $E[X^k]=P(D_1=\dots=D_k=1)$. En particular $E[X]=p$ y $\operatorname{Var}(X)=\Phi_2(c,c;\rho)-p^2$.
 
-**Demostración · [Proposición 12.9](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-momentos).** Dado $Y$, $P(D_1=\dots=D_k=1\mid Y)=p(Y)^k=X^k$ por independencia condicional. Integrando en $Y$ sale la primera afirmación. Con $k=1$ es $p$ y con $k=2$ es $\Phi_2(c,c;\rho)$. $\blacksquare$
+**Demostración · [Proposición 12.9](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-momentos).** Dado $Y$, $P(D_1=\dots=D_k=1\mid Y)=p(Y)^k=X^k$ por independencia condicional. Integrando en $Y$ sale la primera afirmación. Con $k=1$ es $p$ y con $k=2$ es $\Phi_2(c,c;\rho)$.
 
 ∎
 
@@ -6537,7 +6537,7 @@ $$
 g'(\rho)=\frac{z_\alpha}{2\sqrt\rho\sqrt{1-\rho}}+\frac{c+\sqrt\rho\,z_\alpha}{2(1-\rho)^{3/2}}=\frac{z_\alpha(1-\rho)+\sqrt\rho\,c+\rho z_\alpha}{2\sqrt\rho(1-\rho)^{3/2}}=\frac{z_\alpha+\sqrt\rho\,c}{2\sqrt\rho(1-\rho)^{3/2}} .
 $$
 
-Como $\Phi$ es creciente, el signo de $\partial q_\alpha/\partial\rho$ es el del numerador. $\blacksquare$
+Como $\Phi$ es creciente, el signo de $\partial q_\alpha/\partial\rho$ es el del numerador.
 
 ∎
 
@@ -6643,7 +6643,7 @@ $K$ es el requerimiento por unidad de EAD y los **activos ponderados por riesgo*
 
 **Proposición 12.11** (el ajuste por vencimiento). Para $b<2/3$: (a) con $M=1$ el factor vale 1, de modo que la fórmula es la del modelo de un factor; (b) crece con $M$, con pendiente $b/(1-1{,}5b)$.
 
-**Demostración · [Proposición 12.11](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-madurez).** Con $M=1$, el numerador es $1-1{,}5b$, igual al denominador. Como función de $M$ es afín con pendiente $b/(1-1{,}5b)$, positiva si $b>0$ y $1-1{,}5b>0$. $\blacksquare$
+**Demostración · [Proposición 12.11](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-madurez).** Con $M=1$, el numerador es $1-1{,}5b$, igual al denominador. Como función de $M$ es afín con pendiente $b/(1-1{,}5b)$, positiva si $b>0$ y $1-1{,}5b>0$.
 
 ∎
 
@@ -6655,7 +6655,7 @@ El ajuste es mayor para PD bajas: con $M=2{,}5$ multiplica por 1,75 el capital d
 
 **Teorema 12.12** (capital aditivo (invarianza de cartera)). En la cartera granular de un factor con PD, LGD y $\rho$ distintos por deudor, sea $g(y)=\sum_iw_il_ip_i(y)$. Si todos los $\rho_i\in(0,1)$, el cuantil $\alpha$ de $g(Y)$ es $g(-z_\alpha)=\sum_iw_il_i\,p_i(-z_\alpha)$: la suma de los cuantiles de cada deudor.
 
-**Demostración · [Teorema 12.12](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-aditividad).** Cada $p_i(\cdot)$ es continua y estrictamente decreciente, y la suma con pesos positivos también. Por el mismo razonamiento del [Corolario 12.7](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-cuantil), $P\bigl(g(Y)\le g(-z_\alpha)\bigr)=P(Y\ge-z_\alpha)=\alpha$. $\blacksquare$
+**Demostración · [Teorema 12.12](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-aditividad).** Cada $p_i(\cdot)$ es continua y estrictamente decreciente, y la suma con pesos positivos también. Por el mismo razonamiento del [Corolario 12.7](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-cuantil), $P\bigl(g(Y)\le g(-z_\alpha)\bigr)=P(Y\ge-z_\alpha)=\alpha$.
 
 ∎
 
@@ -6712,7 +6712,7 @@ $$
 \operatorname{Var}(L_n)=l^2\Bigl[\bigl(\Phi_2(c,c;\rho)-p^2\bigr)+H\bigl(p-\Phi_2(c,c;\rho)\bigr)\Bigr],\qquad H=\sum_iw_i^2 .\tag{12.11}
 $$
 
-**Demostración · [Proposición 12.14](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-varianza).** Por la ley de la varianza total, $\operatorname{Var}(L_n)=\operatorname{Var}(E[L_n\mid Y])+E[\operatorname{Var}(L_n\mid Y)]$. El primer término es $l^2\operatorname{Var}(p(Y))=l^2(\Phi_2-p^2)$ [Proposición 12.9](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-momentos). El segundo, $l^2\sum w_i^2\,E[p(Y)(1-p(Y))]=l^2H\,(p-E[p(Y)^2])=l^2H\,(p-\Phi_2)$. $\blacksquare$
+**Demostración · [Proposición 12.14](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-varianza).** Por la ley de la varianza total, $\operatorname{Var}(L_n)=\operatorname{Var}(E[L_n\mid Y])+E[\operatorname{Var}(L_n\mid Y)]$. El primer término es $l^2\operatorname{Var}(p(Y))=l^2(\Phi_2-p^2)$ [Proposición 12.9](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-momentos). El segundo, $l^2\sum w_i^2\,E[p(Y)(1-p(Y))]=l^2H\,(p-E[p(Y)^2])=l^2H\,(p-\Phi_2)$.
 
 ∎
 
@@ -6746,7 +6746,7 @@ En una cartera granular, $L\to\sum_sw_s\,l_s\,p_s(Y_s)$, con la misma demostraci
 
 **Proposición 12.15** (el caso de un factor es la suma). Si todos los factores son el mismo ($r_{st}=1$), el cuantil de la suma es la suma de los cuantiles por sector: $\sum_sw_sl_s\,p_s(-z_\alpha)$.
 
-**Demostración · [Proposición 12.15](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-comonotono).** Con $Y_s=Y$, la suma es $h(Y)=\sum_sw_sl_sp_s(Y)$, decreciente, así que es el [Teorema 12.12](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-aditividad) agrupando deudores por sector. $\blacksquare$
+**Demostración · [Proposición 12.15](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-comonotono).** Con $Y_s=Y$, la suma es $h(Y)=\sum_sw_sl_sp_s(Y)$, decreciente, así que es el [Teorema 12.12](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-aditividad) agrupando deudores por sector.
 
 ∎
 
@@ -6906,7 +6906,7 @@ El destino de la empresa es el impago si $A\le z_D$, el grado $k$ si $z_{k+1}<A\
 
 **Proposición 13.3** (los cortes reproducen la fila). Si $A\sim N(0,1)$, el destino definido en [Definición 13.2](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-cortes) tiene exactamente las probabilidades de la fila.
 
-**Demostración · [Proposición 13.3](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-fila).** $P(A\le z_D)=\Phi(\Phi^{-1}(m_D))=m_D$. Para el grado $k$, $P(z_{k+1}<A\le z_k)=\Phi(z_k)-\Phi(z_{k+1})$, que por construcción es la suma de $m_D,m_5,\dots,m_k$ menos la de $m_D,m_5,\dots,m_{k+1}$, es decir $m_k$. Si una suma acumulada es 0 o 1 el corte es $-\infty$ o $+\infty$ y la igualdad se mantiene. $\blacksquare$
+**Demostración · [Proposición 13.3](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-fila).** $P(A\le z_D)=\Phi(\Phi^{-1}(m_D))=m_D$. Para el grado $k$, $P(z_{k+1}<A\le z_k)=\Phi(z_k)-\Phi(z_{k+1})$, que por construcción es la suma de $m_D,m_5,\dots,m_k$ menos la de $m_D,m_5,\dots,m_{k+1}$, es decir $m_k$. Si una suma acumulada es 0 o 1 el corte es $-\infty$ o $+\infty$ y la igualdad se mantiene.
 
 ∎
 
@@ -6980,7 +6980,7 @@ $$
 p_i(y,w)=\Phi\!\left(\frac{t_\nu^{-1}(p_i)\sqrt{w/\nu}-\sqrt\rho\,y}{\sqrt{1-\rho}}\right).\tag{13.5}
 $$
 
-**Demostración · [Proposición 13.6](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-tcond).** El numerador $Z_i=\sqrt\rho\,Y+\sqrt{1-\rho}\,\varepsilon_i$ es $N(0,1)$ e independiente de $W$; luego $Z_i/\sqrt{W/\nu}$ es t con $\nu$ grados de libertad, que es la definición. Por eso $P(A_i\le t_\nu^{-1}(p_i))=p_i$. El suceso $A_i\le t_\nu^{-1}(p_i)$ equivale, con $W=w>0$, a $\varepsilon_i\le\bigl(t_\nu^{-1}(p_i)\sqrt{w/\nu}-\sqrt\rho\,y\bigr)/\sqrt{1-\rho}$. Con $(Y,W)$ fijos solo quedan los $\varepsilon_i$, que son independientes. $\blacksquare$
+**Demostración · [Proposición 13.6](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-tcond).** El numerador $Z_i=\sqrt\rho\,Y+\sqrt{1-\rho}\,\varepsilon_i$ es $N(0,1)$ e independiente de $W$; luego $Z_i/\sqrt{W/\nu}$ es t con $\nu$ grados de libertad, que es la definición. Por eso $P(A_i\le t_\nu^{-1}(p_i))=p_i$. El suceso $A_i\le t_\nu^{-1}(p_i)$ equivale, con $W=w>0$, a $\varepsilon_i\le\bigl(t_\nu^{-1}(p_i)\sqrt{w/\nu}-\sqrt\rho\,y\bigr)/\sqrt{1-\rho}$. Con $(Y,W)$ fijos solo quedan los $\varepsilon_i$, que son independientes.
 
 ∎
 
@@ -7036,7 +7036,7 @@ P(N=n)=\int_0^\infty e^{-\mu x}\frac{(\mu x)^n}{n!}\,\frac{\alpha^\alpha x^{\alp
 =\frac{\mu^n\alpha^\alpha}{n!\,\Gamma(\alpha)}\int_0^\infty x^{\alpha+n-1}e^{-(\alpha+\mu)x}\,dx .
 $$
 
-La integral vale $\Gamma(\alpha+n)/(\alpha+\mu)^{\alpha+n}$. Separando $\alpha^\alpha/(\alpha+\mu)^\alpha=(1-\delta)^\alpha$ y $\mu^n/(\alpha+\mu)^n=\delta^n$ queda [(13.6)](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#eq:rf13-bn). $\blacksquare$
+La integral vale $\Gamma(\alpha+n)/(\alpha+\mu)^{\alpha+n}$. Separando $\alpha^\alpha/(\alpha+\mu)^\alpha=(1-\delta)^\alpha$ y $\mu^n/(\alpha+\mu)^n=\delta^n$ queda [(13.6)](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#eq:rf13-bn).
 
 ∎
 
@@ -7046,7 +7046,7 @@ $$
 \operatorname{Var}(L)=u^2\sum_i\lambda_i\nu_i^2+\sigma^2\,E[L]^2 .\tag{13.7}
 $$
 
-**Demostración · [Proposición 13.9](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-momentos).** $E[L\mid S]=uS\sum_i\lambda_i\nu_i$ y $\operatorname{Var}(L\mid S)=u^2S\sum_i\nu_i^2\lambda_i$, porque dado $S$ los $N_i$ son Poisson independientes. Como $E[S]=1$, la primera igualdad sale al tomar esperanza, y la varianza total es $E[\operatorname{Var}(L\mid S)]+\operatorname{Var}(E[L\mid S])$. Para $i\ne j$, $\operatorname{Cov}(N_i,N_j)=\operatorname{Cov}(\lambda_iS,\lambda_jS)=\lambda_i\lambda_j\sigma^2$, pues la covarianza condicional es cero. $\blacksquare$
+**Demostración · [Proposición 13.9](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-momentos).** $E[L\mid S]=uS\sum_i\lambda_i\nu_i$ y $\operatorname{Var}(L\mid S)=u^2S\sum_i\nu_i^2\lambda_i$, porque dado $S$ los $N_i$ son Poisson independientes. Como $E[S]=1$, la primera igualdad sale al tomar esperanza, y la varianza total es $E[\operatorname{Var}(L\mid S)]+\operatorname{Var}(E[L\mid S])$. Para $i\ne j$, $\operatorname{Cov}(N_i,N_j)=\operatorname{Cov}(\lambda_iS,\lambda_jS)=\lambda_i\lambda_j\sigma^2$, pues la covarianza condicional es cero.
 
 ∎
 
@@ -7086,7 +7086,7 @@ $$
 \Bigl(1+\frac{\mu_k(1-Q_k)}{\alpha_k}\Bigr)^{-\alpha_k}=\Bigl(\frac{\alpha_k+\mu_k-\mu_kQ_k}{\alpha_k}\Bigr)^{-\alpha_k}=\Bigl(\frac{1-\delta_kQ_k}{1-\delta_k}\Bigr)^{-\alpha_k}.
 $$
 
-Los sectores son independientes, así que la FGP total es el producto. $\blacksquare$
+Los sectores son independientes, así que la FGP total es el producto.
 
 ∎
 
@@ -7110,7 +7110,7 @@ $$
 ng_n=\delta\sum_j\pi_j\bigl(n-j+\alpha j\bigr)g_{n-j},
 $$
 
-que dividido entre $n$ es [(13.9)](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#eq:rf13-rec). $\blacksquare$
+que dividido entre $n$ es [(13.9)](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#eq:rf13-rec).
 
 ∎
 
@@ -7210,7 +7210,7 @@ La recursión necesita pérdidas **enteras**. Las **bandas de exposición** (*ex
 
 **Proposición 13.12** (qué conserva el bandeado). Con $\lambda_i=p_ie_i/(\nu_iu)$, la pérdida esperada no cambia para ningún $u$. Si además cada $e_i\ge u/2$, el riesgo propio $u^2\sum_i\lambda_i\nu_i^2$ difiere de $\sum_ip_ie_i^2$ en a lo sumo $\mathrm{EL}\cdot u/2$.
 
-**Demostración · [Proposición 13.12](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-banda).** $u\sum_i\lambda_i\nu_i=\sum_ip_ie_i$, que es la pérdida esperada: la primera parte. Para la segunda, $u^2\sum_i\lambda_i\nu_i^2=\sum_ip_ie_i(\nu_iu)$. Restando $\sum_ip_ie_i^2$ queda $\sum_ip_ie_i(\nu_iu-e_i)$. Si $e_i\ge u/2$, el redondeo cumple $|\nu_iu-e_i|\le u/2$, y la suma está acotada por $(u/2)\sum_ip_ie_i$. $\blacksquare$
+**Demostración · [Proposición 13.12](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-banda).** $u\sum_i\lambda_i\nu_i=\sum_ip_ie_i$, que es la pérdida esperada: la primera parte. Para la segunda, $u^2\sum_i\lambda_i\nu_i^2=\sum_ip_ie_i(\nu_iu)$. Restando $\sum_ip_ie_i^2$ queda $\sum_ip_ie_i(\nu_iu-e_i)$. Si $e_i\ge u/2$, el redondeo cumple $|\nu_iu-e_i|\le u/2$, y la suma está acotada por $(u/2)\sum_ip_ie_i$.
 
 ∎
 
@@ -7236,7 +7236,7 @@ $$
 g_0=e^{h_0},\qquad n\,g_n=\sum_{j=1}^njh_j\,g_{n-j}.\tag{13.10}
 $$
 
-**Demostración · [Teorema 13.13](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-estable).** $h(z)=\sum_k\alpha_k\bigl[\ln(1-\delta_k)-\ln(1-\delta_kQ_k(z))\bigr]$. Para $|\delta_kQ_k(z)|<1$, $-\ln(1-x)=\sum_{m\ge1}x^m/m$. Cada $Q_k$ tiene coeficientes no negativos, así que sus potencias también, y la suma $\sum_{m}(\delta_kQ_k)^m/m$ aporta solo coeficientes $\ge0$ a $h_n$ con $n\ge1$; multiplicados por $\alpha_k>0$ siguen siéndolo. Por último, $G=e^h$ implica $G'=h'G$; comparando los coeficientes de $z^{n-1}$ se obtiene [(13.10)](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#eq:rf13-estable). $\blacksquare$
+**Demostración · [Teorema 13.13](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-estable).** $h(z)=\sum_k\alpha_k\bigl[\ln(1-\delta_k)-\ln(1-\delta_kQ_k(z))\bigr]$. Para $|\delta_kQ_k(z)|<1$, $-\ln(1-x)=\sum_{m\ge1}x^m/m$. Cada $Q_k$ tiene coeficientes no negativos, así que sus potencias también, y la suma $\sum_{m}(\delta_kQ_k)^m/m$ aporta solo coeficientes $\ge0$ a $h_n$ con $n\ge1$; multiplicados por $\alpha_k>0$ siguen siéndolo. Por último, $G=e^h$ implica $G'=h'G$; comparando los coeficientes de $z^{n-1}$ se obtiene [(13.10)](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#eq:rf13-estable).
 
 ∎
 
@@ -7256,7 +7256,7 @@ Vasicek supone que cada crédito es una parte ínfima del total, y entonces la p
 
 **Proposición 13.14** (límite granular de CreditRisk+). Sea la cartera en la que cada crédito se parte en $k$ piezas iguales (misma PD, exposición $e_i/k$), con la misma $S$, y $L_k$ su pérdida. Entonces $L_k/\mathrm{EL}\to S$ en probabilidad cuando $k\to\infty$.
 
-**Demostración · [Proposición 13.14](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-granular).** Cada pieza tiene intensidad $p_i$ y exposición $e_i/k$. Dado $S$, $E[L_k\mid S]=S\sum_ie_ip_i=S\cdot\mathrm{EL}$ y $\operatorname{Var}(L_k\mid S)=S\sum_ik\,p_i(e_i/k)^2=(S/k)\sum_ip_ie_i^2$. Tomando esperanza, $E\bigl[(L_k-S\cdot\mathrm{EL})^2\bigr]=\sum_ip_ie_i^2/k\to0$. Convergencia en media cuadrática implica convergencia en probabilidad, y basta dividir por $\mathrm{EL}$. $\blacksquare$
+**Demostración · [Proposición 13.14](https://aaramirez.github.io/mate-riesgo-financiero/13-creditmetrics-y-creditrisk.html#rf13-granular).** Cada pieza tiene intensidad $p_i$ y exposición $e_i/k$. Dado $S$, $E[L_k\mid S]=S\sum_ie_ip_i=S\cdot\mathrm{EL}$ y $\operatorname{Var}(L_k\mid S)=S\sum_ik\,p_i(e_i/k)^2=(S/k)\sum_ip_ie_i^2$. Tomando esperanza, $E\bigl[(L_k-S\cdot\mathrm{EL})^2\bigr]=\sum_ip_ie_i^2/k\to0$. Convergencia en media cuadrática implica convergencia en probabilidad, y basta dividir por $\mathrm{EL}$.
 
 ∎
 
@@ -7454,7 +7454,7 @@ $V(t)$ es una variable aleatoria para cada $t>0$, así que $E(t)$ es un **proces
 
 **Proposición 14.3** (la exposición tiene piso). Para todo $t$, $E[E(t)]\ge\max\bigl(E[V(t)],0\bigr)$. Además, $E(t)=V(t)+\bigl(-V(t)\bigr)^+$.
 
-**Demostración · [Proposición 14.3](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-jensen).** La segunda identidad es inmediata: si $V\ge0$, el segundo sumando es 0; si $V<0$, vale $-V$ y la suma es 0. Como $E(t)\ge V(t)$ y $E(t)\ge0$, tomando esperanzas $E[E(t)]\ge E[V(t)]$ y $E[E(t)]\ge0$. $\blacksquare$
+**Demostración · [Proposición 14.3](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-jensen).** La segunda identidad es inmediata: si $V\ge0$, el segundo sumando es 0; si $V<0$, vale $-V$ y la suma es 0. Como $E(t)\ge V(t)$ y $E(t)\ge0$, tomando esperanzas $E[E(t)]\ge E[V(t)]$ y $E[E(t)]\ge0$.
 
 ∎
 
@@ -7491,7 +7491,7 @@ $$
 E[V^+]=\int_{-a}^{\infty}(\mu+sz)\phi(z)\,dz=\mu\,P(Z>-a)+s\int_{-a}^{\infty}z\,\phi(z)\,dz .
 $$
 
-Como $\phi'(z)=-z\phi(z)$, la última integral vale $\phi(-a)=\phi(a)$, y $P(Z>-a)=\Phi(a)$. Para la PFE, $x\mapsto x^+$ es creciente y continua, así que el cuantil de $V^+$ es la parte positiva del cuantil de $V$. $\blacksquare$
+Como $\phi'(z)=-z\phi(z)$, la última integral vale $\phi(-a)=\phi(a)$, y $P(Z>-a)=\Phi(a)$. Para la PFE, $x\mapsto x^+$ es creciente y continua, así que el cuantil de $V^+$ es la parte positiva del cuantil de $V$.
 
 ∎
 
@@ -7531,7 +7531,7 @@ $$
 
 Justo después del pago de $T_k$, $V(T_k)=N\bigl[1-P(T_k,T_n)-K\sum_{i=k+1}^nP(T_k,T_i)\bigr]$. La tasa que hace $V(0)=0$ es $K=(1-P(0,T_n))/\sum_iP(0,T_i)$.
 
-**Demostración · [Proposición 14.7](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-swap).** La pata variable paga $L_i=1/P(T_{i-1},T_i)-1$ en $T_i$. Con 1 en $T_{i-1}$ se compra la cantidad $1/P(T_{i-1},T_i)$ de bonos que vencen en $T_i$, que entrega $1+L_i$: se cobra $L_i$ y queda 1 para repetir. Por tanto, después del pago de $T_k$, recibir las variables que faltan vale lo mismo que tener 1 hoy y devolverlo en $T_n$: $1-P(t,T_n)$. Entre dos pagos, el pago en curso $1+L$ (cobro y principal en $T_k$) vale $(1+L)P(t,T_k)$, y de ahí se resta el principal final. La pata fija paga $K$ en cada $T_i$ restante. La resta es [(14.5)](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#eq:rf14-swap), y $V(0)=0$ da $K$. $\blacksquare$
+**Demostración · [Proposición 14.7](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-swap).** La pata variable paga $L_i=1/P(T_{i-1},T_i)-1$ en $T_i$. Con 1 en $T_{i-1}$ se compra la cantidad $1/P(T_{i-1},T_i)$ de bonos que vencen en $T_i$, que entrega $1+L_i$: se cobra $L_i$ y queda 1 para repetir. Por tanto, después del pago de $T_k$, recibir las variables que faltan vale lo mismo que tener 1 hoy y devolverlo en $T_n$: $1-P(t,T_n)$. Entre dos pagos, el pago en curso $1+L$ (cobro y principal en $T_k$) vale $(1+L)P(t,T_k)$, y de ahí se resta el principal final. La pata fija paga $K$ en cada $T_i$ restante. La resta es [(14.5)](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#eq:rf14-swap), y $V(0)=0$ da $K$.
 
 ∎
 
@@ -7559,13 +7559,13 @@ $$
 E\bigl[e^{-B(m+sZ)}\mathbf 1\{Z>a\}\bigr]=e^{-Bm}\int_a^\infty e^{-Bsz}\phi(z)\,dz=e^{-Bm+\frac12B^2s^2}\int_a^\infty\phi(z+Bs)\,dz,
 $$
 
-y la última integral es $\Phi(-a-Bs)$, que es el argumento de la fórmula. $\blacksquare$
+y la última integral es $\Phi(-a-Bs)$, que es el argumento de la fórmula.
 
 ∎
 
 **Corolario 14.9** (la exposición descontada es una opción sobre un swap). La exposición descontada esperada $\mathrm{EE}^\ast(T_k)=E[D(T_k)V(T_k)^+]$ es el precio de una **swaption** (*swaption*, opción de entrar en el swap) que vence en $T_k$. Es $P(0,T_k)$ por [(14.6)](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#eq:rf14-eeswap) con la media $m$ reemplazada por $m-\frac{\sigma^2}{2\kappa^2}(1-e^{-\kappa T_k})^2$.
 
-**Demostración · [Corolario 14.9](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-swaption).** El pago de una swaption pagadora en $T_k$ es $V(T_k)^+$, así que su precio es $E[D(T_k)V(T_k)^+]$. Al cambiar a la medida en que el bono que vence en $T_k$ es el numerario, $E[D(T_k)X]=P(0,T_k)\,E^{T_k}[X]$, y en Vasicek $r_{T_k}$ sigue siendo normal con la misma varianza y la media desplazada que se indica (se cita el cambio de medida). Se aplica el teorema con esa media. $\blacksquare$
+**Demostración · [Corolario 14.9](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-swaption).** El pago de una swaption pagadora en $T_k$ es $V(T_k)^+$, así que su precio es $E[D(T_k)V(T_k)^+]$. Al cambiar a la medida en que el bono que vence en $T_k$ es el numerario, $E[D(T_k)X]=P(0,T_k)\,E^{T_k}[X]$, y en Vasicek $r_{T_k}$ sigue siendo normal con la misma varianza y la media desplazada que se indica (se cita el cambio de medida). Se aplica el teorema con esa media.
 
 ∎
 
@@ -7577,7 +7577,7 @@ y la última integral es $\Phi(-a-Bs)$, que es el argumento de la fórmula. $\bl
 
 **Proposición 14.11** (la joroba de un swap). Si $V(t)=c\,(T-t)\,\sigma\sqrt t\,Z$ con $Z$ normal estándar y $c>0$, entonces $\mathrm{EE}(t)=c\,\sigma(T-t)\sqrt t/\sqrt{2\pi}$, y es máxima en $t=T/3$.
 
-**Demostración · [Proposición 14.11](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-jorobita).** Por [Proposición 14.5](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-normal) con $\mu=0$, $\mathrm{EE}(t)=s(t)/\sqrt{2\pi}$ con $s(t)=c\sigma(T-t)\sqrt t$. La derivada de $f(t)=(T-t)\sqrt t=T t^{1/2}-t^{3/2}$ es $f'(t)=\frac{T}{2}t^{-1/2}-\frac32t^{1/2}=\frac{T-3t}{2\sqrt t}$, positiva antes de $T/3$ y negativa después. $\blacksquare$
+**Demostración · [Proposición 14.11](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-jorobita).** Por [Proposición 14.5](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-normal) con $\mu=0$, $\mathrm{EE}(t)=s(t)/\sqrt{2\pi}$ con $s(t)=c\sigma(T-t)\sqrt t$. La derivada de $f(t)=(T-t)\sqrt t=T t^{1/2}-t^{3/2}$ es $f'(t)=\frac{T}{2}t^{-1/2}-\frac32t^{1/2}=\frac{T-3t}{2\sqrt t}$, positiva antes de $T/3$ y negativa después.
 
 ∎
 
@@ -7604,7 +7604,7 @@ $$
 
 y ambas crecen con $t$ para $t\in(0,T]$ (la PFE, si $z_q>\sigma_S\sqrt T$).
 
-**Demostración · [Proposición 14.12](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-forward).** Sea $M=e^{-v^2/2+vZ}$ con $v=\sigma_S\sqrt t$, de media 1. $M>1$ si $Z>v/2$, y $E[M\mathbf 1\{Z>v/2\}]=\int_{v/2}^\infty e^{-v^2/2+vz}\phi(z)\,dz=\int_{v/2}^\infty\phi(z-v)\,dz=\Phi(v/2)$, mientras $P(Z>v/2)=1-\Phi(v/2)$. La resta es $E[(M-1)^+]=2\Phi(v/2)-1$. Multiplicar por el factor de descuento da la EE, y como la función de $M$ es creciente, el cuantil de $V^+$ es el de arriba. Para la monotonía: $e^{-r(T-t)}$ y $2\Phi(\sigma_S\sqrt t/2)-1$ crecen con $t$; en la PFE el exponente $-\frac12v^2+vz_q$ crece con $v$ mientras $v<z_q$. $\blacksquare$
+**Demostración · [Proposición 14.12](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-forward).** Sea $M=e^{-v^2/2+vZ}$ con $v=\sigma_S\sqrt t$, de media 1. $M>1$ si $Z>v/2$, y $E[M\mathbf 1\{Z>v/2\}]=\int_{v/2}^\infty e^{-v^2/2+vz}\phi(z)\,dz=\int_{v/2}^\infty\phi(z-v)\,dz=\Phi(v/2)$, mientras $P(Z>v/2)=1-\Phi(v/2)$. La resta es $E[(M-1)^+]=2\Phi(v/2)-1$. Multiplicar por el factor de descuento da la EE, y como la función de $M$ es creciente, el cuantil de $V^+$ es el de arriba. Para la monotonía: $e^{-r(T-t)}$ y $2\Phi(\sigma_S\sqrt t/2)-1$ crecen con $t$; en la PFE el exponente $-\frac12v^2+vz_q$ crece con $v$ mientras $v<z_q$.
 
 ∎
 
@@ -7624,7 +7624,7 @@ $$
 
 con igualdad si y solo si todos los $V_i\ge0$ o todos los $V_i\le0$. En consecuencia, la EE compensada no supera la suma de las EE.
 
-**Demostración · [Teorema 14.13](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-netting).** Como $V_i\le V_i^+$, $\sum V_i\le\sum V_i^+$, y el lado derecho es $\ge0$, así que también acota a la parte positiva. Para la igualdad, escribe $V_i=V_i^+-V_i^-$ con $V_i^-=(-V_i)^+$. Sea $P=\sum V_i^+$ y $M=\sum V_i^-$, ambos $\ge0$. Entonces $(\sum V_i)^+=(P-M)^+$, que vale $P$ solo si $M=0$ o $P=0$: es decir, ningún valor negativo, o ninguno positivo. Para la EE se toman esperanzas en [(14.8)](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#eq:rf14-netting). $\blacksquare$
+**Demostración · [Teorema 14.13](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-netting).** Como $V_i\le V_i^+$, $\sum V_i\le\sum V_i^+$, y el lado derecho es $\ge0$, así que también acota a la parte positiva. Para la igualdad, escribe $V_i=V_i^+-V_i^-$ con $V_i^-=(-V_i)^+$. Sea $P=\sum V_i^+$ y $M=\sum V_i^-$, ambos $\ge0$. Entonces $(\sum V_i)^+=(P-M)^+$, que vale $P$ solo si $M=0$ o $P=0$: es decir, ningún valor negativo, o ninguno positivo. Para la EE se toman esperanzas en [(14.8)](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#eq:rf14-netting).
 
 ∎
 
@@ -7644,7 +7644,7 @@ $$
 \frac{E\bigl[(\sum V_i)^+\bigr]}{\sum E[V_i^+]}=\sqrt{\frac{1+(n-1)\rho}{n}} .\tag{14.9}
 $$
 
-**Demostración · [Proposición 14.14](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-razon).** La suma es normal de media cero y varianza $ns^2+n(n-1)\rho s^2=ns^2(1+(n-1)\rho)$, no negativa por la cota de $\rho$. Por [Proposición 14.5](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-normal), su EE es $s\sqrt{n(1+(n-1)\rho)}/\sqrt{2\pi}$, y la suma de las EE individuales es $ns/\sqrt{2\pi}$. La razón es la de arriba. $\blacksquare$
+**Demostración · [Proposición 14.14](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-razon).** La suma es normal de media cero y varianza $ns^2+n(n-1)\rho s^2=ns^2(1+(n-1)\rho)$, no negativa por la cota de $\rho$. Por [Proposición 14.5](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-normal), su EE es $s\sqrt{n(1+(n-1)\rho)}/\sqrt{2\pi}$, y la suma de las EE individuales es $ns/\sqrt{2\pi}$. La razón es la de arriba.
 
 ∎
 
@@ -7664,7 +7664,7 @@ $$
 
 **Proposición 14.16** (garantía sin desfase). Si la garantía se entrega al instante, $C(t)=(V(t)-H)^+$, entonces $E_c(t)=\min\bigl(V(t)^+,H\bigr)$.
 
-**Demostración · [Proposición 14.16](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-umbral).** Si $V\le H$, $C=0$ (pues $H\ge0$) y $E_c=V^+$, que no supera $H$: es $\min(V^+,H)$. Si $V>H$, $C=V-H$ y $E_c=(V-(V-H))^+=H=\min(V^+,H)$. $\blacksquare$
+**Demostración · [Proposición 14.16](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-umbral).** Si $V\le H$, $C=0$ (pues $H\ge0$) y $E_c=V^+$, que no supera $H$: es $\min(V^+,H)$. Si $V>H$, $C=V-H$ y $E_c=(V-(V-H))^+=H=\min(V^+,H)$.
 
 ∎
 
@@ -7682,7 +7682,7 @@ En la práctica hay desfase. Se piden garantías en fechas fijadas, la contrapar
 
 **Proposición 14.17** (cota con período de margen). Con $C(t)=(V(t-\delta)-H)^+$, se cumple $E_c(t)\le H+\bigl(V(t)-V(t-\delta)\bigr)^+$. Si además $H=0$ y $V(t-\delta)\ge0$, entonces $E_c(t)=(V(t)-V(t-\delta))^+$; y si $V$ es un movimiento browniano de volatilidad $s_V$, $E[(V(t)-V(t-\delta))^+]=s_V\sqrt{\delta}/\sqrt{2\pi}$.
 
-**Demostración · [Proposición 14.17](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-mpor).** Como $C\ge V(t-\delta)-H$, se tiene $V(t)-C(t)\le V(t)-V(t-\delta)+H\le H+(V(t)-V(t-\delta))^+$, y el lado derecho es $\ge0$: acota también a $E_c$. Con $H=0$ y $V(t-\delta)\ge0$, $C=V(t-\delta)$. El incremento del browniano es normal $N(0,s_V^2\delta)$, y [Proposición 14.5](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-normal) da el último valor. $\blacksquare$
+**Demostración · [Proposición 14.17](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-mpor).** Como $C\ge V(t-\delta)-H$, se tiene $V(t)-C(t)\le V(t)-V(t-\delta)+H\le H+(V(t)-V(t-\delta))^+$, y el lado derecho es $\ge0$: acota también a $E_c$. Con $H=0$ y $V(t-\delta)\ge0$, $C=V(t-\delta)$. El incremento del browniano es normal $N(0,s_V^2\delta)$, y [Proposición 14.5](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-normal) da el último valor.
 
 ∎
 
@@ -7715,7 +7715,7 @@ $$
 
 con $\mathrm{EE}^\ast(t)=E[D(t)V(t)^+]$ y una partición $0=t_0<\dots<t_m=T$.
 
-**Demostración · [Teorema 14.18](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-cva).** Condicionando en $\tau=t$, la independencia permite calcular $E[D(t)V(t)^+\mid\tau=t]=E[D(t)V(t)^+]=\mathrm{EE}^\ast(t)$. Integrando sobre la ley de $\tau$, restringida a $(0,T]$, sale la integral (la positividad permite intercambiar el orden, por Tonelli). La suma es su aproximación con la función escalonada que en cada tramo $(t_{i-1},t_i]$ toma el valor $\mathrm{EE}^\ast(t_i)$, pues $\int_{(t_{i-1},t_i]}dF=S(t_{i-1})-S(t_i)$. $\blacksquare$
+**Demostración · [Teorema 14.18](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-cva).** Condicionando en $\tau=t$, la independencia permite calcular $E[D(t)V(t)^+\mid\tau=t]=E[D(t)V(t)^+]=\mathrm{EE}^\ast(t)$. Integrando sobre la ley de $\tau$, restringida a $(0,T]$, sale la integral (la positividad permite intercambiar el orden, por Tonelli). La suma es su aproximación con la función escalonada que en cada tramo $(t_{i-1},t_i]$ toma el valor $\mathrm{EE}^\ast(t_i)$, pues $\int_{(t_{i-1},t_i]}dF=S(t_{i-1})-S(t_i)$.
 
 ∎
 
@@ -7858,7 +7858,7 @@ $$
 
 y entonces $E[p(Z_b)]=F(b)-F(a)$. El CVA es $\mathrm{LGD}\sum_iE\bigl[D(t_i)V(t_i)^+\,p_i(Z_{t_i})\bigr]$.
 
-**Demostración · [Proposición 14.19](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-wwr).** Para una constante $c$, dado $Z=z$, $P(-\rho Z+\sqrt{1-\rho^2}\varepsilon\le c\mid Z=z)=\Phi\bigl((c+\rho z)/\sqrt{1-\rho^2}\bigr)$. Como $-\rho Z+\sqrt{1-\rho^2}\varepsilon$ es normal estándar (varianza $\rho^2+1-\rho^2=1$), al promediar sobre $Z$ se obtiene $\Phi(c)$. Con $c=\Phi^{-1}(F(b))$ y $c=\Phi^{-1}(F(a))$ y restando sale $F(b)-F(a)$. La fórmula del CVA es la de [(14.11)](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#eq:rf14-cva) condicionada a $Z_{t_i}$ en cada tramo. $\blacksquare$
+**Demostración · [Proposición 14.19](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-wwr).** Para una constante $c$, dado $Z=z$, $P(-\rho Z+\sqrt{1-\rho^2}\varepsilon\le c\mid Z=z)=\Phi\bigl((c+\rho z)/\sqrt{1-\rho^2}\bigr)$. Como $-\rho Z+\sqrt{1-\rho^2}\varepsilon$ es normal estándar (varianza $\rho^2+1-\rho^2=1$), al promediar sobre $Z$ se obtiene $\Phi(c)$. Con $c=\Phi^{-1}(F(b))$ y $c=\Phi^{-1}(F(a))$ y restando sale $F(b)-F(a)$. La fórmula del CVA es la de [(14.11)](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#eq:rf14-cva) condicionada a $Z_{t_i}$ en cada tramo.
 
 ∎
 
@@ -7870,7 +7870,7 @@ Capturar la correlación adversa exactamente, con toda la cartera y todas las co
 
 **Proposición 14.20** (por qué α sería 1). Sea una cartera de $n$ contrapartes con pérdidas $\mathrm{LGD}_i\,E_i\,D_i$, donde dado el factor sistemático $Y$ los pares $(E_i,D_i)$ son independientes entre sí, las exposiciones $E_i$ son independientes de $Y$ y de los $D_i$, $P(D_i=1\mid Y)=p_i(Y)$, y ninguna contraparte pesa más que una fracción $O(1/n)$ del total. Entonces, cuando $n\to\infty$, la pérdida dividida por el total converge a la misma que con exposiciones deterministas $E[E_i]$: el capital calculado con EPE no subestima y $\alpha=1$.
 
-**Demostración · [Proposición 14.20](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-alfa).** Dado $Y$, $L_n=\sum w_iE_iD_i$ con $w_i=O(1/n)$ (suponiendo $E_i$ de varianza acotada). Su media condicional es $\sum w_i\,E[E_i]\,p_i(Y)$, por la independencia de $E_i$ y $D_i$, y su varianza condicional es a lo sumo $\sum w_i^2E[E_i^2]=O(1/n)$. Por la desigualdad de Chebyshev, $L_n$ menos su media condicional tiende a 0 en probabilidad, y esa media es exactamente la pérdida condicional de una cartera de exposiciones $E[E_i]$. $\blacksquare$
+**Demostración · [Proposición 14.20](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-alfa).** Dado $Y$, $L_n=\sum w_iE_iD_i$ con $w_i=O(1/n)$ (suponiendo $E_i$ de varianza acotada). Su media condicional es $\sum w_i\,E[E_i]\,p_i(Y)$, por la independencia de $E_i$ y $D_i$, y su varianza condicional es a lo sumo $\sum w_i^2E[E_i^2]=O(1/n)$. Por la desigualdad de Chebyshev, $L_n$ menos su media condicional tiende a 0 en probabilidad, y esa media es exactamente la pérdida condicional de una cartera de exposiciones $E[E_i]$.
 
 ∎
 
@@ -8017,7 +8017,7 @@ P(M=m,\,A)=\sum_{n\ge m}e^{-\lambda}\frac{\lambda^n}{n!}\binom{n}{m}p^m(1-p)^{n-
 =e^{-\lambda}\frac{(\lambda p)^m}{m!}P^\ast(A)\sum_{k\ge0}\frac{(\lambda(1-p))^k}{k!},
 $$
 
-donde $P^\ast(A)$ es la probabilidad de $A$ con montos independientes de ley $X\mid X\ge u$. La suma vale $e^{\lambda(1-p)}$, así que $P(M=m,A)=e^{-\lambda p}\frac{(\lambda p)^m}{m!}P^\ast(A)$. $\blacksquare$
+donde $P^\ast(A)$ es la probabilidad de $A$ con montos independientes de ley $X\mid X\ge u$. La suma vale $e^{\lambda(1-p)}$, así que $P(M=m,A)=e^{-\lambda p}\frac{(\lambda p)^m}{m!}P^\ast(A)$.
 
 ∎
 
@@ -8081,7 +8081,7 @@ $$
 \ell(\mu,\sigma)=-\sum_{i=1}^n\frac{(y_i-\mu)^2}{2\sigma^2}-n\ln\sigma-n\ln\Phi\Bigl(\frac{\mu-\ln u}{\sigma}\Bigr)+\text{constante}.\tag{15.5}
 $$
 
-**Demostración · [Teorema 15.4](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-verosimilitud).** Para $x\ge u$, $P(X\le x\mid X\ge u)=\frac{F_\theta(x)-F_\theta(u)}{1-F_\theta(u)}$; derivando, la densidad condicionada es $f_\theta(x)/[1-F_\theta(u)]$. La log-verosimilitud de la muestra es la suma de sus logaritmos. Para la lognormal, $f(x)=\frac{1}{x\sigma\sqrt{2\pi}}e^{-(\ln x-\mu)^2/2\sigma^2}$ y $1-F(u)=1-\Phi\bigl(\frac{\ln u-\mu}{\sigma}\bigr)=\Phi\bigl(\frac{\mu-\ln u}{\sigma}\bigr)$. Los términos $-\ln x_i$ y $-\frac12\ln2\pi$ no dependen de $(\mu,\sigma)$. $\blacksquare$
+**Demostración · [Teorema 15.4](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-verosimilitud).** Para $x\ge u$, $P(X\le x\mid X\ge u)=\frac{F_\theta(x)-F_\theta(u)}{1-F_\theta(u)}$; derivando, la densidad condicionada es $f_\theta(x)/[1-F_\theta(u)]$. La log-verosimilitud de la muestra es la suma de sus logaritmos. Para la lognormal, $f(x)=\frac{1}{x\sigma\sqrt{2\pi}}e^{-(\ln x-\mu)^2/2\sigma^2}$ y $1-F(u)=1-\Phi\bigl(\frac{\ln u-\mu}{\sigma}\bigr)=\Phi\bigl(\frac{\mu-\ln u}{\sigma}\bigr)$. Los términos $-\ln x_i$ y $-\frac12\ln2\pi$ no dependen de $(\mu,\sigma)$.
 
 ∎
 
@@ -8221,7 +8221,7 @@ Cada término tiende a $n$ por (i). Por (ii) está dominado por $e^{-\lambda}\fr
 
 **Cuantil.** Sea $t=1-\alpha$ y $x_t=\operatorname{VaR}_\alpha(S)$. Como $X$ es continua, $S$ lo es en $(0,\infty)$, y para $t<1-e^{-\lambda}$ se tiene $P(S>x_t)=t$; además $x_t\to\infty$ cuando $t\to0$. Por la primera parte, $t=\bar F(x_t)\,r_t$ con $r_t\to\lambda$. Entonces $x_t=y(t/r_t)=y\bigl(\tfrac t\lambda\cdot\tfrac{\lambda}{r_t}\bigr)$ con $\lambda/r_t\to1$, y la condición, con $s=t/\lambda$, da $x_t/y(t/\lambda)\to1$.
 
-**Las dos leyes.** Para la lognormal, $y(s)=e^{\mu+\sigma z(s)}$ con $z(s)=\Phi^{-1}(1-s)$, y $z'(s)=-1/\phi(z(s))$. La desigualdad de Mills, $1-\Phi(z)\le\phi(z)/z$, da $\phi(z(v))\ge v\,z(v)$. Entonces $|z(sc)-z(s)|\le\bigl|\int_s^{sc}\frac{dv}{v\,z(v)}\bigr|\le\frac{|\ln c|}{\min z}$, con el mínimo tomado entre $s$ y $sc$. Si $c\to1$ y $s\to0$, el mínimo crece sin cota y $\ln c\to0$: el cociente $y(sc)/y(s)\to1$. Para la GPD, $y(s)=t_0+\frac{\beta}{\xi}\bigl[(s/s_0)^{-\xi}-1\bigr]$, y $y(sc)/y(s)\to c^{-\xi}\to1$ cuando $c\to1$. $\blacksquare$
+**Las dos leyes.** Para la lognormal, $y(s)=e^{\mu+\sigma z(s)}$ con $z(s)=\Phi^{-1}(1-s)$, y $z'(s)=-1/\phi(z(s))$. La desigualdad de Mills, $1-\Phi(z)\le\phi(z)/z$, da $\phi(z(v))\ge v\,z(v)$. Entonces $|z(sc)-z(s)|\le\bigl|\int_s^{sc}\frac{dv}{v\,z(v)}\bigr|\le\frac{|\ln c|}{\min z}$, con el mínimo tomado entre $s$ y $sc$. Si $c\to1$ y $s\to0$, el mínimo crece sin cota y $\ln c\to0$: el cociente $y(sc)/y(s)\to1$. Para la GPD, $y(s)=t_0+\frac{\beta}{\xi}\bigl[(s/s_0)^{-\xi}-1\bigr]$, y $y(sc)/y(s)\to c^{-\xi}\to1$ cuando $c\to1$.
 
 ∎
 
@@ -8249,7 +8249,7 @@ $$
 
 **Proposición 15.8** (escenario en una lognormal). Con $\lambda d>1$ y $z=\Phi^{-1}\bigl(1-\tfrac{1}{\lambda d}\bigr)$, la ecuación [(15.8)](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#eq:rf15-escenario) se resuelve con $\mu=\ln x-\sigma z$ si se fija $\sigma$, y con $\sigma=(\ln x-\mu)/z$ si se fija $\mu<\ln x$ y $z>0$.
 
-**Demostración · [Proposición 15.8](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-escenario-ln).** $\bar F(x)=1-\Phi\bigl(\frac{\ln x-\mu}{\sigma}\bigr)=\frac{1}{\lambda d}$ equivale a $\frac{\ln x-\mu}{\sigma}=z$ porque $\Phi$ es estrictamente creciente. Se despeja $\mu$ o $\sigma$; la segunda es positiva si $\ln x>\mu$ y $z>0$. $\blacksquare$
+**Demostración · [Proposición 15.8](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-escenario-ln).** $\bar F(x)=1-\Phi\bigl(\frac{\ln x-\mu}{\sigma}\bigr)=\frac{1}{\lambda d}$ equivale a $\frac{\ln x-\mu}{\sigma}=z$ porque $\Phi$ es estrictamente creciente. Se despeja $\mu$ o $\sigma$; la segunda es positiva si $\ln x>\mu$ y $z>0$.
 
 ∎
 
@@ -8261,7 +8261,7 @@ $$
 Z\,\bar y+(1-Z)\,m_0,\qquad Z=\frac{n}{n+\sigma^2/\tau^2}.\tag{15.9}
 $$
 
-**Demostración · [Teorema 15.9](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-conjugadas).** (a) La posterior es proporcional a $\lambda^{a-1}e^{-b\lambda}\cdot\frac{(\lambda T)^n}{n!}e^{-\lambda T}\propto\lambda^{a+n-1}e^{-(b+T)\lambda}$. (b) El exponente de la posterior es $-\frac{(\mu-m_0)^2}{2\tau^2}-\sum_i\frac{(y_i-\mu)^2}{2\sigma^2}$. Como función de $\mu$ es una parábola: el coeficiente de $\mu^2$ es $-\frac12\bigl(\tau^{-2}+n\sigma^{-2}\bigr)$ y el de $\mu$, $m_0\tau^{-2}+n\bar y\sigma^{-2}$. Completando el cuadrado, es normal con precisión $P=\tau^{-2}+n\sigma^{-2}$ y media $(m_0\tau^{-2}+n\bar y\sigma^{-2})/P$. Multiplicando numerador y denominador por $\sigma^2$ sale [(15.9)](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#eq:rf15-credibilidad). $\blacksquare$
+**Demostración · [Teorema 15.9](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-conjugadas).** (a) La posterior es proporcional a $\lambda^{a-1}e^{-b\lambda}\cdot\frac{(\lambda T)^n}{n!}e^{-\lambda T}\propto\lambda^{a+n-1}e^{-(b+T)\lambda}$. (b) El exponente de la posterior es $-\frac{(\mu-m_0)^2}{2\tau^2}-\sum_i\frac{(y_i-\mu)^2}{2\sigma^2}$. Como función de $\mu$ es una parábola: el coeficiente de $\mu^2$ es $-\frac12\bigl(\tau^{-2}+n\sigma^{-2}\bigr)$ y el de $\mu$, $m_0\tau^{-2}+n\bar y\sigma^{-2}$. Completando el cuadrado, es normal con precisión $P=\tau^{-2}+n\sigma^{-2}$ y media $(m_0\tau^{-2}+n\bar y\sigma^{-2})/P$. Multiplicando numerador y denominador por $\sigma^2$ sale [(15.9)](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#eq:rf15-credibilidad).
 
 ∎
 
@@ -8285,13 +8285,13 @@ Cada celda tiene su $S_c$, y el banco necesita el total $S=\sum_c S_c$. La respu
 
 **Teorema 15.11** (el VaR de una suma comonótona). Si $S_1,\dots,S_C$ son comonótonas, $\operatorname{VaR}_\alpha(S)=\sum_c\operatorname{VaR}_\alpha(S_c)$.
 
-**Demostración · [Teorema 15.11](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-suma-com).** $S=g(U)$ con $g=\sum_c q_c$, no decreciente y continua por la izquierda (lo son los cuantiles). Para $g$ así, $\{u:g(u)\le x\}$ es un intervalo $(0,u_x]$ (con extremos según corresponda), y $g(u)\le x$ equivale a $u\le u_x$, luego $P(g(U)\le x)=u_x$. El menor $x$ con $u_x\ge\alpha$ es $g(\alpha)$: si $x\ge g(\alpha)$, entonces $u_x\ge\alpha$; si $u_x\ge\alpha$, entonces $g(\alpha)\le g(u_x)\le x$. $\blacksquare$
+**Demostración · [Teorema 15.11](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-suma-com).** $S=g(U)$ con $g=\sum_c q_c$, no decreciente y continua por la izquierda (lo son los cuantiles). Para $g$ así, $\{u:g(u)\le x\}$ es un intervalo $(0,u_x]$ (con extremos según corresponda), y $g(u)\le x$ equivale a $u\le u_x$, luego $P(g(U)\le x)=u_x$. El menor $x$ con $u_x\ge\alpha$ es $g(\alpha)$: si $x\ge g(\alpha)$, entonces $u_x\ge\alpha$; si $u_x\ge\alpha$, entonces $g(\alpha)\le g(u_x)\le x$.
 
 ∎
 
 **Teorema 15.12** (suma de Poisson compuestas independientes). Si las $S_c$ son independientes, Poisson $\lambda_c$ con severidad $F_c$, entonces $S$ es Poisson compuesta con $\lambda=\sum_c\lambda_c$ y severidad $F=\sum_c(\lambda_c/\lambda)F_c$.
 
-**Demostración · [Teorema 15.12](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-suma-ind).** La función característica de $S_c$ es $\exp\{\lambda_c(\varphi_c(t)-1)\}$, con $\varphi_c$ la de la severidad. Por independencia, la de $S$ es $\exp\bigl\{\sum_c\lambda_c(\varphi_c(t)-1)\bigr\}=\exp\{\lambda(\varphi(t)-1)\}$ con $\varphi=\sum_c(\lambda_c/\lambda)\varphi_c$, que es la característica de la mezcla $F$. $\blacksquare$
+**Demostración · [Teorema 15.12](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-suma-ind).** La función característica de $S_c$ es $\exp\{\lambda_c(\varphi_c(t)-1)\}$, con $\varphi_c$ la de la severidad. Por independencia, la de $S$ es $\exp\bigl\{\sum_c\lambda_c(\varphi_c(t)-1)\bigr\}=\exp\{\lambda(\varphi(t)-1)\}$ con $\varphi=\sum_c(\lambda_c/\lambda)\varphi_c$, que es la característica de la mezcla $F$.
 
 ∎
 
@@ -8329,7 +8329,7 @@ $$
 
 La PERT de parámetros $(a,m,c)$ tiene media $(a+4m+c)/6$.
 
-**Demostración · [Teorema 15.13](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-fair).** Los eventos son los intentos que prosperan: por [Proposición 15.2](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-adelgazamiento) (marca «éxito» con probabilidad $v$ en lugar de «supera $u$») su número es $\mathrm{Poisson}(\tau v)$ y sus costos son independientes de ese número, que es justo [(15.1)](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#eq:rf15-compuesta). Con [(15.2)](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#eq:rf15-momentos), $E[S]=\tau v\,E[X]$ y, por independencia, $E[X]=E[P]+E[B]E[Q]=E[P]+\pi E[Q]$. Para la PERT: la media de una beta $(\alpha,\beta)$ es $\alpha/(\alpha+\beta)$ y $\alpha+\beta=2+4=6$. La media en $[a,c]$ es $a+(c-a)\alpha/6=a+\frac{(c-a)+4(m-a)}{6}=\frac{a+4m+c}{6}$. $\blacksquare$
+**Demostración · [Teorema 15.13](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-fair).** Los eventos son los intentos que prosperan: por [Proposición 15.2](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#rf15-adelgazamiento) (marca «éxito» con probabilidad $v$ en lugar de «supera $u$») su número es $\mathrm{Poisson}(\tau v)$ y sus costos son independientes de ese número, que es justo [(15.1)](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#eq:rf15-compuesta). Con [(15.2)](https://aaramirez.github.io/mate-riesgo-financiero/15-riesgo-operacional.html#eq:rf15-momentos), $E[S]=\tau v\,E[X]$ y, por independencia, $E[X]=E[P]+E[B]E[Q]=E[P]+\pi E[Q]$. Para la PERT: la media de una beta $(\alpha,\beta)$ es $\alpha/(\alpha+\beta)$ y $\alpha+\beta=2+4=6$. La media en $[a,c]$ es $a+(c-a)\alpha/6=a+\frac{(c-a)+4(m-a)}{6}=\frac{a+4m+c}{6}$.
 
 ∎
 
@@ -8622,7 +8622,7 @@ Con las cifras del banco, y sin renovar ningún crédito que vence, las tres vis
 
 **Proposición 16.4** (supuestos más severos no alargan el horizonte). Sean dos juegos de flujos con brechas $g_j$ y $g'_j$ tales que $G'_j\le G_j$ en todas las bandas. Entonces el horizonte de supervivencia $\tau'$ no es posterior a $\tau$.
 
-**Demostración · [Proposición 16.4](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-horizonte).** Si $\tau$ existe, $G_\tau<0$, luego $G'_\tau\le G_\tau<0$: la primera banda con $G'<0$ es, a lo sumo, $\tau$. Si $\tau$ no existe, no hay nada que probar. $\blacksquare$
+**Demostración · [Proposición 16.4](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-horizonte).** Si $\tau$ existe, $G_\tau<0$, luego $G'_\tau\le G_\tau<0$: la primera banda con $G'<0$ es, a lo sumo, $\tau$. Si $\tau$ no existe, no hay nada que probar.
 
 ∎
 
@@ -8664,7 +8664,7 @@ $$
 \frac{\partial\ln D}{\partial k}=\frac1k-\frac1{k+y}-\frac1{k+y-cy}\le\frac1k-\frac{2}{k+y}=\frac{y-k}{k(k+y)},
 $$
 
-porque $k+y-cy\le k+y$. El lado derecho es $\le0$ si $k\ge y$. $\blacksquare$
+porque $k+y-cy\le k+y$. El lado derecho es $\le0$ si $k\ge y$.
 
 ∎
 
@@ -8699,7 +8699,7 @@ La brecha del banco, en M, es:
 
 **Proposición 16.8** (de dónde salen las dos fórmulas). Con balance constante y la convención de [Definición 16.7](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-reprecio), las expresiones [(16.2)](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#eq:rf16-nii-eve) son el cambio de los intereses de los próximos 12 meses y el cambio del valor presente.
 
-**Demostración · [Proposición 16.8](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-formulas).** Para el margen, con balance constante, el saldo $g_j$ gana la tasa vieja hasta $t_j$ y la tasa nueva durante lo que queda del año, $1-t_j$ si $t_j<1$, y nada si $t_j\ge1$. Su interés cambia en $g_j\,\delta(t_j)(1-t_j)^+$; los pasivos restan con el mismo argumento, y sumar da el cambio total. La segunda: el saldo $g_j$ es $CF_je^{-y_jt_j}$, con $CF_j$ su flujo en $t_j$ e $y_j$ la tasa base. Con la tasa $y_j+\delta(t_j)$ pasa a valer $g_je^{-\delta(t_j)t_j}$. $\blacksquare$
+**Demostración · [Proposición 16.8](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-formulas).** Para el margen, con balance constante, el saldo $g_j$ gana la tasa vieja hasta $t_j$ y la tasa nueva durante lo que queda del año, $1-t_j$ si $t_j<1$, y nada si $t_j\ge1$. Su interés cambia en $g_j\,\delta(t_j)(1-t_j)^+$; los pasivos restan con el mismo argumento, y sumar da el cambio total. La segunda: el saldo $g_j$ es $CF_je^{-y_jt_j}$, con $CF_j$ su flujo en $t_j$ e $y_j$ la tasa base. Con la tasa $y_j+\delta(t_j)$ pasa a valer $g_je^{-\delta(t_j)t_j}$.
 
 ∎
 
@@ -8709,7 +8709,7 @@ Con $+200$ pb paralelos, $\Delta\mathrm{NII}=+2{,}13$ M y $\Delta\mathrm{EVE}=-4
 
 **Proposición 16.9** (cuándo se mueven en sentidos opuestos). Para un choque paralelo pequeño $\delta$, $\Delta\mathrm{NII}$ y $\Delta\mathrm{EVE}$ tienen signos opuestos si y solo si $AB>0$, donde $A=\sum_jg_j(1-t_j)^+$ y $B=\sum_jg_jt_j$ se suponen los dos distintos de cero.
 
-**Demostración · [Proposición 16.9](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-signos).** Por [(16.2)](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#eq:rf16-nii-eve), $\Delta\mathrm{NII}=\delta A$ exactamente. Además $\Delta\mathrm{EVE}(0)=0$ y su derivada en $\delta=0$ es $-\sum_jg_jt_j=-B$, de modo que $\Delta\mathrm{EVE}=-\delta B+o(\delta)$. El producto es $-\delta^2AB+o(\delta^2)$, negativo para $\delta$ pequeño si $AB>0$ y positivo si $AB<0$. $\blacksquare$
+**Demostración · [Proposición 16.9](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-signos).** Por [(16.2)](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#eq:rf16-nii-eve), $\Delta\mathrm{NII}=\delta A$ exactamente. Además $\Delta\mathrm{EVE}(0)=0$ y su derivada en $\delta=0$ es $-\sum_jg_jt_j=-B$, de modo que $\Delta\mathrm{EVE}=-\delta B+o(\delta)$. El producto es $-\delta^2AB+o(\delta^2)$, negativo para $\delta$ pequeño si $AB>0$ y positivo si $AB<0$.
 
 ∎
 
@@ -8735,13 +8735,13 @@ $$
 \begin{gathered}\Delta\mathrm{EVE}=-K_1\,\delta+\tfrac12K_2\,\delta^2+R_3,\\ |R_3|\le\frac{|\delta|^3}{6}\sum_j|g_j|\,t_j^3e^{|\delta|t_j}.\end{gathered}\tag{16.3}
 $$
 
-**Demostración · [Teorema 16.11](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-duracion).** $f(\delta)=\Delta\mathrm{EVE}=\sum_jg_j(e^{-\delta t_j}-1)$ es infinitamente derivable, con $f(0)=0$, $f'(0)=-\sum_jg_jt_j$ y $f''(0)=\sum_jg_jt_j^2$. Como $g_j$ es activos menos pasivos de la banda, la primera suma es $D_AA-D_LL=K_1$ y la segunda, $K_2$. El teorema de Taylor con resto de Lagrange da [(16.3)](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#eq:rf16-taylor) con $R_3=\tfrac{\delta^3}{6}f'''(\xi)$ para un $\xi$ entre 0 y $\delta$, y $f'''(\xi)=-\sum_jg_jt_j^3e^{-\xi t_j}$, cuyo valor absoluto no pasa de $\sum|g_j|t_j^3e^{|\delta|t_j}$. $\blacksquare$
+**Demostración · [Teorema 16.11](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-duracion).** $f(\delta)=\Delta\mathrm{EVE}=\sum_jg_j(e^{-\delta t_j}-1)$ es infinitamente derivable, con $f(0)=0$, $f'(0)=-\sum_jg_jt_j$ y $f''(0)=\sum_jg_jt_j^2$. Como $g_j$ es activos menos pasivos de la banda, la primera suma es $D_AA-D_LL=K_1$ y la segunda, $K_2$. El teorema de Taylor con resto de Lagrange da [(16.3)](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#eq:rf16-taylor) con $R_3=\tfrac{\delta^3}{6}f'''(\xi)$ para un $\xi$ entre 0 y $\delta$, y $f'''(\xi)=-\sum_jg_jt_j^3e^{-\xi t_j}$, cuyo valor absoluto no pasa de $\sum|g_j|t_j^3e^{|\delta|t_j}$.
 
 ∎
 
 **Corolario 16.12** (inmunizar no es igualar duraciones). El patrimonio es insensible en primer orden si $K_1=0$, es decir, si $D_L=D_A\,A/L$. La **duración del patrimonio** es $D_E=K_1/E$.
 
-**Demostración · [Corolario 16.12](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-inmunizacion).** $K_1=D_AA-D_LL=0$ equivale a $D_L=D_AA/L$. Como $\Delta E/E\approx-K_1\delta/E$, la duración de $E$ es $K_1/E$. $\blacksquare$
+**Demostración · [Corolario 16.12](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-inmunizacion).** $K_1=D_AA-D_LL=0$ equivale a $D_L=D_AA/L$. Como $\Delta E/E\approx-K_1\delta/E$, la duración de $E$ es $K_1/E$.
 
 ∎
 
@@ -8786,7 +8786,7 @@ El peor para el valor es el **empinamiento**: −51,20 M, el 28,4 % del CET1. Pa
 
 **Proposición 16.14** (los escenarios se combinan en primer orden). Para choques pequeños, $\Delta\mathrm{EVE}\approx-\sum_jg_jt_j\,\delta(t_j)$, lineal en $\delta$. En particular, el efecto del empinamiento es $-0{,}65$ veces el del corto al alza más $0{,}9$ veces el del largo al alza, hasta términos de segundo orden.
 
-**Demostración · [Proposición 16.14](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-linealidad).** $\Delta\mathrm{EVE}(\delta)=\sum_jg_j(e^{-\delta_jt_j}-1)$, con $\delta_j=\delta(t_j)$. Cada término es $-\delta_jt_j+O(\delta_j^2t_j^2)$, de modo que la suma es lineal salvo un resto cuadrático. El empinamiento es la combinación $-0{,}65\,\delta_{\text{corto}}+0{,}9\,\delta_{\text{largo}}$, y la parte lineal respeta la combinación. $\blacksquare$
+**Demostración · [Proposición 16.14](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-linealidad).** $\Delta\mathrm{EVE}(\delta)=\sum_jg_j(e^{-\delta_jt_j}-1)$, con $\delta_j=\delta(t_j)$. Cada término es $-\delta_jt_j+O(\delta_j^2t_j^2)$, de modo que la suma es lineal salvo un resto cuadrático. El empinamiento es la combinación $-0{,}65\,\delta_{\text{corto}}+0{,}9\,\delta_{\text{largo}}$, y la parte lineal respeta la combinación.
 
 ∎
 
@@ -8913,7 +8913,7 @@ $$
 
 La convexidad es negativa si y solo si $\lambda'(c)<-1$.
 
-**Demostración · [Teorema 16.16](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-convexidad-negativa).** Escribe $V=1+(c-y)\,q(y)$ con $q=1/(y+\lambda(y))$, porque $(c+\lambda)/(y+\lambda)=1+(c-y)/(y+\lambda)$. Entonces $V'=-q+(c-y)q'$ y $V''=-2q'+(c-y)q''$. En $y=c$ se anulan los términos con $(c-y)$: $V'(c)=-q(c)$ y $V''(c)=-2q'(c)$. Como $q'=-(1+\lambda')/(y+\lambda)^2$, resulta [(16.5)](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#eq:rf16-convex). El signo de $V''(c)$ es el de $1+\lambda'(c)$. $\blacksquare$
+**Demostración · [Teorema 16.16](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-convexidad-negativa).** Escribe $V=1+(c-y)\,q(y)$ con $q=1/(y+\lambda(y))$, porque $(c+\lambda)/(y+\lambda)=1+(c-y)/(y+\lambda)$. Entonces $V'=-q+(c-y)q'$ y $V''=-2q'+(c-y)q''$. En $y=c$ se anulan los términos con $(c-y)$: $V'(c)=-q(c)$ y $V''(c)=-2q'(c)$. Como $q'=-(1+\lambda')/(y+\lambda)^2$, resulta [(16.5)](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#eq:rf16-convex). El signo de $V''(c)$ es el de $1+\lambda'(c)$.
 
 ∎
 
@@ -8955,7 +8955,7 @@ Resulta: salidas 181, entradas 60, $\mathrm{LCR}=260/121=214{,}9\,\%$, y $\mathr
 
 **Proposición 16.18** (cuánto pesa cada supuesto). Con $N=O-\min(I,0{,}75O)$ las salidas netas, si el tope de las entradas no actúa ($I<0{,}75\,O$), $\partial\,\mathrm{LCR}/\partial w_i=-\mathrm{LCR}\cdot B_i/N$; si actúa, $N=0{,}25\,O$ y la derivada es $-\mathrm{LCR}\cdot 0{,}25B_i/N$. En el NSFR, $\partial\,\mathrm{NSFR}/\partial a_i=F_i/\sum_kr_kA_k$.
 
-**Demostración · [Proposición 16.18](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-sensibilidad).** $\mathrm{LCR}=\mathrm{HQLA}/N$, luego $\partial\mathrm{LCR}/\partial w_i=-(\mathrm{HQLA}/N^2)\,\partial N/\partial w_i$. Sin tope, $\partial N/\partial w_i=B_i$; con tope, $0{,}25B_i$. En el NSFR el denominador no depende de $a_i$ y el numerador es lineal en él. $\blacksquare$
+**Demostración · [Proposición 16.18](https://aaramirez.github.io/mate-riesgo-financiero/16-liquidez-y-balance.html#rf16-sensibilidad).** $\mathrm{LCR}=\mathrm{HQLA}/N$, luego $\partial\mathrm{LCR}/\partial w_i=-(\mathrm{HQLA}/N^2)\,\partial N/\partial w_i$. Sin tope, $\partial N/\partial w_i=B_i$; con tope, $0{,}25B_i$. En el NSFR el denominador no depende de $a_i$ y el numerador es lineal en él.
 
 ∎
 
@@ -9114,7 +9114,7 @@ $$
 
 **Teorema 17.3** (el VaR es aditivo para pérdidas comonótonas). Si $L_1,\dots,L_d$ son comonótonas, $\operatorname{VaR}_\alpha\bigl(\sum_iL_i\bigr)=\sum_i\operatorname{VaR}_\alpha(L_i)$, es decir, $\mathcal D=0$. Lo mismo vale para el ES.
 
-**Demostración · [Teorema 17.3](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-suma).** Sea $g(u)=\sum_iF_i^{-1}(u)$. Cada cuantil es no decreciente y continuo por la izquierda, luego $g$ también. Para una función así, $g(U)\le g(\alpha)$ siempre que $U\le\alpha$, de modo que $P(g(U)\le g(\alpha))\ge\alpha$. Si $y<g(\alpha)$, la continuidad por la izquierda da un $u<\alpha$ con $g(u)>y$, así que $P(g(U)\le y)\le u<\alpha$. Por tanto el cuantil $\alpha$ de $g(U)$ es $g(\alpha)=\sum_i\operatorname{VaR}_\alpha(L_i)$. El ES es el promedio de $\operatorname{VaR}_u$ para $u\in(\alpha,1)$, y el promedio de una suma es la suma de los promedios. $\blacksquare$
+**Demostración · [Teorema 17.3](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-suma).** Sea $g(u)=\sum_iF_i^{-1}(u)$. Cada cuantil es no decreciente y continuo por la izquierda, luego $g$ también. Para una función así, $g(U)\le g(\alpha)$ siempre que $U\le\alpha$, de modo que $P(g(U)\le g(\alpha))\ge\alpha$. Si $y<g(\alpha)$, la continuidad por la izquierda da un $u<\alpha$ con $g(u)>y$, así que $P(g(U)\le y)\le u<\alpha$. Por tanto el cuantil $\alpha$ de $g(U)$ es $g(\alpha)=\sum_i\operatorname{VaR}_\alpha(L_i)$. El ES es el promedio de $\operatorname{VaR}_u$ para $u\in(\alpha,1)$, y el promedio de una suma es la suma de los promedios.
 
 ∎
 
@@ -9144,7 +9144,7 @@ El banco usa $\rho=0{,}5$ entre mercado y crédito, y $0{,}2$ de cada uno con op
 
 **Teorema 17.5** (la raíz es exacta para pérdidas normales conjuntas). Sea $L=(L_1,\dots,L_d)$ normal multivariante de media 0 y correlación $R$, $\alpha>\tfrac12$ y $k_i=\operatorname{VaR}_\alpha(L_i)$. Entonces $\operatorname{VaR}_\alpha(S)=\sqrt{k^\top Rk}$, y lo mismo ocurre con el ES.
 
-**Demostración · [Teorema 17.5](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-exacta).** Sea $\sigma_i$ la desviación de $L_i$. Entonces $k_i=\sigma_i z_\alpha$ con $z_\alpha=\Phi^{-1}(\alpha)>0$. La suma es normal de media 0 y varianza $\mathbf 1^\top\Sigma\mathbf 1=\sum_{i,j}\rho_{ij}\sigma_i\sigma_j$. Luego $\operatorname{VaR}_\alpha(S)=z_\alpha\sqrt{\sum\rho_{ij}\sigma_i\sigma_j}=\sqrt{\sum\rho_{ij}k_ik_j}$. Para el ES cambia $z_\alpha$ por $\phi(z_\alpha)/(1-\alpha)$, que también es común a todos los $i$. $\blacksquare$
+**Demostración · [Teorema 17.5](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-exacta).** Sea $\sigma_i$ la desviación de $L_i$. Entonces $k_i=\sigma_i z_\alpha$ con $z_\alpha=\Phi^{-1}(\alpha)>0$. La suma es normal de media 0 y varianza $\mathbf 1^\top\Sigma\mathbf 1=\sum_{i,j}\rho_{ij}\sigma_i\sigma_j$. Luego $\operatorname{VaR}_\alpha(S)=z_\alpha\sqrt{\sum\rho_{ij}\sigma_i\sigma_j}=\sqrt{\sum\rho_{ij}k_ik_j}$. Para el ES cambia $z_\alpha$ por $\phi(z_\alpha)/(1-\alpha)$, que también es común a todos los $i$.
 
 ∎
 
@@ -9215,7 +9215,7 @@ La idea para calcularlo: el peor VaR solo depende de la cola superior de cada ri
 
 **Proposición 17.7** (el ES marginal acota el peor VaR). Para cualquier dependencia entre $L_1,\dots,L_d$ con media finita, $\operatorname{VaR}_\alpha(S)\le\sum_i\operatorname{ES}_\alpha(L_i)$.
 
-**Demostración · [Proposición 17.7](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-cota-es).** El ES es el promedio de los VaR de niveles $u>\alpha$, así que $\operatorname{VaR}_\alpha(S)\le\operatorname{ES}_\alpha(S)$. El ES es subaditivo, luego $\operatorname{ES}_\alpha(S)\le\sum_i\operatorname{ES}_\alpha(L_i)$. $\blacksquare$
+**Demostración · [Proposición 17.7](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-cota-es).** El ES es el promedio de los VaR de niveles $u>\alpha$, así que $\operatorname{VaR}_\alpha(S)\le\operatorname{ES}_\alpha(S)$. El ES es subaditivo, luego $\operatorname{ES}_\alpha(S)\le\sum_i\operatorname{ES}_\alpha(L_i)$.
 
 ∎
 
@@ -9266,7 +9266,7 @@ La proporcional cumple la suma pero no distingue: rebaja un 21,3 % a todos, aunq
 
 **Teorema 17.10** (Euler). Si $r$ es homogénea de grado uno y diferenciable en $w$, entonces $r(w)=\sum_iw_i\,\partial r/\partial w_i(w)$.
 
-**Demostración · [Teorema 17.10](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-euler).** Sea $h(t)=r(tw)$ para $t>0$. Por homogeneidad, $h(t)=t\,r(w)$, así que $h'(1)=r(w)$. Por la regla de la cadena, $h'(1)=\nabla r(w)\cdot w=\sum_iw_i\,\partial_ir(w)$. Las dos expresiones son iguales. $\blacksquare$
+**Demostración · [Teorema 17.10](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-euler).** Sea $h(t)=r(tw)$ para $t>0$. Por homogeneidad, $h(t)=t\,r(w)$, así que $h'(1)=r(w)$. Por la regla de la cadena, $h'(1)=\nabla r(w)\cdot w=\sum_iw_i\,\partial_ir(w)$. Las dos expresiones son iguales.
 
 ∎
 
@@ -9294,13 +9294,13 @@ $$
 \int f\bigl(x,q-wx\bigr)\,\bigl(q'(w)-x\bigr)\,dx=0,
 $$
 
-de donde $q'(w)=\int x f(x,q-wx)\,dx\big/\int f(x,q-wx)\,dx$. El denominador es $f_S(q)$, y el cociente es la definición de $E[X\mid S=q]$. $\blacksquare$
+de donde $q'(w)=\int x f(x,q-wx)\,dx\big/\int f(x,q-wx)\,dx$. El denominador es $f_S(q)$, y el cociente es la definición de $E[X\mid S=q]$.
 
 ∎
 
 **Corolario 17.12** (contribución al ES). Con las mismas hipótesis, $\displaystyle\frac{\partial}{\partial w_i}\operatorname{ES}_\alpha(S(w))=E\bigl[X_i\mid S(w)\ge\operatorname{VaR}_\alpha(S(w))\bigr]$.
 
-**Demostración · [Corolario 17.12](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-contrib-es).** $\operatorname{ES}_\alpha=\frac1{1-\alpha}\int_\alpha^1q_u(w)\,du$. Derivando dentro de la integral y usando [Teorema 17.11](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-contrib-var), $\partial_i\operatorname{ES}_\alpha=\frac1{1-\alpha}\int_\alpha^1E[X_i\mid S=q_u]\,du$. Con el cambio $u=F_S(s)$, $du=f_S(s)\,ds$, queda $\frac1{1-\alpha}\int_{q_\alpha}^\infty E[X_i\mid S=s]f_S(s)\,ds=E[X_i\mid S\ge q_\alpha]$. $\blacksquare$
+**Demostración · [Corolario 17.12](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-contrib-es).** $\operatorname{ES}_\alpha=\frac1{1-\alpha}\int_\alpha^1q_u(w)\,du$. Derivando dentro de la integral y usando [Teorema 17.11](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-contrib-var), $\partial_i\operatorname{ES}_\alpha=\frac1{1-\alpha}\int_\alpha^1E[X_i\mid S=q_u]\,du$. Con el cambio $u=F_S(s)$, $du=f_S(s)\,ds$, queda $\frac1{1-\alpha}\int_{q_\alpha}^\infty E[X_i\mid S=s]f_S(s)\,ds=E[X_i\mid S\ge q_\alpha]$.
 
 ∎
 
@@ -9310,7 +9310,7 @@ Falta explicar por qué Euler «premia la diversificación». La clave es la **s
 
 **Proposición 17.13** (incremental ≤ Euler ≤ aislado). Si $r$ es convexa, homogénea de grado uno y diferenciable en $w$, entonces $K-r(w-w_ie_i)\le w_i\,\partial_ir(w)\le r(w_ie_i)$.
 
-**Demostración · [Proposición 17.13](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-orden).** La convexidad dice que la función está por encima de sus planos tangentes: $r(v)\ge r(w)+\nabla r(w)\cdot(v-w)$, y por [Teorema 17.10](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-euler), $r(w)=\nabla r(w)\cdot w$, así que $r(v)\ge\nabla r(w)\cdot v$. Con $v=w_ie_i$ sale la segunda desigualdad. Con $v=w-w_ie_i$, $r(w-w_ie_i)\ge r(w)-w_i\partial_ir(w)$, que es la primera. $\blacksquare$
+**Demostración · [Proposición 17.13](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-orden).** La convexidad dice que la función está por encima de sus planos tangentes: $r(v)\ge r(w)+\nabla r(w)\cdot(v-w)$, y por [Teorema 17.10](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-euler), $r(w)=\nabla r(w)\cdot w$, así que $r(v)\ge\nabla r(w)\cdot v$. Con $v=w_ie_i$ sale la segunda desigualdad. Con $v=w-w_ie_i$, $r(w-w_ie_i)\ge r(w)-w_i\partial_ir(w)$, que es la primera.
 
 ∎
 
@@ -9346,7 +9346,7 @@ Con Euler, tesorería rinde un 22,4 %, personas un 19,7 % y empresas un 10,9 %; 
 
 **Teorema 17.14** (Euler es compatible con la mejora del RAROC). Sean $\mu_i>0$ el resultado por unidad de tamaño del negocio $i$, $M(w)=\sum_iw_i\mu_i$ y $\mathrm{RAROC}(w)=M(w)/r(w)$, con $\partial_ir(w)>0$. Entonces $\partial\,\mathrm{RAROC}/\partial w_i>0$ si y solo si $\mu_i/\partial_ir(w)>\mathrm{RAROC}(w)$, es decir, si el RAROC de Euler del negocio supera al del banco.
 
-**Demostración · [Teorema 17.14](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-compatible).** Por la regla del cociente, $\partial_i\mathrm{RAROC}=(\mu_i\,r-M\,\partial_ir)/r^2=\frac{\partial_ir}{r}\bigl(\mu_i/\partial_ir-M/r\bigr)$. Como $r>0$ y $\partial_ir>0$, el signo es el del paréntesis. Y $\mu_i/\partial_ir=w_i\mu_i/(w_i\partial_ir)$ es el RAROC del negocio con capital de Euler. $\blacksquare$
+**Demostración · [Teorema 17.14](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-compatible).** Por la regla del cociente, $\partial_i\mathrm{RAROC}=(\mu_i\,r-M\,\partial_ir)/r^2=\frac{\partial_ir}{r}\bigl(\mu_i/\partial_ir-M/r\bigr)$. Como $r>0$ y $\partial_ir>0$, el signo es el del paréntesis. Y $\mu_i/\partial_ir=w_i\mu_i/(w_i\partial_ir)$ es el RAROC del negocio con capital de Euler.
 
 ∎
 
@@ -9632,7 +9632,7 @@ $$
 \frac{p'}{p}=\frac{mo}{1+mo}\cdot\frac{1+o}{o}=\frac{m(1+o)}{1+mo}.
 $$
 
-El numerador menos el denominador es $m-1>0$, así que $p'/p>1$; y como $1+o<1+mo$, el cociente es menor que $m$. $\blacksquare$
+El numerador menos el denominador es $m-1>0$, así que $p'/p>1$; y como $1+o<1+mo$, el cociente es menor que $m$.
 
 ∎
 
@@ -9663,7 +9663,7 @@ $$
 \Phi(z)=\int_{-\infty}^{z}\phi(t)\,dt<\int_{-\infty}^{z}\frac{t}{z}\,\phi(t)\,dt=\frac{\phi(z)}{-z},
 $$
 
-es decir $h(z)>-z$. En los dos casos $h'<0$, así que $h(z-k)>h(z)$. Elasticidad mayor que 1 significa que $\ell(p)=p\,\ell(p)/p$ crece. $\blacksquare$
+es decir $h(z)>-z$. En los dos casos $h'<0$, así que $h(z-k)>h(z)$. Elasticidad mayor que 1 significa que $\ell(p)=p\,\ell(p)/p$ crece.
 
 ∎
 
@@ -9693,7 +9693,7 @@ $$
 \mathbf a^\top R_\lambda\mathbf a=(1-\lambda)\,\mathbf a^\top R\,\mathbf a+\lambda\,\mathbf a^\top R_c\,\mathbf a\ge0,
 $$
 
-suma de dos términos no negativos. Si $R$ es definida positiva, $\lambda<1$ y $\mathbf a\ne0$, el primero es estrictamente positivo. $\blacksquare$
+suma de dos términos no negativos. Si $R$ es definida positiva, $\lambda<1$ y $\mathbf a\ne0$, el primero es estrictamente positivo.
 
 ∎
 
@@ -9709,7 +9709,7 @@ $$
 \|A-B\|_F^2=\|\Lambda-C\|_F^2=\sum_i(\lambda_i-c_{ii})^2+\sum_{i\ne j}c_{ij}^2\ge\sum_i(\lambda_i-c_{ii})^2 .
 $$
 
-Como $c_{ii}=\mathbf e_i^\top C\,\mathbf e_i\ge0$, cada término es al menos $\min(\lambda_i,0)^2$. La cota se alcanza con $C=\operatorname{diag}(\max(\lambda_i,0))$, y solo con ella. $\blacksquare$
+Como $c_{ii}=\mathbf e_i^\top C\,\mathbf e_i\ge0$, cada término es al menos $\min(\lambda_i,0)^2$. La cota se alcanza con $C=\operatorname{diag}(\max(\lambda_i,0))$, y solo con ella.
 
 ∎
 
@@ -9738,7 +9738,7 @@ Con un solo factor es el número de desviaciones estándar. Para los movimientos
 **Demostración · [Teorema 18.10](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-ji).** Sea $\Sigma=AA^\top$ y $\mathbf Z=A^{-1}(\mathbf X-\boldsymbol\mu)$, que es [normal estándar](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html) en $\mathbb R^n$. Entonces $d(\mathbf X)^2=\mathbf Z^\top A^\top(AA^\top)^{-1}A\mathbf Z=\mathbf Z^\top\mathbf Z$, suma de $n$ cuadrados de normales estándar independientes. Para la invariancia, $\mathbf Y$ tiene media $M\boldsymbol\mu+\mathbf c$ y covarianza $M\Sigma M^\top$, y con $\mathbf v=\mathbf x-\boldsymbol\mu$
 
 $$
-(M\mathbf v)^\top(M\Sigma M^\top)^{-1}(M\mathbf v)=\mathbf v^\top M^\top M^{-\top}\Sigma^{-1}M^{-1}M\mathbf v=\mathbf v^\top\Sigma^{-1}\mathbf v.\qquad\blacksquare
+(M\mathbf v)^\top(M\Sigma M^\top)^{-1}(M\mathbf v)=\mathbf v^\top M^\top M^{-\top}\Sigma^{-1}M^{-1}M\mathbf v=\mathbf v^\top\Sigma^{-1}\mathbf v.
 $$
 
 ∎
@@ -9755,7 +9755,7 @@ $$
 d(\mathbf x)^2=\mathbf x_1^\top\Sigma_{11}^{-1}\mathbf x_1+(\mathbf x_2-B\mathbf x_1)^\top S^{-1}(\mathbf x_2-B\mathbf x_1).
 $$
 
-$S$ es definida positiva, así que el segundo término es no negativo y se anula solo en $\mathbf x_2=B\mathbf x_1$. Como $\mathbf U$ es independiente de $\mathbf X_1$ (normales no correlacionadas), $E[\mathbf X_2\mid\mathbf X_1=\mathbf x_1]=B\mathbf x_1$. $\blacksquare$
+$S$ es definida positiva, así que el segundo término es no negativo y se anula solo en $\mathbf x_2=B\mathbf x_1$. Como $\mathbf U$ es independiente de $\mathbf X_1$ (normales no correlacionadas), $E[\mathbf X_2\mid\mathbf X_1=\mathbf x_1]=B\mathbf x_1$.
 
 ∎
 
@@ -9805,7 +9805,7 @@ $$
 \ell\le\mathbf w^\top\mathbf x=(A^\top\mathbf w)^\top(A^{-1}\mathbf x)\le\sqrt{\mathbf w^\top\Sigma\mathbf w}\;d(\mathbf x),
 $$
 
-con las dos igualdades solo si $\mathbf w^\top\mathbf x=\ell$ y $A^{-1}\mathbf x$ es múltiplo de $A^\top\mathbf w$: el punto hallado. Para la media condicional, $(\mathbf X,L)$ es normal con $\operatorname{Cov}(\mathbf X,L)=\Sigma\mathbf w$ y $\operatorname{Var}L=\mathbf w^\top\Sigma\mathbf w$, así que $E[\mathbf X\mid L=\ell]=\Sigma\mathbf w\,\ell/\mathbf w^\top\Sigma\mathbf w$. Por último, $L/\sqrt{\mathbf w^\top\Sigma\mathbf w}$ es normal estándar. $\blacksquare$
+con las dos igualdades solo si $\mathbf w^\top\mathbf x=\ell$ y $A^{-1}\mathbf x$ es múltiplo de $A^\top\mathbf w$: el punto hallado. Para la media condicional, $(\mathbf X,L)$ es normal con $\operatorname{Cov}(\mathbf X,L)=\Sigma\mathbf w$ y $\operatorname{Var}L=\mathbf w^\top\Sigma\mathbf w$, así que $E[\mathbf X\mid L=\ell]=\Sigma\mathbf w\,\ell/\mathbf w^\top\Sigma\mathbf w$. Por último, $L/\sqrt{\mathbf w^\top\Sigma\mathbf w}$ es normal estándar.
 
 ∎
 
@@ -9817,7 +9817,7 @@ Observa las dos probabilidades. La de perder 1 M o más es $1-\Phi(3{,}52)=0{,}0
 
 **Proposición 18.14** (el punto no depende de la cola). Si la densidad de $\mathbf X$ es $g(d(\mathbf x)^2)$ con $g$ estrictamente decreciente, el escenario de **máxima densidad** con $L(\mathbf x)\ge\ell$ es el mismo que minimiza $d$, sea cual sea $g$.
 
-**Demostración · [Proposición 18.14](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-eliptico).** Como $g$ es estrictamente decreciente, $g(d(\mathbf x)^2)\ge g(d(\mathbf y)^2)$ equivale a $d(\mathbf x)\le d(\mathbf y)$. Maximizar la densidad sobre un conjunto es minimizar $d$ sobre él. $\blacksquare$
+**Demostración · [Proposición 18.14](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-eliptico).** Como $g$ es estrictamente decreciente, $g(d(\mathbf x)^2)\ge g(d(\mathbf y)^2)$ equivale a $d(\mathbf x)\le d(\mathbf y)$. Maximizar la densidad sobre un conjunto es minimizar $d$ sobre él.
 
 ∎
 
@@ -9829,7 +9829,7 @@ Con las opciones vendidas, $L$ ya no es lineal. No hay fórmula, pero sí una co
 
 **Proposición 18.15** (condición de primer orden). Sea $L$ continuamente derivable, $\ell>L(0)$ y $\mathbf x^*$ un mínimo local de $d^2$ (con $\boldsymbol\mu=0$) sobre $\{L\ge\ell\}$ con $\nabla L(\mathbf x^*)\ne0$. Entonces $L(\mathbf x^*)=\ell$ y existe $\kappa\ge0$ con $\mathbf x^*=\kappa\,\Sigma\,\nabla L(\mathbf x^*)$.
 
-**Demostración · [Proposición 18.15](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-kkt).** $\mathbf x^*\ne0$ porque $L(0)<\ell$. Si fuera $L(\mathbf x^*)>\ell$, por continuidad los puntos $(1-t)\mathbf x^*$ con $t>0$ pequeño seguirían en el conjunto y tendrían $d$ menor: contradicción. Luego la restricción está activa y el teorema de los multiplicadores da $2\Sigma^{-1}\mathbf x^*=\lambda\nabla L(\mathbf x^*)$. Si $\lambda<0$, moverse en la dirección $-\mathbf x^*$ cambia $L$ en $-\nabla L^\top\mathbf x^*\,t=-(2/\lambda)\,d^2t>0$ a primer orden, así que se seguiría en el conjunto con $d$ menor: contradicción. Basta tomar $\kappa=\lambda/2$. $\blacksquare$
+**Demostración · [Proposición 18.15](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-kkt).** $\mathbf x^*\ne0$ porque $L(0)<\ell$. Si fuera $L(\mathbf x^*)>\ell$, por continuidad los puntos $(1-t)\mathbf x^*$ con $t>0$ pequeño seguirían en el conjunto y tendrían $d$ menor: contradicción. Luego la restricción está activa y el teorema de los multiplicadores da $2\Sigma^{-1}\mathbf x^*=\lambda\nabla L(\mathbf x^*)$. Si $\lambda<0$, moverse en la dirección $-\mathbf x^*$ cambia $L$ en $-\nabla L^\top\mathbf x^*\,t=-(2/\lambda)\,d^2t>0$ a primer orden, así que se seguiría en el conjunto con $d$ menor: contradicción. Basta tomar $\kappa=\lambda/2$.
 
 ∎
 
@@ -9976,7 +9976,7 @@ En la severa la PD pasa de 2,25 % a 5,50 % en el año 1 y las pérdidas de créd
 
 **Proposición 18.17** (más PD, menos ratio). Sean $\ell(p)$ como en [(18.2)](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#eq:rf18-frye) y $K$ no decreciente en el intervalo de las PD consideradas. Si $C_t>0$ y $W_t>0$, el ratio del año $t$ es estrictamente decreciente en cada $p_s$, $s\le t$.
 
-**Demostración · [Proposición 18.17](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-monotonia).** De [(18.6)](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#eq:rf18-capital), $C_t=C_0+\sum_{s\le t}\bigl(P-E\,p_s\ell(p_s)-M_s\bigr)$, y por [Proposición 18.6](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-amplifica) $p\,\ell(p)$ es estrictamente creciente: al subir $p_s$, $C_t$ baja. $W_t$ depende solo de $p_t$ y no decrece con ella. Un numerador positivo que baja, dividido por un denominador positivo que no baja, baja. $\blacksquare$
+**Demostración · [Proposición 18.17](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-monotonia).** De [(18.6)](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#eq:rf18-capital), $C_t=C_0+\sum_{s\le t}\bigl(P-E\,p_s\ell(p_s)-M_s\bigr)$, y por [Proposición 18.6](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-amplifica) $p\,\ell(p)$ es estrictamente creciente: al subir $p_s$, $C_t$ baja. $W_t$ depende solo de $p_t$ y no decrece con ella. Un numerador positivo que baja, dividido por un denominador positivo que no baja, baja.
 
 ∎
 
@@ -9999,7 +9999,7 @@ El VaR ignora el escenario y el escenario ignora la probabilidad. Se pueden unir
 
 **Teorema 18.18** (VaR de la mezcla). Sea $F(x)=(1-\pi)F_0(x)+\pi\,\mathbf 1\{x\ge L_s\}$, con $F_0$ continua, estrictamente creciente y menor que 1, y $L_s\ge q_0(\alpha)$, donde $q_0=F_0^{-1}$. Entonces $\operatorname{VaR}_\alpha=L_s$ si $\pi\ge1-\alpha$, y $\operatorname{VaR}_\alpha=\min\{q_0\bigl(\alpha/(1-\pi)\bigr),L_s\}$ si $\pi<1-\alpha$.
 
-**Demostración · [Teorema 18.18](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-mezcla-var).** $\operatorname{VaR}_\alpha$ es el menor $x$ con $F(x)\ge\alpha$. Para $x<L_s$, $F(x)\ge\alpha$ equivale a $F_0(x)\ge\alpha/(1-\pi)$. En $x=L_s$, como $F_0(L_s)\ge\alpha$, es $F(L_s)\ge(1-\pi)\alpha+\pi\ge\alpha$, así que el VaR no pasa de $L_s$. Si $\pi\ge1-\alpha$, $\alpha/(1-\pi)\ge1$ y ningún $x<L_s$ cumple. Si $\pi<1-\alpha$, el primer $x$ que cumple es $q_0(\alpha/(1-\pi))$ cuando es menor que $L_s$; si no, $L_s$. $\blacksquare$
+**Demostración · [Teorema 18.18](https://aaramirez.github.io/mate-riesgo-financiero/18-pruebas-de-estres.html#rf18-mezcla-var).** $\operatorname{VaR}_\alpha$ es el menor $x$ con $F(x)\ge\alpha$. Para $x<L_s$, $F(x)\ge\alpha$ equivale a $F_0(x)\ge\alpha/(1-\pi)$. En $x=L_s$, como $F_0(L_s)\ge\alpha$, es $F(L_s)\ge(1-\pi)\alpha+\pi\ge\alpha$, así que el VaR no pasa de $L_s$. Si $\pi\ge1-\alpha$, $\alpha/(1-\pi)\ge1$ y ningún $x<L_s$ cumple. Si $\pi<1-\alpha$, el primer $x$ que cumple es $q_0(\alpha/(1-\pi))$ cuando es menor que $L_s$; si no, $L_s$.
 
 ∎
 
@@ -10166,7 +10166,7 @@ $$
 \operatorname{Var}(RV_n)=\sum_i(2v_i^2+4\mu^2\Delta^2v_i)\le 2M^2\Delta\,IV+4\mu^2\Delta^2IV\to0 .
 $$
 
-El sesgo $\mu^2T\Delta$ también tiende a 0, así que $\mathbb E[(RV_n-IV)^2]\to0$. Si $\sigma$ es constante y $\mu=0$, $v_i=\sigma^2T/n$ y $\sum_i 2v_i^2=2\sigma^4T^2/n$. $\blacksquare$
+El sesgo $\mu^2T\Delta$ también tiende a 0, así que $\mathbb E[(RV_n-IV)^2]\to0$. Si $\sigma$ es constante y $\mu=0$, $v_i=\sigma^2T/n$ y $\sum_i 2v_i^2=2\sigma^4T^2/n$.
 
 ∎
 
@@ -10196,7 +10196,7 @@ Este gráfico, la RV media frente al intervalo de muestreo, se llama **gráfico 
 
 **Proposición 19.4** (el sesgo del ruido). Con [(19.2)](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#eq:rf19-ruido), $\mu=0$ y $\sigma$ constante, $\mathbb E[RV_n]=IV+2n\omega^2$.
 
-**Demostración · [Proposición 19.4](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-sesgo).** El rendimiento observado es $r_i=r_i^*+\varepsilon_i-\varepsilon_{i-1}$, con $r_i^*$ el verdadero. Las tres partes son independientes, así que $\mathbb E[r_i^2]=\mathbb E[r_i^{*2}]+2\omega^2$. Al sumar las $n$ queda $IV+2n\omega^2$. $\blacksquare$
+**Demostración · [Proposición 19.4](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-sesgo).** El rendimiento observado es $r_i=r_i^*+\varepsilon_i-\varepsilon_{i-1}$, con $r_i^*$ el verdadero. Las tres partes son independientes, así que $\mathbb E[r_i^2]=\mathbb E[r_i^{*2}]+2\omega^2$. Al sumar las $n$ queda $IV+2n\omega^2$.
 
 ∎
 
@@ -10212,7 +10212,7 @@ Hay un equilibrio. Ignorando términos menores, el error cuadrático medio es $(
 
 **Proposición 19.5** (sumar la primera autocovarianza quita casi todo el sesgo). En las condiciones de [Proposición 19.4](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-sesgo), $\mathbb E[\gamma_0+2\gamma_1]=IV+2\omega^2$.
 
-**Demostración · [Proposición 19.5](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-zhou).** Como $r_i=r_i^*+\varepsilon_i-\varepsilon_{i-1}$, en $r_ir_{i-1}$ solo sobrevive en esperanza el producto que comparte un mismo error: $\mathbb E[-\varepsilon_{i-1}^2]=-\omega^2$. La suma $\gamma_1$ tiene $n-1$ términos, así que $\mathbb E[2\gamma_1]=-2(n-1)\omega^2$. Sumado a $\mathbb E[\gamma_0]=IV+2n\omega^2$ queda $IV+2\omega^2$. $\blacksquare$
+**Demostración · [Proposición 19.5](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-zhou).** Como $r_i=r_i^*+\varepsilon_i-\varepsilon_{i-1}$, en $r_ir_{i-1}$ solo sobrevive en esperanza el producto que comparte un mismo error: $\mathbb E[-\varepsilon_{i-1}^2]=-\omega^2$. La suma $\gamma_1$ tiene $n-1$ términos, así que $\mathbb E[2\gamma_1]=-2(n-1)\omega^2$. Sumado a $\mathbb E[\gamma_0]=IV+2n\omega^2$ queda $IV+2\omega^2$.
 
 ∎
 
@@ -10242,7 +10242,7 @@ $$
 
 La idea: el salto entra en solo dos productos, y en cada uno multiplicado por un rendimiento diminuto.
 
-**Demostración · [Teorema 19.7](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-bvteo).** Sin saltos, $r_i=\sigma\sqrt\Delta\,Z_i$ y $\mathbb E|Z|=\sqrt{2/\pi}$, así que $\mathbb E|r_ir_{i-1}|=\sigma^2\Delta\cdot 2/\pi$. La suma tiene $n-1$ términos: $\mathbb E[BV_n]=\frac\pi2\frac n{n-1}(n-1)\sigma^2\Delta\frac2\pi=\sigma^2T$. Con el salto en el intervalo $j$, cambian a lo sumo los dos productos que contienen $r_j$. En cada uno, $\bigl||r_j+J|-|r_j|\bigr|\le|J|$, y el vecino es independiente, con $\mathbb E|r|=\sigma\sqrt{2\Delta/\pi}$. El cambio en $\mathbb E[BV_n]$ es como mucho $\frac\pi2\frac n{n-1}\cdot2|J|\sigma\sqrt{2\Delta/\pi}$, que tiende a 0 como $\sqrt\Delta$. $\blacksquare$
+**Demostración · [Teorema 19.7](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-bvteo).** Sin saltos, $r_i=\sigma\sqrt\Delta\,Z_i$ y $\mathbb E|Z|=\sqrt{2/\pi}$, así que $\mathbb E|r_ir_{i-1}|=\sigma^2\Delta\cdot 2/\pi$. La suma tiene $n-1$ términos: $\mathbb E[BV_n]=\frac\pi2\frac n{n-1}(n-1)\sigma^2\Delta\frac2\pi=\sigma^2T$. Con el salto en el intervalo $j$, cambian a lo sumo los dos productos que contienen $r_j$. En cada uno, $\bigl||r_j+J|-|r_j|\bigr|\le|J|$, y el vecino es independiente, con $\mathbb E|r|=\sigma\sqrt{2\Delta/\pi}$. El cambio en $\mathbb E[BV_n]$ es como mucho $\frac\pi2\frac n{n-1}\cdot2|J|\sigma\sqrt{2\Delta/\pi}$, que tiende a 0 como $\sqrt\Delta$.
 
 ∎
 
@@ -10266,7 +10266,7 @@ Se estima por [mínimos cuadrados](https://aaramirez.github.io/mate-modelos-line
 
 **Proposición 19.9** (un AR(22) con pocas cifras). [(19.4)](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#eq:rf19-har) es un autorregresivo de orden 22 con $\phi_1=\beta_d+\beta_s/5+\beta_m/22$, $\phi_k=\beta_s/5+\beta_m/22$ para $2\le k\le5$ y $\phi_k=\beta_m/22$ para $6\le k\le22$.
 
-**Demostración · [Proposición 19.9](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-ar22).** $RV_t^{(5)}=\frac15\sum_{k=1}^5RV_{t+1-k}$ y $RV_t^{(22)}=\frac1{22}\sum_{k=1}^{22}RV_{t+1-k}$. Sustituyendo y agrupando por retardo salen los $\phi_k$. $\blacksquare$
+**Demostración · [Proposición 19.9](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-ar22).** $RV_t^{(5)}=\frac15\sum_{k=1}^5RV_{t+1-k}$ y $RV_t^{(22)}=\frac1{22}\sum_{k=1}^{22}RV_{t+1-k}$. Sustituyendo y agrupando por retardo salen los $\phi_k$.
 
 ∎
 
@@ -10305,7 +10305,7 @@ Todo se observa menos $\sigma$. La **volatilidad implícita** (IV en inglés, *i
 
 La idea: $C$ crece estrictamente de la cota inferior a $S$.
 
-**Demostración · [Teorema 19.10](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-existe).** Como $\nu>0$, $C$ es continua y estrictamente creciente en $\sigma>0$, lo que da la unicidad. Sea $m=\ln(S/K)+rT$. Cuando $\sigma\to0$, $d_1,d_2\to\pm\infty$ según el signo de $m$: si $m>0$, $C\to S-Ke^{-rT}$; si $m<0$, $C\to0$. Si $m=0$, $d_1,d_2\to0$ y $C\to\tfrac12(S-Ke^{-rT})=0$, porque $S=Ke^{-rT}$. Así, $C\to\max(S-Ke^{-rT},0)$. Cuando $\sigma\to\infty$, $d_1\to\infty$ y $d_2\to-\infty$, y $C\to S$. Por el teorema del valor intermedio, $C$ toma cada valor de ese intervalo abierto exactamente una vez, y ninguno fuera. $\blacksquare$
+**Demostración · [Teorema 19.10](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-existe).** Como $\nu>0$, $C$ es continua y estrictamente creciente en $\sigma>0$, lo que da la unicidad. Sea $m=\ln(S/K)+rT$. Cuando $\sigma\to0$, $d_1,d_2\to\pm\infty$ según el signo de $m$: si $m>0$, $C\to S-Ke^{-rT}$; si $m<0$, $C\to0$. Si $m=0$, $d_1,d_2\to0$ y $C\to\tfrac12(S-Ke^{-rT})=0$, porque $S=Ke^{-rT}$. Así, $C\to\max(S-Ke^{-rT},0)$. Cuando $\sigma\to\infty$, $d_1\to\infty$ y $d_2\to-\infty$, y $C\to S$. Por el teorema del valor intermedio, $C$ toma cada valor de ese intervalo abierto exactamente una vez, y ninguno fuera.
 
 ∎
 
@@ -10325,7 +10325,7 @@ Con $K=100$ Newton llega a 20,11 % en tres pasos (la cadena se generó con 20,09
 
 **Proposición 19.11** (el arranque de Manaster y Koehler). Sea $m=\ln(S/K)+rT$, con $m\ne0$, y $\sigma_c=\sqrt{2|m|/T}$. Si $P$ cumple la condición de [Teorema 19.10](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-existe), Newton desde $\sigma_c$ converge de forma monótona a la solución $\sigma^*$.
 
-**Demostración · [Proposición 19.11](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-arranque).** Derivando la vega, $\partial^2C/\partial\sigma^2=\nu\,d_1d_2/\sigma$, con $d_1d_2=m^2/(\sigma^2T)-\sigma^2T/4$. Es positiva si $\sigma<\sigma_c$ y negativa si $\sigma>\sigma_c$: $C$ es convexa antes de $\sigma_c$ y cóncava después. Sea $f=C-P$ y supón $\sigma^*>\sigma_c$, de modo que $f(\sigma_c)<0$. En la zona cóncava la tangente queda por encima de $f$: $f(\sigma_1)\le f(\sigma_c)+f'(\sigma_c)(\sigma_1-\sigma_c)=0$, así que $\sigma_1\le\sigma^*$, y $\sigma_1>\sigma_c$ porque $f(\sigma_c)<0$. Por inducción, la sucesión crece y no pasa de $\sigma^*$, luego tiene un límite $L$. Como $f'$ está acotada en $[\sigma_c,\sigma^*]$, el paso $-f(\sigma_k)/f'(\sigma_k)\to0$ obliga a $f(L)=0$, y $L=\sigma^*$. Si $\sigma^*<\sigma_c$, el argumento es el mismo en la zona convexa, con la sucesión decreciente. $\blacksquare$
+**Demostración · [Proposición 19.11](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-arranque).** Derivando la vega, $\partial^2C/\partial\sigma^2=\nu\,d_1d_2/\sigma$, con $d_1d_2=m^2/(\sigma^2T)-\sigma^2T/4$. Es positiva si $\sigma<\sigma_c$ y negativa si $\sigma>\sigma_c$: $C$ es convexa antes de $\sigma_c$ y cóncava después. Sea $f=C-P$ y supón $\sigma^*>\sigma_c$, de modo que $f(\sigma_c)<0$. En la zona cóncava la tangente queda por encima de $f$: $f(\sigma_1)\le f(\sigma_c)+f'(\sigma_c)(\sigma_1-\sigma_c)=0$, así que $\sigma_1\le\sigma^*$, y $\sigma_1>\sigma_c$ porque $f(\sigma_c)<0$. Por inducción, la sucesión crece y no pasa de $\sigma^*$, luego tiene un límite $L$. Como $f'$ está acotada en $[\sigma_c,\sigma^*]$, el paso $-f(\sigma_k)/f'(\sigma_k)\to0$ obliga a $f(L)=0$, y $L=\sigma^*$. Si $\sigma^*<\sigma_c$, el argumento es el mismo en la zona convexa, con la sucesión decreciente.
 
 ∎
 
@@ -10349,7 +10349,7 @@ La variación con el plazo es la **estructura temporal** (*term structure*), y e
 
 **Teorema 19.12** (Breeden y Litzenberger: la mariposa). Si bajo la probabilidad neutral al riesgo $S_T$ tiene densidad $q$ continua, $\dfrac{\partial^2C}{\partial K^2}=e^{-rT}q(K)\ge0$. En particular, para $h>0$, $C(K-h)-2C(K)+C(K+h)\ge0$.
 
-**Demostración · [Teorema 19.12](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-mariposa).** $C(K)=e^{-rT}\int_K^\infty(s-K)\,q(s)\,ds$. Al derivar respecto de $K$, el término del extremo se anula y queda $-e^{-rT}\int_K^\infty q$; al derivar otra vez, $e^{-rT}q(K)$. La diferencia segunda es no negativa porque el pago $(s-K+h)^+-2(s-K)^++(s-K-h)^+$ es un triángulo que nunca es negativo, incluso sin densidad. $\blacksquare$
+**Demostración · [Teorema 19.12](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-mariposa).** $C(K)=e^{-rT}\int_K^\infty(s-K)\,q(s)\,ds$. Al derivar respecto de $K$, el término del extremo se anula y queda $-e^{-rT}\int_K^\infty q$; al derivar otra vez, $e^{-rT}q(K)$. La diferencia segunda es no negativa porque el pago $(s-K+h)^+-2(s-K)^++(s-K-h)^+$ es un triángulo que nunca es negativo, incluso sin densidad.
 
 ∎
 
@@ -10361,7 +10361,7 @@ La otra condición compara plazos.
 
 **Teorema 19.13** (el calendario). Sin dividendos y con tasa constante, la ausencia de arbitraje implica que $w(k,T)$ es no decreciente en $T$ para cada $k$ fijo.
 
-**Demostración · [Teorema 19.13](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-calendario).** Sea $M_T=S_T/F_T$, que bajo la probabilidad neutral al riesgo es una martingala con $\mathbb E[M_T]=1$. El precio normalizado sin descontar es $c(k,T)=\mathbb E[(M_T-e^k)^+]$. Como $x\mapsto(x-e^k)^+$ es convexa, para $T_1<T_2$ la desigualdad de Jensen condicional da $\mathbb E[(M_{T_2}-e^k)^+\mid\mathcal F_{T_1}]\ge(M_{T_1}-e^k)^+$, luego $c(k,T_2)\ge c(k,T_1)$. Por otro lado, $c=\Phi(d_1)-e^k\Phi(d_2)$, con $d_{1,2}=-k/\sqrt w\pm\sqrt w/2$, y su derivada respecto de $\sqrt w$ es $\varphi(d_1)>0$. Si $c$ no decrece en $T$, $w$ tampoco. $\blacksquare$
+**Demostración · [Teorema 19.13](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-calendario).** Sea $M_T=S_T/F_T$, que bajo la probabilidad neutral al riesgo es una martingala con $\mathbb E[M_T]=1$. El precio normalizado sin descontar es $c(k,T)=\mathbb E[(M_T-e^k)^+]$. Como $x\mapsto(x-e^k)^+$ es convexa, para $T_1<T_2$ la desigualdad de Jensen condicional da $\mathbb E[(M_{T_2}-e^k)^+\mid\mathcal F_{T_1}]\ge(M_{T_1}-e^k)^+$, luego $c(k,T_2)\ge c(k,T_1)$. Por otro lado, $c=\Phi(d_1)-e^k\Phi(d_2)$, con $d_{1,2}=-k/\sqrt w\pm\sqrt w/2$, y su derivada respecto de $\sqrt w$ es $\varphi(d_1)>0$. Si $c$ no decrece en $T$, $w$ tampoco.
 
 ∎
 
@@ -10377,7 +10377,7 @@ $$
 \begin{aligned}f(S)={}&f(F)+f'(F)(S-F)\\&+\int_0^F f''(K)(K-S)^+dK+\int_F^\infty f''(K)(S-K)^+dK .\end{aligned}\tag{19.6}
 $$
 
-**Demostración · [Lema 19.14](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-descomposicion).** Por Taylor con resto integral, $f(S)-f(F)-f'(F)(S-F)=\int_F^S f''(K)(S-K)\,dK$. Si $S>F$, el integrando es $f''(K)(S-K)^+$ en $(F,\infty)$, que se anula pasado $S$; las opciones de venta con $K<F$ valen 0. Si $S<F$, al invertir los límites queda $\int_S^F f''(K)(K-S)\,dK=\int_0^Ff''(K)(K-S)^+dK$, y las compras valen 0. $\blacksquare$
+**Demostración · [Lema 19.14](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-descomposicion).** Por Taylor con resto integral, $f(S)-f(F)-f'(F)(S-F)=\int_F^S f''(K)(S-K)\,dK$. Si $S>F$, el integrando es $f''(K)(S-K)^+$ en $(F,\infty)$, que se anula pasado $S$; las opciones de venta con $K<F$ valen 0. Si $S<F$, al invertir los límites queda $\int_S^F f''(K)(K-S)\,dK=\int_0^Ff''(K)(K-S)^+dK$, y las compras valen 0.
 
 ∎
 
@@ -10391,7 +10391,7 @@ $$
 
 La idea: el logaritmo del precio guarda la varianza acumulada, y $-\ln$ tiene $f''=1/K^2$.
 
-**Demostración · [Teorema 19.15](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-carrmadan).** Por Itô, $d\ln S=(r-\sigma_t^2/2)\,dt+\sigma_t\,dW_t$. Como $F=S_0e^{rT}$, $\ln(S_T/F)=-\tfrac12\int_0^T\sigma^2dt+\int_0^T\sigma\,dW$, y la integral estocástica tiene esperanza 0. Así, $\mathbb E\int_0^T\sigma^2dt=-2\,\mathbb E\ln(S_T/F)$. Ahora aplica [Lema 19.14](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-descomposicion) con $f(S)=-\ln(S/F)$: $f(F)=0$, $f'(F)=-1/F$ y $f''(K)=1/K^2$. Al tomar esperanza, $\mathbb E[S_T]=F$ anula el término lineal, y $\mathbb E(K-S_T)^+=e^{rT}P(K)$, $\mathbb E(S_T-K)^+=e^{rT}C(K)$. Los intercambios de integral y esperanza valen porque los integrandos son no negativos. $\blacksquare$
+**Demostración · [Teorema 19.15](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-carrmadan).** Por Itô, $d\ln S=(r-\sigma_t^2/2)\,dt+\sigma_t\,dW_t$. Como $F=S_0e^{rT}$, $\ln(S_T/F)=-\tfrac12\int_0^T\sigma^2dt+\int_0^T\sigma\,dW$, y la integral estocástica tiene esperanza 0. Así, $\mathbb E\int_0^T\sigma^2dt=-2\,\mathbb E\ln(S_T/F)$. Ahora aplica [Lema 19.14](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-descomposicion) con $f(S)=-\ln(S/F)$: $f(F)=0$, $f'(F)=-1/F$ y $f''(K)=1/K^2$. Al tomar esperanza, $\mathbb E[S_T]=F$ anula el término lineal, y $\mathbb E(K-S_T)^+=e^{rT}P(K)$, $\mathbb E(S_T-K)^+=e^{rT}C(K)$. Los intercambios de integral y esperanza valen porque los integrandos son no negativos.
 
 ∎
 
@@ -10524,7 +10524,7 @@ $$
 
 es decir, $d(e^{-rt}\Pi_t)=e^{-rt}\,\tfrac12\,\Gamma_tS_t^2\,(\sigma^2_{\text{imp}}-\sigma_t^2)\,dt$.
 
-**Demostración · [Proposición 19.16](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-gamma).** La cartera tiene la opción vendida, $\Delta_t=\partial_SC$ unidades del activo y una caja $B_t$ a la tasa $r$: $\Pi=-C+\Delta S+B$, de donde $B=\Pi+C-\Delta S$. Por Itô, $d\Pi=-(\partial_tC\,dt+\Delta\,dS+\tfrac12\Gamma\sigma_t^2S^2dt)+\Delta\,dS+r(\Pi+C-\Delta S)\,dt$. El precio cumple la ecuación de Black-Scholes con $\sigma_{\text{imp}}$: $\partial_tC=rC-rS\Delta-\tfrac12\sigma^2_{\text{imp}}S^2\Gamma$. Al sustituir se cancelan los términos con $dS$, $rC$ y $rS\Delta$ y queda [(19.10)](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#eq:rf19-gamma); la segunda forma sale de derivar $e^{-rt}\Pi_t$. $\blacksquare$
+**Demostración · [Proposición 19.16](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#rf19-gamma).** La cartera tiene la opción vendida, $\Delta_t=\partial_SC$ unidades del activo y una caja $B_t$ a la tasa $r$: $\Pi=-C+\Delta S+B$, de donde $B=\Pi+C-\Delta S$. Por Itô, $d\Pi=-(\partial_tC\,dt+\Delta\,dS+\tfrac12\Gamma\sigma_t^2S^2dt)+\Delta\,dS+r(\Pi+C-\Delta S)\,dt$. El precio cumple la ecuación de Black-Scholes con $\sigma_{\text{imp}}$: $\partial_tC=rC-rS\Delta-\tfrac12\sigma^2_{\text{imp}}S^2\Gamma$. Al sustituir se cancelan los términos con $dS$, $rC$ y $rS\Delta$ y queda [(19.10)](https://aaramirez.github.io/mate-riesgo-financiero/19-volatilidad-realizada-e-implicita.html#eq:rf19-gamma); la segunda forma sale de derivar $e^{-rt}\Pi_t$.
 
 ∎
 
@@ -10784,13 +10784,13 @@ $$
 \nabla g^\top V\nabla g=1-\frac{\mu\,\mu_3}{\sigma^4}+\frac{\mu^2(\mu_4-\sigma^4)}{4\sigma^6}=1-\mathrm{SR}\,\gamma_3+\frac{\mathrm{SR}^2}{4}(\gamma_4-1).
 $$
 
-Usar $s$ (con $T-1$) en lugar de $\sqrt{\hat v}$ no cambia el límite. $\blacksquare$
+Usar $s$ (con $T-1$) en lugar de $\sqrt{\hat v}$ no cambia el límite.
 
 ∎
 
 **Corolario 20.6** (Lo, rendimientos normales). Si además $r_t$ es normal ($\gamma_3=0$, $\gamma_4=3$), la varianza asintótica es $1+\mathrm{SR}^2/2$.
 
-**Demostración · [Corolario 20.6](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-lo).** Sustituye en [(20.1)](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#eq:rf20-mertens): $1-0+\tfrac{3-1}{4}\mathrm{SR}^2=1+\mathrm{SR}^2/2$. $\blacksquare$
+**Demostración · [Corolario 20.6](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-lo).** Sustituye en [(20.1)](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#eq:rf20-mertens): $1-0+\tfrac{3-1}{4}\mathrm{SR}^2=1+\mathrm{SR}^2/2$.
 
 ∎
 
@@ -10814,7 +10814,7 @@ $$
 \mathrm{SR}_q=\frac{q}{\sqrt{q+2\sum_{k=1}^{q-1}(q-k)\rho_k}}\,\mathrm{SR}.\tag{20.3}
 $$
 
-**Demostración · [Proposición 20.8](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-anual).** La suma $S_q=\sum_{t=1}^q r_t$ tiene media $q\mu$ y varianza $\sum_{t,u}\sigma^2\rho_{|t-u|}$, con $\rho_0=1$. Hay $q$ pares con $t=u$ y $2(q-k)$ pares a distancia $k$, así que $\operatorname{Var}S_q=\sigma^2\bigl[q+2\sum(q-k)\rho_k\bigr]$. Divide la media entre la desviación. $\blacksquare$
+**Demostración · [Proposición 20.8](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-anual).** La suma $S_q=\sum_{t=1}^q r_t$ tiene media $q\mu$ y varianza $\sum_{t,u}\sigma^2\rho_{|t-u|}$, con $\rho_0=1$. Hay $q$ pares con $t=u$ y $2(q-k)$ pares a distancia $k$, así que $\operatorname{Var}S_q=\sigma^2\bigl[q+2\sum(q-k)\rho_k\bigr]$. Divide la media entre la desviación.
 
 ∎
 
@@ -10851,7 +10851,7 @@ En particular $E[M_2]=1/\sqrt\pi$.
 **Demostración · [Proposición 20.10](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-maximo).** $M_N\le z$ equivale a que las $N$ sean $\le z$, y por independencia $P(M_N\le z)=\Phi(z)^N$. Derivando sale la densidad, y la esperanza es su integral (existe porque $|M_N|\le\sum|Z_n|$). Para $N=2$, integra por partes con $\phi'(z)=-z\phi(z)$:
 
 $$
-E[M_2]=2\int z\phi(z)\Phi(z)\,dz=2\int\phi(z)^2\,dz=\frac{1}{\pi}\int e^{-z^2}dz=\frac1{\sqrt\pi}.\ \blacksquare
+E[M_2]=2\int z\phi(z)\Phi(z)\,dz=2\int\phi(z)^2\,dz=\frac{1}{\pi}\int e^{-z^2}dz=\frac1{\sqrt\pi}.
 $$
 
 ∎
@@ -10873,7 +10873,7 @@ $$
 Toma $u=b_N$, con $N\bar\Phi(b_N)=1$. Como $\bar\Phi(b_N+a_N)=e^{-1}\bar\Phi(b_N)$ y la razón anterior es decreciente en $x$ y tiende a $e^{-x}$, necesariamente $a_Nb_N\to1$. Luego $N\bar\Phi(b_N+a_Nx)\to e^{-x}$ y
 
 $$
-P(M_N\le b_N+a_Nx)=\Bigl(1-\frac{N\bar\Phi(b_N+a_Nx)}{N}\Bigr)^N\to\exp(-e^{-x}).\ \blacksquare
+P(M_N\le b_N+a_Nx)=\Bigl(1-\frac{N\bar\Phi(b_N+a_Nx)}{N}\Bigr)^N\to\exp(-e^{-x}).
 $$
 
 ∎
@@ -10904,7 +10904,7 @@ $$
 E\bigl[\max_nZ_n\bigr]=\sqrt{1-\rho}\;E[M_N].\tag{20.8}
 $$
 
-**Demostración · [Proposición 20.12](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-equi).** La varianza es $\rho+1-\rho=1$ y $\operatorname{Cov}(Z_i,Z_j)=\rho$. Como $\sqrt\rho\,W$ es común, $\max Z_n=\sqrt\rho\,W+\sqrt{1-\rho}\max\varepsilon_n$. Se toma la esperanza y $E[W]=0$. $\blacksquare$
+**Demostración · [Proposición 20.12](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-equi).** La varianza es $\rho+1-\rho=1$ y $\operatorname{Cov}(Z_i,Z_j)=\rho$. Como $\sqrt\rho\,W$ es común, $\max Z_n=\sqrt\rho\,W+\sqrt{1-\rho}\max\varepsilon_n$. Se toma la esperanza y $E[W]=0$.
 
 ∎
 
@@ -10954,7 +10954,7 @@ $$
 \begin{gathered}E[\mathrm{PBO}]=P\Bigl(r\le\tfrac{N+1}{2}\Bigr)\\=\tfrac12\quad(N \text{ par}).\end{gathered}\tag{20.10}
 $$
 
-**Demostración · [Teorema 20.16](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-pbo).** Fija $J$. Las filas de fuera son independientes de las de dentro, de modo que, condicionando en los datos de dentro (que fijan $n^*$), las columnas de fuera siguen siendo intercambiables: cada una ocupa cada puesto con probabilidad $1/N$. En particular lo hace $n^*$. Como $\omega\le\tfrac12$ equivale a $r\le(N+1)/2$, esa probabilidad es $\lfloor(N+1)/2\rfloor/N$. La PBO es el promedio de estos indicadores sobre las particiones, y la linealidad de la esperanza da el resultado, aunque las particiones estén correlacionadas. $\blacksquare$
+**Demostración · [Teorema 20.16](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-pbo).** Fija $J$. Las filas de fuera son independientes de las de dentro, de modo que, condicionando en los datos de dentro (que fijan $n^*$), las columnas de fuera siguen siendo intercambiables: cada una ocupa cada puesto con probabilidad $1/N$. En particular lo hace $n^*$. Como $\omega\le\tfrac12$ equivale a $r\le(N+1)/2$, esa probabilidad es $\lfloor(N+1)/2\rfloor/N$. La PBO es el promedio de estos indicadores sobre las particiones, y la linealidad de la esperanza da el resultado, aunque las particiones estén correlacionadas.
 
 ∎
 
@@ -10982,7 +10982,7 @@ $$
 \begin{gathered}P\bigl(\operatorname{signo}S_t=\operatorname{signo}S_{t+k}\bigr)\\=\frac12+\frac{\arcsin\rho}{\pi}.\end{gathered}\tag{20.11}
 $$
 
-**Demostración · [Proposición 20.17](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-arcsin).** Las sumas comparten $h-k$ sumandos, así que $\operatorname{Cov}=(h-k)\sigma^2$ y cada varianza es $h\sigma^2$: sale $\rho$. El par estandarizado tiene la ley de $(X,\rho X+\sqrt{1-\rho^2}\,Y)$ con $X,Y$ independientes $N(0,1)$. El vector $(X,Y)$ tiene ángulo uniforme en $[0,2\pi)$. La condición «ambos positivos» es $\cos\theta>0$ y $\cos(\theta-\arccos\rho)>0$: un arco de longitud $\pi-\arccos\rho$. Por simetría, «ambos negativos» mide lo mismo, y la probabilidad de signos iguales es $(\pi-\arccos\rho)/\pi=\tfrac12+\arcsin\rho/\pi$. $\blacksquare$
+**Demostración · [Proposición 20.17](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-arcsin).** Las sumas comparten $h-k$ sumandos, así que $\operatorname{Cov}=(h-k)\sigma^2$ y cada varianza es $h\sigma^2$: sale $\rho$. El par estandarizado tiene la ley de $(X,\rho X+\sqrt{1-\rho^2}\,Y)$ con $X,Y$ independientes $N(0,1)$. El vector $(X,Y)$ tiene ángulo uniforme en $[0,2\pi)$. La condición «ambos positivos» es $\cos\theta>0$ y $\cos(\theta-\arccos\rho)>0$: un arco de longitud $\pi-\arccos\rho$. Por simetría, «ambos negativos» mide lo mismo, y la probabilidad de signos iguales es $(\pi-\arccos\rho)/\pi=\tfrac12+\arcsin\rho/\pi$.
 
 ∎
 
@@ -11000,7 +11000,7 @@ La cura de López de Prado es quitar del entrenamiento lo que toca la prueba. La
 
 **Proposición 20.18** (purga de un bloque contiguo). Sea el bloque de prueba $\{a,\dots,b\}$. Una observación de entrenamiento $i$ comparte algún rendimiento con alguna etiqueta de prueba si, y solo si, $a-h+1\le i\le b+h-1$. Al quitar además las $e$ siguientes a $b+h-1$, se eliminan como mucho $2(h-1)+e$ observaciones fuera del bloque.
 
-**Demostración · [Proposición 20.18](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-purga).** Las etiquetas de prueba usan los rendimientos $a+1,\dots,b+h$. La de $i$ usa $i+1,\dots,i+h$. Dos intervalos de enteros se cortan si cada inicio es menor o igual que el otro final: $i+1\le b+h$ y $a+1\le i+h$, o sea, $i\le b+h-1$ e $i\ge a-h+1$. Fuera del bloque quedan las $h-1$ de antes, las $h-1$ de después y las $e$ del embargo; en los extremos de la muestra pueden ser menos. $\blacksquare$
+**Demostración · [Proposición 20.18](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-purga).** Las etiquetas de prueba usan los rendimientos $a+1,\dots,b+h$. La de $i$ usa $i+1,\dots,i+h$. Dos intervalos de enteros se cortan si cada inicio es menor o igual que el otro final: $i+1\le b+h$ y $a+1\le i+h$, o sea, $i\le b+h-1$ e $i\ge a-h+1$. Fuera del bloque quedan las $h-1$ de antes, las $h-1$ de después y las $e$ del embargo; en los extremos de la muestra pueden ser menos.
 
 ∎
 
@@ -11012,7 +11012,7 @@ La validación con purga sigue dando **un** resultado por observación. La **val
 
 **Proposición 20.20** (particiones y caminos). Hay $\binom Nk$ particiones, cada grupo está en prueba en $\binom{N-1}{k-1}=\frac kN\binom Nk$ de ellas, y con esas apariciones se forman $\frac kN\binom Nk$ caminos, cada uno con una predicción por grupo.
 
-**Demostración · [Proposición 20.20](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-cpcv).** Elegir las pruebas es elegir $k$ grupos de $N$. Si el grupo $g$ está, faltan $k-1$ de los otros $N-1$; la identidad $\binom{N-1}{k-1}=\frac kN\binom Nk$ sale de escribir los factoriales. Numera las apariciones de cada grupo de 1 a ese número $\varphi$. El camino $j$ toma, de cada grupo, su $j$-ésima aparición: todos los grupos tienen exactamente $\varphi$, así que hay $\varphi$ caminos y cada aparición se usa una vez. $\blacksquare$
+**Demostración · [Proposición 20.20](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-cpcv).** Elegir las pruebas es elegir $k$ grupos de $N$. Si el grupo $g$ está, faltan $k-1$ de los otros $N-1$; la identidad $\binom{N-1}{k-1}=\frac kN\binom Nk$ sale de escribir los factoriales. Numera las apariciones de cada grupo de 1 a ese número $\varphi$. El camino $j$ toma, de cada grupo, su $j$-ésima aparición: todos los grupos tienen exactamente $\varphi$, así que hay $\varphi$ caminos y cada aparición se usa una vez.
 
 ∎
 
@@ -11154,13 +11154,13 @@ Con $m$ hipótesis y pruebas al 5 %, aunque todas las nulas sean ciertas, la pro
 
 **Teorema 20.21** (Bonferroni). Rechazar $H_i$ cuando $p_i\le\alpha/m$ controla $\mathrm{FWER}\le\alpha$, con cualquier dependencia.
 
-**Demostración · [Teorema 20.21](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-bonferroni).** Sea $I_0$ el conjunto de las nulas ciertas, con $|I_0|=m_0$, y $P(p_i\le u)\le u$ para ellas. Por la desigualdad de la unión, $P(\exists i\in I_0:p_i\le\alpha/m)\le m_0\alpha/m\le\alpha$. $\blacksquare$
+**Demostración · [Teorema 20.21](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-bonferroni).** Sea $I_0$ el conjunto de las nulas ciertas, con $|I_0|=m_0$, y $P(p_i\le u)\le u$ para ellas. Por la desigualdad de la unión, $P(\exists i\in I_0:p_i\le\alpha/m)\le m_0\alpha/m\le\alpha$.
 
 ∎
 
 **Teorema 20.22** (Holm). Ordena $p_{(1)}\le\dots\le p_{(m)}$ y rechaza en orden mientras $p_{(k)}\le\alpha/(m-k+1)$; al primer fallo, para. Controla $\mathrm{FWER}\le\alpha$ con cualquier dependencia.
 
-**Demostración · [Teorema 20.22](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-holm).** Sea $k_0$ el puesto de la primera nula cierta que se ordena. Antes de ella hay solo falsas, así que $k_0\le m-m_0+1$. Si se rechaza alguna nula cierta, se rechaza la de puesto $k_0$, y entonces $p_{(k_0)}\le\alpha/(m-k_0+1)\le\alpha/m_0$. Por tanto el suceso implica que alguna nula cierta tiene $p_i\le\alpha/m_0$, de probabilidad $\le\alpha$ por la unión. $\blacksquare$
+**Demostración · [Teorema 20.22](https://aaramirez.github.io/mate-riesgo-financiero/20-sobreajuste-en-el-backtesting.html#rf20-holm).** Sea $k_0$ el puesto de la primera nula cierta que se ordena. Antes de ella hay solo falsas, así que $k_0\le m-m_0+1$. Si se rechaza alguna nula cierta, se rechaza la de puesto $k_0$, y entonces $p_{(k_0)}\le\alpha/(m-k_0+1)\le\alpha/m_0$. Por tanto el suceso implica que alguna nula cierta tiene $p_i\le\alpha/m_0$, de probabilidad $\le\alpha$ por la unión.
 
 ∎
 
@@ -11176,7 +11176,7 @@ $$
 E\Bigl[\frac{\mathbf 1\{H_i \text{ rechazada}\}}{\max(R,1)}\Bigr]=\sum_{k=1}^m\frac1kP\Bigl(p_i\le\frac{\alpha k}m\Bigr)P(R_i=k)\le\frac\alpha m\sum_kP(R_i=k)\le\frac\alpha m.
 $$
 
-Sumando sobre las $m_0$ nulas ciertas sale $\mathrm{FDR}\le\alpha m_0/m$. $\blacksquare$
+Sumando sobre las $m_0$ nulas ciertas sale $\mathrm{FDR}\le\alpha m_0/m$.
 
 ∎
 
@@ -11349,7 +11349,7 @@ La idea: en el máximo, lo que se gana por unidad extra de precio se compensa co
 
 **Demostración · [Teorema 21.3](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-inverso).** En un máximo interior la derivada se anula: $\pi'(p^*)=Q(p^*)+(p^*-c)\,Q'(p^*)=0$. Dividiendo por $Q(p^*)$ y multiplicando por $p^*$, $p^*+(p^*-c)\,\varepsilon(p^*)=0$, es decir, $(p^*-c)/p^*=-1/\varepsilon(p^*)$. El lado izquierdo es menor que 1, luego $|\varepsilon|>1$.
 
-Con $Q=Ap^{-\eta}$, la derivada es $\pi'(p)=Ap^{-\eta-1}\bigl[(1-\eta)p+\eta c\bigr]$. Si $\eta>1$, el corchete es positivo antes de $p^*=\eta c/(\eta-1)$ y negativo después: es el único máximo. Si $\eta\le1$, el corchete es positivo para todo $p>0$, la ganancia crece siempre y no hay máximo. $\blacksquare$
+Con $Q=Ap^{-\eta}$, la derivada es $\pi'(p)=Ap^{-\eta-1}\bigl[(1-\eta)p+\eta c\bigr]$. Si $\eta>1$, el corchete es positivo antes de $p^*=\eta c/(\eta-1)$ y negativo después: es el único máximo. Si $\eta\le1$, el corchete es positivo para todo $p>0$, la ganancia crece siempre y no hay máximo.
 
 ∎
 
@@ -11385,7 +11385,7 @@ $$
 
 Su valor absoluto crece estrictamente con $r>0$, de 0 a infinito.
 
-**Demostración · [Proposición 21.5](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-elast-logit).** Como $\Lambda'=\Lambda(1-\Lambda)$, la regla de la cadena da $P'=-bP(1-P)$. Entonces $\varepsilon=rP'/P=-br(1-P)$. Para $r>0$, $br$ y $1-P(r)$ son positivos y crecientes, así que su producto crece; tiende a 0 en $r=0$ y a infinito cuando $r\to\infty$. $\blacksquare$
+**Demostración · [Proposición 21.5](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-elast-logit).** Como $\Lambda'=\Lambda(1-\Lambda)$, la regla de la cadena da $P'=-bP(1-P)$. Entonces $\varepsilon=rP'/P=-br(1-P)$. Para $r>0$, $br$ y $1-P(r)$ son positivos y crecientes, así que su producto crece; tiende a 0 en $r=0$ y a infinito cuando $r\to\infty$.
 
 ∎
 
@@ -11409,7 +11409,7 @@ $$
 \begin{gathered}P_j=\int_{-\infty}^{\infty}f(e)\\ \times\prod_{k\ne j}F(e+V_j-V_k)\,de,\\ f(e)=e^{-e}F(e).\end{gathered}
 $$
 
-El integrando es $e^{-e}\exp\bigl(-e^{-e}S_j\bigr)$, con $S_j=\sum_ke^{-(V_j-V_k)}$ (el término $k=j$ es el 1 que aporta $f$). Con $t=e^{-e}$, $dt=-e^{-e}de$ y $P_j=\int_0^\infty e^{-tS_j}dt=1/S_j$, que es [(21.5)](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#eq:rf21-multi). $\blacksquare$
+El integrando es $e^{-e}\exp\bigl(-e^{-e}S_j\bigr)$, con $S_j=\sum_ke^{-(V_j-V_k)}$ (el término $k=j$ es el 1 que aporta $f$). Con $t=e^{-e}$, $dt=-e^{-e}de$ y $P_j=\int_0^\infty e^{-tS_j}dt=1/S_j$, que es [(21.5)](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#eq:rf21-multi).
 
 ∎
 
@@ -11417,7 +11417,7 @@ Con dos opciones ($j=1$ y no tomarlo) se recupera el logit binario con $V_1=a-br
 
 **Proposición 21.7** (independencia de alternativas irrelevantes). En el logit multinomial, $P_j/P_k=e^{V_j-V_k}$ no depende de las demás ofertas. Si $V_j=a_j-br_j$, la elasticidad cruzada de $P_k$ respecto de la tasa de $j\ne k$ es $br_jP_j$, la **misma para todo** $k$.
 
-**Demostración · [Proposición 21.7](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-iia).** El cociente sale de dividir [(21.5)](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#eq:rf21-multi) para $j$ y para $k$: el denominador se cancela. Para la elasticidad, $\ln P_k=V_k-\ln\sum_me^{V_m}$, y al derivar respecto de $r_j$ queda $\partial\ln P_k/\partial r_j=-e^{V_j}(-b)/\sum_me^{V_m}=bP_j$. Multiplicando por $r_j$ sale $br_jP_j$, que no depende de $k$. $\blacksquare$
+**Demostración · [Proposición 21.7](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-iia).** El cociente sale de dividir [(21.5)](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#eq:rf21-multi) para $j$ y para $k$: el denominador se cancela. Para la elasticidad, $\ln P_k=V_k-\ln\sum_me^{V_m}$, y al derivar respecto de $r_j$ queda $\partial\ln P_k/\partial r_j=-e^{V_j}(-b)/\sum_me^{V_m}=bP_j$. Multiplicando por $r_j$ sale $br_jP_j$, que no depende de $k$.
 
 ∎
 
@@ -11451,7 +11451,7 @@ $$
 \begin{gathered}P(y=1\mid r)=\Phi(z),\\ z=\\ \frac{\alpha+(\gamma\kappa-\beta)\,r-\gamma\kappa\mu}{\sqrt{1+\gamma^2\tau^2}}.\end{gathered}\tag{21.6}
 $$
 
-**Demostración · [Teorema 21.8](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-sesgo).** Dado $r$, la suma $\gamma u+e$ es normal con media $\gamma\kappa(r-\mu)$ y varianza $1+\gamma^2\tau^2$. Entonces $P(y=1\mid r)$ es la probabilidad de que esa normal supere $-(\alpha-\beta r)$; al estandarizar queda [(21.6)](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#eq:rf21-sesgo). $\blacksquare$
+**Demostración · [Teorema 21.8](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-sesgo).** Dado $r$, la suma $\gamma u+e$ es normal con media $\gamma\kappa(r-\mu)$ y varianza $1+\gamma^2\tau^2$. Entonces $P(y=1\mid r)$ es la probabilidad de que esa normal supere $-(\alpha-\beta r)$; al estandarizar queda [(21.6)](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#eq:rf21-sesgo).
 
 ∎
 
@@ -11472,7 +11472,7 @@ $$
 -\beta=\frac{\operatorname{Cov}(z,y)}{\operatorname{Cov}(z,r)} .\tag{21.7}
 $$
 
-**Demostración · [Proposición 21.9](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-instrumento).** $\operatorname{Cov}(z,y)=-\beta\operatorname{Cov}(z,r)+\operatorname{Cov}(z,w)$ y el último término es cero. $\blacksquare$
+**Demostración · [Proposición 21.9](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-instrumento).** $\operatorname{Cov}(z,y)=-\beta\operatorname{Cov}(z,r)+\operatorname{Cov}(z,w)$ y el último término es cero.
 
 ∎
 
@@ -11524,7 +11524,7 @@ $$
 
 Sea $g$ el corchete. Si $r\le r_0$, $g\ge1>0$. Si $r>r_0$, $r-r_0$ y $1-P$ son positivos y crecientes, así que $g$ decrece estrictamente, desde $1$ en $r_0$ hasta $-\infty$. Hay un único cero, con $\pi'>0$ antes y $\pi'<0$ después, y es [(21.9)](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#eq:rf21-foc).
 
-Como $1/(1-P)=1+e^{a-br}$, la condición es $b(r-r_0)=1+e^{a-br}$. Con $v=b(r-r_0)-1$, queda $v=e^{a-br_0-1-v}$, es decir, $ve^v=e^{a-br_0-1}$, de donde $v=W(e^{a-br_0-1})$. $\blacksquare$
+Como $1/(1-P)=1+e^{a-br}$, la condición es $b(r-r_0)=1+e^{a-br}$. Con $v=b(r-r_0)-1$, queda $v=e^{a-br_0-1-v}$, es decir, $ve^v=e^{a-br_0-1}$, de donde $v=W(e^{a-br_0-1})$.
 
 ∎
 
@@ -11536,7 +11536,7 @@ $$
 \begin{gathered}\frac{dr^*}{dr_0}=1-P(r^*)\\ \in(0,1).\end{gathered}\tag{21.11}
 $$
 
-**Demostración · [Corolario 21.11](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-traslado).** Deriva $b(r^*-r_0)=1+e^{a-br^*}$ respecto de $r_0$: $b(r^{*\prime}-1)=-be^{a-br^*}r^{*\prime}$, de donde $r^{*\prime}=1/(1+e^{a-br^*})=1-P(r^*)$. $\blacksquare$
+**Demostración · [Corolario 21.11](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-traslado).** Deriva $b(r^*-r_0)=1+e^{a-br^*}$ respecto de $r_0$: $b(r^{*\prime}-1)=-be^{a-br^*}r^{*\prime}$, de donde $r^{*\prime}=1/(1+e^{a-br^*})=1-P(r^*)$.
 
 ∎
 
@@ -11609,13 +11609,13 @@ $$
 \begin{gathered}f(x)-f(x^*)\\ \le\nabla f(x^*)^\top(x-x^*)\\ =\sum_i\lambda_i\nabla g_i(x^*)^\top(x-x^*)\\ \le\sum_i\lambda_i\bigl(g_i(x)-g_i(x^*)\bigr)\le0,\end{gathered}
 $$
 
-porque $\lambda_ig_i(x^*)=0$ y $g_i(x)\le0$. $\blacksquare$
+porque $\lambda_ig_i(x^*)=0$ y $g_i(x)\le0$.
 
 ∎
 
 **Proposición 21.13** (el problema de precios es cóncavo en la aceptación). Con $q_i=P_i(r_i)$ como variable, el objetivo de [(21.12)](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#eq:rf21-cartera) es estrictamente cóncavo y las tres restricciones son lineales en $q$.
 
-**Demostración · [Proposición 21.13](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-concava).** La tasa es $r_i(q)=(a_i-\ln\frac{q}{1-q})/b_i$. El término del cliente es $(1-\mathrm{PD}_i)\,q\,(r_i(q)-r_{0i})$. Derivando dos veces $q\,r_i(q)$ queda $-1/\bigl(b_iq(1-q)^2\bigr)<0$, y el resto es lineal. Las dos primeras restricciones son lineales en $q$; $r_i\le\bar r$ equivale a $q_i\ge P_i(\bar r)$. $\blacksquare$
+**Demostración · [Proposición 21.13](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-concava).** La tasa es $r_i(q)=(a_i-\ln\frac{q}{1-q})/b_i$. El término del cliente es $(1-\mathrm{PD}_i)\,q\,(r_i(q)-r_{0i})$. Derivando dos veces $q\,r_i(q)$ queda $-1/\bigl(b_iq(1-q)^2\bigr)<0$, y el resto es lineal. Las dos primeras restricciones son lineales en $q$; $r_i\le\bar r$ equivale a $q_i\ge P_i(\bar r)$.
 
 ∎
 
@@ -11629,7 +11629,7 @@ donde $\tilde r_{0i}$ es el **equilibrio ajustado**. Es el problema de un solo c
 
 **Proposición 21.14** (el multiplicador es el precio sombra). Sea $V^*(s)$ el máximo de $f$ con $g_i(x)\le s_i$, y supón que la solución $x(s)$ y los multiplicadores son derivables cerca de $s=0$ con el mismo conjunto activo. Entonces $\partial V^*/\partial s_i=\lambda_i$.
 
-**Demostración · [Proposición 21.14](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-sombra).** $V^*(s)=f(x(s))$, así que $\partial V^*/\partial s_i=\nabla f^\top\partial x/\partial s_i=\sum_j\lambda_j\nabla g_j^\top\partial x/\partial s_i$. Para una activa, $g_j(x(s))=s_j$, de donde $\nabla g_j^\top\partial x/\partial s_i$ vale 1 si $j=i$ y 0 si no; las inactivas tienen $\lambda_j=0$. $\blacksquare$
+**Demostración · [Proposición 21.14](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-sombra).** $V^*(s)=f(x(s))$, así que $\partial V^*/\partial s_i=\nabla f^\top\partial x/\partial s_i=\sum_j\lambda_j\nabla g_j^\top\partial x/\partial s_i$. Para una activa, $g_j(x(s))=s_j$, de donde $\nabla g_j^\top\partial x/\partial s_i$ vale 1 si $j=i$ y 0 si no; las inactivas tienen $\lambda_j=0$.
 
 ∎
 
@@ -11800,7 +11800,7 @@ $$
 \begin{gathered}E[\hat v\mid G=1]\\ {}-E[\hat v\mid G=0]=\gamma\,\eta^2,\\ \eta^2=\frac{\operatorname{Var}(E[G\mid Z])}{\operatorname{Var}G} .\end{gathered}\tag{21.15}
 $$
 
-**Demostración · [Teorema 21.15](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-sustituta).** Sea $h=E[G\mid Z]$, de modo que $\hat v=\alpha+\gamma h$ y $E[h]=g$. Como $h$ es función de $Z$, $E[hG]=E[h\,E[G\mid Z]]=E[h^2]$. Entonces $E[h\mid G=1]=E[h^2]/g$ y $E[h\mid G=0]=(g-E[h^2])/(1-g)$. La resta es $(E[h^2]-g^2)/\bigl(g(1-g)\bigr)=\operatorname{Var}h/\operatorname{Var}G$. $\blacksquare$
+**Demostración · [Teorema 21.15](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-sustituta).** Sea $h=E[G\mid Z]$, de modo que $\hat v=\alpha+\gamma h$ y $E[h]=g$. Como $h$ es función de $Z$, $E[hG]=E[h\,E[G\mid Z]]=E[h^2]$. Entonces $E[h\mid G=1]=E[h^2]/g$ y $E[h\mid G=0]=(g-E[h^2])/(1-g)$. La resta es $(E[h^2]-g^2)/\bigl(g(1-g)\bigr)=\operatorname{Var}h/\operatorname{Var}G$.
 
 ∎
 
@@ -11832,7 +11832,7 @@ Las reglas entran en el problema como restricciones, y cada una tiene su multipl
 
 **Proposición 21.17** (la regla aprieta y los precios se juntan). Sean $\pi_R,\pi_N$ ganancias que crecen estrictamente antes de sus óptimos $p_R^*>p_N^*$ y decrecen estrictamente después, y $\delta\in[0,p_R^*-p_N^*)$. Un máximo de $\pi_R(p_R)+w\,\pi_N(p_N)$, con $w>0$ y $p_R-p_N\le\delta$, cumple $p_R=p_N+\delta$ y $p_N\in[p_N^*,p_R^*-\delta]$. En particular, con $\delta=0$, la prima común está entre las dos óptimas.
 
-**Demostración · [Proposición 21.17](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-renovacion).** Si $p_R-p_N<\delta<p_R^*-p_N^*$, entonces $p_R<p_R^*$ o $p_N>p_N^*$. Mover un poco ese precio hacia su óptimo sigue siendo factible y gana estrictamente: contradicción. Luego $p_R=p_N+\delta$. Si $p_N<p_N^*$, entonces $p_R<p_N^*+\delta<p_R^*$ y subir los dos a la vez gana en ambos términos; el caso $p_N>p_R^*-\delta$ es simétrico. $\blacksquare$
+**Demostración · [Proposición 21.17](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-renovacion).** Si $p_R-p_N<\delta<p_R^*-p_N^*$, entonces $p_R<p_R^*$ o $p_N>p_N^*$. Mover un poco ese precio hacia su óptimo sigue siendo factible y gana estrictamente: contradicción. Luego $p_R=p_N+\delta$. Si $p_N<p_N^*$, entonces $p_R<p_N^*+\delta<p_R^*$ y subir los dos a la vez gana en ambos términos; el caso $p_N>p_R^*-\delta$ es simétrico.
 
 ∎
 

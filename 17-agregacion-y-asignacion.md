@@ -37,7 +37,7 @@ $$
 
 **Teorema 17.3** (el VaR es aditivo para pérdidas comonótonas). Si $L_1,\dots,L_d$ son comonótonas, $\operatorname{VaR}_\alpha\bigl(\sum_iL_i\bigr)=\sum_i\operatorname{VaR}_\alpha(L_i)$, es decir, $\mathcal D=0$. Lo mismo vale para el ES.
 
-**Demostración · [Teorema 17.3](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-suma).** Sea $g(u)=\sum_iF_i^{-1}(u)$. Cada cuantil es no decreciente y continuo por la izquierda, luego $g$ también. Para una función así, $g(U)\le g(\alpha)$ siempre que $U\le\alpha$, de modo que $P(g(U)\le g(\alpha))\ge\alpha$. Si $y<g(\alpha)$, la continuidad por la izquierda da un $u<\alpha$ con $g(u)>y$, así que $P(g(U)\le y)\le u<\alpha$. Por tanto el cuantil $\alpha$ de $g(U)$ es $g(\alpha)=\sum_i\operatorname{VaR}_\alpha(L_i)$. El ES es el promedio de $\operatorname{VaR}_u$ para $u\in(\alpha,1)$, y el promedio de una suma es la suma de los promedios. $\blacksquare$
+**Demostración · [Teorema 17.3](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-suma).** Sea $g(u)=\sum_iF_i^{-1}(u)$. Cada cuantil es no decreciente y continuo por la izquierda, luego $g$ también. Para una función así, $g(U)\le g(\alpha)$ siempre que $U\le\alpha$, de modo que $P(g(U)\le g(\alpha))\ge\alpha$. Si $y<g(\alpha)$, la continuidad por la izquierda da un $u<\alpha$ con $g(u)>y$, así que $P(g(U)\le y)\le u<\alpha$. Por tanto el cuantil $\alpha$ de $g(U)$ es $g(\alpha)=\sum_i\operatorname{VaR}_\alpha(L_i)$. El ES es el promedio de $\operatorname{VaR}_u$ para $u\in(\alpha,1)$, y el promedio de una suma es la suma de los promedios.
 
 ∎
 
@@ -67,7 +67,7 @@ El banco usa $\rho=0{,}5$ entre mercado y crédito, y $0{,}2$ de cada uno con op
 
 **Teorema 17.5** (la raíz es exacta para pérdidas normales conjuntas). Sea $L=(L_1,\dots,L_d)$ normal multivariante de media 0 y correlación $R$, $\alpha>\tfrac12$ y $k_i=\operatorname{VaR}_\alpha(L_i)$. Entonces $\operatorname{VaR}_\alpha(S)=\sqrt{k^\top Rk}$, y lo mismo ocurre con el ES.
 
-**Demostración · [Teorema 17.5](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-exacta).** Sea $\sigma_i$ la desviación de $L_i$. Entonces $k_i=\sigma_i z_\alpha$ con $z_\alpha=\Phi^{-1}(\alpha)>0$. La suma es normal de media 0 y varianza $\mathbf 1^\top\Sigma\mathbf 1=\sum_{i,j}\rho_{ij}\sigma_i\sigma_j$. Luego $\operatorname{VaR}_\alpha(S)=z_\alpha\sqrt{\sum\rho_{ij}\sigma_i\sigma_j}=\sqrt{\sum\rho_{ij}k_ik_j}$. Para el ES cambia $z_\alpha$ por $\phi(z_\alpha)/(1-\alpha)$, que también es común a todos los $i$. $\blacksquare$
+**Demostración · [Teorema 17.5](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-exacta).** Sea $\sigma_i$ la desviación de $L_i$. Entonces $k_i=\sigma_i z_\alpha$ con $z_\alpha=\Phi^{-1}(\alpha)>0$. La suma es normal de media 0 y varianza $\mathbf 1^\top\Sigma\mathbf 1=\sum_{i,j}\rho_{ij}\sigma_i\sigma_j$. Luego $\operatorname{VaR}_\alpha(S)=z_\alpha\sqrt{\sum\rho_{ij}\sigma_i\sigma_j}=\sqrt{\sum\rho_{ij}k_ik_j}$. Para el ES cambia $z_\alpha$ por $\phi(z_\alpha)/(1-\alpha)$, que también es común a todos los $i$.
 
 ∎
 
@@ -138,7 +138,7 @@ La idea para calcularlo: el peor VaR solo depende de la cola superior de cada ri
 
 **Proposición 17.7** (el ES marginal acota el peor VaR). Para cualquier dependencia entre $L_1,\dots,L_d$ con media finita, $\operatorname{VaR}_\alpha(S)\le\sum_i\operatorname{ES}_\alpha(L_i)$.
 
-**Demostración · [Proposición 17.7](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-cota-es).** El ES es el promedio de los VaR de niveles $u>\alpha$, así que $\operatorname{VaR}_\alpha(S)\le\operatorname{ES}_\alpha(S)$. El ES es subaditivo, luego $\operatorname{ES}_\alpha(S)\le\sum_i\operatorname{ES}_\alpha(L_i)$. $\blacksquare$
+**Demostración · [Proposición 17.7](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-cota-es).** El ES es el promedio de los VaR de niveles $u>\alpha$, así que $\operatorname{VaR}_\alpha(S)\le\operatorname{ES}_\alpha(S)$. El ES es subaditivo, luego $\operatorname{ES}_\alpha(S)\le\sum_i\operatorname{ES}_\alpha(L_i)$.
 
 ∎
 
@@ -189,7 +189,7 @@ La proporcional cumple la suma pero no distingue: rebaja un 21,3 % a todos, aunq
 
 **Teorema 17.10** (Euler). Si $r$ es homogénea de grado uno y diferenciable en $w$, entonces $r(w)=\sum_iw_i\,\partial r/\partial w_i(w)$.
 
-**Demostración · [Teorema 17.10](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-euler).** Sea $h(t)=r(tw)$ para $t>0$. Por homogeneidad, $h(t)=t\,r(w)$, así que $h'(1)=r(w)$. Por la regla de la cadena, $h'(1)=\nabla r(w)\cdot w=\sum_iw_i\,\partial_ir(w)$. Las dos expresiones son iguales. $\blacksquare$
+**Demostración · [Teorema 17.10](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-euler).** Sea $h(t)=r(tw)$ para $t>0$. Por homogeneidad, $h(t)=t\,r(w)$, así que $h'(1)=r(w)$. Por la regla de la cadena, $h'(1)=\nabla r(w)\cdot w=\sum_iw_i\,\partial_ir(w)$. Las dos expresiones son iguales.
 
 ∎
 
@@ -217,13 +217,13 @@ $$
 \int f\bigl(x,q-wx\bigr)\,\bigl(q'(w)-x\bigr)\,dx=0,
 $$
 
-de donde $q'(w)=\int x f(x,q-wx)\,dx\big/\int f(x,q-wx)\,dx$. El denominador es $f_S(q)$, y el cociente es la definición de $E[X\mid S=q]$. $\blacksquare$
+de donde $q'(w)=\int x f(x,q-wx)\,dx\big/\int f(x,q-wx)\,dx$. El denominador es $f_S(q)$, y el cociente es la definición de $E[X\mid S=q]$.
 
 ∎
 
 **Corolario 17.12** (contribución al ES). Con las mismas hipótesis, $\displaystyle\frac{\partial}{\partial w_i}\operatorname{ES}_\alpha(S(w))=E\bigl[X_i\mid S(w)\ge\operatorname{VaR}_\alpha(S(w))\bigr]$.
 
-**Demostración · [Corolario 17.12](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-contrib-es).** $\operatorname{ES}_\alpha=\frac1{1-\alpha}\int_\alpha^1q_u(w)\,du$. Derivando dentro de la integral y usando [Teorema 17.11](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-contrib-var), $\partial_i\operatorname{ES}_\alpha=\frac1{1-\alpha}\int_\alpha^1E[X_i\mid S=q_u]\,du$. Con el cambio $u=F_S(s)$, $du=f_S(s)\,ds$, queda $\frac1{1-\alpha}\int_{q_\alpha}^\infty E[X_i\mid S=s]f_S(s)\,ds=E[X_i\mid S\ge q_\alpha]$. $\blacksquare$
+**Demostración · [Corolario 17.12](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-contrib-es).** $\operatorname{ES}_\alpha=\frac1{1-\alpha}\int_\alpha^1q_u(w)\,du$. Derivando dentro de la integral y usando [Teorema 17.11](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-contrib-var), $\partial_i\operatorname{ES}_\alpha=\frac1{1-\alpha}\int_\alpha^1E[X_i\mid S=q_u]\,du$. Con el cambio $u=F_S(s)$, $du=f_S(s)\,ds$, queda $\frac1{1-\alpha}\int_{q_\alpha}^\infty E[X_i\mid S=s]f_S(s)\,ds=E[X_i\mid S\ge q_\alpha]$.
 
 ∎
 
@@ -233,7 +233,7 @@ Falta explicar por qué Euler «premia la diversificación». La clave es la **s
 
 **Proposición 17.13** (incremental ≤ Euler ≤ aislado). Si $r$ es convexa, homogénea de grado uno y diferenciable en $w$, entonces $K-r(w-w_ie_i)\le w_i\,\partial_ir(w)\le r(w_ie_i)$.
 
-**Demostración · [Proposición 17.13](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-orden).** La convexidad dice que la función está por encima de sus planos tangentes: $r(v)\ge r(w)+\nabla r(w)\cdot(v-w)$, y por [Teorema 17.10](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-euler), $r(w)=\nabla r(w)\cdot w$, así que $r(v)\ge\nabla r(w)\cdot v$. Con $v=w_ie_i$ sale la segunda desigualdad. Con $v=w-w_ie_i$, $r(w-w_ie_i)\ge r(w)-w_i\partial_ir(w)$, que es la primera. $\blacksquare$
+**Demostración · [Proposición 17.13](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-orden).** La convexidad dice que la función está por encima de sus planos tangentes: $r(v)\ge r(w)+\nabla r(w)\cdot(v-w)$, y por [Teorema 17.10](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-euler), $r(w)=\nabla r(w)\cdot w$, así que $r(v)\ge\nabla r(w)\cdot v$. Con $v=w_ie_i$ sale la segunda desigualdad. Con $v=w-w_ie_i$, $r(w-w_ie_i)\ge r(w)-w_i\partial_ir(w)$, que es la primera.
 
 ∎
 
@@ -269,7 +269,7 @@ Con Euler, tesorería rinde un 22,4 %, personas un 19,7 % y empresas un 10,9 %; 
 
 **Teorema 17.14** (Euler es compatible con la mejora del RAROC). Sean $\mu_i>0$ el resultado por unidad de tamaño del negocio $i$, $M(w)=\sum_iw_i\mu_i$ y $\mathrm{RAROC}(w)=M(w)/r(w)$, con $\partial_ir(w)>0$. Entonces $\partial\,\mathrm{RAROC}/\partial w_i>0$ si y solo si $\mu_i/\partial_ir(w)>\mathrm{RAROC}(w)$, es decir, si el RAROC de Euler del negocio supera al del banco.
 
-**Demostración · [Teorema 17.14](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-compatible).** Por la regla del cociente, $\partial_i\mathrm{RAROC}=(\mu_i\,r-M\,\partial_ir)/r^2=\frac{\partial_ir}{r}\bigl(\mu_i/\partial_ir-M/r\bigr)$. Como $r>0$ y $\partial_ir>0$, el signo es el del paréntesis. Y $\mu_i/\partial_ir=w_i\mu_i/(w_i\partial_ir)$ es el RAROC del negocio con capital de Euler. $\blacksquare$
+**Demostración · [Teorema 17.14](https://aaramirez.github.io/mate-riesgo-financiero/17-agregacion-y-asignacion.html#rf17-compatible).** Por la regla del cociente, $\partial_i\mathrm{RAROC}=(\mu_i\,r-M\,\partial_ir)/r^2=\frac{\partial_ir}{r}\bigl(\mu_i/\partial_ir-M/r\bigr)$. Como $r>0$ y $\partial_ir>0$, el signo es el del paréntesis. Y $\mu_i/\partial_ir=w_i\mu_i/(w_i\partial_ir)$ es el RAROC del negocio con capital de Euler.
 
 ∎
 

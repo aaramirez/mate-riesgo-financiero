@@ -31,7 +31,7 @@ En 1974, Robert Merton propuso el modelo estructural más simple. La empresa tie
 
 **Proposición 11.2** (los pagos al vencimiento). En $T$ los accionistas reciben $E_T=\max(V_T-B,\,0)$ y los acreedores $\min(V_T,B)=B-\max(B-V_T,\,0)$.
 
-**Demostración · [Proposición 11.2](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-pagos).** Si $V_T\ge B$ se paga $B$ y sobran $V_T-B\ge0$. Si $V_T<B$, los acreedores reciben $V_T$ y los accionistas 0. Las dos ramas son las fórmulas; además, $\min(V_T,B)+\max(V_T-B,0)=V_T$, y $\min(V_T,B)=B-\max(B-V_T,0)$. $\blacksquare$
+**Demostración · [Proposición 11.2](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-pagos).** Si $V_T\ge B$ se paga $B$ y sobran $V_T-B\ge0$. Si $V_T<B$, los acreedores reciben $V_T$ y los accionistas 0. Las dos ramas son las fórmulas; además, $\min(V_T,B)+\max(V_T-B,0)=V_T$, y $\min(V_T,B)=B-\max(B-V_T,0)$.
 
 ∎
 
@@ -71,7 +71,7 @@ $$
 \sigma\sqrt T\,Z<\ln(B/V_0)-(\mu-\sigma^2/2)T,
 $$
 
-o sea, $Z<-\text{DD}$. Como $Z$ es normal estándar, la probabilidad es $\Phi(-\text{DD})$. $\blacksquare$
+o sea, $Z<-\text{DD}$. Como $Z$ es normal estándar, la probabilidad es $\Phi(-\text{DD})$.
 
 ∎
 
@@ -93,7 +93,7 @@ $$
 E[V_TD]=V_0e^{rT}\int_{-\infty}^{-d_2}e^{-\sigma^2T/2+\sigma\sqrt T z}\phi(z)\,dz=V_0e^{rT}\int_{-\infty}^{-d_2}\phi(z-\sigma\sqrt T)\,dz,
 $$
 
-porque al completar el cuadrado el integrando es $\phi(z-\sigma\sqrt T)$. El resultado es $V_0e^{rT}\Phi(-d_2-\sigma\sqrt T)=V_0e^{rT}\Phi(-d_1)$. Como $E[V_T\mid D=1]=E[V_TD]/\text{PD}$ y $\text{PD}=\Phi(-d_2)$, sale $\ell$. $\blacksquare$
+porque al completar el cuadrado el integrando es $\phi(z-\sigma\sqrt T)$. El resultado es $V_0e^{rT}\Phi(-d_2-\sigma\sqrt T)=V_0e^{rT}\Phi(-d_1)$. Como $E[V_T\mid D=1]=E[V_TD]/\text{PD}$ y $\text{PD}=\Phi(-d_2)$, sale $\ell$.
 
 ∎
 
@@ -113,7 +113,7 @@ El modelo pide $V_0$ y $\sigma$, que no se observan: ninguna bolsa cotiza «los 
 
 **Proposición 11.5** (volatilidad del patrimonio). En el modelo de Merton, $\sigma_E\,E_0=\Phi(d_1)\,\sigma\,V_0$.
 
-**Demostración · [Proposición 11.5](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-se).** El patrimonio es una función suave $E=C(V_t,t)$ del valor de los activos. Por la fórmula de Itô, $dE=(\dots)\,dt+\dfrac{\partial C}{\partial V}\,\sigma V_t\,dW_t$, y la delta de la opción de compra es $\partial C/\partial V=\Phi(d_1)$. Por otra parte, si el patrimonio tiene volatilidad $\sigma_E$, su término aleatorio es $\sigma_E E\,dW_t$. Igualando los coeficientes de $dW_t$ en $t=0$ sale la relación. $\blacksquare$
+**Demostración · [Proposición 11.5](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-se).** El patrimonio es una función suave $E=C(V_t,t)$ del valor de los activos. Por la fórmula de Itô, $dE=(\dots)\,dt+\dfrac{\partial C}{\partial V}\,\sigma V_t\,dW_t$, y la delta de la opción de compra es $\partial C/\partial V=\Phi(d_1)$. Por otra parte, si el patrimonio tiene volatilidad $\sigma_E$, su término aleatorio es $\sigma_E E\,dW_t$. Igualando los coeficientes de $dW_t$ en $t=0$ sale la relación.
 
 ∎
 
@@ -274,7 +274,7 @@ $$
 P\Bigl(\min_{t\le T}\sigma W_t\le a,\ \sigma W_T\ge y\Bigr)=P\bigl(\sigma W_T\le 2a-y\bigr).\tag{11.6}
 $$
 
-**Demostración · [Lema 11.6](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-reflexion).** Sea $\tau_a$ el primer instante con $\sigma W=a$, un tiempo de parada. En el suceso $\{\tau_a\le T\}$, el incremento $\sigma(W_T-W_{\tau_a})$ es, por la propiedad fuerte de Markov, independiente del pasado hasta $\tau_a$ y simétrico. Reemplazarlo por su opuesto no cambia las probabilidades: el valor final pasa de $\sigma W_T$ a $2a-\sigma W_T$. Así, $P(\tau_a\le T,\ \sigma W_T\ge y)=P(\tau_a\le T,\ \sigma W_T\le 2a-y)$. Como $2a-y\le a$, terminar en $\sigma W_T\le 2a-y$ obliga, por continuidad, a haber pasado por $a$, y la condición $\tau_a\le T$ sobra. $\blacksquare$
+**Demostración · [Lema 11.6](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-reflexion).** Sea $\tau_a$ el primer instante con $\sigma W=a$, un tiempo de parada. En el suceso $\{\tau_a\le T\}$, el incremento $\sigma(W_T-W_{\tau_a})$ es, por la propiedad fuerte de Markov, independiente del pasado hasta $\tau_a$ y simétrico. Reemplazarlo por su opuesto no cambia las probabilidades: el valor final pasa de $\sigma W_T$ a $2a-\sigma W_T$. Así, $P(\tau_a\le T,\ \sigma W_T\ge y)=P(\tau_a\le T,\ \sigma W_T\le 2a-y)$. Como $2a-y\le a$, terminar en $\sigma W_T\le 2a-y$ obliga, por continuidad, a haber pasado por $a$, y la condición $\tau_a\le T$ sobra.
 
 ∎
 
@@ -292,7 +292,7 @@ $$
 P(A)=\int_b^\infty \exp\!\Bigl(\frac{my}{\sigma^2}-\frac{m^2T}{2\sigma^2}\Bigr)\varphi(y-2a)\,dy.
 $$
 
-El exponente total se reagrupa como $-(y-2a-mT)^2/(2\sigma^2T)+2am/\sigma^2$. La integral es $e^{2am/\sigma^2}$ por la probabilidad de que una $N(2a+mT,\sigma^2T)$ supere $b$, y $e^{2am/\sigma^2}=(H/V_0)^{2m/\sigma^2}$. $\blacksquare$
+El exponente total se reagrupa como $-(y-2a-mT)^2/(2\sigma^2T)+2am/\sigma^2$. La integral es $e^{2am/\sigma^2}$ por la probabilidad de que una $N(2a+mT,\sigma^2T)$ supere $b$, y $e^{2am/\sigma^2}=(H/V_0)^{2m/\sigma^2}$.
 
 ∎
 
@@ -324,7 +324,7 @@ $$
 S(t)=\exp\!\Bigl(-\int_0^t\lambda(u)\,du\Bigr),\qquad \text{PD}(t)=1-S(t).\tag{11.9}
 $$
 
-**Demostración · [Teorema 11.9](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-surv).** Como $S'=-f$, se tiene $(\ln S)'=S'/S=-f/S=-\lambda$. Integrando de 0 a $t$ con $S(0)=1$, $\ln S(t)=-\int_0^t\lambda$. $\blacksquare$
+**Demostración · [Teorema 11.9](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-surv).** Como $S'=-f$, se tiene $(\ln S)'=S'/S=-f/S=-\lambda$. Integrando de 0 a $t$ con $S(0)=1$, $\ln S(t)=-\int_0^t\lambda$.
 
 ∎
 
@@ -352,7 +352,7 @@ $$
 s=\lambda\cdot\text{LGD}.\tag{11.10}
 $$
 
-**Demostración · [Teorema 11.10](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-triangulo).** La pata de la prima vale $s\int_0^Te^{-rt}P(\tau>t)\,dt=s\int_0^Te^{-(r+\lambda)t}dt$ por unidad de nominal. La pata de la protección paga LGD en $\tau$ si $\tau\le T$, con densidad $\lambda e^{-\lambda t}$: vale $\text{LGD}\int_0^Te^{-rt}\lambda e^{-\lambda t}dt=\lambda\,\text{LGD}\int_0^Te^{-(r+\lambda)t}dt$. Las integrales son iguales, así que igualar las patas da $s=\lambda\,\text{LGD}$. $\blacksquare$
+**Demostración · [Teorema 11.10](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-triangulo).** La pata de la prima vale $s\int_0^Te^{-rt}P(\tau>t)\,dt=s\int_0^Te^{-(r+\lambda)t}dt$ por unidad de nominal. La pata de la protección paga LGD en $\tau$ si $\tau\le T$, con densidad $\lambda e^{-\lambda t}$: vale $\text{LGD}\int_0^Te^{-rt}\lambda e^{-\lambda t}dt=\lambda\,\text{LGD}\int_0^Te^{-(r+\lambda)t}dt$. Las integrales son iguales, así que igualar las patas da $s=\lambda\,\text{LGD}$.
 
 ∎
 
@@ -374,7 +374,7 @@ $$
 S(t)=E\Bigl[e^{-\int_0^t\lambda_u du}\Bigr]\ \ge\ e^{-\int_0^tE[\lambda_u]\,du}.\tag{11.11}
 $$
 
-**Demostración · [Proposición 11.12](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-cox-s).** La igualdad es la regla de la probabilidad total, promediando sobre los caminos la supervivencia condicional. La desigualdad es la de Jensen: $x\mapsto e^{-x}$ es convexa, así que $E[e^{-\int\lambda}]\ge e^{-E[\int\lambda]}$, y $E\int\lambda=\int E\lambda$. $\blacksquare$
+**Demostración · [Proposición 11.12](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-cox-s).** La igualdad es la regla de la probabilidad total, promediando sobre los caminos la supervivencia condicional. La desigualdad es la de Jensen: $x\mapsto e^{-x}$ es convexa, así que $E[e^{-\int\lambda}]\ge e^{-E[\int\lambda]}$, y $E\int\lambda=\int E\lambda$.
 
 ∎
 
@@ -396,7 +396,7 @@ Los dos enfoques se parecen poco en el plazo corto, y ahí se ve lo que cada uno
 
 **Proposición 11.13** (el plazo corto en Merton). Si $V_0>B$, el diferencial de Merton cumple $s(T)\to0$ cuando $T\to0$.
 
-**Demostración · [Proposición 11.13](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-corto).** Por [Proposición 11.4](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-dif), $s=-\ln(1-x)/T$, con $x=\text{PD}\cdot\ell\le\text{PD}=\Phi(-d_2)$. Sea $c=\ln(V_0/B)/(2\sigma)>0$; para $T$ pequeño, $d_2\ge c/\sqrt T$. La cota de la cola normal $\Phi(-z)\le\tfrac12e^{-z^2/2}$, para $z\ge0$, da $x\le\tfrac12e^{-c^2/(2T)}$. Como $-\ln(1-x)\le2x$ si $x\le\tfrac12$, queda $s(T)\le e^{-c^2/(2T)}/T$, que tiende a 0. $\blacksquare$
+**Demostración · [Proposición 11.13](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-corto).** Por [Proposición 11.4](https://aaramirez.github.io/mate-riesgo-financiero/11-modelos-estructurales-y-de-intensidad.html#rf11-dif), $s=-\ln(1-x)/T$, con $x=\text{PD}\cdot\ell\le\text{PD}=\Phi(-d_2)$. Sea $c=\ln(V_0/B)/(2\sigma)>0$; para $T$ pequeño, $d_2\ge c/\sqrt T$. La cota de la cola normal $\Phi(-z)\le\tfrac12e^{-z^2/2}$, para $z\ge0$, da $x\le\tfrac12e^{-c^2/(2T)}$. Como $-\ln(1-x)\le2x$ si $x\le\tfrac12$, queda $s(T)\le e^{-c^2/(2T)}/T$, que tiende a 0.
 
 ∎
 

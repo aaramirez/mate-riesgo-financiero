@@ -39,7 +39,7 @@ $V(t)$ es una variable aleatoria para cada $t>0$, así que $E(t)$ es un **proces
 
 **Proposición 14.3** (la exposición tiene piso). Para todo $t$, $E[E(t)]\ge\max\bigl(E[V(t)],0\bigr)$. Además, $E(t)=V(t)+\bigl(-V(t)\bigr)^+$.
 
-**Demostración · [Proposición 14.3](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-jensen).** La segunda identidad es inmediata: si $V\ge0$, el segundo sumando es 0; si $V<0$, vale $-V$ y la suma es 0. Como $E(t)\ge V(t)$ y $E(t)\ge0$, tomando esperanzas $E[E(t)]\ge E[V(t)]$ y $E[E(t)]\ge0$. $\blacksquare$
+**Demostración · [Proposición 14.3](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-jensen).** La segunda identidad es inmediata: si $V\ge0$, el segundo sumando es 0; si $V<0$, vale $-V$ y la suma es 0. Como $E(t)\ge V(t)$ y $E(t)\ge0$, tomando esperanzas $E[E(t)]\ge E[V(t)]$ y $E[E(t)]\ge0$.
 
 ∎
 
@@ -76,7 +76,7 @@ $$
 E[V^+]=\int_{-a}^{\infty}(\mu+sz)\phi(z)\,dz=\mu\,P(Z>-a)+s\int_{-a}^{\infty}z\,\phi(z)\,dz .
 $$
 
-Como $\phi'(z)=-z\phi(z)$, la última integral vale $\phi(-a)=\phi(a)$, y $P(Z>-a)=\Phi(a)$. Para la PFE, $x\mapsto x^+$ es creciente y continua, así que el cuantil de $V^+$ es la parte positiva del cuantil de $V$. $\blacksquare$
+Como $\phi'(z)=-z\phi(z)$, la última integral vale $\phi(-a)=\phi(a)$, y $P(Z>-a)=\Phi(a)$. Para la PFE, $x\mapsto x^+$ es creciente y continua, así que el cuantil de $V^+$ es la parte positiva del cuantil de $V$.
 
 ∎
 
@@ -116,7 +116,7 @@ $$
 
 Justo después del pago de $T_k$, $V(T_k)=N\bigl[1-P(T_k,T_n)-K\sum_{i=k+1}^nP(T_k,T_i)\bigr]$. La tasa que hace $V(0)=0$ es $K=(1-P(0,T_n))/\sum_iP(0,T_i)$.
 
-**Demostración · [Proposición 14.7](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-swap).** La pata variable paga $L_i=1/P(T_{i-1},T_i)-1$ en $T_i$. Con 1 en $T_{i-1}$ se compra la cantidad $1/P(T_{i-1},T_i)$ de bonos que vencen en $T_i$, que entrega $1+L_i$: se cobra $L_i$ y queda 1 para repetir. Por tanto, después del pago de $T_k$, recibir las variables que faltan vale lo mismo que tener 1 hoy y devolverlo en $T_n$: $1-P(t,T_n)$. Entre dos pagos, el pago en curso $1+L$ (cobro y principal en $T_k$) vale $(1+L)P(t,T_k)$, y de ahí se resta el principal final. La pata fija paga $K$ en cada $T_i$ restante. La resta es [(14.5)](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#eq:rf14-swap), y $V(0)=0$ da $K$. $\blacksquare$
+**Demostración · [Proposición 14.7](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-swap).** La pata variable paga $L_i=1/P(T_{i-1},T_i)-1$ en $T_i$. Con 1 en $T_{i-1}$ se compra la cantidad $1/P(T_{i-1},T_i)$ de bonos que vencen en $T_i$, que entrega $1+L_i$: se cobra $L_i$ y queda 1 para repetir. Por tanto, después del pago de $T_k$, recibir las variables que faltan vale lo mismo que tener 1 hoy y devolverlo en $T_n$: $1-P(t,T_n)$. Entre dos pagos, el pago en curso $1+L$ (cobro y principal en $T_k$) vale $(1+L)P(t,T_k)$, y de ahí se resta el principal final. La pata fija paga $K$ en cada $T_i$ restante. La resta es [(14.5)](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#eq:rf14-swap), y $V(0)=0$ da $K$.
 
 ∎
 
@@ -144,13 +144,13 @@ $$
 E\bigl[e^{-B(m+sZ)}\mathbf 1\{Z>a\}\bigr]=e^{-Bm}\int_a^\infty e^{-Bsz}\phi(z)\,dz=e^{-Bm+\frac12B^2s^2}\int_a^\infty\phi(z+Bs)\,dz,
 $$
 
-y la última integral es $\Phi(-a-Bs)$, que es el argumento de la fórmula. $\blacksquare$
+y la última integral es $\Phi(-a-Bs)$, que es el argumento de la fórmula.
 
 ∎
 
 **Corolario 14.9** (la exposición descontada es una opción sobre un swap). La exposición descontada esperada $\mathrm{EE}^\ast(T_k)=E[D(T_k)V(T_k)^+]$ es el precio de una **swaption** (*swaption*, opción de entrar en el swap) que vence en $T_k$. Es $P(0,T_k)$ por [(14.6)](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#eq:rf14-eeswap) con la media $m$ reemplazada por $m-\frac{\sigma^2}{2\kappa^2}(1-e^{-\kappa T_k})^2$.
 
-**Demostración · [Corolario 14.9](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-swaption).** El pago de una swaption pagadora en $T_k$ es $V(T_k)^+$, así que su precio es $E[D(T_k)V(T_k)^+]$. Al cambiar a la medida en que el bono que vence en $T_k$ es el numerario, $E[D(T_k)X]=P(0,T_k)\,E^{T_k}[X]$, y en Vasicek $r_{T_k}$ sigue siendo normal con la misma varianza y la media desplazada que se indica (se cita el cambio de medida). Se aplica el teorema con esa media. $\blacksquare$
+**Demostración · [Corolario 14.9](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-swaption).** El pago de una swaption pagadora en $T_k$ es $V(T_k)^+$, así que su precio es $E[D(T_k)V(T_k)^+]$. Al cambiar a la medida en que el bono que vence en $T_k$ es el numerario, $E[D(T_k)X]=P(0,T_k)\,E^{T_k}[X]$, y en Vasicek $r_{T_k}$ sigue siendo normal con la misma varianza y la media desplazada que se indica (se cita el cambio de medida). Se aplica el teorema con esa media.
 
 ∎
 
@@ -162,7 +162,7 @@ y la última integral es $\Phi(-a-Bs)$, que es el argumento de la fórmula. $\bl
 
 **Proposición 14.11** (la joroba de un swap). Si $V(t)=c\,(T-t)\,\sigma\sqrt t\,Z$ con $Z$ normal estándar y $c>0$, entonces $\mathrm{EE}(t)=c\,\sigma(T-t)\sqrt t/\sqrt{2\pi}$, y es máxima en $t=T/3$.
 
-**Demostración · [Proposición 14.11](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-jorobita).** Por [Proposición 14.5](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-normal) con $\mu=0$, $\mathrm{EE}(t)=s(t)/\sqrt{2\pi}$ con $s(t)=c\sigma(T-t)\sqrt t$. La derivada de $f(t)=(T-t)\sqrt t=T t^{1/2}-t^{3/2}$ es $f'(t)=\frac{T}{2}t^{-1/2}-\frac32t^{1/2}=\frac{T-3t}{2\sqrt t}$, positiva antes de $T/3$ y negativa después. $\blacksquare$
+**Demostración · [Proposición 14.11](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-jorobita).** Por [Proposición 14.5](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-normal) con $\mu=0$, $\mathrm{EE}(t)=s(t)/\sqrt{2\pi}$ con $s(t)=c\sigma(T-t)\sqrt t$. La derivada de $f(t)=(T-t)\sqrt t=T t^{1/2}-t^{3/2}$ es $f'(t)=\frac{T}{2}t^{-1/2}-\frac32t^{1/2}=\frac{T-3t}{2\sqrt t}$, positiva antes de $T/3$ y negativa después.
 
 ∎
 
@@ -189,7 +189,7 @@ $$
 
 y ambas crecen con $t$ para $t\in(0,T]$ (la PFE, si $z_q>\sigma_S\sqrt T$).
 
-**Demostración · [Proposición 14.12](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-forward).** Sea $M=e^{-v^2/2+vZ}$ con $v=\sigma_S\sqrt t$, de media 1. $M>1$ si $Z>v/2$, y $E[M\mathbf 1\{Z>v/2\}]=\int_{v/2}^\infty e^{-v^2/2+vz}\phi(z)\,dz=\int_{v/2}^\infty\phi(z-v)\,dz=\Phi(v/2)$, mientras $P(Z>v/2)=1-\Phi(v/2)$. La resta es $E[(M-1)^+]=2\Phi(v/2)-1$. Multiplicar por el factor de descuento da la EE, y como la función de $M$ es creciente, el cuantil de $V^+$ es el de arriba. Para la monotonía: $e^{-r(T-t)}$ y $2\Phi(\sigma_S\sqrt t/2)-1$ crecen con $t$; en la PFE el exponente $-\frac12v^2+vz_q$ crece con $v$ mientras $v<z_q$. $\blacksquare$
+**Demostración · [Proposición 14.12](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-forward).** Sea $M=e^{-v^2/2+vZ}$ con $v=\sigma_S\sqrt t$, de media 1. $M>1$ si $Z>v/2$, y $E[M\mathbf 1\{Z>v/2\}]=\int_{v/2}^\infty e^{-v^2/2+vz}\phi(z)\,dz=\int_{v/2}^\infty\phi(z-v)\,dz=\Phi(v/2)$, mientras $P(Z>v/2)=1-\Phi(v/2)$. La resta es $E[(M-1)^+]=2\Phi(v/2)-1$. Multiplicar por el factor de descuento da la EE, y como la función de $M$ es creciente, el cuantil de $V^+$ es el de arriba. Para la monotonía: $e^{-r(T-t)}$ y $2\Phi(\sigma_S\sqrt t/2)-1$ crecen con $t$; en la PFE el exponente $-\frac12v^2+vz_q$ crece con $v$ mientras $v<z_q$.
 
 ∎
 
@@ -209,7 +209,7 @@ $$
 
 con igualdad si y solo si todos los $V_i\ge0$ o todos los $V_i\le0$. En consecuencia, la EE compensada no supera la suma de las EE.
 
-**Demostración · [Teorema 14.13](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-netting).** Como $V_i\le V_i^+$, $\sum V_i\le\sum V_i^+$, y el lado derecho es $\ge0$, así que también acota a la parte positiva. Para la igualdad, escribe $V_i=V_i^+-V_i^-$ con $V_i^-=(-V_i)^+$. Sea $P=\sum V_i^+$ y $M=\sum V_i^-$, ambos $\ge0$. Entonces $(\sum V_i)^+=(P-M)^+$, que vale $P$ solo si $M=0$ o $P=0$: es decir, ningún valor negativo, o ninguno positivo. Para la EE se toman esperanzas en [(14.8)](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#eq:rf14-netting). $\blacksquare$
+**Demostración · [Teorema 14.13](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-netting).** Como $V_i\le V_i^+$, $\sum V_i\le\sum V_i^+$, y el lado derecho es $\ge0$, así que también acota a la parte positiva. Para la igualdad, escribe $V_i=V_i^+-V_i^-$ con $V_i^-=(-V_i)^+$. Sea $P=\sum V_i^+$ y $M=\sum V_i^-$, ambos $\ge0$. Entonces $(\sum V_i)^+=(P-M)^+$, que vale $P$ solo si $M=0$ o $P=0$: es decir, ningún valor negativo, o ninguno positivo. Para la EE se toman esperanzas en [(14.8)](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#eq:rf14-netting).
 
 ∎
 
@@ -229,7 +229,7 @@ $$
 \frac{E\bigl[(\sum V_i)^+\bigr]}{\sum E[V_i^+]}=\sqrt{\frac{1+(n-1)\rho}{n}} .\tag{14.9}
 $$
 
-**Demostración · [Proposición 14.14](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-razon).** La suma es normal de media cero y varianza $ns^2+n(n-1)\rho s^2=ns^2(1+(n-1)\rho)$, no negativa por la cota de $\rho$. Por [Proposición 14.5](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-normal), su EE es $s\sqrt{n(1+(n-1)\rho)}/\sqrt{2\pi}$, y la suma de las EE individuales es $ns/\sqrt{2\pi}$. La razón es la de arriba. $\blacksquare$
+**Demostración · [Proposición 14.14](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-razon).** La suma es normal de media cero y varianza $ns^2+n(n-1)\rho s^2=ns^2(1+(n-1)\rho)$, no negativa por la cota de $\rho$. Por [Proposición 14.5](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-normal), su EE es $s\sqrt{n(1+(n-1)\rho)}/\sqrt{2\pi}$, y la suma de las EE individuales es $ns/\sqrt{2\pi}$. La razón es la de arriba.
 
 ∎
 
@@ -249,7 +249,7 @@ $$
 
 **Proposición 14.16** (garantía sin desfase). Si la garantía se entrega al instante, $C(t)=(V(t)-H)^+$, entonces $E_c(t)=\min\bigl(V(t)^+,H\bigr)$.
 
-**Demostración · [Proposición 14.16](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-umbral).** Si $V\le H$, $C=0$ (pues $H\ge0$) y $E_c=V^+$, que no supera $H$: es $\min(V^+,H)$. Si $V>H$, $C=V-H$ y $E_c=(V-(V-H))^+=H=\min(V^+,H)$. $\blacksquare$
+**Demostración · [Proposición 14.16](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-umbral).** Si $V\le H$, $C=0$ (pues $H\ge0$) y $E_c=V^+$, que no supera $H$: es $\min(V^+,H)$. Si $V>H$, $C=V-H$ y $E_c=(V-(V-H))^+=H=\min(V^+,H)$.
 
 ∎
 
@@ -267,7 +267,7 @@ En la práctica hay desfase. Se piden garantías en fechas fijadas, la contrapar
 
 **Proposición 14.17** (cota con período de margen). Con $C(t)=(V(t-\delta)-H)^+$, se cumple $E_c(t)\le H+\bigl(V(t)-V(t-\delta)\bigr)^+$. Si además $H=0$ y $V(t-\delta)\ge0$, entonces $E_c(t)=(V(t)-V(t-\delta))^+$; y si $V$ es un movimiento browniano de volatilidad $s_V$, $E[(V(t)-V(t-\delta))^+]=s_V\sqrt{\delta}/\sqrt{2\pi}$.
 
-**Demostración · [Proposición 14.17](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-mpor).** Como $C\ge V(t-\delta)-H$, se tiene $V(t)-C(t)\le V(t)-V(t-\delta)+H\le H+(V(t)-V(t-\delta))^+$, y el lado derecho es $\ge0$: acota también a $E_c$. Con $H=0$ y $V(t-\delta)\ge0$, $C=V(t-\delta)$. El incremento del browniano es normal $N(0,s_V^2\delta)$, y [Proposición 14.5](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-normal) da el último valor. $\blacksquare$
+**Demostración · [Proposición 14.17](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-mpor).** Como $C\ge V(t-\delta)-H$, se tiene $V(t)-C(t)\le V(t)-V(t-\delta)+H\le H+(V(t)-V(t-\delta))^+$, y el lado derecho es $\ge0$: acota también a $E_c$. Con $H=0$ y $V(t-\delta)\ge0$, $C=V(t-\delta)$. El incremento del browniano es normal $N(0,s_V^2\delta)$, y [Proposición 14.5](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-normal) da el último valor.
 
 ∎
 
@@ -300,7 +300,7 @@ $$
 
 con $\mathrm{EE}^\ast(t)=E[D(t)V(t)^+]$ y una partición $0=t_0<\dots<t_m=T$.
 
-**Demostración · [Teorema 14.18](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-cva).** Condicionando en $\tau=t$, la independencia permite calcular $E[D(t)V(t)^+\mid\tau=t]=E[D(t)V(t)^+]=\mathrm{EE}^\ast(t)$. Integrando sobre la ley de $\tau$, restringida a $(0,T]$, sale la integral (la positividad permite intercambiar el orden, por Tonelli). La suma es su aproximación con la función escalonada que en cada tramo $(t_{i-1},t_i]$ toma el valor $\mathrm{EE}^\ast(t_i)$, pues $\int_{(t_{i-1},t_i]}dF=S(t_{i-1})-S(t_i)$. $\blacksquare$
+**Demostración · [Teorema 14.18](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-cva).** Condicionando en $\tau=t$, la independencia permite calcular $E[D(t)V(t)^+\mid\tau=t]=E[D(t)V(t)^+]=\mathrm{EE}^\ast(t)$. Integrando sobre la ley de $\tau$, restringida a $(0,T]$, sale la integral (la positividad permite intercambiar el orden, por Tonelli). La suma es su aproximación con la función escalonada que en cada tramo $(t_{i-1},t_i]$ toma el valor $\mathrm{EE}^\ast(t_i)$, pues $\int_{(t_{i-1},t_i]}dF=S(t_{i-1})-S(t_i)$.
 
 ∎
 
@@ -443,7 +443,7 @@ $$
 
 y entonces $E[p(Z_b)]=F(b)-F(a)$. El CVA es $\mathrm{LGD}\sum_iE\bigl[D(t_i)V(t_i)^+\,p_i(Z_{t_i})\bigr]$.
 
-**Demostración · [Proposición 14.19](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-wwr).** Para una constante $c$, dado $Z=z$, $P(-\rho Z+\sqrt{1-\rho^2}\varepsilon\le c\mid Z=z)=\Phi\bigl((c+\rho z)/\sqrt{1-\rho^2}\bigr)$. Como $-\rho Z+\sqrt{1-\rho^2}\varepsilon$ es normal estándar (varianza $\rho^2+1-\rho^2=1$), al promediar sobre $Z$ se obtiene $\Phi(c)$. Con $c=\Phi^{-1}(F(b))$ y $c=\Phi^{-1}(F(a))$ y restando sale $F(b)-F(a)$. La fórmula del CVA es la de [(14.11)](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#eq:rf14-cva) condicionada a $Z_{t_i}$ en cada tramo. $\blacksquare$
+**Demostración · [Proposición 14.19](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-wwr).** Para una constante $c$, dado $Z=z$, $P(-\rho Z+\sqrt{1-\rho^2}\varepsilon\le c\mid Z=z)=\Phi\bigl((c+\rho z)/\sqrt{1-\rho^2}\bigr)$. Como $-\rho Z+\sqrt{1-\rho^2}\varepsilon$ es normal estándar (varianza $\rho^2+1-\rho^2=1$), al promediar sobre $Z$ se obtiene $\Phi(c)$. Con $c=\Phi^{-1}(F(b))$ y $c=\Phi^{-1}(F(a))$ y restando sale $F(b)-F(a)$. La fórmula del CVA es la de [(14.11)](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#eq:rf14-cva) condicionada a $Z_{t_i}$ en cada tramo.
 
 ∎
 
@@ -455,7 +455,7 @@ Capturar la correlación adversa exactamente, con toda la cartera y todas las co
 
 **Proposición 14.20** (por qué α sería 1). Sea una cartera de $n$ contrapartes con pérdidas $\mathrm{LGD}_i\,E_i\,D_i$, donde dado el factor sistemático $Y$ los pares $(E_i,D_i)$ son independientes entre sí, las exposiciones $E_i$ son independientes de $Y$ y de los $D_i$, $P(D_i=1\mid Y)=p_i(Y)$, y ninguna contraparte pesa más que una fracción $O(1/n)$ del total. Entonces, cuando $n\to\infty$, la pérdida dividida por el total converge a la misma que con exposiciones deterministas $E[E_i]$: el capital calculado con EPE no subestima y $\alpha=1$.
 
-**Demostración · [Proposición 14.20](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-alfa).** Dado $Y$, $L_n=\sum w_iE_iD_i$ con $w_i=O(1/n)$ (suponiendo $E_i$ de varianza acotada). Su media condicional es $\sum w_i\,E[E_i]\,p_i(Y)$, por la independencia de $E_i$ y $D_i$, y su varianza condicional es a lo sumo $\sum w_i^2E[E_i^2]=O(1/n)$. Por la desigualdad de Chebyshev, $L_n$ menos su media condicional tiende a 0 en probabilidad, y esa media es exactamente la pérdida condicional de una cartera de exposiciones $E[E_i]$. $\blacksquare$
+**Demostración · [Proposición 14.20](https://aaramirez.github.io/mate-riesgo-financiero/14-riesgo-de-contraparte.html#rf14-alfa).** Dado $Y$, $L_n=\sum w_iE_iD_i$ con $w_i=O(1/n)$ (suponiendo $E_i$ de varianza acotada). Su media condicional es $\sum w_i\,E[E_i]\,p_i(Y)$, por la independencia de $E_i$ y $D_i$, y su varianza condicional es a lo sumo $\sum w_i^2E[E_i^2]=O(1/n)$. Por la desigualdad de Chebyshev, $L_n$ menos su media condicional tiende a 0 en probabilidad, y esa media es exactamente la pérdida condicional de una cartera de exposiciones $E[E_i]$.
 
 ∎
 

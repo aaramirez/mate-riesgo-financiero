@@ -47,7 +47,7 @@ La idea: en el máximo, lo que se gana por unidad extra de precio se compensa co
 
 **Demostración · [Teorema 21.3](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-inverso).** En un máximo interior la derivada se anula: $\pi'(p^*)=Q(p^*)+(p^*-c)\,Q'(p^*)=0$. Dividiendo por $Q(p^*)$ y multiplicando por $p^*$, $p^*+(p^*-c)\,\varepsilon(p^*)=0$, es decir, $(p^*-c)/p^*=-1/\varepsilon(p^*)$. El lado izquierdo es menor que 1, luego $|\varepsilon|>1$.
 
-Con $Q=Ap^{-\eta}$, la derivada es $\pi'(p)=Ap^{-\eta-1}\bigl[(1-\eta)p+\eta c\bigr]$. Si $\eta>1$, el corchete es positivo antes de $p^*=\eta c/(\eta-1)$ y negativo después: es el único máximo. Si $\eta\le1$, el corchete es positivo para todo $p>0$, la ganancia crece siempre y no hay máximo. $\blacksquare$
+Con $Q=Ap^{-\eta}$, la derivada es $\pi'(p)=Ap^{-\eta-1}\bigl[(1-\eta)p+\eta c\bigr]$. Si $\eta>1$, el corchete es positivo antes de $p^*=\eta c/(\eta-1)$ y negativo después: es el único máximo. Si $\eta\le1$, el corchete es positivo para todo $p>0$, la ganancia crece siempre y no hay máximo.
 
 ∎
 
@@ -83,7 +83,7 @@ $$
 
 Su valor absoluto crece estrictamente con $r>0$, de 0 a infinito.
 
-**Demostración · [Proposición 21.5](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-elast-logit).** Como $\Lambda'=\Lambda(1-\Lambda)$, la regla de la cadena da $P'=-bP(1-P)$. Entonces $\varepsilon=rP'/P=-br(1-P)$. Para $r>0$, $br$ y $1-P(r)$ son positivos y crecientes, así que su producto crece; tiende a 0 en $r=0$ y a infinito cuando $r\to\infty$. $\blacksquare$
+**Demostración · [Proposición 21.5](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-elast-logit).** Como $\Lambda'=\Lambda(1-\Lambda)$, la regla de la cadena da $P'=-bP(1-P)$. Entonces $\varepsilon=rP'/P=-br(1-P)$. Para $r>0$, $br$ y $1-P(r)$ son positivos y crecientes, así que su producto crece; tiende a 0 en $r=0$ y a infinito cuando $r\to\infty$.
 
 ∎
 
@@ -107,7 +107,7 @@ $$
 \begin{gathered}P_j=\int_{-\infty}^{\infty}f(e)\\ \times\prod_{k\ne j}F(e+V_j-V_k)\,de,\\ f(e)=e^{-e}F(e).\end{gathered}
 $$
 
-El integrando es $e^{-e}\exp\bigl(-e^{-e}S_j\bigr)$, con $S_j=\sum_ke^{-(V_j-V_k)}$ (el término $k=j$ es el 1 que aporta $f$). Con $t=e^{-e}$, $dt=-e^{-e}de$ y $P_j=\int_0^\infty e^{-tS_j}dt=1/S_j$, que es [(21.5)](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#eq:rf21-multi). $\blacksquare$
+El integrando es $e^{-e}\exp\bigl(-e^{-e}S_j\bigr)$, con $S_j=\sum_ke^{-(V_j-V_k)}$ (el término $k=j$ es el 1 que aporta $f$). Con $t=e^{-e}$, $dt=-e^{-e}de$ y $P_j=\int_0^\infty e^{-tS_j}dt=1/S_j$, que es [(21.5)](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#eq:rf21-multi).
 
 ∎
 
@@ -115,7 +115,7 @@ Con dos opciones ($j=1$ y no tomarlo) se recupera el logit binario con $V_1=a-br
 
 **Proposición 21.7** (independencia de alternativas irrelevantes). En el logit multinomial, $P_j/P_k=e^{V_j-V_k}$ no depende de las demás ofertas. Si $V_j=a_j-br_j$, la elasticidad cruzada de $P_k$ respecto de la tasa de $j\ne k$ es $br_jP_j$, la **misma para todo** $k$.
 
-**Demostración · [Proposición 21.7](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-iia).** El cociente sale de dividir [(21.5)](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#eq:rf21-multi) para $j$ y para $k$: el denominador se cancela. Para la elasticidad, $\ln P_k=V_k-\ln\sum_me^{V_m}$, y al derivar respecto de $r_j$ queda $\partial\ln P_k/\partial r_j=-e^{V_j}(-b)/\sum_me^{V_m}=bP_j$. Multiplicando por $r_j$ sale $br_jP_j$, que no depende de $k$. $\blacksquare$
+**Demostración · [Proposición 21.7](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-iia).** El cociente sale de dividir [(21.5)](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#eq:rf21-multi) para $j$ y para $k$: el denominador se cancela. Para la elasticidad, $\ln P_k=V_k-\ln\sum_me^{V_m}$, y al derivar respecto de $r_j$ queda $\partial\ln P_k/\partial r_j=-e^{V_j}(-b)/\sum_me^{V_m}=bP_j$. Multiplicando por $r_j$ sale $br_jP_j$, que no depende de $k$.
 
 ∎
 
@@ -149,7 +149,7 @@ $$
 \begin{gathered}P(y=1\mid r)=\Phi(z),\\ z=\\ \frac{\alpha+(\gamma\kappa-\beta)\,r-\gamma\kappa\mu}{\sqrt{1+\gamma^2\tau^2}}.\end{gathered}\tag{21.6}
 $$
 
-**Demostración · [Teorema 21.8](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-sesgo).** Dado $r$, la suma $\gamma u+e$ es normal con media $\gamma\kappa(r-\mu)$ y varianza $1+\gamma^2\tau^2$. Entonces $P(y=1\mid r)$ es la probabilidad de que esa normal supere $-(\alpha-\beta r)$; al estandarizar queda [(21.6)](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#eq:rf21-sesgo). $\blacksquare$
+**Demostración · [Teorema 21.8](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-sesgo).** Dado $r$, la suma $\gamma u+e$ es normal con media $\gamma\kappa(r-\mu)$ y varianza $1+\gamma^2\tau^2$. Entonces $P(y=1\mid r)$ es la probabilidad de que esa normal supere $-(\alpha-\beta r)$; al estandarizar queda [(21.6)](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#eq:rf21-sesgo).
 
 ∎
 
@@ -170,7 +170,7 @@ $$
 -\beta=\frac{\operatorname{Cov}(z,y)}{\operatorname{Cov}(z,r)} .\tag{21.7}
 $$
 
-**Demostración · [Proposición 21.9](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-instrumento).** $\operatorname{Cov}(z,y)=-\beta\operatorname{Cov}(z,r)+\operatorname{Cov}(z,w)$ y el último término es cero. $\blacksquare$
+**Demostración · [Proposición 21.9](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-instrumento).** $\operatorname{Cov}(z,y)=-\beta\operatorname{Cov}(z,r)+\operatorname{Cov}(z,w)$ y el último término es cero.
 
 ∎
 
@@ -222,7 +222,7 @@ $$
 
 Sea $g$ el corchete. Si $r\le r_0$, $g\ge1>0$. Si $r>r_0$, $r-r_0$ y $1-P$ son positivos y crecientes, así que $g$ decrece estrictamente, desde $1$ en $r_0$ hasta $-\infty$. Hay un único cero, con $\pi'>0$ antes y $\pi'<0$ después, y es [(21.9)](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#eq:rf21-foc).
 
-Como $1/(1-P)=1+e^{a-br}$, la condición es $b(r-r_0)=1+e^{a-br}$. Con $v=b(r-r_0)-1$, queda $v=e^{a-br_0-1-v}$, es decir, $ve^v=e^{a-br_0-1}$, de donde $v=W(e^{a-br_0-1})$. $\blacksquare$
+Como $1/(1-P)=1+e^{a-br}$, la condición es $b(r-r_0)=1+e^{a-br}$. Con $v=b(r-r_0)-1$, queda $v=e^{a-br_0-1-v}$, es decir, $ve^v=e^{a-br_0-1}$, de donde $v=W(e^{a-br_0-1})$.
 
 ∎
 
@@ -234,7 +234,7 @@ $$
 \begin{gathered}\frac{dr^*}{dr_0}=1-P(r^*)\\ \in(0,1).\end{gathered}\tag{21.11}
 $$
 
-**Demostración · [Corolario 21.11](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-traslado).** Deriva $b(r^*-r_0)=1+e^{a-br^*}$ respecto de $r_0$: $b(r^{*\prime}-1)=-be^{a-br^*}r^{*\prime}$, de donde $r^{*\prime}=1/(1+e^{a-br^*})=1-P(r^*)$. $\blacksquare$
+**Demostración · [Corolario 21.11](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-traslado).** Deriva $b(r^*-r_0)=1+e^{a-br^*}$ respecto de $r_0$: $b(r^{*\prime}-1)=-be^{a-br^*}r^{*\prime}$, de donde $r^{*\prime}=1/(1+e^{a-br^*})=1-P(r^*)$.
 
 ∎
 
@@ -307,13 +307,13 @@ $$
 \begin{gathered}f(x)-f(x^*)\\ \le\nabla f(x^*)^\top(x-x^*)\\ =\sum_i\lambda_i\nabla g_i(x^*)^\top(x-x^*)\\ \le\sum_i\lambda_i\bigl(g_i(x)-g_i(x^*)\bigr)\le0,\end{gathered}
 $$
 
-porque $\lambda_ig_i(x^*)=0$ y $g_i(x)\le0$. $\blacksquare$
+porque $\lambda_ig_i(x^*)=0$ y $g_i(x)\le0$.
 
 ∎
 
 **Proposición 21.13** (el problema de precios es cóncavo en la aceptación). Con $q_i=P_i(r_i)$ como variable, el objetivo de [(21.12)](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#eq:rf21-cartera) es estrictamente cóncavo y las tres restricciones son lineales en $q$.
 
-**Demostración · [Proposición 21.13](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-concava).** La tasa es $r_i(q)=(a_i-\ln\frac{q}{1-q})/b_i$. El término del cliente es $(1-\mathrm{PD}_i)\,q\,(r_i(q)-r_{0i})$. Derivando dos veces $q\,r_i(q)$ queda $-1/\bigl(b_iq(1-q)^2\bigr)<0$, y el resto es lineal. Las dos primeras restricciones son lineales en $q$; $r_i\le\bar r$ equivale a $q_i\ge P_i(\bar r)$. $\blacksquare$
+**Demostración · [Proposición 21.13](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-concava).** La tasa es $r_i(q)=(a_i-\ln\frac{q}{1-q})/b_i$. El término del cliente es $(1-\mathrm{PD}_i)\,q\,(r_i(q)-r_{0i})$. Derivando dos veces $q\,r_i(q)$ queda $-1/\bigl(b_iq(1-q)^2\bigr)<0$, y el resto es lineal. Las dos primeras restricciones son lineales en $q$; $r_i\le\bar r$ equivale a $q_i\ge P_i(\bar r)$.
 
 ∎
 
@@ -327,7 +327,7 @@ donde $\tilde r_{0i}$ es el **equilibrio ajustado**. Es el problema de un solo c
 
 **Proposición 21.14** (el multiplicador es el precio sombra). Sea $V^*(s)$ el máximo de $f$ con $g_i(x)\le s_i$, y supón que la solución $x(s)$ y los multiplicadores son derivables cerca de $s=0$ con el mismo conjunto activo. Entonces $\partial V^*/\partial s_i=\lambda_i$.
 
-**Demostración · [Proposición 21.14](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-sombra).** $V^*(s)=f(x(s))$, así que $\partial V^*/\partial s_i=\nabla f^\top\partial x/\partial s_i=\sum_j\lambda_j\nabla g_j^\top\partial x/\partial s_i$. Para una activa, $g_j(x(s))=s_j$, de donde $\nabla g_j^\top\partial x/\partial s_i$ vale 1 si $j=i$ y 0 si no; las inactivas tienen $\lambda_j=0$. $\blacksquare$
+**Demostración · [Proposición 21.14](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-sombra).** $V^*(s)=f(x(s))$, así que $\partial V^*/\partial s_i=\nabla f^\top\partial x/\partial s_i=\sum_j\lambda_j\nabla g_j^\top\partial x/\partial s_i$. Para una activa, $g_j(x(s))=s_j$, de donde $\nabla g_j^\top\partial x/\partial s_i$ vale 1 si $j=i$ y 0 si no; las inactivas tienen $\lambda_j=0$.
 
 ∎
 
@@ -498,7 +498,7 @@ $$
 \begin{gathered}E[\hat v\mid G=1]\\ {}-E[\hat v\mid G=0]=\gamma\,\eta^2,\\ \eta^2=\frac{\operatorname{Var}(E[G\mid Z])}{\operatorname{Var}G} .\end{gathered}\tag{21.15}
 $$
 
-**Demostración · [Teorema 21.15](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-sustituta).** Sea $h=E[G\mid Z]$, de modo que $\hat v=\alpha+\gamma h$ y $E[h]=g$. Como $h$ es función de $Z$, $E[hG]=E[h\,E[G\mid Z]]=E[h^2]$. Entonces $E[h\mid G=1]=E[h^2]/g$ y $E[h\mid G=0]=(g-E[h^2])/(1-g)$. La resta es $(E[h^2]-g^2)/\bigl(g(1-g)\bigr)=\operatorname{Var}h/\operatorname{Var}G$. $\blacksquare$
+**Demostración · [Teorema 21.15](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-sustituta).** Sea $h=E[G\mid Z]$, de modo que $\hat v=\alpha+\gamma h$ y $E[h]=g$. Como $h$ es función de $Z$, $E[hG]=E[h\,E[G\mid Z]]=E[h^2]$. Entonces $E[h\mid G=1]=E[h^2]/g$ y $E[h\mid G=0]=(g-E[h^2])/(1-g)$. La resta es $(E[h^2]-g^2)/\bigl(g(1-g)\bigr)=\operatorname{Var}h/\operatorname{Var}G$.
 
 ∎
 
@@ -530,7 +530,7 @@ Las reglas entran en el problema como restricciones, y cada una tiene su multipl
 
 **Proposición 21.17** (la regla aprieta y los precios se juntan). Sean $\pi_R,\pi_N$ ganancias que crecen estrictamente antes de sus óptimos $p_R^*>p_N^*$ y decrecen estrictamente después, y $\delta\in[0,p_R^*-p_N^*)$. Un máximo de $\pi_R(p_R)+w\,\pi_N(p_N)$, con $w>0$ y $p_R-p_N\le\delta$, cumple $p_R=p_N+\delta$ y $p_N\in[p_N^*,p_R^*-\delta]$. En particular, con $\delta=0$, la prima común está entre las dos óptimas.
 
-**Demostración · [Proposición 21.17](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-renovacion).** Si $p_R-p_N<\delta<p_R^*-p_N^*$, entonces $p_R<p_R^*$ o $p_N>p_N^*$. Mover un poco ese precio hacia su óptimo sigue siendo factible y gana estrictamente: contradicción. Luego $p_R=p_N+\delta$. Si $p_N<p_N^*$, entonces $p_R<p_N^*+\delta<p_R^*$ y subir los dos a la vez gana en ambos términos; el caso $p_N>p_R^*-\delta$ es simétrico. $\blacksquare$
+**Demostración · [Proposición 21.17](https://aaramirez.github.io/mate-riesgo-financiero/21-elasticidad-y-precios.html#rf21-renovacion).** Si $p_R-p_N<\delta<p_R^*-p_N^*$, entonces $p_R<p_R^*$ o $p_N>p_N^*$. Mover un poco ese precio hacia su óptimo sigue siendo factible y gana estrictamente: contradicción. Luego $p_R=p_N+\delta$. Si $p_N<p_N^*$, entonces $p_R<p_N^*+\delta<p_R^*$ y subir los dos a la vez gana en ambos términos; el caso $p_N>p_R^*-\delta$ es simétrico.
 
 ∎
 

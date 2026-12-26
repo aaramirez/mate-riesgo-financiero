@@ -45,7 +45,7 @@ $$
 \frac{d\,\operatorname{ES}_\alpha}{d\alpha}=\frac{\operatorname{ES}_\alpha-q_\alpha}{1-\alpha}\ge0 .\tag{5.3}
 $$
 
-**Demostración · [Teorema 5.3](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-integral).** Sea $U$ uniforme en $(0,1)$: la variable $q_U$ tiene la distribución de $L$, así que $E[(L-q)^+]=\int_0^1(q_u-q)^+du$. Como $q_u$ es no decreciente, $(q_u-q)^+=0$ para $u\le\alpha$ y $(q_u-q)^+=q_u-q$ para $u>\alpha$. Luego $E[(L-q)^+]=\int_\alpha^1 q_u\,du-(1-\alpha)q$; al dividir por $1-\alpha$ y sumar $q$ sale [(5.2)](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#eq:rf05-exceso). Si la distribución es continua, $P(L>q)=1-\alpha$ y $E[(L-q)^+]=(1-\alpha)\,(E[L\mid L>q]-q)$, que da la segunda fórmula. La desigualdad $\operatorname{ES}_\alpha\ge q_\alpha$ es inmediata porque $E[(L-q)^+]\ge0$. Para la derivada, se escribe $(1-\alpha)\operatorname{ES}_\alpha=\int_\alpha^1q_u\,du$ y se deriva: $-\operatorname{ES}_\alpha+(1-\alpha)\operatorname{ES}'_\alpha=-q_\alpha$. $\blacksquare$
+**Demostración · [Teorema 5.3](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-integral).** Sea $U$ uniforme en $(0,1)$: la variable $q_U$ tiene la distribución de $L$, así que $E[(L-q)^+]=\int_0^1(q_u-q)^+du$. Como $q_u$ es no decreciente, $(q_u-q)^+=0$ para $u\le\alpha$ y $(q_u-q)^+=q_u-q$ para $u>\alpha$. Luego $E[(L-q)^+]=\int_\alpha^1 q_u\,du-(1-\alpha)q$; al dividir por $1-\alpha$ y sumar $q$ sale [(5.2)](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#eq:rf05-exceso). Si la distribución es continua, $P(L>q)=1-\alpha$ y $E[(L-q)^+]=(1-\alpha)\,(E[L\mid L>q]-q)$, que da la segunda fórmula. La desigualdad $\operatorname{ES}_\alpha\ge q_\alpha$ es inmediata porque $E[(L-q)^+]\ge0$. Para la derivada, se escribe $(1-\alpha)\operatorname{ES}_\alpha=\int_\alpha^1q_u\,du$ y se deriva: $-\operatorname{ES}_\alpha+(1-\alpha)\operatorname{ES}'_\alpha=-q_\alpha$.
 
 ∎
 
@@ -75,7 +75,7 @@ Para algunas distribuciones la integral [(5.1)](https://aaramirez.github.io/mate
 
 (2) Sea $g(x)=-\frac{\nu+x^2}{\nu-1}f_\nu(x)$. Como $f_\nu(x)=c\,(1+x^2/\nu)^{-(\nu+1)/2}$, se tiene $f'_\nu(x)=-\frac{(\nu+1)x}{\nu+x^2}f_\nu(x)$, y entonces $g'(x)=-\frac{2x-(\nu+1)x}{\nu-1}f_\nu(x)=x f_\nu(x)$. Además $g(x)\to0$ cuando $x\to\infty$ porque $(\nu+x^2)f_\nu(x)$ decae como $x^{1-\nu}$ y $\nu>1$. Por tanto $\int_{t_\alpha}^\infty x f_\nu(x)\,dx=-g(t_\alpha)$, que es la fórmula. La $t$ con varianza uno es $T\sqrt{(\nu-2)/\nu}$, de donde sale el factor.
 
-(3) $-b^\top\mathbf X$ es normal de media cero y varianza $b^\top\Sigma b$: se aplica (1). $\blacksquare$
+(3) $-b^\top\mathbf X$ es normal de media cero y varianza $b^\top\Sigma b$: se aplica (1).
 
 ∎
 
@@ -102,7 +102,7 @@ La segunda fila es la que importa para el capital: con colas de $t_4$, el ES 97,
 
 **Proposición 5.5** (a qué tiende la razón). Cuando $\alpha\to1$, $\operatorname{ES}_\alpha/\operatorname{VaR}_\alpha\to1$ para la normal y $\to\nu/(\nu-1)$ para la $t_\nu$ con $\nu>1$.
 
-**Demostración · [Proposición 5.5](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-limite).** Para la normal, por [Teorema 5.4](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-cerradas) la razón es $\phi(z)/((1-\Phi(z))\,z)$ con $z=z_\alpha\to\infty$; la regla de L'Hôpital aplicada a $1-\Phi(z)$ entre $\phi(z)/z$ da $(1-\Phi(z))\sim\phi(z)/z$, así que la razón tiende a 1. Para la $t$, con $t=t_\alpha\to\infty$, se compara $1-F_\nu(t)$ con $t f_\nu(t)/\nu$. La derivada del primero es $-f_\nu$; la del segundo, $(f_\nu+tf'_\nu)/\nu=f_\nu\,(1+tf'_\nu/f_\nu)/\nu$, y $tf'_\nu/f_\nu=-\frac{(\nu+1)t^2}{\nu+t^2}\to-(\nu+1)$. El cociente de derivadas, $-f_\nu\big/\bigl[f_\nu(1+tf'_\nu/f_\nu)/\nu\bigr]$, tiende a $-\nu/(-\nu)=1$, de modo que $1-\alpha=1-F_\nu(t)\sim tf_\nu(t)/\nu$. Sustituyendo en la razón, $\frac{f_\nu(t)(\nu+t^2)}{(1-\alpha)(\nu-1)t}\sim\frac{\nu(\nu+t^2)}{(\nu-1)t^2}\to\frac{\nu}{\nu-1}$. $\blacksquare$
+**Demostración · [Proposición 5.5](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-limite).** Para la normal, por [Teorema 5.4](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-cerradas) la razón es $\phi(z)/((1-\Phi(z))\,z)$ con $z=z_\alpha\to\infty$; la regla de L'Hôpital aplicada a $1-\Phi(z)$ entre $\phi(z)/z$ da $(1-\Phi(z))\sim\phi(z)/z$, así que la razón tiende a 1. Para la $t$, con $t=t_\alpha\to\infty$, se compara $1-F_\nu(t)$ con $t f_\nu(t)/\nu$. La derivada del primero es $-f_\nu$; la del segundo, $(f_\nu+tf'_\nu)/\nu=f_\nu\,(1+tf'_\nu/f_\nu)/\nu$, y $tf'_\nu/f_\nu=-\frac{(\nu+1)t^2}{\nu+t^2}\to-(\nu+1)$. El cociente de derivadas, $-f_\nu\big/\bigl[f_\nu(1+tf'_\nu/f_\nu)/\nu\bigr]$, tiende a $-\nu/(-\nu)=1$, de modo que $1-\alpha=1-F_\nu(t)\sim tf_\nu(t)/\nu$. Sustituyendo en la razón, $\frac{f_\nu(t)(\nu+t^2)}{(1-\alpha)(\nu-1)t}\sim\frac{\nu(\nu+t^2)}{(\nu-1)t^2}\to\frac{\nu}{\nu-1}$.
 
 ∎
 
@@ -140,7 +140,7 @@ $$
 \widehat{\operatorname{ES}}=q+\frac{1}{n(1-\alpha)}\sum(L_i-q)^++o_p(n^{-1/2}).
 $$
 
-El promedio es de variables independientes, idénticamente distribuidas, de media $E[(L-q)^+]=(1-\alpha)m$ por [Teorema 5.3](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-integral) y varianza finita: el teorema central del límite da la primera fórmula. Para la segunda, $E[((L-q)^+)^2]=(1-\alpha)(v+m^2)$, y restando $(1-\alpha)^2m^2$ queda $(1-\alpha)(v+\alpha m^2)$. $\blacksquare$
+El promedio es de variables independientes, idénticamente distribuidas, de media $E[(L-q)^+]=(1-\alpha)m$ por [Teorema 5.3](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-integral) y varianza finita: el teorema central del límite da la primera fórmula. Para la segunda, $E[((L-q)^+)^2]=(1-\alpha)(v+m^2)$, y restando $(1-\alpha)^2m^2$ queda $(1-\alpha)(v+\alpha m^2)$.
 
 ∎
 
@@ -176,7 +176,7 @@ $$
 q_\alpha=u+\frac{\beta}{\xi}\left[\left(\frac{p_u}{1-\alpha}\right)^{\xi}-1\right],\qquad\operatorname{ES}_\alpha=\frac{q_\alpha+\beta-\xi u}{1-\xi}.\tag{5.7}
 $$
 
-**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-gpd).** Para $x>u$, $P(L>x)=p_u\,(1+\xi(x-u)/\beta)^{-1/\xi}$. Igualar a $1-\alpha$ y despejar da $q_\alpha$. Sea $\beta_q=\beta+\xi(q_\alpha-u)$. Por la estabilidad del umbral, $P(L>q_\alpha+y)/P(L>q_\alpha)=\bigl(\tfrac{1+\xi(q_\alpha+y-u)/\beta}{1+\xi(q_\alpha-u)/\beta}\bigr)^{-1/\xi}=(1+\xi y/\beta_q)^{-1/\xi}$: el exceso sobre $q_\alpha$ es GPD$(\xi,\beta_q)$. Para $\xi<1$, su media es $\int_0^\infty(1+\xi y/\beta_q)^{-1/\xi}dy=\beta_q/(1-\xi)$. La distribución de $L$ es continua en la cola, así que $\operatorname{ES}_\alpha=q_\alpha+\beta_q/(1-\xi)=(q_\alpha+\beta-\xi u)/(1-\xi)$. $\blacksquare$
+**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-gpd).** Para $x>u$, $P(L>x)=p_u\,(1+\xi(x-u)/\beta)^{-1/\xi}$. Igualar a $1-\alpha$ y despejar da $q_\alpha$. Sea $\beta_q=\beta+\xi(q_\alpha-u)$. Por la estabilidad del umbral, $P(L>q_\alpha+y)/P(L>q_\alpha)=\bigl(\tfrac{1+\xi(q_\alpha+y-u)/\beta}{1+\xi(q_\alpha-u)/\beta}\bigr)^{-1/\xi}=(1+\xi y/\beta_q)^{-1/\xi}$: el exceso sobre $q_\alpha$ es GPD$(\xi,\beta_q)$. Para $\xi<1$, su media es $\int_0^\infty(1+\xi y/\beta_q)^{-1/\xi}dy=\beta_q/(1-\xi)$. La distribución de $L$ es continua en la cola, así que $\operatorname{ES}_\alpha=q_\alpha+\beta_q/(1-\xi)=(q_\alpha+\beta-\xi u)/(1-\xi)$.
 
 ∎
 
@@ -290,7 +290,7 @@ $$
 
 **Teorema 5.9** (las contribuciones suman, y en el caso normal son proporcionales a la covarianza). (a) $\sum_i\operatorname{ES}_\alpha^{(i)}=\operatorname{ES}_\alpha(L)$. (b) Si $(L_1,\dots,L_d)$ es normal de media cero, $\operatorname{ES}_\alpha^{(i)}=\dfrac{\operatorname{Cov}(L_i,L)}{\operatorname{Var}(L)}\operatorname{ES}_\alpha(L)$.
 
-**Demostración · [Teorema 5.9](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-contrib-normal).** (a) Linealidad de la esperanza condicionada: $\sum_iE[L_i\mid L>q]=E[L\mid L>q]=\operatorname{ES}_\alpha$. (b) Sea $\beta_i=\operatorname{Cov}(L_i,L)/\operatorname{Var}(L)$ y $e_i=L_i-\beta_iL$. Entonces $\operatorname{Cov}(e_i,L)=0$, y como $(e_i,L)$ es conjuntamente normal, $e_i$ es independiente de $L$. Por eso $E[L_i\mid L>q]=\beta_i E[L\mid L>q]+E[e_i]=\beta_i\operatorname{ES}_\alpha$. $\blacksquare$
+**Demostración · [Teorema 5.9](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-contrib-normal).** (a) Linealidad de la esperanza condicionada: $\sum_iE[L_i\mid L>q]=E[L\mid L>q]=\operatorname{ES}_\alpha$. (b) Sea $\beta_i=\operatorname{Cov}(L_i,L)/\operatorname{Var}(L)$ y $e_i=L_i-\beta_iL$. Entonces $\operatorname{Cov}(e_i,L)=0$, y como $(e_i,L)$ es conjuntamente normal, $e_i$ es independiente de $L$. Por eso $E[L_i\mid L>q]=\beta_i E[L\mid L>q]+E[e_i]=\beta_i\operatorname{ES}_\alpha$.
 
 ∎
 
@@ -321,7 +321,7 @@ $$
 
 **Proposición 5.10** (cuándo la cascada es exacta). Supongamos que la pérdida es lineal en los factores, que sus cambios en periodos disjuntos son normales, independientes, de media cero y misma covarianza, y que la exposición a un factor de horizonte $LH$ se cierra justo en $LH$. Entonces [(5.9)](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#eq:rf05-cascada) es el ES exacto de la pérdida total.
 
-**Demostración · [Proposición 5.10](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-cascada).** Entre $LH_{j-1}$ y $LH_j$ solo siguen abiertos los factores de $Q_j$. La pérdida de ese tramo, de duración $(LH_j-LH_{j-1})/10$ períodos de 10 días, es normal de media cero y desviación $\sigma(Q_j)\sqrt{(LH_j-LH_{j-1})/10}$, donde $\sigma(Q_j)$ es la desviación a 10 días moviendo solo $Q_j$. Los tramos son independientes, así que la varianza total es la suma de las de cada tramo. El ES de una normal de media cero es $k\sigma$, con $k=\phi(z_\alpha)/(1-\alpha)$ ([Teorema 5.4](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-cerradas)), y $\operatorname{ES}(Q_j)=k\,\sigma(Q_j)$. Multiplicar por $k$ la raíz de la suma de varianzas da [(5.9)](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#eq:rf05-cascada). $\blacksquare$
+**Demostración · [Proposición 5.10](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-cascada).** Entre $LH_{j-1}$ y $LH_j$ solo siguen abiertos los factores de $Q_j$. La pérdida de ese tramo, de duración $(LH_j-LH_{j-1})/10$ períodos de 10 días, es normal de media cero y desviación $\sigma(Q_j)\sqrt{(LH_j-LH_{j-1})/10}$, donde $\sigma(Q_j)$ es la desviación a 10 días moviendo solo $Q_j$. Los tramos son independientes, así que la varianza total es la suma de las de cada tramo. El ES de una normal de media cero es $k\sigma$, con $k=\phi(z_\alpha)/(1-\alpha)$ ([Teorema 5.4](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-cerradas)), y $\operatorname{ES}(Q_j)=k\,\sigma(Q_j)$. Multiplicar por $k$ la raíz de la suma de varianzas da [(5.9)](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#eq:rf05-cascada).
 
 ∎
 
@@ -355,19 +355,19 @@ Con la mesa, tomando como reducido acciones, divisa y tasa (sin volatilidad), co
 
 **Teorema 5.12** (el VaR es elicitable). Con $S(x,y)=(\mathbf 1\{y\le x\}-\alpha)(x-y)$ y $E|Y|<\infty$, todo cuantil $q_\alpha$ minimiza $E\,S(x,Y)$; si $F$ crece estrictamente en $q_\alpha$, es el único.
 
-**Demostración · [Teorema 5.12](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-var-elicitable).** Para cada $y$, $S(\cdot,y)$ es continua y lineal a tramos con derivada $\mathbf 1\{y\le x\}-\alpha$, así que $S(x,y)-S(q,y)=\int_q^x(\mathbf 1\{y\le t\}-\alpha)\,dt$. Al tomar esperanza, $E\,S(x,Y)-E\,S(q,Y)=\int_q^x(F(t)-\alpha)\,dt$. Si $x>q$, el integrando es no negativo para $t\ge q$; si $x<q$, es negativo para $t<q$ y la integral orientada vuelve a ser positiva. En ambos casos la diferencia es $\ge0$, y estrictamente si $F$ crece en $q$. $\blacksquare$
+**Demostración · [Teorema 5.12](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-var-elicitable).** Para cada $y$, $S(\cdot,y)$ es continua y lineal a tramos con derivada $\mathbf 1\{y\le x\}-\alpha$, así que $S(x,y)-S(q,y)=\int_q^x(\mathbf 1\{y\le t\}-\alpha)\,dt$. Al tomar esperanza, $E\,S(x,Y)-E\,S(q,Y)=\int_q^x(F(t)-\alpha)\,dt$. Si $x>q$, el integrando es no negativo para $t\ge q$; si $x<q$, es negativo para $t<q$ y la integral orientada vuelve a ser positiva. En ambos casos la diferencia es $\ge0$, y estrictamente si $F$ crece en $q$.
 
 ∎
 
 **Teorema 5.13** (una medida elicitable tiene conjuntos de nivel convexos). Si $T$ es elicitable y $T(F_1)=T(F_2)=t$, entonces $T(\lambda F_1+(1-\lambda)F_2)=t$ para $0<\lambda<1$.
 
-**Demostración · [Teorema 5.13](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-niveles).** Para $x\ne t$, $E_{F_k}S(x,Y)>E_{F_k}S(t,Y)$ para $k=1,2$. La esperanza bajo la mezcla es la combinación convexa de las dos, así que $E_{\lambda}S(x,Y)=\lambda E_{F_1}S(x,Y)+(1-\lambda)E_{F_2}S(x,Y)>E_\lambda S(t,Y)$. Luego $t$ es el único minimizador de la mezcla. $\blacksquare$
+**Demostración · [Teorema 5.13](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-niveles).** Para $x\ne t$, $E_{F_k}S(x,Y)>E_{F_k}S(t,Y)$ para $k=1,2$. La esperanza bajo la mezcla es la combinación convexa de las dos, así que $E_{\lambda}S(x,Y)=\lambda E_{F_1}S(x,Y)+(1-\lambda)E_{F_2}S(x,Y)>E_\lambda S(t,Y)$. Luego $t$ es el único minimizador de la mezcla.
 
 ∎
 
 **Corolario 5.14** (el ES no es elicitable). No existe ninguna función de puntuación cuyo minimizador sea $\operatorname{ES}_\alpha$ para todas las distribuciones.
 
-**Demostración · [Corolario 5.14](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-es-no).** Basta un contraejemplo a [Teorema 5.13](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-niveles), con $\alpha\ge1/3$. Sea $A$ la pérdida segura de 1, y $B$ la que vale 2 con probabilidad $(1-\alpha)/2$ y 0 en otro caso. Las dos tienen $\operatorname{ES}_\alpha=1$: la cola de $B$ tiene la mitad de su masa en 2 y la mitad en 0. La mezcla a partes iguales vale 2 con probabilidad $(1-\alpha)/4$, 1 con probabilidad $1/2$ y 0 en otro caso. La cola de masa $1-\alpha$ toma $(1-\alpha)/4$ en 2 y los $3(1-\alpha)/4$ restantes en 1, de modo que su ES es $(2\cdot\tfrac14+1\cdot\tfrac34)=1{,}25\ne1$. $\blacksquare$
+**Demostración · [Corolario 5.14](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-es-no).** Basta un contraejemplo a [Teorema 5.13](https://aaramirez.github.io/mate-riesgo-financiero/05-expected-shortfall.html#rf05-niveles), con $\alpha\ge1/3$. Sea $A$ la pérdida segura de 1, y $B$ la que vale 2 con probabilidad $(1-\alpha)/2$ y 0 en otro caso. Las dos tienen $\operatorname{ES}_\alpha=1$: la cola de $B$ tiene la mitad de su masa en 2 y la mitad en 0. La mezcla a partes iguales vale 2 con probabilidad $(1-\alpha)/4$, 1 con probabilidad $1/2$ y 0 en otro caso. La cola de masa $1-\alpha$ toma $(1-\alpha)/4$ en 2 y los $3(1-\alpha)/4$ restantes en 1, de modo que su ES es $(2\cdot\tfrac14+1\cdot\tfrac34)=1{,}25\ne1$.
 
 ∎
 
@@ -387,7 +387,7 @@ $$
 E\,S(v,e,Y)-E\,S(q,\operatorname{ES},Y)=\bigl[G(\operatorname{ES})-G(e)-\sigma(e)(\operatorname{ES}-e)\bigr]+\Delta\,\bigl(1-\sigma(e)\bigr).
 $$
 
-El corchete es no negativo porque $G$ es estrictamente convexa, y solo se anula si $e=\operatorname{ES}$. El segundo término es no negativo porque $\sigma<1$, y solo se anula si $\Delta=0$, es decir, $v=q$. $\blacksquare$
+El corchete es no negativo porque $G$ es estrictamente convexa, y solo se anula si $e=\operatorname{ES}$. El segundo término es no negativo porque $\sigma<1$, y solo se anula si $\Delta=0$, es decir, $v=q$.
 
 ∎
 

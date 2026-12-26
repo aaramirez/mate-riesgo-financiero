@@ -39,7 +39,7 @@ $$
 \int_{z_\alpha}^\infty z\,\phi(z)\,dz=\bigl[-\phi(z)\bigr]_{z_\alpha}^\infty=\phi(z_\alpha),
 $$
 
-y $P(Z>z_\alpha)=1-\alpha$. $\blacksquare$
+y $P(Z>z_\alpha)=1-\alpha$.
 
 ∎
 
@@ -62,7 +62,7 @@ $$
 \frac{d}{dx}\bigl[(\nu+x^2)f_\nu(x)\bigr]=2x f_\nu(x)-(\nu+1)x f_\nu(x)=-(\nu-1)\,x f_\nu(x).
 $$
 
-Como $\nu>1$, $(\nu+x^2)f_\nu(x)\to0$ cuando $x\to\infty$, así que $\int_t^\infty x f_\nu=\frac{\nu+t^2}{\nu-1}f_\nu(t)$. Dividiendo por $1-\alpha$ y sumando la escala y la media queda el resultado. $\blacksquare$
+Como $\nu>1$, $(\nu+x^2)f_\nu(x)\to0$ cuando $x\to\infty$, así que $\int_t^\infty x f_\nu=\frac{\nu+t^2}{\nu-1}f_\nu(t)$. Dividiendo por $1-\alpha$ y sumando la escala y la media queda el resultado.
 
 ∎
 
@@ -104,7 +104,7 @@ $$
 \operatorname{VaR}_\alpha=z_\alpha\sqrt{\mathbf b^\top\Sigma\,\mathbf b},\qquad\operatorname{ES}_\alpha=\frac{\phi(z_\alpha)}{1-\alpha}\sqrt{\mathbf b^\top\Sigma\,\mathbf b}.\tag{3.3}
 $$
 
-**Demostración · [Teorema 3.5](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-delta).** Una combinación lineal de un vector normal es normal (ver [normal multivariante](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html)), con media $-\mathbf b^\top E[\mathbf X]=0$ y varianza $\mathbf b^\top\operatorname{Cov}(\mathbf X)\,\mathbf b$. El resto es [Teorema 3.2](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-normal) con $\mu=0$. $\blacksquare$
+**Demostración · [Teorema 3.5](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-delta).** Una combinación lineal de un vector normal es normal (ver [normal multivariante](https://aaramirez.github.io/mate-probabilidad/14-normal-multivariante.html)), con media $-\mathbf b^\top E[\mathbf X]=0$ y varianza $\mathbf b^\top\operatorname{Cov}(\mathbf X)\,\mathbf b$. El resto es [Teorema 3.2](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-normal) con $\mu=0$.
 
 ∎
 
@@ -144,7 +144,7 @@ Para que $\mathbf w^\top\Sigma\mathbf w$ sea una varianza, $\Sigma$ no puede dar
 
 **Proposición 3.8** (cuándo la covarianza muestral es definida positiva). $\hat\Sigma$ es **semidefinida positiva** (*positive semidefinite*) siempre. Es **definida positiva** (*positive definite*), es decir, $\mathbf a^\top\hat\Sigma\mathbf a>0$ para todo $\mathbf a\ne\mathbf 0$, si y solo si ninguna combinación $\mathbf a^\top\mathbf x_t$ no nula es constante en la muestra. Si $n\le d$, no lo es.
 
-**Demostración · [Proposición 3.8](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-definida).** Para todo $\mathbf a$, $\mathbf a^\top\hat\Sigma\mathbf a=\frac1{n-1}\sum_t\bigl(\mathbf a^\top(\mathbf x_t-\bar{\mathbf x})\bigr)^2\ge0$. La suma es cero exactamente cuando $\mathbf a^\top\mathbf x_t=\mathbf a^\top\bar{\mathbf x}$ para todo $t$. Las $n$ desviaciones $\mathbf x_t-\bar{\mathbf x}$ suman cero, así que generan un espacio de dimensión a lo sumo $n-1$. Si $n\le d$, esa dimensión es menor que $d$ y hay un $\mathbf a\neq\mathbf 0$ ortogonal a todas. $\blacksquare$
+**Demostración · [Proposición 3.8](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-definida).** Para todo $\mathbf a$, $\mathbf a^\top\hat\Sigma\mathbf a=\frac1{n-1}\sum_t\bigl(\mathbf a^\top(\mathbf x_t-\bar{\mathbf x})\bigr)^2\ge0$. La suma es cero exactamente cuando $\mathbf a^\top\mathbf x_t=\mathbf a^\top\bar{\mathbf x}$ para todo $t$. Las $n$ desviaciones $\mathbf x_t-\bar{\mathbf x}$ suman cero, así que generan un espacio de dimensión a lo sumo $n-1$. Si $n\le d$, esa dimensión es menor que $d$ y hay un $\mathbf a\neq\mathbf 0$ ortogonal a todas.
 
 ∎
 
@@ -154,7 +154,7 @@ Cuando los factores son muchos y se mueven juntos, se resumen con **componentes 
 
 **Proposición 3.9** (varianza de la cartera por componentes). Para toda $\mathbf w$, $\mathbf w^\top\Sigma\mathbf w=\sum_{j=1}^d\lambda_j(\mathbf e_j^\top\mathbf w)^2$. Conservar las $k$ primeras da $\sum_{j\le k}\lambda_j(\mathbf e_j^\top\mathbf w)^2\le\mathbf w^\top\Sigma\mathbf w$.
 
-**Demostración · [Proposición 3.9](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-pca).** Como $\Sigma$ es simétrica, $\Sigma=\sum_j\lambda_j\mathbf e_j\mathbf e_j^\top$ con $\mathbf e_j$ ortonormales. Multiplicando por $\mathbf w$ a ambos lados se obtiene la igualdad. Los sumandos omitidos son no negativos porque $\lambda_j\ge0$. $\blacksquare$
+**Demostración · [Proposición 3.9](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-pca).** Como $\Sigma$ es simétrica, $\Sigma=\sum_j\lambda_j\mathbf e_j\mathbf e_j^\top$ con $\mathbf e_j$ ortonormales. Multiplicando por $\mathbf w$ a ambos lados se obtiene la igualdad. Los sumandos omitidos son no negativos porque $\lambda_j\ge0$.
 
 ∎
 
@@ -210,7 +210,7 @@ $$
 E[L]=-\tfrac12\sum_j\lambda_j,\qquad\operatorname{Var}(L)=\sum_j\Bigl(d_j^2+\tfrac14\lambda_j^2\cdot2\Bigr)=\sum_jd_j^2+\tfrac12\sum_j\lambda_j^2.
 $$
 
-Ahora $\sum_j\lambda_j=\operatorname{tr}(C^\top GC)=\operatorname{tr}(GCC^\top)=\operatorname{tr}(G\Sigma)$; $\sum_j\lambda_j^2=\operatorname{tr}\bigl((C^\top GC)^2\bigr)=\operatorname{tr}\bigl((G\Sigma)^2\bigr)$, y $\sum_jd_j^2=\mathbf d^\top\mathbf d=\mathbf b^\top CC^\top\mathbf b=\mathbf b^\top\Sigma\mathbf b$. $\blacksquare$
+Ahora $\sum_j\lambda_j=\operatorname{tr}(C^\top GC)=\operatorname{tr}(GCC^\top)=\operatorname{tr}(G\Sigma)$; $\sum_j\lambda_j^2=\operatorname{tr}\bigl((C^\top GC)^2\bigr)=\operatorname{tr}\bigl((G\Sigma)^2\bigr)$, y $\sum_jd_j^2=\mathbf d^\top\mathbf d=\mathbf b^\top CC^\top\mathbf b=\mathbf b^\top\Sigma\mathbf b$.
 
 ∎
 
@@ -220,7 +220,7 @@ $$
 E\bigl[e^{sL}\bigr]=\prod_{j}(1+s\lambda_j)^{-1/2}\exp\!\Bigl(\frac{s^2d_j^2}{2(1+s\lambda_j)}\Bigr).\tag{3.7}
 $$
 
-**Demostración · [Proposición 3.11](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-generatriz).** Por independencia basta un sumando: $E[e^{-s(dY+\lambda Y^2/2)}]=\int\frac1{\sqrt{2\pi}}\exp\!\bigl(-\tfrac12(1+s\lambda)y^2-sdy\bigr)dy$. Con $a=1+s\lambda>0$ se completa el cuadrado: $-\tfrac a2y^2-sdy=-\tfrac a2\bigl(y+\tfrac{sd}a\bigr)^2+\tfrac{s^2d^2}{2a}$. La integral gaussiana vale $a^{-1/2}$ y queda el producto. $\blacksquare$
+**Demostración · [Proposición 3.11](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-generatriz).** Por independencia basta un sumando: $E[e^{-s(dY+\lambda Y^2/2)}]=\int\frac1{\sqrt{2\pi}}\exp\!\bigl(-\tfrac12(1+s\lambda)y^2-sdy\bigr)dy$. Con $a=1+s\lambda>0$ se completa el cuadrado: $-\tfrac a2y^2-sdy=-\tfrac a2\bigl(y+\tfrac{sd}a\bigr)^2+\tfrac{s^2d^2}{2a}$. La integral gaussiana vale $a^{-1/2}$ y queda el producto.
 
 ∎
 
@@ -244,7 +244,7 @@ $$
 \kappa_r=(-1)^r\sum_j\Bigl[\tfrac{(r-1)!}{2}\lambda_j^r+\tfrac{r!}{2}d_j^2\lambda_j^{r-2}\Bigr].
 $$
 
-Por último, $\sum_j\lambda_j^r=\operatorname{tr}(A^r)$ y $\sum_jd_j^2\lambda_j^{r-2}=\mathbf b^\top C(C^\top GC)^{r-2}C^\top\mathbf b=\mathbf b^\top\Sigma A^{r-2}\mathbf b$. $\blacksquare$
+Por último, $\sum_j\lambda_j^r=\operatorname{tr}(A^r)$ y $\sum_jd_j^2\lambda_j^{r-2}=\mathbf b^\top C(C^\top GC)^{r-2}C^\top\mathbf b=\mathbf b^\top\Sigma A^{r-2}\mathbf b$.
 
 ∎
 
@@ -354,7 +354,7 @@ Los límites se fijan a un día, pero vender la mesa puede tardar diez. La salid
 
 **Proposición 3.14** (regla de la raíz). Si las pérdidas diarias $L_1,\dots,L_h$ son independientes, normales, de media cero y la misma varianza $\sigma^2$, entonces $\operatorname{VaR}_\alpha(L_1+\dots+L_h)=\sqrt h\,\operatorname{VaR}_\alpha(L_1)$.
 
-**Demostración · [Proposición 3.14](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-raiz).** Una suma de normales independientes es normal, con media 0 y varianza $h\sigma^2$. Su cuantil es $z_\alpha\sqrt h\,\sigma$ y $z_\alpha\sigma$ es el VaR de un día. $\blacksquare$
+**Demostración · [Proposición 3.14](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-raiz).** Una suma de normales independientes es normal, con media 0 y varianza $h\sigma^2$. Su cuantil es $z_\alpha\sqrt h\,\sigma$ y $z_\alpha\sigma$ es el VaR de un día.
 
 ∎
 
@@ -389,7 +389,7 @@ $$
 \frac{\partial\operatorname{VaR}}{\partial w_i}=z_\alpha\frac{(\Sigma\mathbf w)_i}{\sigma},\qquad\sum_iC_i=\operatorname{VaR}(\mathbf w).\tag{3.10}
 $$
 
-**Demostración · [Teorema 3.16](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-euler).** Como $\Sigma$ es simétrica, $\partial(\mathbf w^\top\Sigma\mathbf w)/\partial w_i=2(\Sigma\mathbf w)_i$, y por la regla de la cadena $\partial\sigma/\partial w_i=(\Sigma\mathbf w)_i/\sigma$. Entonces $\sum_iC_i=\frac{z_\alpha}{\sigma}\sum_iw_i(\Sigma\mathbf w)_i=\frac{z_\alpha}{\sigma}\,\mathbf w^\top\Sigma\mathbf w=z_\alpha\sigma$. $\blacksquare$
+**Demostración · [Teorema 3.16](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-euler).** Como $\Sigma$ es simétrica, $\partial(\mathbf w^\top\Sigma\mathbf w)/\partial w_i=2(\Sigma\mathbf w)_i$, y por la regla de la cadena $\partial\sigma/\partial w_i=(\Sigma\mathbf w)_i/\sigma$. Entonces $\sum_iC_i=\frac{z_\alpha}{\sigma}\sum_iw_i(\Sigma\mathbf w)_i=\frac{z_\alpha}{\sigma}\,\mathbf w^\top\Sigma\mathbf w=z_\alpha\sigma$.
 
 ∎
 
@@ -417,7 +417,7 @@ Las opciones tienen componente negativo: compensan parte del fondo. El bono tien
 
 **Corolario 3.17** (la cobertura que minimiza el riesgo). Si $\Sigma$ es definida positiva, la exposición $w_i$ que minimiza $\operatorname{VaR}(\mathbf w)$ con las demás fijas es $w_i^\star=-\sum_{j\ne i}\Sigma_{ij}w_j/\Sigma_{ii}$, y ahí su componente es cero.
 
-**Demostración · [Corolario 3.17](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-cobertura).** $\mathbf w^\top\Sigma\mathbf w$ como función de $w_i$ es una parábola con coeficiente $\Sigma_{ii}>0$. Su mínimo anula la derivada $2(\Sigma\mathbf w)_i=0$, que da $w_i^\star$. Ahí $\partial\operatorname{VaR}/\partial w_i=0$, así que $C_i=0$. $\blacksquare$
+**Demostración · [Corolario 3.17](https://aaramirez.github.io/mate-riesgo-financiero/03-var-parametrico.html#rf03-cobertura).** $\mathbf w^\top\Sigma\mathbf w$ como función de $w_i$ es una parábola con coeficiente $\Sigma_{ii}>0$. Su mínimo anula la derivada $2(\Sigma\mathbf w)_i=0$, que da $w_i^\star$. Ahí $\partial\operatorname{VaR}/\partial w_i=0$, así que $C_i=0$.
 
 ∎
 

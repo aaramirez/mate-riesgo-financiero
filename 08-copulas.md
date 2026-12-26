@@ -39,7 +39,7 @@ El puente entre una variable cualquiera y una uniforme es su propia función de 
 
 **Lema 8.3** (transformación integral). Si $X$ tiene función de distribución $F$ **continua**, entonces $F(X)$ es uniforme en $(0,1)$. Al revés, si $U$ es uniforme y $F^{-1}(u)=\inf\{x:F(x)\ge u\}$, entonces $F^{-1}(U)$ tiene distribución $F$, sea $F$ continua o no.
 
-**Demostración · [Lema 8.3](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-pit).** Sea $u\in(0,1)$ y $x_u=\sup\{x:F(x)\le u\}$. Como $F$ es continua y no decrece, $F(x_u)=u$ y $\{x:F(x)\le u\}=(-\infty,x_u]$. Así $\{F(X)\le u\}=\{X\le x_u\}$ y $P(F(X)\le u)=F(x_u)=u$. Para la segunda parte, por la continuidad por la derecha de $F$ el ínfimo se alcanza y $F^{-1}(u)\le x$ equivale a $u\le F(x)$. Luego $P(F^{-1}(U)\le x)=P(U\le F(x))=F(x)$. $\blacksquare$
+**Demostración · [Lema 8.3](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-pit).** Sea $u\in(0,1)$ y $x_u=\sup\{x:F(x)\le u\}$. Como $F$ es continua y no decrece, $F(x_u)=u$ y $\{x:F(x)\le u\}=(-\infty,x_u]$. Así $\{F(X)\le u\}=\{X\le x_u\}$ y $P(F(X)\le u)=F(x_u)=u$. Para la segunda parte, por la continuidad por la derecha de $F$ el ínfimo se alcanza y $F^{-1}(u)\le x$ equivale a $u\le F(x)$. Luego $P(F^{-1}(U)\le x)=P(U\le F(x))=F(x)$.
 
 ∎
 
@@ -59,7 +59,7 @@ $$
 H(x_1,x_2)=P\bigl(U_1\le F_1(x_1),\,U_2\le F_2(x_2)\bigr)=C\bigl(F_1(x_1),F_2(x_2)\bigr).
 $$
 
-**Unicidad.** Como $F_i$ es continua, toma todos los valores de $(0,1)$. Entonces [(8.2)](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#eq:rf08-sklar) fija $C(u_1,u_2)$ en todo $(0,1)^2$, y por continuidad de las cópulas (son Lipschitz: $|C(u_2,v)-C(u_1,v)|\le|u_2-u_1|$) también en el borde. **Recíproco.** Sean $(U_1,U_2)$ con distribución $C$ y $X_i=F_i^{-1}(U_i)$. Por [Lema 8.3](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-pit), $X_i$ tiene distribución $F_i$, y $P(X_1\le x_1,X_2\le x_2)=P\bigl(U_1\le F_1(x_1),U_2\le F_2(x_2)\bigr)=C(F_1(x_1),F_2(x_2))$. $\blacksquare$
+**Unicidad.** Como $F_i$ es continua, toma todos los valores de $(0,1)$. Entonces [(8.2)](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#eq:rf08-sklar) fija $C(u_1,u_2)$ en todo $(0,1)^2$, y por continuidad de las cópulas (son Lipschitz: $|C(u_2,v)-C(u_1,v)|\le|u_2-u_1|$) también en el borde. **Recíproco.** Sean $(U_1,U_2)$ con distribución $C$ y $X_i=F_i^{-1}(U_i)$. Por [Lema 8.3](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-pit), $X_i$ tiene distribución $F_i$, y $P(X_1\le x_1,X_2\le x_2)=P\bigl(U_1\le F_1(x_1),U_2\le F_2(x_2)\bigr)=C(F_1(x_1),F_2(x_2))$.
 
 ∎
 
@@ -85,7 +85,7 @@ La cópula es lo que queda cuando se quitan las escalas. Cambiar de unidades, to
 
 **Teorema 8.5** (invariancia). Sean $X_1,X_2$ con marginales continuas y cópula $C$, y $T_1,T_2$ funciones estrictamente crecientes. Entonces $(T_1(X_1),T_2(X_2))$ tiene la misma cópula $C$.
 
-**Demostración · [Teorema 8.5](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-invariancia).** Sea $Y_i=T_i(X_i)$. Como $T_i$ es estrictamente creciente, $\{Y_i\le T_i(x)\}=\{X_i\le x\}$, de modo que $G_i(T_i(x))=F_i(x)$ con $G_i$ la distribución de $Y_i$. Por tanto $G_i(Y_i)=F_i(X_i)$: los dos vectores de uniformes coinciden y su distribución, la cópula, es la misma. $\blacksquare$
+**Demostración · [Teorema 8.5](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-invariancia).** Sea $Y_i=T_i(X_i)$. Como $T_i$ es estrictamente creciente, $\{Y_i\le T_i(x)\}=\{X_i\le x\}$, de modo que $G_i(T_i(x))=F_i(x)$ con $G_i$ la distribución de $Y_i$. Por tanto $G_i(Y_i)=F_i(X_i)$: los dos vectores de uniformes coinciden y su distribución, la cópula, es la misma.
 
 ∎
 
@@ -93,7 +93,7 @@ Por eso la τ de Kendall y la ρ_S de Spearman tampoco cambian, mientras que la 
 
 **Proposición 8.6** (la τ es una integral de la cópula). Con marginales continuas, $\tau=4\,E\bigl[C(U,V)\bigr]-1$, con $(U,V)\sim C$.
 
-**Demostración · [Proposición 8.6](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-tau-c).** Sea $(U',V')$ una copia independiente. Con marginales continuas no hay empates, así que $\tau=P(\text{concordantes})-P(\text{discordantes})=2P(\text{concordantes})-1$. Las dos formas de concordar, $(U'<U,V'<V)$ y $(U<U',V<V')$, tienen la misma probabilidad por simetría entre las copias. Luego $\tau=4P(U'<U,V'<V)-1$, y condicionando en $(U,V)$, $P(U'<U,V'<V)=E[C(U,V)]$. $\blacksquare$
+**Demostración · [Proposición 8.6](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-tau-c).** Sea $(U',V')$ una copia independiente. Con marginales continuas no hay empates, así que $\tau=P(\text{concordantes})-P(\text{discordantes})=2P(\text{concordantes})-1$. Las dos formas de concordar, $(U'<U,V'<V)$ y $(U<U',V<V')$, tienen la misma probabilidad por simetría entre las copias. Luego $\tau=4P(U'<U,V'<V)-1$, y condicionando en $(U,V)$, $P(U'<U,V'<V)=E[C(U,V)]$.
 
 ∎
 
@@ -163,7 +163,7 @@ $$
 X_2\mid X_1=x\;\overset{d}{=}\;\rho x+\sqrt{\frac{(1-\rho^2)(\nu+x^2)}{\nu+1}}\;T,\qquad T=\frac{Z_\perp}{\sqrt{W'/(\nu+1)}}\sim t_{\nu+1}.
 $$
 
-La probabilidad pedida es $t_{\nu+1}\Bigl(x(1-\rho)\big/\sqrt{(1-\rho^2)(\nu+x^2)/(\nu+1)}\Bigr)$. Cuando $x\to-\infty$, $x/\sqrt{\nu+x^2}\to-1$ y el argumento tiende a $-\sqrt{(\nu+1)(1-\rho)/(1+\rho)}$. La cola superior sale por la simetría $X\to-X$. $\blacksquare$
+La probabilidad pedida es $t_{\nu+1}\Bigl(x(1-\rho)\big/\sqrt{(1-\rho^2)(\nu+x^2)/(\nu+1)}\Bigr)$. Cuando $x\to-\infty$, $x/\sqrt{\nu+x^2}\to-1$ y el argumento tiende a $-\sqrt{(\nu+1)(1-\rho)/(1+\rho)}$. La cola superior sale por la simetría $X\to-X$.
 
 ∎
 
@@ -215,7 +215,7 @@ Gumbel con $\theta=1$ es la independencia; Clayton la alcanza cuando $\theta\to0
 
 **Proposición 8.13** (colas de las arquimedianas). Clayton tiene $\lambda_L=2^{-1/\theta}$ y $\lambda_U=0$. Gumbel tiene $\lambda_L=0$ y $\lambda_U=2-2^{1/\theta}$. Frank tiene $\lambda_L=\lambda_U=0$.
 
-**Demostración · [Proposición 8.13](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-colas-arq).** **Clayton:** $C(q,q)=(2q^{-\theta}-1)^{-1/\theta}=q\,(2-q^\theta)^{-1/\theta}$, así que $C(q,q)/q\to2^{-1/\theta}$; en la cola de arriba, $C(q,q)$ es derivable en $q=1$ con derivada 2 y $(1-2q+C)/(1-q)\to 2-2=0$. **Gumbel:** $C(q,q)=\exp\{-2^{1/\theta}(-\ln q)\}=q^{2^{1/\theta}}$. Abajo, $C/q=q^{2^{1/\theta}-1}\to0$ si $\theta>1$. Arriba, por l'Hôpital, $\lambda_U=\lim(2-\tfrac{d}{dq}q^{2^{1/\theta}})=2-2^{1/\theta}$. **Frank:** $C(q,q)=\dfrac{\theta q^2}{1-e^{-\theta}}+O(q^3)$, de modo que $C/q\to0$; la cópula de Frank es simétrica respecto del centro, $(U,V)\overset{d}{=}(1-U,1-V)$, así que arriba es igual. $\blacksquare$
+**Demostración · [Proposición 8.13](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-colas-arq).** **Clayton:** $C(q,q)=(2q^{-\theta}-1)^{-1/\theta}=q\,(2-q^\theta)^{-1/\theta}$, así que $C(q,q)/q\to2^{-1/\theta}$; en la cola de arriba, $C(q,q)$ es derivable en $q=1$ con derivada 2 y $(1-2q+C)/(1-q)\to 2-2=0$. **Gumbel:** $C(q,q)=\exp\{-2^{1/\theta}(-\ln q)\}=q^{2^{1/\theta}}$. Abajo, $C/q=q^{2^{1/\theta}-1}\to0$ si $\theta>1$. Arriba, por l'Hôpital, $\lambda_U=\lim(2-\tfrac{d}{dq}q^{2^{1/\theta}})=2-2^{1/\theta}$. **Frank:** $C(q,q)=\dfrac{\theta q^2}{1-e^{-\theta}}+O(q^3)$, de modo que $C/q\to0$; la cópula de Frank es simétrica respecto del centro, $(U,V)\overset{d}{=}(1-U,1-V)$, así que arriba es igual.
 
 ∎
 
@@ -235,13 +235,13 @@ $$
 K(t)=t+\int_t^1\frac{\partial C}{\partial u}\bigl(u,v_t(u)\bigr)\,du .
 $$
 
-Derivando $\varphi(C(u,v))=\varphi(u)+\varphi(v)$ respecto de $u$: $\varphi'(C)\,\partial_uC=\varphi'(u)$. En $(u,v_t(u))$ es $C=t$, luego $\partial_uC=\varphi'(u)/\varphi'(t)$ y la integral es $(\varphi(1)-\varphi(t))/\varphi'(t)=-\varphi(t)/\varphi'(t)$. Así $K(t)=t-\varphi(t)/\varphi'(t)$. Finalmente $E[C(U,V)]=\int_0^1\bigl(1-K(t)\bigr)\,dt=\frac12+\int_0^1\varphi/\varphi'$, y $\tau=4E[C]-1=1+4\int_0^1\varphi/\varphi'$. $\blacksquare$
+Derivando $\varphi(C(u,v))=\varphi(u)+\varphi(v)$ respecto de $u$: $\varphi'(C)\,\partial_uC=\varphi'(u)$. En $(u,v_t(u))$ es $C=t$, luego $\partial_uC=\varphi'(u)/\varphi'(t)$ y la integral es $(\varphi(1)-\varphi(t))/\varphi'(t)=-\varphi(t)/\varphi'(t)$. Así $K(t)=t-\varphi(t)/\varphi'(t)$. Finalmente $E[C(U,V)]=\int_0^1\bigl(1-K(t)\bigr)\,dt=\frac12+\int_0^1\varphi/\varphi'$, y $\tau=4E[C]-1=1+4\int_0^1\varphi/\varphi'$.
 
 ∎
 
 **Corolario 8.15** (τ de Clayton y de Gumbel). Clayton: $\tau=\theta/(\theta+2)$. Gumbel: $\tau=1-1/\theta$.
 
-**Demostración · [Corolario 8.15](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-tau-arq).** **Clayton:** $\varphi'(t)=-t^{-\theta-1}$, así que $\varphi/\varphi'=-(t-t^{\theta+1})/\theta$ y $\int_0^1=-\frac1\theta\bigl(\frac12-\frac1{\theta+2}\bigr)=-\frac{1}{2(\theta+2)}$. Luego $\tau=1-2/(\theta+2)=\theta/(\theta+2)$. **Gumbel:** $\varphi'(t)=-\theta(-\ln t)^{\theta-1}/t$, así que $\varphi/\varphi'=t\ln t/\theta$ y $\int_0^1 t\ln t\,dt=-\frac14$. Luego $\tau=1-1/\theta$. $\blacksquare$
+**Demostración · [Corolario 8.15](https://aaramirez.github.io/mate-riesgo-financiero/08-copulas.html#rf08-tau-arq).** **Clayton:** $\varphi'(t)=-t^{-\theta-1}$, así que $\varphi/\varphi'=-(t-t^{\theta+1})/\theta$ y $\int_0^1=-\frac1\theta\bigl(\frac12-\frac1{\theta+2}\bigr)=-\frac{1}{2(\theta+2)}$. Luego $\tau=1-2/(\theta+2)=\theta/(\theta+2)$. **Gumbel:** $\varphi'(t)=-\theta(-\ln t)^{\theta-1}/t$, así que $\varphi/\varphi'=t\ln t/\theta$ y $\int_0^1 t\ln t\,dt=-\frac14$. Luego $\tau=1-1/\theta$.
 
 ∎
 

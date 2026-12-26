@@ -65,7 +65,7 @@ $$
 
 los $D_i$ son independientes dado $Y$, y $E[p_i(Y)]=p_i$. Si $0<\rho<1$, $p_i(y)$ es estrictamente decreciente en $y$.
 
-**Demostración · [Proposición 12.4](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-condicional).** Dado $Y=y$, $D_i=1$ si y solo si $\varepsilon_i\le(c_i-\sqrt\rho\,y)/\sqrt{1-\rho}$; como $\varepsilon_i$ es normal estándar e independiente de $Y$, la probabilidad es la fórmula. Los sucesos dependen de $\varepsilon_i$ distintos, así que son independientes dado $Y$. Por la ley de la probabilidad total, $E[p_i(Y)]=P(D_i=1)=p_i$. El argumento de $\Phi$ es decreciente en $y$ si $\sqrt\rho>0$. $\blacksquare$
+**Demostración · [Proposición 12.4](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-condicional).** Dado $Y=y$, $D_i=1$ si y solo si $\varepsilon_i\le(c_i-\sqrt\rho\,y)/\sqrt{1-\rho}$; como $\varepsilon_i$ es normal estándar e independiente de $Y$, la probabilidad es la fórmula. Los sucesos dependen de $\varepsilon_i$ distintos, así que son independientes dado $Y$. Por la ley de la probabilidad total, $E[p_i(Y)]=P(D_i=1)=p_i$. El argumento de $\Phi$ es decreciente en $y$ si $\sqrt\rho>0$.
 
 ∎
 
@@ -99,7 +99,7 @@ $$
 E\bigl[(L_n-E[L_n\mid Y])^2\bigr]=E\bigl[\operatorname{Var}(L_n\mid Y)\bigr]=\sum_iw_i^2l_i^2\,E\bigl[p_i(Y)(1-p_i(Y))\bigr]\le\tfrac14H_n\to0.
 $$
 
-En el caso homogéneo, $E[L_n\mid Y]=l\,p(Y)$ porque $\sum_iw_i=1$, y la convergencia en media cuadrática implica la de probabilidad y la de distribución. Con pesos iguales hay además convergencia casi segura: dado $Y=y$, los $D_i$ son Bernoulli independientes de parámetro $p(y)$ y la ley fuerte de los grandes números da $\frac1n\sum D_i\to p(y)$ con probabilidad condicional 1; integrando en $y$, con probabilidad 1. $\blacksquare$
+En el caso homogéneo, $E[L_n\mid Y]=l\,p(Y)$ porque $\sum_iw_i=1$, y la convergencia en media cuadrática implica la de probabilidad y la de distribución. Con pesos iguales hay además convergencia casi segura: dado $Y=y$, los $D_i$ son Bernoulli independientes de parámetro $p(y)$ y la ley fuerte de los grandes números da $\frac1n\sum D_i\to p(y)$ con probabilidad condicional 1; integrando en $y$, con probabilidad 1.
 
 ∎
 
@@ -113,7 +113,7 @@ $$
 
 y el cuantil de $L_n$ de una cartera homogénea tiende a $l\,q_\alpha$. El VaR (*value at risk*) es ese cuantil ([Teoría del riesgo, cap. 18](https://aaramirez.github.io/mate-teoria-del-riesgo/18-valor-en-riesgo.html), donde el nivel $\alpha$ se llama $p$).
 
-**Demostración · [Corolario 12.7](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-cuantil).** Como $p(\cdot)$ es continua y estrictamente decreciente, $P\bigl(p(Y)\le p(-z_\alpha)\bigr)=P(Y\ge-z_\alpha)=\Phi(z_\alpha)=\alpha$, y $p(Y)$ tiene densidad positiva en $(0,1)$, así que el cuantil es único. Sea $X=l\,p(Y)$, con distribución $F$ continua y estrictamente creciente en su soporte y $q$ su cuantil $\alpha$. Para $\delta>0$ pequeño, $F(q-\delta)<\alpha<F(q+\delta)$. Como $L_n\to X$ en distribución y $F$ es continua, $F_n(q\pm\delta)\to F(q\pm\delta)$; para $n$ grande, $F_n(q-\delta)<\alpha<F_n(q+\delta)$ y el cuantil de $L_n$ está en $(q-\delta,\,q+\delta]$. $\blacksquare$
+**Demostración · [Corolario 12.7](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-cuantil).** Como $p(\cdot)$ es continua y estrictamente decreciente, $P\bigl(p(Y)\le p(-z_\alpha)\bigr)=P(Y\ge-z_\alpha)=\Phi(z_\alpha)=\alpha$, y $p(Y)$ tiene densidad positiva en $(0,1)$, así que el cuantil es único. Sea $X=l\,p(Y)$, con distribución $F$ continua y estrictamente creciente en su soporte y $q$ su cuantil $\alpha$. Para $\delta>0$ pequeño, $F(q-\delta)<\alpha<F(q+\delta)$. Como $L_n\to X$ en distribución y $F$ es continua, $F_n(q\pm\delta)\to F(q\pm\delta)$; para $n$ grande, $F_n(q-\delta)<\alpha<F_n(q+\delta)$ y el cuantil de $L_n$ está en $(q-\delta,\,q+\delta]$.
 
 ∎
 
@@ -129,13 +129,13 @@ $$
 
 y el cuantil de nivel $\alpha$ es $q_\alpha$ de [(12.5)](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#eq:rf12-q).
 
-**Demostración · [Teorema 12.8](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-vasicek).** $X\le x$ equivale a $(c-\sqrt\rho\,Y)/\sqrt{1-\rho}\le t$, es decir, $Y\ge(c-\sqrt{1-\rho}\,t)/\sqrt\rho=-u$. Luego $F(x)=P(Y\ge-u)=\Phi(u)$. Derivando, $f(x)=\phi(u)\,u'(x)$ con $u'(x)=\sqrt{1-\rho}/(\sqrt\rho\,\phi(t))$, porque $t'(x)=1/\phi(t)$. Como $\phi(u)/\phi(t)=e^{(t^2-u^2)/2}$, sale [(12.6)](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#eq:rf12-f). Para el cuantil, $\Phi(u)=\alpha$ da $u=z_\alpha$, o sea $t=(c+\sqrt\rho\,z_\alpha)/\sqrt{1-\rho}$. $\blacksquare$
+**Demostración · [Teorema 12.8](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-vasicek).** $X\le x$ equivale a $(c-\sqrt\rho\,Y)/\sqrt{1-\rho}\le t$, es decir, $Y\ge(c-\sqrt{1-\rho}\,t)/\sqrt\rho=-u$. Luego $F(x)=P(Y\ge-u)=\Phi(u)$. Derivando, $f(x)=\phi(u)\,u'(x)$ con $u'(x)=\sqrt{1-\rho}/(\sqrt\rho\,\phi(t))$, porque $t'(x)=1/\phi(t)$. Como $\phi(u)/\phi(t)=e^{(t^2-u^2)/2}$, sale [(12.6)](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#eq:rf12-f). Para el cuantil, $\Phi(u)=\alpha$ da $u=z_\alpha$, o sea $t=(c+\sqrt\rho\,z_\alpha)/\sqrt{1-\rho}$.
 
 ∎
 
 **Proposición 12.9** (momentos). Para todo entero $k\ge1$, $E[X^k]=P(D_1=\dots=D_k=1)$. En particular $E[X]=p$ y $\operatorname{Var}(X)=\Phi_2(c,c;\rho)-p^2$.
 
-**Demostración · [Proposición 12.9](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-momentos).** Dado $Y$, $P(D_1=\dots=D_k=1\mid Y)=p(Y)^k=X^k$ por independencia condicional. Integrando en $Y$ sale la primera afirmación. Con $k=1$ es $p$ y con $k=2$ es $\Phi_2(c,c;\rho)$. $\blacksquare$
+**Demostración · [Proposición 12.9](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-momentos).** Dado $Y$, $P(D_1=\dots=D_k=1\mid Y)=p(Y)^k=X^k$ por independencia condicional. Integrando en $Y$ sale la primera afirmación. Con $k=1$ es $p$ y con $k=2$ es $\Phi_2(c,c;\rho)$.
 
 ∎
 
@@ -151,7 +151,7 @@ $$
 g'(\rho)=\frac{z_\alpha}{2\sqrt\rho\sqrt{1-\rho}}+\frac{c+\sqrt\rho\,z_\alpha}{2(1-\rho)^{3/2}}=\frac{z_\alpha(1-\rho)+\sqrt\rho\,c+\rho z_\alpha}{2\sqrt\rho(1-\rho)^{3/2}}=\frac{z_\alpha+\sqrt\rho\,c}{2\sqrt\rho(1-\rho)^{3/2}} .
 $$
 
-Como $\Phi$ es creciente, el signo de $\partial q_\alpha/\partial\rho$ es el del numerador. $\blacksquare$
+Como $\Phi$ es creciente, el signo de $\partial q_\alpha/\partial\rho$ es el del numerador.
 
 ∎
 
@@ -257,7 +257,7 @@ $K$ es el requerimiento por unidad de EAD y los **activos ponderados por riesgo*
 
 **Proposición 12.11** (el ajuste por vencimiento). Para $b<2/3$: (a) con $M=1$ el factor vale 1, de modo que la fórmula es la del modelo de un factor; (b) crece con $M$, con pendiente $b/(1-1{,}5b)$.
 
-**Demostración · [Proposición 12.11](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-madurez).** Con $M=1$, el numerador es $1-1{,}5b$, igual al denominador. Como función de $M$ es afín con pendiente $b/(1-1{,}5b)$, positiva si $b>0$ y $1-1{,}5b>0$. $\blacksquare$
+**Demostración · [Proposición 12.11](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-madurez).** Con $M=1$, el numerador es $1-1{,}5b$, igual al denominador. Como función de $M$ es afín con pendiente $b/(1-1{,}5b)$, positiva si $b>0$ y $1-1{,}5b>0$.
 
 ∎
 
@@ -269,7 +269,7 @@ El ajuste es mayor para PD bajas: con $M=2{,}5$ multiplica por 1,75 el capital d
 
 **Teorema 12.12** (capital aditivo (invarianza de cartera)). En la cartera granular de un factor con PD, LGD y $\rho$ distintos por deudor, sea $g(y)=\sum_iw_il_ip_i(y)$. Si todos los $\rho_i\in(0,1)$, el cuantil $\alpha$ de $g(Y)$ es $g(-z_\alpha)=\sum_iw_il_i\,p_i(-z_\alpha)$: la suma de los cuantiles de cada deudor.
 
-**Demostración · [Teorema 12.12](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-aditividad).** Cada $p_i(\cdot)$ es continua y estrictamente decreciente, y la suma con pesos positivos también. Por el mismo razonamiento del [Corolario 12.7](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-cuantil), $P\bigl(g(Y)\le g(-z_\alpha)\bigr)=P(Y\ge-z_\alpha)=\alpha$. $\blacksquare$
+**Demostración · [Teorema 12.12](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-aditividad).** Cada $p_i(\cdot)$ es continua y estrictamente decreciente, y la suma con pesos positivos también. Por el mismo razonamiento del [Corolario 12.7](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-cuantil), $P\bigl(g(Y)\le g(-z_\alpha)\bigr)=P(Y\ge-z_\alpha)=\alpha$.
 
 ∎
 
@@ -326,7 +326,7 @@ $$
 \operatorname{Var}(L_n)=l^2\Bigl[\bigl(\Phi_2(c,c;\rho)-p^2\bigr)+H\bigl(p-\Phi_2(c,c;\rho)\bigr)\Bigr],\qquad H=\sum_iw_i^2 .\tag{12.11}
 $$
 
-**Demostración · [Proposición 12.14](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-varianza).** Por la ley de la varianza total, $\operatorname{Var}(L_n)=\operatorname{Var}(E[L_n\mid Y])+E[\operatorname{Var}(L_n\mid Y)]$. El primer término es $l^2\operatorname{Var}(p(Y))=l^2(\Phi_2-p^2)$ [Proposición 12.9](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-momentos). El segundo, $l^2\sum w_i^2\,E[p(Y)(1-p(Y))]=l^2H\,(p-E[p(Y)^2])=l^2H\,(p-\Phi_2)$. $\blacksquare$
+**Demostración · [Proposición 12.14](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-varianza).** Por la ley de la varianza total, $\operatorname{Var}(L_n)=\operatorname{Var}(E[L_n\mid Y])+E[\operatorname{Var}(L_n\mid Y)]$. El primer término es $l^2\operatorname{Var}(p(Y))=l^2(\Phi_2-p^2)$ [Proposición 12.9](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-momentos). El segundo, $l^2\sum w_i^2\,E[p(Y)(1-p(Y))]=l^2H\,(p-E[p(Y)^2])=l^2H\,(p-\Phi_2)$.
 
 ∎
 
@@ -360,7 +360,7 @@ En una cartera granular, $L\to\sum_sw_s\,l_s\,p_s(Y_s)$, con la misma demostraci
 
 **Proposición 12.15** (el caso de un factor es la suma). Si todos los factores son el mismo ($r_{st}=1$), el cuantil de la suma es la suma de los cuantiles por sector: $\sum_sw_sl_s\,p_s(-z_\alpha)$.
 
-**Demostración · [Proposición 12.15](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-comonotono).** Con $Y_s=Y$, la suma es $h(Y)=\sum_sw_sl_sp_s(Y)$, decreciente, así que es el [Teorema 12.12](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-aditividad) agrupando deudores por sector. $\blacksquare$
+**Demostración · [Proposición 12.15](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-comonotono).** Con $Y_s=Y$, la suma es $h(Y)=\sum_sw_sl_sp_s(Y)$, decreciente, así que es el [Teorema 12.12](https://aaramirez.github.io/mate-riesgo-financiero/12-vasicek-e-irb.html#rf12-aditividad) agrupando deudores por sector.
 
 ∎
 

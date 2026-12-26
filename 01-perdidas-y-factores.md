@@ -92,7 +92,7 @@ $$
 \ln\Bigl(\sum_i w_i(1+R_i)\Bigr)\ge\sum_i w_i\ln(1+R_i),
 $$
 
-y la igualdad solo ocurre si $1+R_i$ es constante entre los activos con peso positivo. $\blacksquare$
+y la igualdad solo ocurre si $1+R_i$ es constante entre los activos con peso positivo.
 
 ∎
 
@@ -172,7 +172,7 @@ La primera condición conserva el valor y la segunda, la duración de Macaulay.
 
 **Proposición 1.11** (existe y es único). El sistema [(1.4)](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#eq:rf01-mapeo) tiene una sola solución, $P_1=P\,\dfrac{t_2-t}{t_2-t_1}$ y $P_2=P\,\dfrac{t-t_1}{t_2-t_1}$, y los dos valores son positivos.
 
-**Demostración · [Proposición 1.11](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-mapeo-unico).** De la primera ecuación, $P_1=P-P_2$. Sustituyendo en la segunda, $t_1P-t_1P_2+t_2P_2=tP$, es decir, $(t_2-t_1)P_2=(t-t_1)P$. Como $t_2>t_1$ se despeja $P_2$ y de ahí $P_1$. Si $t_1<t<t_2$ y $P>0$, los dos numeradores son positivos. $\blacksquare$
+**Demostración · [Proposición 1.11](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-mapeo-unico).** De la primera ecuación, $P_1=P-P_2$. Sustituyendo en la segunda, $t_1P-t_1P_2+t_2P_2=tP$, es decir, $(t_2-t_1)P_2=(t-t_1)P$. Como $t_2>t_1$ se despeja $P_2$ y de ahí $P_1$. Si $t_1<t<t_2$ y $P>0$, los dos numeradores son positivos.
 
 ∎
 
@@ -196,7 +196,7 @@ $$
 
 Si el choque es paralelo ($\Delta y_s=a$), este término es cero y el error es de segundo orden, por convexidad. Si el choque tiene pendiente ($\Delta y_s=a+bs$), en general no es cero.
 
-**Demostración · [Proposición 1.12](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-error-mapeo).** La pérdida de un flujo de valor $P$ a plazo $s$ al subir la tasa en $\Delta y_s$ es $P\bigl[1-\bigl((1+y)/(1+y+\Delta y_s)\bigr)^s\bigr]$, cuya derivada en $\Delta y_s=0$ es $sP/(1+y)$. El error es la pérdida del mapeo menos la del flujo, lo que da la fórmula. Con $\Delta y_s=a+bs$, el paréntesis vale $a(t_1P_1+t_2P_2-tP)+b(t_1^2P_1+t_2^2P_2-t^2P)$. El primer término es cero por [(1.4)](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#eq:rf01-mapeo). Con $\lambda=(t-t_1)/(t_2-t_1)$, el segundo es $bP\bigl[(1-\lambda)t_1^2+\lambda t_2^2-t^2\bigr]$; como $t=(1-\lambda)t_1+\lambda t_2$ y $s\mapsto s^2$ es estrictamente convexa, el corchete es positivo. $\blacksquare$
+**Demostración · [Proposición 1.12](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-error-mapeo).** La pérdida de un flujo de valor $P$ a plazo $s$ al subir la tasa en $\Delta y_s$ es $P\bigl[1-\bigl((1+y)/(1+y+\Delta y_s)\bigr)^s\bigr]$, cuya derivada en $\Delta y_s=0$ es $sP/(1+y)$. El error es la pérdida del mapeo menos la del flujo, lo que da la fórmula. Con $\Delta y_s=a+bs$, el paréntesis vale $a(t_1P_1+t_2P_2-tP)+b(t_1^2P_1+t_2^2P_2-t^2P)$. El primer término es cero por [(1.4)](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#eq:rf01-mapeo). Con $\lambda=(t-t_1)/(t_2-t_1)$, el segundo es $bP\bigl[(1-\lambda)t_1^2+\lambda t_2^2-t^2\bigr]$; como $t=(1-\lambda)t_1+\lambda t_2$ y $s\mapsto s^2$ es estrictamente convexa, el corchete es positivo.
 
 ∎
 
@@ -256,13 +256,13 @@ $$
 I_{n-1}=\frac{h^{(n)}(0)}{n!}+\int_0^1\frac{(1-s)^n}{n!}h^{(n+1)}(s)\,ds,
 $$
 
-que da la fórmula para $n$. Para la segunda parte, sean $m$ y $M$ el mínimo y el máximo de $h^{(n+1)}$ en $[0,1]$. Como el peso $(1-s)^n/n!$ es no negativo y suma $1/(n+1)!$, el resto está entre $m/(n+1)!$ y $M/(n+1)!$; por el teorema del valor intermedio existe $\theta$. $\blacksquare$
+que da la fórmula para $n$. Para la segunda parte, sean $m$ y $M$ el mínimo y el máximo de $h^{(n+1)}$ en $[0,1]$. Como el peso $(1-s)^n/n!$ es no negativo y suma $1/(n+1)!$, el resto está entre $m/(n+1)!$ y $M/(n+1)!$; por el teorema del valor intermedio existe $\theta$.
 
 ∎
 
 **Corolario 1.16** (errores de las dos aproximaciones). Con $h(s)=l(sx)$: el error de la pérdida delta es $\tfrac12x^\top\nabla^2l(\theta x)\,x$ y el de la delta-gamma es $\tfrac16\sum_{ijk}\partial_{ijk}l(\theta' x)\,x_ix_jx_k$ (con las derivadas completas, incluidas las cruzadas), para ciertos $\theta,\theta'\in(0,1)$. En particular, el primero es de orden $\|x\|^2$ y el segundo, de orden $\|x\|^3$.
 
-**Demostración · [Corolario 1.16](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-error-delta).** $h'(s)=\nabla l(sx)^\top x$, $h''(s)=x^\top\nabla^2l(sx)\,x$ y $h'''(s)$ es la suma de las terceras derivadas por $x_ix_jx_k$. Como $l(0)=0$ y $\nabla l(0)=-b$, [Teorema 1.15](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-taylor) con $n=1$ y $n=2$ da las dos afirmaciones. Las derivadas continuas son acotadas cerca de 0, de ahí los órdenes. $\blacksquare$
+**Demostración · [Corolario 1.16](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-error-delta).** $h'(s)=\nabla l(sx)^\top x$, $h''(s)=x^\top\nabla^2l(sx)\,x$ y $h'''(s)$ es la suma de las terceras derivadas por $x_ix_jx_k$. Como $l(0)=0$ y $\nabla l(0)=-b$, [Teorema 1.15](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-taylor) con $n=1$ y $n=2$ da las dos afirmaciones. Las derivadas continuas son acotadas cerca de 0, de ahí los órdenes.
 
 ∎
 
@@ -317,7 +317,7 @@ En el fondo, la autocorrelación de rezago 1 es 0,011 en los rendimientos y 0,20
 
 **Proposición 1.19** (una volatilidad que cambia engorda las colas). Sea $X=\sigma Z$ con $Z$ normal estándar y $\sigma>0$ aleatoria, independiente de $Z$, con $E[\sigma^4]<\infty$. Entonces la curtosis de $X$ es $3\,E[\sigma^4]/(E[\sigma^2])^2\ge3$, con igualdad solo si $\sigma$ es constante.
 
-**Demostración · [Proposición 1.19](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-mezcla).** $E[X]=E[\sigma]\,E[Z]=0$. Por independencia, $E[X^2]=E[\sigma^2]\,E[Z^2]=E[\sigma^2]$ y $E[X^4]=E[\sigma^4]\,E[Z^4]=3E[\sigma^4]$. El cociente es el de la proposición. Por Jensen con la función cuadrado, $E[\sigma^4]=E[(\sigma^2)^2]\ge(E[\sigma^2])^2$, con igualdad solo si $\sigma^2$ es constante. $\blacksquare$
+**Demostración · [Proposición 1.19](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-mezcla).** $E[X]=E[\sigma]\,E[Z]=0$. Por independencia, $E[X^2]=E[\sigma^2]\,E[Z^2]=E[\sigma^2]$ y $E[X^4]=E[\sigma^4]\,E[Z^4]=3E[\sigma^4]$. El cociente es el de la proposición. Por Jensen con la función cuadrado, $E[\sigma^4]=E[(\sigma^2)^2]\ge(E[\sigma^2])^2$, con igualdad solo si $\sigma^2$ es constante.
 
 ∎
 
@@ -429,7 +429,7 @@ Las dos comparten la misma función $l_{[t]}$; cambia la distribución de $X$. L
 
 **Proposición 1.21** (varianza total). Si $E[L^2]<\infty$, $\operatorname{Var}(L)=E\bigl[\operatorname{Var}(L\mid\mathcal F)\bigr]+\operatorname{Var}\bigl(E[L\mid\mathcal F]\bigr)$.
 
-**Demostración · [Proposición 1.21](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-varianza-total).** Sea $m=E[L\mid\mathcal F]$. Entonces $E\bigl[(L-E L)^2\bigr]=E\bigl[(L-m)^2\bigr]+E\bigl[(m-EL)^2\bigr]+2E\bigl[(L-m)(m-EL)\bigr]$. El último término es cero: $m-EL$ depende solo de $\mathcal F$ y $E[L-m\mid\mathcal F]=0$. El primer término es $E[\operatorname{Var}(L\mid\mathcal F)]$ por la propiedad de la torre y el segundo es $\operatorname{Var}(m)$, porque $E[m]=EL$. $\blacksquare$
+**Demostración · [Proposición 1.21](https://aaramirez.github.io/mate-riesgo-financiero/01-perdidas-y-factores.html#rf01-varianza-total).** Sea $m=E[L\mid\mathcal F]$. Entonces $E\bigl[(L-E L)^2\bigr]=E\bigl[(L-m)^2\bigr]+E\bigl[(m-EL)^2\bigr]+2E\bigl[(L-m)(m-EL)\bigr]$. El último término es cero: $m-EL$ depende solo de $\mathcal F$ y $E[L-m\mid\mathcal F]=0$. El primer término es $E[\operatorname{Var}(L\mid\mathcal F)]$ por la propiedad de la torre y el segundo es $\operatorname{Var}(m)$, porque $E[m]=EL$.
 
 ∎
 
